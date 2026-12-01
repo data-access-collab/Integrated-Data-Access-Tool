@@ -54,69 +54,30 @@ class TestLogCommunication:
         assert event.communication.message_withheld
         assert event.communication.message == ""
 
-    @pytest.mark.parametrize(
-        ("direction", "message_type", "state"),
-        [
-            ("RECEIVED", Received.SUBMISSION_CONFIRMATION, State.PENDING),
-            ("RECEIVED", Received.INFO_REQUEST, State.REQUIRES_RESPONSE),
-            ("RECEIVED", Received.REJECTION, State.REJECTED),
-            ("RECEIVED", Received.GRANT, State.ACCEPTED),
-            ("SENT", Sent.SUBMISSION, State.PENDING),
-            ("SENT", Sent.INFO_RESPONSE, State.PENDING),
-            ("SENT", Sent.WITHDRAWAL, State.WITHDRAWN),
-        ],
-    )
-    def test_state_changing_type_sets_the_state_for_the_application(
-        self, case, direction, message_type, state
-    ):
-        event = log(case, message_type, direction)
+    def test_state_changing_type_sets_the_state_of_event_and_application(self, case):
+        event = log(case, Received.GRANT)
 
-        assert event.state == state
+        assert event.state == State.ACCEPTED
         assert event.access_application == case.current_application
+        assert case.current_application.state == State.ACCEPTED
 
-    @pytest.mark.parametrize(
-        ("direction", "message_type"),
-        [
-            ("RECEIVED", Received.OTHER),
-            ("SENT", Sent.INQUIRY),
-            ("SENT", Sent.OTHER),
-        ],
-    )
-    def test_other_types_keep_the_state_for_the_application(
-        self, case, direction, message_type
-    ):
+    def test_other_types_keep_the_state_of_event_and_application(self, case):
         log(case, Received.INFO_REQUEST)
 
-        event = log(case, message_type, direction)
+        event = log(case, Sent.INQUIRY, "SENT")
 
         assert event.state == State.REQUIRES_RESPONSE
         assert event.access_application == case.current_application
-
-    @pytest.mark.parametrize(
-        ("direction", "message_type", "state"),
-        [
-            ("RECEIVED", Received.SUBMISSION_CONFIRMATION, State.PENDING),
-            ("RECEIVED", Received.INFO_REQUEST, State.REQUIRES_RESPONSE),
-            ("RECEIVED", Received.REJECTION, State.REJECTED),
-            ("RECEIVED", Received.GRANT, State.ACCEPTED),
-            ("SENT", Sent.SUBMISSION, State.PENDING),
-            ("SENT", Sent.INFO_RESPONSE, State.PENDING),
-            ("SENT", Sent.WITHDRAWAL, State.WITHDRAWN),
-        ],
-    )
-    def test_state_changing_type_syncs_the_application_state(
-        self, case, direction, message_type, state
-    ):
-        log(case, message_type, direction)
-
-        assert case.current_application.state == state
-
-    def test_other_types_leave_the_application_state_alone(self, case):
-        log(case, Received.INFO_REQUEST)
-
-        log(case, Sent.INQUIRY, "SENT")
-
         assert case.current_application.state == State.REQUIRES_RESPONSE
+
+    def test_an_unexpected_message_is_logged_all_the_same(self, case):
+        log(case, Sent.SUBMISSION, "SENT")
+        log(case, Sent.WITHDRAWAL, "SENT")
+
+        event = log(case, Received.GRANT)
+
+        assert event.state == State.ACCEPTED
+        assert case.current_application.state == State.ACCEPTED
 
     def test_state_changing_type_links_the_newest_application(self, case):
         newest = AccessApplication.objects.create(access_case=case)

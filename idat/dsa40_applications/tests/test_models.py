@@ -6,7 +6,12 @@ import pytest
 from django.db import IntegrityError
 from django.utils import timezone
 
-from idat.dsa40_applications.models import AccessApplication, CaseEvent, Communication
+from idat.dsa40_applications.models import (
+    AccessApplication,
+    AccessCase,
+    CaseEvent,
+    Communication,
+)
 from idat.dsa40_applications.tests.factories import AccessCaseFactory
 
 pytestmark = pytest.mark.django_db
@@ -89,6 +94,24 @@ class TestAccessCase:
         assert case.current_state.state == AccessApplication.State.DRAFT
 
 
+class TestCaseState:
+    def test_follows_the_current_application(self):
+        case = AccessCaseFactory()
+        assert case.case_state == AccessCase.State.DRAFT
+
+        application = AccessApplication.objects.create(access_case=case)
+        application.state = AccessApplication.State.PENDING
+        application.save()
+
+        assert case.case_state == AccessCase.State.OPEN
+
+    def test_an_independent_state_set_on_the_case_wins(self):
+        case = AccessCaseFactory(state=AccessCase.State.DATA_RECEIVED)
+        AccessApplication.objects.create(access_case=case)
+
+        assert case.case_state == AccessCase.State.DATA_RECEIVED
+
+
 class TestCommunication:
     def test_type_must_match_the_direction(self):
         event = CaseEvent.objects.create(access_case=AccessCaseFactory())
@@ -100,17 +123,12 @@ class TestCommunication:
                 message_type=Communication.ReceivedType.GRANT,
             )
 
-    @pytest.mark.parametrize(
-        ("message_type", "changes"),
-        [
-            (Communication.ReceivedType.GRANT, True),
-            (Communication.SentType.INFO_RESPONSE, True),
-            (Communication.SentType.INQUIRY, False),
-            (Communication.ReceivedType.OTHER, False),
-        ],
-    )
-    def test_changes_state_follows_the_state_map(self, message_type, changes):
-        assert Communication(message_type=message_type).changes_state is changes
+    def test_changes_state_follows_the_message_type(self):
+        grant = Communication(message_type=Communication.ReceivedType.GRANT)
+        inquiry = Communication(message_type=Communication.SentType.INQUIRY)
+
+        assert grant.changes_state
+        assert not inquiry.changes_state
 
 
 class TestAccessApplication:

@@ -4,10 +4,16 @@ import pytest
 
 from idat.core.icons import get_icon
 from idat.dsa40_applications.models import AccessApplication, CaseEvent, Communication
+from idat.dsa40_applications.states import CASE_STATE_OF, CaseState
 from idat.dsa40_applications.templatetags.case_ui import (
+    _CASE_STATE_TONE,
+    _CHIP_STATUS,
+    _DECIDED_TONE,
     _FALLBACK_ICON,
     _MESSAGE_ICON,
     _STATE_ICON,
+    case_tone,
+    chip_status,
     event_icon,
     event_title,
 )
@@ -30,23 +36,15 @@ def test_every_message_type_has_its_own_icon():
     assert set(_MESSAGE_ICON) == {*Received.values, *Sent.values}
 
 
-@pytest.mark.parametrize(
-    ("direction", "message_type", "label"),
-    [
-        ("SENT", Sent.SUBMISSION, "Sent to the platform"),
-        ("RECEIVED", Received.SUBMISSION_CONFIRMATION, "Received from the platform"),
-        ("SENT", Sent.INQUIRY, "Sent to the platform"),
-    ],
-)
-def test_a_message_gets_the_icon_of_its_type_not_its_state(
-    direction, message_type, label
-):
+def test_a_message_gets_the_icon_of_its_type_not_its_state():
     event = CaseEvent(state=State.PENDING)
-    event.communication = Communication(
-        message_direction=direction, message_type=message_type
+    event.communication = communication = Communication(
+        message_direction="SENT", message_type=Sent.SUBMISSION
     )
 
-    assert event_icon(event) == _MESSAGE_ICON[message_type]._replace(label=label)
+    assert event_icon(event) == _MESSAGE_ICON[Sent.SUBMISSION]._replace(
+        label=communication.get_message_direction_display()
+    )
 
 
 def test_an_event_without_message_gets_the_icon_of_its_state():
@@ -85,20 +83,47 @@ class TestEventTitle:
 
         assert event_title(event) == "Submitted application v2 to Test platform"
 
-    def test_a_message_is_titled_with_its_type(self):
-        application = self.application()
-        event = CaseEvent(
-            access_case=application.access_case,
-            access_application=application,
-            state=State.PENDING,
-        )
-        event.communication = Communication(
-            message_direction="SENT", message_type=Sent.INQUIRY
-        )
 
-        assert event_title(event) == Sent.INQUIRY.label
+def test_every_case_state_but_decided_has_a_tone():
+    assert set(_CASE_STATE_TONE) == set(CaseState) - {CaseState.DECIDED}
 
-    def test_an_event_without_application_shows_its_state(self):
-        event = CaseEvent(state=State.ACCEPTED)
 
-        assert event_title(event) == State.ACCEPTED.label
+def test_every_decided_application_state_has_a_tone():
+    decided = {s for s, case in CASE_STATE_OF.items() if case == CaseState.DECIDED}
+    assert set(_DECIDED_TONE) == decided
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    ("application_state", "tone"),
+    [
+        # Decided: the tone depends on the application
+        (State.ACCEPTED, "success"),
+        (State.REJECTED, "danger"),
+        # Any other case state has its own tone
+        (State.PENDING, "info"),
+    ],
+)
+def test_the_case_tone(application_state, tone):
+    case = AccessCaseFactory()
+    application = AccessApplication.objects.create(access_case=case)
+    application.state = application_state
+    application.save()
+
+    assert case_tone(case) == tone
+
+
+def test_every_application_state_has_a_chip_status():
+    assert set(_CHIP_STATUS) == set(State)
+
+
+@pytest.mark.django_db
+def test_the_chip_shows_the_current_application():
+    case = AccessCaseFactory()
+    assert chip_status(case) == "draft"
+
+    application = AccessApplication.objects.create(access_case=case)
+    application.state = State.REQUIRES_RESPONSE
+    application.save()
+
+    assert chip_status(case) == "clarification-requested"

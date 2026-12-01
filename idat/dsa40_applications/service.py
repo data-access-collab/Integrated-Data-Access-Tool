@@ -10,6 +10,7 @@ from idat.dsa40_applications.models import (
     CaseEvent,
     Communication,
 )
+from idat.dsa40_applications.states import changes_state, next_state
 
 if TYPE_CHECKING:
     import datetime
@@ -29,8 +30,9 @@ def log_communication(  # noqa: PLR0913 — keyword-only fields of the message
     Communication.
 
     Every message belongs to the case's current application (none while the case has
-    no application). A type in Communication.STATE_AFTER puts that application in its
-    state; other types keep the case's current state. The event records the state.
+    no application). Its type moves that application to the next state
+    (states.next_state), from whatever state it is in: an unexpected message is logged
+    all the same. The event records the state.
 
     Args:
         case: The access case the message belongs to.
@@ -50,15 +52,13 @@ def log_communication(  # noqa: PLR0913 — keyword-only fields of the message
         ValueError: The type changes the state, but the case has no application.
     """
     application = case.current_application
-    new_state = Communication.STATE_AFTER.get(message_type)
-    if new_state is not None and application is None:
-        msg = "A message that changes the state needs an application."
-        raise ValueError(msg)
-    if new_state is None:
-        current = case.current_state
-        state = current.state if current else AccessApplication.State.DRAFT
+    if application is None:
+        if changes_state(message_type):
+            msg = "A message that changes the state needs an application."
+            raise ValueError(msg)
+        state = AccessApplication.State.DRAFT
     else:
-        state = new_state
+        state = next_state(application.state, message_type)
 
     with transaction.atomic():
         # TODO: A message upload is not yet handled.
@@ -76,7 +76,7 @@ def log_communication(  # noqa: PLR0913 — keyword-only fields of the message
             message=message,
             message_withheld=message_withheld,
         )
-        if new_state is not None:
-            application.state = new_state
+        if application is not None and application.state != state:
+            application.state = state
             application.save(update_fields=["state"])
     return event

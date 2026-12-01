@@ -122,7 +122,6 @@ class TestProjectOverview:
 
         assert response.status_code == HTTPStatus.OK
         assert response.context["project"] == project
-        assert response.context["case_states"] is AccessCase.State
 
     def test_lists_only_the_projects_cases_by_platform_name(self, client) -> None:
         project = ResearchProjectFactory.create()

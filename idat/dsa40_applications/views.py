@@ -56,7 +56,6 @@ class ProjectOverview(ProjectOwnerRequiredMixin, DetailView):
         context.update(
             {
                 "cases": self.object.access_cases.all(),
-                "case_states": AccessCase.State,
                 "shared_answers": [],  # TODO: Add as soon as clarified
                 "shared_documents": [],  # TODO: Add as soon as clarified
             }

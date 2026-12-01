@@ -10,8 +10,17 @@ from django.conf import settings
 from django.db import models, transaction
 from django.db.models import Q
 from django.utils import timezone
-from django.utils.translation import gettext_lazy as _
 
+from idat.dsa40_applications.states import (
+    INDEPENDENT_CASE_STATES,
+    ApplicationState,
+    CaseState,
+    MessageDirection,
+    ReceivedMessageType,
+    SentMessageType,
+    case_state,
+    changes_state,
+)
 from idat.dsa40_form_handler.models import DSAQuestion, InputType, VLOPSEQuestion
 from idat.users.models import User
 from idat.vlopse.models import Vlopse
@@ -48,20 +57,6 @@ class ResearchProject(models.Model):
 
     def __str__(self) -> str:
         return f"{self.title}"
-
-
-# The state of an application, also recorded on each CaseEvent (the state the event left
-# its application in).
-class ApplicationState(models.TextChoices):
-    DRAFT = "DRAFT", _("Draft")
-    PENDING = "PENDING", _("Pending")
-    REQUIRES_RESPONSE = "REQUIRES_RESPONSE", _("Requires response")
-    APPEALED = "APPEALED", _("Appealed")
-    ACCEPTED = "ACCEPTED", _("Accepted")
-    REJECTED = "REJECTED", _("Rejected")
-    MODIFICATION_ACCEPTED = "MODIFICATION_ACCEPTED", _("Modification accepted")
-    MODIFICATION_REJECTED = "MODIFICATION_REJECTED", _("Modification rejected")
-    WITHDRAWN = "WITHDRAWN", _("Withdrawn")
 
 
 class CaseEvent(models.Model):
@@ -107,32 +102,6 @@ class CaseEvent(models.Model):
         return hasattr(self, "communication")
 
 
-# Choices of Communication, at module level so its Meta can use them
-class MessageDirection(models.TextChoices):
-    RECEIVED = "RECEIVED", _("Received from the platform")
-    SENT = "SENT", _("Sent to the platform")
-
-
-class ReceivedMessageType(models.TextChoices):
-    INQUIRY_RESPONSE = "RECEIVED_INQUIRY_RESPONSE", _("Platform provided information")
-    SUBMISSION_CONFIRMATION = (
-        "RECEIVED_SUBMISSION_CONFIRMATION",
-        _("Platform confirmed submission"),
-    )
-    INFO_REQUEST = "RECEIVED_INFO_REQUEST", _("Platform requested more information")
-    REJECTION = "RECEIVED_REJECTION", _("Rejected")
-    GRANT = "RECEIVED_GRANT", _("Access granted")
-    OTHER = "RECEIVED_OTHER", _("Other message")
-
-
-class SentMessageType(models.TextChoices):
-    SUBMISSION = "SENT_SUBMISSION", _("You submitted your application")
-    INFO_RESPONSE = "SENT_INFO_RESPONSE", _("You provided requested information")
-    INQUIRY = "SENT_INQUIRY", _("You sent an inquiry")
-    WITHDRAWAL = "SENT_WITHDRAWAL", _("Withdrawal")
-    OTHER = "SENT_OTHER", _("Other message")
-
-
 class Communication(models.Model):
     """A message exchanged with the platform, logged by the researcher.
     Its CaseEvent places it in the timeline and holds the application state after it."""
@@ -140,17 +109,6 @@ class Communication(models.Model):
     MessageDirection = MessageDirection
     ReceivedType = ReceivedMessageType
     SentType = SentMessageType
-
-    # The state a message of this type puts the application in; the other types keep it
-    STATE_AFTER: ClassVar = {
-        ReceivedType.SUBMISSION_CONFIRMATION: ApplicationState.PENDING,
-        ReceivedType.INFO_REQUEST: ApplicationState.REQUIRES_RESPONSE,
-        ReceivedType.REJECTION: ApplicationState.REJECTED,
-        ReceivedType.GRANT: ApplicationState.ACCEPTED,
-        SentType.SUBMISSION: ApplicationState.PENDING,
-        SentType.INFO_RESPONSE: ApplicationState.PENDING,
-        SentType.WITHDRAWAL: ApplicationState.WITHDRAWN,
-    }
 
     event = models.OneToOneField(
         CaseEvent, on_delete=models.CASCADE, related_name="communication"
@@ -189,24 +147,25 @@ class Communication(models.Model):
 
     @property
     def changes_state(self) -> bool:
-        """Whether a message of this type sets the application state (STATE_AFTER)."""
-        return self.message_type in self.STATE_AFTER
+        """Whether a message of this type sets the application state
+        (states.MESSAGE_TRANSITIONS)."""
+        return changes_state(self.message_type)
 
 
 class AccessCase(models.Model):
     """An access case related to a specific VLOPSE. Contains one or more
-    applications; the most recently created one is the current application."""
+    applications; the most recently created one is the current application. Its state
+    is ``case_state``."""
 
-    class State(models.TextChoices):
-        # TODO: Likely deprecated and replaced by/derived from CaseEvent
-        DRAFT = "draft", _("Draft")
-        OPEN = "open", _("Open")
-        SUBMITTED = "submitted", _("Submitted")
+    State = CaseState
 
+    # One of the INDEPENDENT_CASE_STATES set on the case (e.g. abandoned); empty means
+    # the state follows the current application (see case_state)
     state = models.CharField(
-        max_length=16,
-        choices=State,
-        default=State.DRAFT,
+        max_length=32,
+        choices=[(state.value, state.label) for state in INDEPENDENT_CASE_STATES],
+        blank=True,
+        default="",
     )
     project = models.ForeignKey(
         ResearchProject,
@@ -243,11 +202,18 @@ class AccessCase(models.Model):
 
     @property
     def current_state(self) -> CaseEvent | None:
-        """The latest event: its state is the case's current state."""
+        """The latest event: its state is the current application's state."""
         try:
             return self.events.latest()
         except CaseEvent.DoesNotExist:
             return None
+
+    @property
+    def case_state(self) -> CaseState:
+        """The case's state: the independent one set on it, else the one its current
+        application's state leads to (states.case_state)."""
+        application = self.current_application
+        return case_state(application.state if application else None, self.state)
 
 
 class AccessApplication(models.Model):

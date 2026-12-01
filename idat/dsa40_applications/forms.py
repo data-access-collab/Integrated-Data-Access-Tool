@@ -9,6 +9,7 @@ from django.utils.translation import gettext_lazy as _
 from idat.core.forms.widgets import TileRadioSelect
 from idat.dsa40_applications.models import AccessCase, CaseEvent, Communication
 from idat.dsa40_applications.service import log_communication
+from idat.dsa40_applications.states import changes_state
 
 RECEIVED = Communication.MessageDirection.RECEIVED
 SENT = Communication.MessageDirection.SENT
@@ -25,6 +26,12 @@ RECEIVED_TYPE_DESCRIPTIONS = {
     Received.INFO_REQUEST: _("The platform asked for more information or changes."),
     Received.REJECTION: _("The platform turned down your application."),
     Received.GRANT: _("The platform granted you access to the data."),
+    Received.MODIFICATION_GRANT: _(
+        "The platform accepted the modifications you asked for."
+    ),
+    Received.MODIFICATION_REJECTION: _(
+        "The platform turned down the modifications you asked for. "
+    ),
     Received.OTHER: _(
         "E.g. a reminder or a clarification. The status of your case hasn't changed."
     ),
@@ -34,6 +41,8 @@ SENT_TYPE_DESCRIPTIONS = {
     Sent.SUBMISSION: _("You sent your application to the platform."),
     Sent.INFO_RESPONSE: _("You answered the platform's request for more information."),
     Sent.INQUIRY: _("You asked the platform something, e.g. when it will decide."),
+    Sent.APPEAL: _("You appealed the platform decision."),
+    Sent.MODIFICATION_REQUEST: _("You asked to change the access you were granted."),
     Sent.WITHDRAWAL: _("You withdrew your application."),
     Sent.OTHER: _("Any other message. The status of your case hasn't changed."),
 }
@@ -125,7 +134,7 @@ class CommunicationForm(forms.Form):
         message_type = cleaned_data.get(type_field) if type_field else None
 
         # Types that change the application state need an application to change
-        if message_type in Communication.STATE_AFTER and not self.has_application:
+        if message_type and changes_state(message_type) and not self.has_application:
             self.add_error(type_field, _("This case has no application yet."))
         cleaned_data["message_type"] = message_type
 

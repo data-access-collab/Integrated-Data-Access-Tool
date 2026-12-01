@@ -4,7 +4,7 @@
   Context: project
 {% endcomment %}
 
-{% load i18n %}
+{% load i18n case_ui %}
 <section
   class="flex w-full flex-col items-start gap-sm rounded-lg border border-default bg-surface p-lg"
   aria-labelledby="project-context-heading"
@@ -14,11 +14,11 @@
   <ul class="flex flex-wrap gap-1.5">
     {% for project_case in project.access_cases.all %}
       <li class="list-none">
-        {# AccessCase.State → chip status; TODO: clarification / granted / rejected once the case has those states #}
+        {# The chip shows the state of the platform's current application #}
         <c-platform-status-chip
           :name="project_case.vlopse.name"
           :logo="project_case.vlopse.logo"
-          status="{% if project_case.state == 'draft' %}draft{% else %}in-review{% endif %}"
+          status="{{ project_case|chip_status }}"
         />
       </li>
     {% endfor %}
