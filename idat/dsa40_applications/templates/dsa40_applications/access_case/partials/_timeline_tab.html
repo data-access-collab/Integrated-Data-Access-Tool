@@ -5,6 +5,8 @@
   Context: case, project, state (the case's current state),
   state_events (the case's CaseEvents, oldest first). Messages are titled with their
   type (e.g. "Inquiry") and show their text; other events with their state.
+  Each title opens a dialog with the event's details (_event_dialog.html, needs
+  case_applications).
 {% endcomment %}
 
 {% load i18n case_ui %}
@@ -27,23 +29,14 @@
       {% for event in state_events %}
         {# Every event shows its own marker: its state's, or its direction's for a message #}
         {% with marker=event|event_icon application=event.access_application %}
-          {% if event.is_message %}
-            {% define event.communication.get_message_type_display as title %}
-          {% elif application and event.state == "DRAFT" %}
-            {% blocktranslate with version=application.version asvar title %}Application v{{ version }} generated{% endblocktranslate %}
-          {% elif application and event.state == "SUBMITTED" %}
-            {% blocktranslate with version=application.version platform=case.vlopse.name asvar title %}Submitted application v{{ version }} to {{ platform }}{% endblocktranslate %}
-          {% else %}
-            {% define event.get_state_display as title %}
-          {% endif %}
-
           <c-timeline-event
             :icon="marker.icon"
             :icon-label="marker.label"
             :tone="marker.color"
-            :title="title"
+            title="{{ event|event_title }}"
             date="{{ event.event_date|date:'j M Y' }}"
             datetime="{{ event.event_date|date:'Y-m-d' }}"
+            dialog="event-{{ event.pk }}"
           >
             {% if event.is_message %}
               {% if event.communication.message %}<p>
@@ -77,6 +70,11 @@
         <c-timeline-event state="upcoming" title="{% translate 'Decision' %}" date="—" />
       {% endif %}
     </ol>
+
+    {# The events' details, opened from their titles #}
+    {% for event in state_events %}
+      {% include "dsa40_applications/access_case/partials/_event_dialog.html" %}
+    {% endfor %}
   </section>
 
   <div class="flex w-full shrink-0 flex-col gap-md lg:w-85">

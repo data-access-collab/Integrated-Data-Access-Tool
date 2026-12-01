@@ -11,6 +11,7 @@ from __future__ import annotations
 from typing import Literal, NamedTuple
 
 from django import template
+from django.utils.translation import gettext as _
 
 from idat.dsa40_applications.models import AccessApplication, CaseEvent, Communication
 
@@ -78,6 +79,25 @@ def event_icon(event: CaseEvent) -> StateIcon:
         marker = _MESSAGE_ICON.get(communication.message_direction, _FALLBACK_ICON)
         return marker._replace(label=communication.get_message_direction_display())
     return state_icon(event.state)
+
+
+@register.filter
+def event_title(event: CaseEvent) -> str:
+    """Title of a CaseEvent in the timeline and its dialog: a message's type, the
+    version a draft created or a submission sent, else the state."""
+    application = event.access_application
+    if event.is_message:
+        return event.communication.get_message_type_display()
+    if application and event.state == State.DRAFT:
+        return _("Application v%(version)s generated") % {
+            "version": application.version
+        }
+    if application and event.state == State.SUBMITTED:
+        return _("Submitted application v%(version)s to %(platform)s") % {
+            "version": application.version,
+            "platform": event.access_case.vlopse.name,
+        }
+    return event.get_state_display()
 
 
 @register.filter

@@ -30,6 +30,17 @@
     date="1 Oct 2026"
     datetime="2026-10-01"
   >Custom marker: icon and tone instead of a state.</c-timeline-event>
+  <c-timeline-event
+    icon="send"
+    icon-label="Sent to the platform"
+    title="With details (dialog prop)"
+    date="3 Nov 2026"
+    datetime="2026-11-03"
+    dialog="timeline-event-demo-{{ theme }}"
+  >The title opens a dialog with the event's details.</c-timeline-event>
   <c-timeline-event state="upcoming" title="Decision" date="expected ~ Dec 2026"
   >Community median for TikTok: 9 weeks after submission (n = 23).</c-timeline-event>
 </ol>
+<c-dialog id="timeline-event-demo-{{ theme }}" title="With details (dialog prop)" description="3 Nov 2026">
+  <p class="type-body-md text-secondary">The event's details go here.</p>
+</c-dialog>

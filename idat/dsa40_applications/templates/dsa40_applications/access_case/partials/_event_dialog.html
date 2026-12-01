@@ -1,0 +1,73 @@
+{% comment %}
+  Dialog with one CaseEvent's details, opened from its title in the timeline
+  (<c-timeline-event dialog="event-<pk>">).
+  Context: event (CaseEvent, with communication and access_application),
+  case_applications (the case's application versions: the version is shown once there
+  are several).
+  Shows the date, the application's state after the event ("Status at the time"),
+  its application version, a message's direction, type
+  and full text (or that it was not recorded), when it was logged if not on the event
+  date, and the researcher's note.
+{% endcomment %}
+
+{% load i18n case_ui %}
+<c-dialog id="event-{{ event.pk }}" title="{{ event|event_title }}">
+  <time datetime="{{ event.event_date|date:'Y-m-d' }}" class="type-body-md text-secondary">
+    {{ event.event_date|date:"j M Y" }}
+  </time>
+
+  <dl class="flex flex-col gap-xs type-body-md">
+    <div class="flex items-center gap-md">
+      <dt class="w-32 shrink-0 text-tertiary">{% translate "Status at the time" %}</dt>
+      <dd><c-badge tone="{{ event.state|application_tone }}" :label="event.get_state_display" /></dd>
+    </div>
+    {% if event.access_application and case_applications|length > 1 %}
+      <div class="flex gap-md">
+        <dt class="w-32 shrink-0 text-tertiary">{% translate "Application" %}</dt>
+        <dd class="text-primary">v{{ event.access_application.version }}</dd>
+      </div>
+    {% endif %}
+    {% if event.is_message %}
+      <div class="flex gap-md">
+        <dt class="w-32 shrink-0 text-tertiary">{% translate "Direction" %}</dt>
+        <dd class="text-primary">{{ event.communication.get_message_direction_display }}</dd>
+      </div>
+      <div class="flex gap-md">
+        <dt class="w-32 shrink-0 text-tertiary">{% translate "Type" %}</dt>
+        <dd class="text-primary">{{ event.communication.get_message_type_display }}</dd>
+      </div>
+    {% endif %}
+    {% if event.created_at|date:"Y-m-d" != event.event_date|date:"Y-m-d" %}
+      <div class="flex gap-md">
+        <dt class="w-32 shrink-0 text-tertiary">{% translate "Logged on" %}</dt>
+        <dd class="text-primary">{{ event.created_at|date:"j M Y" }}</dd>
+      </div>
+    {% endif %}
+  </dl>
+
+  {% if event.is_message %}
+    <section class="flex flex-col gap-2xs" aria-labelledby="event-{{ event.pk }}-message">
+      <h3 id="event-{{ event.pk }}-message" class="type-label-lg text-primary">{% translate "Message" %}</h3>
+      {% if event.communication.message %}
+        <p class="max-h-80 overflow-y-auto whitespace-pre-line rounded-md bg-surface-muted p-md type-body-md text-primary">
+          {{ event.communication.message }}
+        </p>
+      {% elif event.communication.message_withheld %}
+        <p class="type-body-md text-tertiary">{% translate "The message was not recorded." %}</p>
+      {% else %}
+        <p class="type-body-md text-tertiary">{% translate "No message." %}</p>
+      {% endif %}
+    </section>
+  {% endif %}
+
+  {% if event.note %}
+    <section class="flex flex-col gap-2xs" aria-labelledby="event-{{ event.pk }}-note">
+      <h3 id="event-{{ event.pk }}-note" class="type-label-lg text-primary">{% translate "Your note" %}</h3>
+      <p class="whitespace-pre-line type-body-md text-secondary">{{ event.note }}</p>
+    </section>
+  {% endif %}
+
+  <c-slot name="footer">
+    <c-button variant="secondary" label="{% translate 'Close' %}" x-on:click="$el.closest('dialog').close()" />
+  </c-slot>
+</c-dialog>
