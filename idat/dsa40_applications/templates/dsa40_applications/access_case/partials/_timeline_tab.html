@@ -26,24 +26,34 @@
     <ol class="flex flex-col">
       {% for event in state_events %}
         {# Every event shows its own marker: its state's, or its direction's for a message #}
-        {% with marker=event|event_icon %}
+        {% with marker=event|event_icon application=event.access_application %}
+          {% if event.is_message %}
+            {% define event.communication.get_message_type_display as title %}
+          {% elif application and event.state == "DRAFT" %}
+            {% blocktranslate with version=application.version asvar title %}Application v{{ version }} generated{% endblocktranslate %}
+          {% elif application and event.state == "SUBMITTED" %}
+            {% blocktranslate with version=application.version platform=case.vlopse.name asvar title %}Submitted application v{{ version }} to {{ platform }}{% endblocktranslate %}
+          {% else %}
+            {% define event.get_state_display as title %}
+          {% endif %}
+
           <c-timeline-event
             :icon="marker.icon"
             :icon-label="marker.label"
             :tone="marker.color"
-            title="{% if event.is_message %}{{ event.communication.get_message_type_display }}{% else %}{{ event.get_state_display }}{% endif %}"
+            :title="title"
             date="{{ event.event_date|date:'j M Y' }}"
             datetime="{{ event.event_date|date:'Y-m-d' }}"
           >
-            {% if event.access_application %}
+            {% if event.is_message %}
+              {% if event.communication.message %}<p>
+                  <q>{{ event.communication.message|truncatechars:100 }}</q>
+                </p>{% endif %}
+            {% elif application and event.state == "DRAFT" %}
               <p>
-                {% blocktranslate with application=event.access_application %}Belongs to application {{ application }}{% endblocktranslate %}
+                {% blocktranslate with version=application.version %}Application v{{ version }} is now in Draft state{% endblocktranslate %}
               </p>
             {% endif %}
-
-            {% if event.is_message and event.communication.message %}<p class="whitespace-pre-line">
-                {{ event.communication.message }}
-              </p>{% endif %}
 
             {# Only the latest event can still need an answer #}
             {% if forloop.last and state == "REQUIRES_RESPONSE" %}
