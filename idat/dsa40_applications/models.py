@@ -228,7 +228,7 @@ class AccessCase(models.Model):
         ]
 
     def __str__(self) -> str:
-        return f"Case {self.vlopse.name} ({self.project.title})"
+        return f"Case for {self.vlopse.name}"
 
     @property
     def current_application(self) -> AccessApplication | None:
