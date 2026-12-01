@@ -22,6 +22,7 @@ def log_communication(  # noqa: PLR0913 — keyword-only fields of the message
     message_direction: Communication.MessageDirection | str,
     message_type: str,
     message: str = "",
+    message_withheld: bool = False,
     note: str = "",
 ) -> CaseEvent:
     """Logs a message exchanged with the platform on the case: a CaseEvent with its
@@ -39,6 +40,7 @@ def log_communication(  # noqa: PLR0913 — keyword-only fields of the message
         message_type: A Communication.ReceivedType or SentType value of that
             direction.
         message: The message's text.
+        message_withheld: The researcher chose not to record the message.
         note: The researcher's own note on it.
 
     Returns:
@@ -72,6 +74,7 @@ def log_communication(  # noqa: PLR0913 — keyword-only fields of the message
             message_direction=message_direction,
             message_type=message_type,
             message=message,
+            message_withheld=message_withheld,
         )
         if new_state is not None:
             application.state = new_state

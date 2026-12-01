@@ -11,6 +11,9 @@
  *   $dispatch('open-dialog', { id: 'log-platform-reply',
  *     preset: { message_direction: 'SENT', sent_type: 'SENT_INFO_RESPONSE' } })
  *
+ * `noMessage`: neither a message is pasted nor a file chosen (checkMessage, run on
+ * input and change of the two); it shows the checkbox to not record the message.
+ *
  * After a failed save the view renders the page again and the dialog opens on load, on
  * the page with the errors: page 1 if a question is marked invalid, else page 2. A
  * closed <dialog> isn't displayed, so nothing shows before this has run.
@@ -31,9 +34,11 @@ export default function logMessageDialog({
     received_type,
     sent_type,
     step: 1,
+    noMessage: true,
 
     // Runs before the children: $refs aren't there yet, the markup is.
     init() {
+      this.checkMessage();
       const page1 = this.$root.querySelector('[x-ref="step1"]');
       const page1Invalid = page1.querySelector('[aria-invalid="true"]');
       const anyInvalid = this.$root.querySelector('[aria-invalid="true"]');
@@ -50,6 +55,12 @@ export default function logMessageDialog({
       return dateLabels[this.message_direction] ?? dateLabels.RECEIVED;
     },
 
+    checkMessage() {
+      const message = this.$root.querySelector('[name="message"]');
+      const upload = this.$root.querySelector('[name="upload"]');
+      this.noMessage = !message.value.trim() && !upload.files.length;
+    },
+
     goTo(step) {
       this.step = step;
       this.$nextTick(() =>
@@ -61,6 +72,7 @@ export default function logMessageDialog({
 
     onOpen({ preset = {} } = {}) {
       this.$root.querySelector("form").reset();
+      this.checkMessage();
       Object.assign(this, { message_direction: "", received_type: "", sent_type: "" }, preset);
       this.goTo(this.details ? 2 : 1);
     },

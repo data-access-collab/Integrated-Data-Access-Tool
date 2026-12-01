@@ -162,6 +162,8 @@ class Communication(models.Model):
 
     # The message as pasted by the researcher
     message = models.TextField(blank=True)
+    # The researcher chose not to record the message (no text, no upload)
+    message_withheld = models.BooleanField(default=False)
     # TODO: Add nullable file link so researchers can also upload messages
 
     created_at = models.DateTimeField(auto_now_add=True)

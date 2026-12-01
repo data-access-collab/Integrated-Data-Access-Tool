@@ -48,6 +48,21 @@ class TestCommunicationForm:
 
         assert form.is_valid(), form.errors
 
+    def test_no_message_is_accepted_when_withheld(self):
+        form = CommunicationForm({**self.DATA, "message_withheld": "on"})
+
+        assert form.is_valid(), form.errors
+        assert form.cleaned_data["message_withheld"]
+
+    def test_a_given_message_is_never_withheld(self):
+        # the checkbox is hidden once there is a message, but may still be ticked
+        form = CommunicationForm(
+            {**self.DATA, "message": "Our reply", "message_withheld": "on"}
+        )
+
+        assert form.is_valid(), form.errors
+        assert not form.cleaned_data["message_withheld"]
+
     @pytest.mark.parametrize(
         ("direction", "type_field", "message_type"),
         [

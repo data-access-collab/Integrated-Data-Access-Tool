@@ -46,7 +46,8 @@ class CommunicationForm(forms.Form):
     Built on the following models:
     - AccessCase (for has_application)
     - CaseEvent (event_type, note)
-    - Communication (message_direction, message_type, message, upload)
+    - Communication (message_direction, message_type, message, upload,
+      message_withheld)
     """
 
     message_direction = forms.ChoiceField(
@@ -94,6 +95,11 @@ class CommunicationForm(forms.Form):
         label=_("…or upload the e-mail (.eml, .msg, PDF)"), required=False
     )
 
+    # Shown only while there is no message: an empty message needs this ticked
+    message_withheld = forms.BooleanField(
+        label=_("I don't want to record the message"), required=False
+    )
+
     note = forms.CharField(
         label=_("Note (optional)"),
         help_text=_("Anything noteworthy outside of the message you want to record."),
@@ -122,8 +128,11 @@ class CommunicationForm(forms.Form):
             self.add_error(type_field, _("This case has no application yet."))
         cleaned_data["message_type"] = message_type
 
-        # Message cannot be None - must be pasted, uploaded or both
-        if not cleaned_data.get("message") and not cleaned_data.get("upload"):
+        # The message must be pasted, uploaded or both, unless the researcher chose
+        # not to record it; with a message, a ticked (hidden) checkbox is ignored
+        if cleaned_data.get("message") or cleaned_data.get("upload"):
+            cleaned_data["message_withheld"] = False
+        elif not cleaned_data.get("message_withheld"):
             self.add_error("message", _("Paste the message or upload the e-mail."))
         return cleaned_data
 
@@ -135,5 +144,6 @@ class CommunicationForm(forms.Form):
             message_direction=self.cleaned_data["message_direction"],
             message_type=self.cleaned_data["message_type"],
             message=self.cleaned_data["message"],
+            message_withheld=self.cleaned_data["message_withheld"],
             note=self.cleaned_data["note"],
         )

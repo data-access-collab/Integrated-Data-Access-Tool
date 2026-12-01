@@ -48,6 +48,12 @@ class TestLogCommunication:
         assert event.communication.message_type == Received.INFO_REQUEST
         assert case.current_state == event
 
+    def test_records_a_withheld_message(self, case):
+        event = log(case, Received.OTHER, message_withheld=True)
+
+        assert event.communication.message_withheld
+        assert event.communication.message == ""
+
     @pytest.mark.parametrize(
         ("direction", "message_type", "state"),
         [
