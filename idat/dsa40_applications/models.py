@@ -215,6 +215,10 @@ class AccessCase(models.Model):
     )
     vlopse = models.ForeignKey(Vlopse, on_delete=models.PROTECT)
 
+    # The last version number given to an application of the case; kept when
+    # applications are deleted, so a number is never reused
+    last_application_version = models.PositiveIntegerField(default=0, editable=False)
+
     applications: QuerySet[AccessApplication]
     events: QuerySet[CaseEvent]
 
@@ -262,18 +266,41 @@ class AccessApplication(models.Model):
         on_delete=models.CASCADE,
         related_name="applications",
     )
+    # The version number within the case: 1 for the first, set on create from
+    # AccessCase.last_application_version
+    version = models.PositiveIntegerField(editable=False)
     created_at = models.DateTimeField(auto_now_add=True)
     submitted_at = models.DateTimeField(null=True, blank=True)
 
     answers: QuerySet[VLOPSEAnswer]
 
+    class Meta:
+        constraints: ClassVar = [
+            models.UniqueConstraint(
+                fields=["access_case", "version"],
+                name="unique_application_version_per_case",
+            ),
+        ]
+
     def __str__(self) -> str:
-        return f"{self.access_case.vlopse.name} {self.created_at:%Y-%m-%d}"
+        return f"{self.access_case.vlopse.name} v{self.version}"
 
     def save(self, *args, **kwargs) -> None:
-        """A new application (version) logs a draft CaseEvent linked to it."""
+        """A new application (version) gets the case's next version number and logs
+        a draft CaseEvent linked to it."""
         is_new = not self.pk
         with transaction.atomic():
+            if is_new:
+                # The lock makes applications created at the same time wait their turn
+                case = AccessCase.objects.select_for_update().get(
+                    pk=self.access_case_id
+                )
+                case.last_application_version += 1
+                case.save(update_fields=["last_application_version"])
+                self.access_case.last_application_version = (
+                    case.last_application_version
+                )
+                self.version = case.last_application_version
             super().save(*args, **kwargs)
             if is_new:
                 CaseEvent.objects.create(

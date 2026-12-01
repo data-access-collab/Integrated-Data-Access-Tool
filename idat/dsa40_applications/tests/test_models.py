@@ -132,3 +132,50 @@ class TestAccessApplication:
         application.save()
 
         assert application.access_case.events.count() == 1
+
+    def test_new_versions_get_the_next_number_of_their_case(self):
+        case = AccessCaseFactory()
+        other = AccessApplication.objects.create(access_case=AccessCaseFactory())
+
+        first = AccessApplication.objects.create(access_case=case)
+        second = AccessApplication.objects.create(access_case=case)
+
+        assert (first.version, second.version, other.version) == (1, 2, 1)
+
+    def test_numbers_are_not_reused_after_deleting_the_newest(self):
+        case = AccessCaseFactory()
+        AccessApplication.objects.create(access_case=case)
+        AccessApplication.objects.create(access_case=case).delete()
+
+        third = AccessApplication.objects.create(access_case=case)
+
+        assert third.version == 3
+
+    def test_numbers_are_not_reused_after_deleting_every_version(self):
+        case = AccessCaseFactory()
+        first, second = (
+            AccessApplication.objects.create(access_case=case) for _ in range(2)
+        )
+        first.delete()
+        second.delete()
+
+        third = AccessApplication.objects.create(access_case=case)
+
+        assert third.version == 3
+
+    def test_saving_keeps_the_version(self):
+        application = AccessApplication.objects.create(access_case=AccessCaseFactory())
+
+        application.save()
+        application.refresh_from_db()
+
+        assert application.version == 1
+
+    def test_a_version_is_unique_per_case(self):
+        application = AccessApplication.objects.create(access_case=AccessCaseFactory())
+
+        # bulk_create skips save(), which would pick the next number
+        with pytest.raises(IntegrityError):
+            AccessApplication.objects.bulk_create(
+                [AccessApplication(access_case=application.access_case, version=1)]
+            )
