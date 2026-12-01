@@ -31,6 +31,7 @@ RECEIVED_TYPE_DESCRIPTIONS = {
 }
 
 SENT_TYPE_DESCRIPTIONS = {
+    Sent.SUBMISSION: _("You sent your application to the platform."),
     Sent.INFO_RESPONSE: _("You answered the platform's request for more information."),
     Sent.INQUIRY: _("You asked the platform something, e.g. when it will decide."),
     Sent.WITHDRAWAL: _("You withdrew your application."),

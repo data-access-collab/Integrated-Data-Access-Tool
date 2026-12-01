@@ -184,7 +184,7 @@ class TestAccessCaseOverview:
         )
         earlier = CaseEvent.objects.create(
             access_case=case,
-            state=AccessApplication.State.SUBMITTED,
+            state=AccessApplication.State.PENDING,
             event_date=today + timedelta(days=1),
         )
         client.force_login(case.project.owner)

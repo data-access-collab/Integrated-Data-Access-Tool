@@ -53,7 +53,7 @@ class TestAccessCase:
         today = timezone.localdate()
         submitted = CaseEvent.objects.create(
             access_case=case,
-            state=AccessApplication.State.SUBMITTED,
+            state=AccessApplication.State.PENDING,
             event_date=today + timedelta(days=1),
         )
         CaseEvent.objects.create(
@@ -67,7 +67,7 @@ class TestAccessCase:
     def test_events_of_the_same_day_keep_the_order_they_were_logged_in(self):
         case = AccessCaseFactory()
         first = CaseEvent.objects.create(
-            access_case=case, state=AccessApplication.State.SUBMITTED
+            access_case=case, state=AccessApplication.State.PENDING
         )
         second = CaseEvent.objects.create(
             access_case=case, state=AccessApplication.State.REQUIRES_RESPONSE

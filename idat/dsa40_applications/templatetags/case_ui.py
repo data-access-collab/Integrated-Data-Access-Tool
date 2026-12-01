@@ -29,12 +29,14 @@ class StateIcon(NamedTuple):
 
 
 State = AccessApplication.State
+Received = Communication.ReceivedType
+Sent = Communication.SentType
 
 # The icon of each state a CaseEvent leaves (timeline, header badge); states only the
-# platform's own process reaches (pending, appealed) get the fallback
+# platform's own process reaches (appealed) get the fallback
 _STATE_ICON: dict[State, StateIcon] = {
     State.DRAFT: StateIcon("pencil", "neutral"),
-    State.SUBMITTED: StateIcon("check", "success"),
+    State.PENDING: StateIcon("clock", "info"),
     State.REQUIRES_RESPONSE: StateIcon("alert-triangle", "warning"),
     State.REJECTED: StateIcon("x", "danger"),
     State.MODIFICATION_REJECTED: StateIcon("x", "danger"),
@@ -43,10 +45,20 @@ _STATE_ICON: dict[State, StateIcon] = {
     State.WITHDRAWN: StateIcon("circle", "neutral"),
 }
 _FALLBACK_ICON = StateIcon("info", "neutral")
-# Messages that keep the state: their direction
-_MESSAGE_ICON: dict[Communication.MessageDirection, StateIcon] = {
-    Communication.MessageDirection.RECEIVED: StateIcon("inbox", "info"),
-    Communication.MessageDirection.SENT: StateIcon("send", "info"),
+# Messages: the icon of their type, independent of the state they leave (a submission
+# and its confirmation are milestones, though the application is only pending)
+_MESSAGE_ICON: dict[str, StateIcon] = {
+    Received.INQUIRY_RESPONSE: StateIcon("inbox", "info"),
+    Received.SUBMISSION_CONFIRMATION: StateIcon("check", "success"),
+    Received.INFO_REQUEST: StateIcon("alert-triangle", "warning"),
+    Received.REJECTION: StateIcon("x", "danger"),
+    Received.GRANT: StateIcon("check", "success"),
+    Received.OTHER: StateIcon("inbox", "info"),
+    Sent.SUBMISSION: StateIcon("check", "success"),
+    Sent.INFO_RESPONSE: StateIcon("check", "success"),
+    Sent.INQUIRY: StateIcon("send", "info"),
+    Sent.WITHDRAWAL: StateIcon("circle", "neutral"),
+    Sent.OTHER: StateIcon("send", "info"),
 }
 
 _APPLICATION_STATE_TONE: dict[State, Tone] = {
@@ -71,31 +83,32 @@ def state_icon(state: str) -> StateIcon:
 
 @register.filter
 def event_icon(event: CaseEvent) -> StateIcon:
-    """Icon, tone and label of a timeline event: a message that keeps the case state
-    gets the icon and name of its direction (inbox / send), any other event those of
-    its state."""
-    communication = event.communication if event.is_message else None
-    if communication and not communication.changes_state:
-        marker = _MESSAGE_ICON.get(communication.message_direction, _FALLBACK_ICON)
+    """Icon, tone and label of a timeline event: a message gets the icon of its type
+    and the name of its direction (e.g. "Sent to the platform"), any other event (a
+    new version) those of its state."""
+    if event.is_message:
+        communication = event.communication
+        marker = _MESSAGE_ICON.get(communication.message_type, _FALLBACK_ICON)
         return marker._replace(label=communication.get_message_direction_display())
     return state_icon(event.state)
 
 
 @register.filter
 def event_title(event: CaseEvent) -> str:
-    """Title of a CaseEvent in the timeline and its dialog: a message's type, the
-    version a draft created or a submission sent, else the state."""
+    """Title of a CaseEvent in the timeline and its dialog: the version a submission
+    sent or a draft created, a message's type, else the state."""
     application = event.access_application
     if event.is_message:
-        return event.communication.get_message_type_display()
+        communication = event.communication
+        if application and communication.message_type == Sent.SUBMISSION:
+            return _("Submitted application v%(version)s to %(platform)s") % {
+                "version": application.version,
+                "platform": event.access_case.vlopse.name,
+            }
+        return communication.get_message_type_display()
     if application and event.state == State.DRAFT:
         return _("Application v%(version)s generated") % {
             "version": application.version
-        }
-    if application and event.state == State.SUBMITTED:
-        return _("Submitted application v%(version)s to %(platform)s") % {
-            "version": application.version,
-            "platform": event.access_case.vlopse.name,
         }
     return event.get_state_display()
 

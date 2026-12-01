@@ -57,11 +57,12 @@ class TestLogCommunication:
     @pytest.mark.parametrize(
         ("direction", "message_type", "state"),
         [
-            ("RECEIVED", Received.SUBMISSION_CONFIRMATION, State.SUBMITTED),
+            ("RECEIVED", Received.SUBMISSION_CONFIRMATION, State.PENDING),
             ("RECEIVED", Received.INFO_REQUEST, State.REQUIRES_RESPONSE),
             ("RECEIVED", Received.REJECTION, State.REJECTED),
             ("RECEIVED", Received.GRANT, State.ACCEPTED),
-            ("SENT", Sent.INFO_RESPONSE, State.SUBMITTED),
+            ("SENT", Sent.SUBMISSION, State.PENDING),
+            ("SENT", Sent.INFO_RESPONSE, State.PENDING),
             ("SENT", Sent.WITHDRAWAL, State.WITHDRAWN),
         ],
     )
@@ -94,11 +95,12 @@ class TestLogCommunication:
     @pytest.mark.parametrize(
         ("direction", "message_type", "state"),
         [
-            ("RECEIVED", Received.SUBMISSION_CONFIRMATION, State.SUBMITTED),
+            ("RECEIVED", Received.SUBMISSION_CONFIRMATION, State.PENDING),
             ("RECEIVED", Received.INFO_REQUEST, State.REQUIRES_RESPONSE),
             ("RECEIVED", Received.REJECTION, State.REJECTED),
             ("RECEIVED", Received.GRANT, State.ACCEPTED),
-            ("SENT", Sent.INFO_RESPONSE, State.SUBMITTED),
+            ("SENT", Sent.SUBMISSION, State.PENDING),
+            ("SENT", Sent.INFO_RESPONSE, State.PENDING),
             ("SENT", Sent.WITHDRAWAL, State.WITHDRAWN),
         ],
     )

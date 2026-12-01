@@ -54,7 +54,6 @@ class ResearchProject(models.Model):
 # its application in).
 class ApplicationState(models.TextChoices):
     DRAFT = "DRAFT", _("Draft")
-    SUBMITTED = "SUBMITTED", _("Submitted")
     PENDING = "PENDING", _("Pending")
     REQUIRES_RESPONSE = "REQUIRES_RESPONSE", _("Requires response")
     APPEALED = "APPEALED", _("Appealed")
@@ -127,6 +126,7 @@ class ReceivedMessageType(models.TextChoices):
 
 
 class SentMessageType(models.TextChoices):
+    SUBMISSION = "SENT_SUBMISSION", _("You submitted your application")
     INFO_RESPONSE = "SENT_INFO_RESPONSE", _("You provided requested information")
     INQUIRY = "SENT_INQUIRY", _("You sent an inquiry")
     WITHDRAWAL = "SENT_WITHDRAWAL", _("Withdrawal")
@@ -143,12 +143,12 @@ class Communication(models.Model):
 
     # The state a message of this type puts the application in; the other types keep it
     STATE_AFTER: ClassVar = {
-        ReceivedType.SUBMISSION_CONFIRMATION: ApplicationState.SUBMITTED,
+        ReceivedType.SUBMISSION_CONFIRMATION: ApplicationState.PENDING,
         ReceivedType.INFO_REQUEST: ApplicationState.REQUIRES_RESPONSE,
         ReceivedType.REJECTION: ApplicationState.REJECTED,
         ReceivedType.GRANT: ApplicationState.ACCEPTED,
-        # Answering an info request puts the application back under review
-        SentType.INFO_RESPONSE: ApplicationState.SUBMITTED,
+        SentType.SUBMISSION: ApplicationState.PENDING,
+        SentType.INFO_RESPONSE: ApplicationState.PENDING,
         SentType.WITHDRAWAL: ApplicationState.WITHDRAWN,
     }
 
@@ -270,6 +270,8 @@ class AccessApplication(models.Model):
     # AccessCase.last_application_version
     version = models.PositiveIntegerField(editable=False)
     created_at = models.DateTimeField(auto_now_add=True)
+    # TODO: May not be needed: could be derived from the case's CaseEvents
+    #   (the SENT_SUBMISSION Communication of this application)
     submitted_at = models.DateTimeField(null=True, blank=True)
 
     answers: QuerySet[VLOPSEAnswer]

@@ -26,33 +26,33 @@ def test_icons_exist(icon):
     get_icon(icon.icon)  # raises UnknownIconError, like <c-icon> would
 
 
-@pytest.mark.parametrize(
-    ("direction", "message_type", "expected", "label"),
-    [
-        # a message keeping the state: the icon and name of its direction
-        (
-            "RECEIVED",
-            Received.OTHER,
-            _MESSAGE_ICON["RECEIVED"],
-            "Received from the platform",
-        ),
-        ("SENT", Sent.INQUIRY, _MESSAGE_ICON["SENT"], "Sent to the platform"),
-        # a message changing the state, or no message: those of its state
-        ("SENT", Sent.INFO_RESPONSE, _STATE_ICON[State.SUBMITTED], "Submitted"),
-        (None, None, _STATE_ICON[State.SUBMITTED], "Submitted"),
-    ],
-    ids=["received, keeps state", "sent, keeps state", "changes state", "no message"],
-)
-def test_event_icon_picks_the_direction_or_the_state(
-    direction, message_type, expected, label
-):
-    event = CaseEvent(state=State.SUBMITTED)
-    if direction:
-        event.communication = Communication(
-            message_direction=direction, message_type=message_type
-        )
+def test_every_message_type_has_its_own_icon():
+    assert set(_MESSAGE_ICON) == {*Received.values, *Sent.values}
 
-    assert event_icon(event) == expected._replace(label=label)
+
+@pytest.mark.parametrize(
+    ("direction", "message_type", "label"),
+    [
+        ("SENT", Sent.SUBMISSION, "Sent to the platform"),
+        ("RECEIVED", Received.SUBMISSION_CONFIRMATION, "Received from the platform"),
+        ("SENT", Sent.INQUIRY, "Sent to the platform"),
+    ],
+)
+def test_a_message_gets_the_icon_of_its_type_not_its_state(
+    direction, message_type, label
+):
+    event = CaseEvent(state=State.PENDING)
+    event.communication = Communication(
+        message_direction=direction, message_type=message_type
+    )
+
+    assert event_icon(event) == _MESSAGE_ICON[message_type]._replace(label=label)
+
+
+def test_an_event_without_message_gets_the_icon_of_its_state():
+    event = CaseEvent(state=State.DRAFT)
+
+    assert event_icon(event) == _STATE_ICON[State.DRAFT]._replace(label="Draft")
 
 
 @pytest.mark.django_db
@@ -77,7 +77,10 @@ class TestEventTitle:
         event = CaseEvent(
             access_case=application.access_case,
             access_application=application,
-            state=State.SUBMITTED,
+            state=State.PENDING,
+        )
+        event.communication = Communication(
+            message_direction="SENT", message_type=Sent.SUBMISSION
         )
 
         assert event_title(event) == "Submitted application v2 to Test platform"
@@ -87,7 +90,7 @@ class TestEventTitle:
         event = CaseEvent(
             access_case=application.access_case,
             access_application=application,
-            state=State.SUBMITTED,
+            state=State.PENDING,
         )
         event.communication = Communication(
             message_direction="SENT", message_type=Sent.INQUIRY
