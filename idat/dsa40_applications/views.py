@@ -1,14 +1,17 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from functools import cached_property
 from io import BytesIO
 from typing import TYPE_CHECKING, Any, ClassVar
 
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.http import FileResponse
+from django.http import FileResponse, HttpResponseRedirect
+from django.urls import reverse
 from django.views import View
 from django.views.generic.detail import DetailView, SingleObjectMixin
 
+from idat.dsa40_applications.forms import CommunicationForm
 from idat.dsa40_applications.models import (
     AccessCase,
     ResearchProject,
@@ -17,7 +20,7 @@ from idat.dsa40_applications.models import (
 
 if TYPE_CHECKING:
     from django.db.models import QuerySet
-    from django.http import HttpRequest
+    from django.http import HttpRequest, HttpResponse
 
 
 class ProjectOwnerRequiredMixin(LoginRequiredMixin):
@@ -68,23 +71,42 @@ class AccessCaseOverview(ProjectOwnerRequiredMixin, DetailView):
     template_name = "dsa40_applications/access_case/overview.html"
     context_object_name = "case"
 
+    def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
+        """Logs a message from the log dialog; on errors the page is shown again
+        with the dialog open."""
+        self.object = self.get_object()
+        form = self.get_event_form(request.POST, request.FILES)
+        if not form.is_valid():
+            return self.render_to_response(self.get_context_data(event_form=form))
+        form.save(self.object)
+        url = reverse("dsa40_applications:case_overview", args=[self.object.pk])
+        return HttpResponseRedirect(f"{url}?tab=timeline")
+
+    def get_event_form(self, data=None, files=None) -> CommunicationForm:  # noqa: ANN001
+        has_application = self.object.current_application is not None
+        return CommunicationForm(data, files, has_application=has_application)
+
     def get_context_data(self, **kwargs) -> dict[str, Any]:
+        kwargs.setdefault("event_form", self.get_event_form())
         context = super().get_context_data(**kwargs)
+        state_events = list(
+            # oldest first (CaseEvent.Meta.ordering)
+            self.object.events.select_related(
+                "access_application__access_case__vlopse", "communication"
+            )
+        )
         context.update(
             {
                 "cases": self.object.project.access_cases.all(),
-                "status_events": list(
-                    self.object.case_states.select_related(
-                        "access_application__access_case__vlopse"
-                    ).order_by("registered_at")
-                ),
-                "case_files": self.get_case_files(),
+                "state_events": state_events,
+                "case_files": self.case_files,
                 "case_applications": self.object.applications.order_by("-created_at"),
             }
         )
         return context
 
-    def get_case_files(self) -> list[VersionedUploadedFile]:
+    @cached_property
+    def case_files(self) -> list[VersionedUploadedFile]:
         """The newest version of each file uploaded to the case's applications, by
         name; ``document.history`` holds all its versions, newest first."""
         files = (

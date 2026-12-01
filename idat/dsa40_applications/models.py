@@ -50,38 +50,145 @@ class ResearchProject(models.Model):
         return f"{self.title}"
 
 
-class CaseStatusEvent(models.Model):
-    """Describes the status of an access case."""
+# The state of an application, also recorded on each CaseEvent (the state the event left
+# its application in).
+class ApplicationState(models.TextChoices):
+    DRAFT = "DRAFT", _("Draft")
+    SUBMITTED = "SUBMITTED", _("Submitted")
+    PENDING = "PENDING", _("Pending")
+    REQUIRES_RESPONSE = "REQUIRES_RESPONSE", _("Requires response")
+    APPEALED = "APPEALED", _("Appealed")
+    ACCEPTED = "ACCEPTED", _("Accepted")
+    REJECTED = "REJECTED", _("Rejected")
+    MODIFICATION_ACCEPTED = "MODIFICATION_ACCEPTED", _("Modification accepted")
+    MODIFICATION_REJECTED = "MODIFICATION_REJECTED", _("Modification rejected")
+    WITHDRAWN = "WITHDRAWN", _("Withdrawn")
 
-    class State(models.TextChoices):
-        DRAFT = "draft", _("Draft")
-        SUBMITTED = "submitted", _("Submitted")
-        INFOS_REQUESTED = "infos_requested", _("More Information requested")
-        REJECTED = "rejected", _("Rejected")
-        GRANTED = "granted", _("Access granted")
-        WITHDRAWN = "withdrawn", _("Withdrawn")
 
-        # Probably missing: REQUEST_ANSWERS, PENDING_REQUEST, SUBMISSION_CONFIRMED
+class CaseEvent(models.Model):
+    """One entry in an access case's timeline: something that happened on a given day,
+    with the state it left its application in. Either an event of the app (e.g.
+    a new application version) or a message exchanged with the platform
+    (``communication``)."""
 
     access_case = models.ForeignKey(
         "AccessCase",
         on_delete=models.CASCADE,
-        related_name="case_states",
+        related_name="events",
     )
     access_application = models.ForeignKey(
-        "AccessApplication", on_delete=models.CASCADE, null=True
+        "AccessApplication", on_delete=models.CASCADE, null=True, blank=True
     )
-    status = models.CharField(
-        max_length=16,
-        choices=State,
-        default=State.DRAFT,
-    )
-    registered_at = models.DateTimeField(null=True, blank=True, default=timezone.now)
 
-    # TODO: Should triggered_by be added?
+    # The state the event left its application in; the latest event's is the case's
+    state = models.CharField(
+        max_length=32, choices=ApplicationState, default=ApplicationState.DRAFT
+    )
+
+    # The researcher's own note on the event
+    note = models.TextField(blank=True)
+
+    # The day the event happened (entered by the researcher)
+    event_date = models.DateField(default=timezone.localdate)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    communication: Communication
+
+    class Meta:
+        ordering: ClassVar = ["event_date", "created_at"]
+        get_latest_by: ClassVar = ["event_date", "created_at"]
 
     def __str__(self) -> str:
-        return self.status
+        return f"{self.get_state_display()} ({self.event_date})"
+
+    @property
+    def is_message(self) -> bool:
+        """Whether the event is a message exchanged with the platform."""
+        return hasattr(self, "communication")
+
+
+# Choices of Communication, at module level so its Meta can use them
+class MessageDirection(models.TextChoices):
+    RECEIVED = "RECEIVED", _("Received from the platform")
+    SENT = "SENT", _("Sent to the platform")
+
+
+class ReceivedMessageType(models.TextChoices):
+    INQUIRY_RESPONSE = "RECEIVED_INQUIRY_RESPONSE", _("Platform provided information")
+    SUBMISSION_CONFIRMATION = (
+        "RECEIVED_SUBMISSION_CONFIRMATION",
+        _("Platform confirmed submission"),
+    )
+    INFO_REQUEST = "RECEIVED_INFO_REQUEST", _("Platform requested more information")
+    REJECTION = "RECEIVED_REJECTION", _("Rejected")
+    GRANT = "RECEIVED_GRANT", _("Access granted")
+    OTHER = "RECEIVED_OTHER", _("Other message")
+
+
+class SentMessageType(models.TextChoices):
+    INFO_RESPONSE = "SENT_INFO_RESPONSE", _("You provided requested information")
+    INQUIRY = "SENT_INQUIRY", _("You sent an inquiry")
+    WITHDRAWAL = "SENT_WITHDRAWAL", _("Withdrawal")
+    OTHER = "SENT_OTHER", _("Other message")
+
+
+class Communication(models.Model):
+    """A message exchanged with the platform, logged by the researcher.
+    Its CaseEvent places it in the timeline and holds the application state after it."""
+
+    MessageDirection = MessageDirection
+    ReceivedType = ReceivedMessageType
+    SentType = SentMessageType
+
+    # The state a message of this type puts the application in; the other types keep it
+    STATE_AFTER: ClassVar = {
+        ReceivedType.SUBMISSION_CONFIRMATION: ApplicationState.SUBMITTED,
+        ReceivedType.INFO_REQUEST: ApplicationState.REQUIRES_RESPONSE,
+        ReceivedType.REJECTION: ApplicationState.REJECTED,
+        ReceivedType.GRANT: ApplicationState.ACCEPTED,
+        # Answering an info request puts the application back under review
+        SentType.INFO_RESPONSE: ApplicationState.SUBMITTED,
+        SentType.WITHDRAWAL: ApplicationState.WITHDRAWN,
+    }
+
+    event = models.OneToOneField(
+        CaseEvent, on_delete=models.CASCADE, related_name="communication"
+    )
+    message_direction = models.CharField(max_length=8, choices=MessageDirection)
+    message_type = models.CharField(
+        max_length=32, choices=[*ReceivedType.choices, *SentType.choices]
+    )
+
+    # The message as pasted by the researcher
+    message = models.TextField(blank=True)
+    # TODO: Add nullable file link so researchers can also upload messages
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints: ClassVar = [
+            models.CheckConstraint(
+                condition=Q(
+                    message_direction=MessageDirection.RECEIVED,
+                    message_type__in=ReceivedMessageType.values,
+                )
+                | Q(
+                    message_direction=MessageDirection.SENT,
+                    message_type__in=SentMessageType.values,
+                ),
+                name="communication_type_matches_direction",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.get_message_type_display()
+
+    @property
+    def changes_state(self) -> bool:
+        """Whether a message of this type sets the application state (STATE_AFTER)."""
+        return self.message_type in self.STATE_AFTER
 
 
 class AccessCase(models.Model):
@@ -89,7 +196,7 @@ class AccessCase(models.Model):
     applications; the most recently created one is the current application."""
 
     class State(models.TextChoices):
-        # TODO: Likely deprecated and replaced by/derived from CaseStatusEvent
+        # TODO: Likely deprecated and replaced by/derived from CaseEvent
         DRAFT = "draft", _("Draft")
         OPEN = "open", _("Open")
         SUBMITTED = "submitted", _("Submitted")
@@ -107,7 +214,7 @@ class AccessCase(models.Model):
     vlopse = models.ForeignKey(Vlopse, on_delete=models.PROTECT)
 
     applications: QuerySet[AccessApplication]
-    case_states: QuerySet[CaseStatusEvent]
+    events: QuerySet[CaseEvent]
 
     class Meta:
         ordering: ClassVar = ["vlopse__name"]
@@ -121,19 +228,6 @@ class AccessCase(models.Model):
     def __str__(self) -> str:
         return f"Case {self.vlopse.name} ({self.project.title})"
 
-    def save(self, *args, **kwargs) -> None:
-        """For new cases, create initial draft state"""
-        is_new = not self.pk
-
-        with transaction.atomic():
-            super().save(*args, **kwargs)
-
-            if is_new:
-                CaseStatusEvent.objects.create(
-                    access_case=self,
-                    access_application=self.current_application,
-                )
-
     @property
     def current_application(self) -> AccessApplication | None:
         try:
@@ -142,26 +236,18 @@ class AccessCase(models.Model):
             return None
 
     @property
-    def current_state(self) -> CaseStatusEvent | None:
+    def current_state(self) -> CaseEvent | None:
+        """The latest event: its state is the case's current state."""
         try:
-            return self.case_states.latest("registered_at")
-        except CaseStatusEvent.DoesNotExist:
+            return self.events.latest()
+        except CaseEvent.DoesNotExist:
             return None
 
 
 class AccessApplication(models.Model):
     """The application to one VLOPSE within a research project."""
 
-    class State(models.TextChoices):
-        DRAFT = "draft", "Draft"
-        SUBMITTED = "submitted", "Submitted"
-        PENDING = "pending", "Pending"
-        REQUIRES_RESPONSE = "requires_response", "Requires Response"
-        APPEALED = "appealed", "Appealed"
-        ACCEPTED = "accepted", "Accepted"
-        REJECTED = "rejected", "Rejected"
-        MODIFICATION_ACCEPTED = "modification_accepted", "Modification Accepted"
-        MODIFICATION_REJECTED = "modification_rejected", "Modification Rejected"
+    State = ApplicationState
 
     state = models.CharField(
         max_length=32,
@@ -181,6 +267,18 @@ class AccessApplication(models.Model):
 
     def __str__(self) -> str:
         return f"{self.access_case.vlopse.name} {self.created_at:%Y-%m-%d}"
+
+    def save(self, *args, **kwargs) -> None:
+        """A new application (version) logs a draft CaseEvent linked to it."""
+        is_new = not self.pk
+        with transaction.atomic():
+            super().save(*args, **kwargs)
+            if is_new:
+                CaseEvent.objects.create(
+                    access_case=self.access_case,
+                    access_application=self,
+                    state=ApplicationState.DRAFT,
+                )
 
     @property
     def project(self) -> ResearchProject:

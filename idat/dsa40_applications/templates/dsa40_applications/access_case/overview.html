@@ -1,16 +1,17 @@
 {% extends "layouts/app.html" %}
 
 {% comment %}
-  Access case overview (Figma 43:6199, "07 · Access case"): one platform application with
-  its lifecycle and four tabs (Timeline, Documents, Sharing, Reminders). The open tab is
-  the ?tab= query parameter (default timeline).
+  Access case overview: one platform application with its state and four tabs
+  (Timeline [default], Documents, Sharing, Reminders). The open tab is the ?tab= query
+  parameter.
 
   Context (AccessCaseOverview view):
-    case              AccessCase; badge and lifecycle follow case.current_state
-    status_events     the case's CaseStatusEvents, oldest first (timeline); a list, so
+    case              AccessCase; the badge follows case.current_state
+    state_events      the case's CaseEvents, oldest first (timeline); a list, so
                       |last and negative |slice work
     case_files        files related to the case
     case_applications versions of the case's application; counted once, with case_files, in the Documents tab
+    event_form        CommunicationForm for the log dialog (partials/_log_event_dialog.html); POSTs here
 {% endcomment %}
 
 {% load i18n case_ui %}
@@ -20,7 +21,7 @@
 {% endblock title %}
 
 {% block content %}
-  {% with project=case.project application=case.current_application status=case.current_state.status|default:"draft" tab=request.GET.tab|default:"timeline" %}
+  {% with project=case.project application=case.current_application state=case.current_state.state|default:"DRAFT" tab=request.GET.tab|default:"timeline" %}
     <c-breadcrumb>
       <c-breadcrumb.item>{% translate "My projects" %}</c-breadcrumb.item>
       <c-breadcrumb.item
@@ -33,15 +34,14 @@
 
     <header class="flex flex-col gap-md sm:flex-row sm:items-start">
       <div class="flex min-w-0 flex-1 flex-col gap-xs">
-        {# TODO: missing — name of the platform's access programme, e.g. "TikTok — Research API access" #}
         <h1 class="type-headline-lg text-primary">{{ case.vlopse.name }}</h1>
         <div class="flex flex-wrap items-center gap-xs">
           {# TODO: missing — reply deadline in the badge, e.g. "· reply by 10 Nov" #}
           {# Same title and tone as the latest timeline event #}
-          {% with latest=status_events|last %}
+          {% with latest=state_events|last %}
             {% if latest %}
-              {% with marker=latest.status|status_icon %}
-                <c-badge :tone="marker.color" :label="latest.get_status_display" />
+              {% with marker=latest.state|state_icon %}
+                <c-badge :tone="marker.color" :label="latest.get_state_display" />
               {% endwith %}
             {% endif %}
           {% endwith %}
@@ -54,15 +54,16 @@
             {# TODO: missing — platform case reference (e.g. TT-RA-2026-1187) and day count ("· day 32") #}
           </p>
         </div>
-
-        {% include "dsa40_applications/access_case/partials/_case_progress.html" %}
-        {# TODO: missing — community median, e.g. "Art. 40(12) process · TikTok usually decides 9 weeks after submission (community median, n = 23). Your case is on day 32." (only with n ≥ 10) #}
       </div>
+
       <div class="flex flex-wrap gap-md">
-        {# TODO: missing — reply form for <c-dialog.log-platform-reply>; then open it with x-on:click="$dispatch('open-dialog', { id: 'log-platform-reply' })" #}
-        <c-button variant="secondary" leading-icon="pencil" label="{% translate 'Log platform reply' %} <todo>" />
-        {# TODO: missing — href of the reply editor #}
-        <c-button leading-icon="pencil" label="{% translate 'Write reply' %} <todo>" href="#" />
+        <c-button
+          leading-icon="pencil"
+          label="{% translate 'Log message' %}"
+          aria-haspopup="dialog"
+          x-data
+          x-on:click="$dispatch('open-dialog', { id: 'log-platform-reply' })"
+        />
       </div>
     </header>
 
@@ -99,5 +100,7 @@
     {% else %}
       {% include "dsa40_applications/access_case/partials/_timeline_tab.html" %}
     {% endif %}
+
+    {% include "dsa40_applications/access_case/partials/_log_event_dialog.html" %}
   {% endwith %}
 {% endblock content %}

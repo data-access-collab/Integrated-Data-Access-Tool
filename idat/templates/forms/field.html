@@ -34,6 +34,8 @@
   <c-field-layout :field="field" :input-id="field.id_for_label" inline>
     <c-yes-no-toggle :field="field" value="{{ field.value|stringformat:"s"|lower }}" hide-errors />
   </c-field-layout>
+{% elif field.component == "tile-radio" %}
+  <c-tile-radio-group :field="field" />
 {% elif field.component == "file" %}
   <c-file-upload :field="field" />
 {% elif field.component == "file-plain" %}

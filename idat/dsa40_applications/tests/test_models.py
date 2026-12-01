@@ -3,9 +3,10 @@ from __future__ import annotations
 from datetime import timedelta
 
 import pytest
+from django.db import IntegrityError
 from django.utils import timezone
 
-from idat.dsa40_applications.models import AccessApplication, CaseStatusEvent
+from idat.dsa40_applications.models import AccessApplication, CaseEvent, Communication
 from idat.dsa40_applications.tests.factories import AccessCaseFactory
 
 pytestmark = pytest.mark.django_db
@@ -37,41 +38,97 @@ class TestAccessCase:
 
         assert case.current_application == newer
 
-    def test_saving_an_existing_case_adds_no_state_event(self):
+    def test_new_case_has_no_events(self):
         case = AccessCaseFactory()
 
-        case.save()
-
-        assert case.case_states.count() == 1
+        assert not case.events.exists()
 
     def test_current_state_is_none_without_events(self):
         case = AccessCaseFactory()
-        case.case_states.all().delete()
 
         assert case.current_state is None
 
-    def test_current_state_is_the_most_recently_registered_event(self):
+    def test_current_state_is_the_event_with_the_latest_date(self):
         case = AccessCaseFactory()
-        now = timezone.now()
-        submitted = CaseStatusEvent.objects.create(
+        today = timezone.localdate()
+        submitted = CaseEvent.objects.create(
             access_case=case,
-            status=CaseStatusEvent.State.SUBMITTED,
-            registered_at=now + timedelta(days=1),
+            state=AccessApplication.State.SUBMITTED,
+            event_date=today + timedelta(days=1),
         )
-        CaseStatusEvent.objects.create(
+        CaseEvent.objects.create(
             access_case=case,
-            status=CaseStatusEvent.State.WITHDRAWN,
-            registered_at=now - timedelta(days=1),
+            state=AccessApplication.State.WITHDRAWN,
+            event_date=today - timedelta(days=1),
         )
 
         assert case.current_state == submitted
 
-    def test_current_state_ignores_events_of_other_cases(self):
+    def test_events_of_the_same_day_keep_the_order_they_were_logged_in(self):
         case = AccessCaseFactory()
-        CaseStatusEvent.objects.create(
-            access_case=AccessCaseFactory(),
-            status=CaseStatusEvent.State.GRANTED,
-            registered_at=timezone.now() + timedelta(days=1),
+        first = CaseEvent.objects.create(
+            access_case=case, state=AccessApplication.State.SUBMITTED
+        )
+        second = CaseEvent.objects.create(
+            access_case=case, state=AccessApplication.State.REQUIRES_RESPONSE
         )
 
-        assert case.current_state.status == CaseStatusEvent.State.DRAFT
+        assert first.event_date == second.event_date
+        assert list(case.events.all()) == [first, second]
+        assert case.current_state == second
+
+    def test_current_state_ignores_events_of_other_cases(self):
+        case = AccessCaseFactory()
+        AccessApplication.objects.create(access_case=case)  # logs its draft event
+        CaseEvent.objects.create(
+            access_case=AccessCaseFactory(),
+            state=AccessApplication.State.ACCEPTED,
+            event_date=timezone.localdate() + timedelta(days=1),
+        )
+
+        assert case.current_state.state == AccessApplication.State.DRAFT
+
+
+class TestCommunication:
+    def test_type_must_match_the_direction(self):
+        event = CaseEvent.objects.create(access_case=AccessCaseFactory())
+
+        with pytest.raises(IntegrityError):
+            Communication.objects.create(
+                event=event,
+                message_direction=Communication.MessageDirection.SENT,
+                message_type=Communication.ReceivedType.GRANT,
+            )
+
+    @pytest.mark.parametrize(
+        ("message_type", "changes"),
+        [
+            (Communication.ReceivedType.GRANT, True),
+            (Communication.SentType.INFO_RESPONSE, True),
+            (Communication.SentType.INQUIRY, False),
+            (Communication.ReceivedType.OTHER, False),
+        ],
+    )
+    def test_changes_state_follows_the_state_map(self, message_type, changes):
+        assert Communication(message_type=message_type).changes_state is changes
+
+
+class TestAccessApplication:
+    def test_every_new_version_logs_a_draft_event_linked_to_it(self):
+        case = AccessCaseFactory()
+
+        first = AccessApplication.objects.create(access_case=case)
+        second = AccessApplication.objects.create(access_case=case)
+
+        events = case.events.order_by("pk")
+        assert [(e.state, e.access_application) for e in events] == [
+            (AccessApplication.State.DRAFT, first),
+            (AccessApplication.State.DRAFT, second),
+        ]
+
+    def test_saving_an_existing_application_adds_no_event(self):
+        application = AccessApplication.objects.create(access_case=AccessCaseFactory())
+
+        application.save()
+
+        assert application.access_case.events.count() == 1

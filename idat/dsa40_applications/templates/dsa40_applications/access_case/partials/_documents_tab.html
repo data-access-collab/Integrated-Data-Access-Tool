@@ -5,7 +5,7 @@
   versions" opens a dialog listing every version, newest first, each with its download.
   Context:
     case_files         VersionedUploadedFile list, newest version per document, each with
-                       its versions in document.history (AccessCaseOverview.get_case_files)
+                       its versions in document.history (AccessCaseOverview.case_files)
     case_applications  the versions of the case's application, newest first, each with
                        its badge tone from case_ui|application_tone: one row for the newest,
                        all of them in a dialog
@@ -117,9 +117,8 @@
     >
       <ul class="flex flex-col">
         {% for version in case_applications %}
-          {# Only "draft" has its own look; every other state was sent to the platform #}
           <c-document-version-row
-            state="{% if version.state == 'draft' %}draft{% else %}sent{% endif %}"
+            state="{% if version.state == 'DRAFT' %}draft{% else %}sent{% endif %}"
             version="v{{ forloop.revcounter }}"
             :title="application_title"
             meta="{% blocktranslate with date=version.created_at|date:'j M Y' %}Created {{ date }}{% endblocktranslate %}{% if version.submitted_at %} · {% blocktranslate with date=version.submitted_at|date:'j M Y' %}Submitted {{ date }}{% endblocktranslate %}{% endif %}"

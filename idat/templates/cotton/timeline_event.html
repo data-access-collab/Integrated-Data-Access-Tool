@@ -1,14 +1,16 @@
 {% comment %}
-  One CaseStatusEvent / Communication in a case timeline. The last item is usually
-  "upcoming": the expected decision with the community median and sample size.
+  One CaseEvent (e.g. a Communication) in a case timeline.
 
   Props:
-    state     "done" (default) · "action-needed" · "upcoming" · "rejected" · "withdrawn"
+    state     "done" (default, a green check) · "upcoming" (an empty circle). Figma's
+              Action needed / Rejected / Withdrawn variants are not props: pass their
+              icon and tone (case_ui's event_icon picks them from the CaseEvent state)
     title     event, e.g. "Submitted to TikTok"
     date      display date, e.g. "2 Oct 2026" or "expected ~ Dec 2026"; "—" when unknown
     datetime  ISO date for <time datetime>; optional
-    icon      optional marker icon; replaces the state's marker (state then only matters
-              for "upcoming", which has no icon)
+    icon      optional marker icon; replaces the green check (ignored for "upcoming")
+    icon-label  what the icon stands for, read by screen readers (e.g. "Rejected");
+              give it with every icon
     tone      marker colour with icon: "info" (default) · "success" · "warning" ·
               "danger" · "neutral"
 
@@ -22,7 +24,7 @@
       <c-timeline-event title="Submitted to TikTok" date="2 Oct 2026" datetime="2026-10-02">
         Via TikTok Research API web form · application v1.
       </c-timeline-event>
-      <c-timeline-event icon="pencil" tone="info" title="Case created" date="1 Oct 2026" />
+      <c-timeline-event icon="pencil" icon-label="Draft" tone="info" title="Case created" date="1 Oct 2026" />
       <c-timeline-event state="upcoming" title="Decision" date="expected ~ Dec 2026">
         Community median for TikTok: 9 weeks after submission (n = 23).
       </c-timeline-event>
@@ -30,36 +32,26 @@
 {% endcomment %}
 
 {% load i18n %}
-<c-vars state="done" icon="" tone="info" title="" date="" datetime="" class="" />
+<c-vars state="done" icon="" icon-label="" tone="info" title="" date="" datetime="" class="" />
+
 {% if tone == "success" %}{% define "bg-success" as tone_class %}
 {% elif tone == "warning" %}{% define "bg-warning" as tone_class %}
 {% elif tone == "danger" %}{% define "bg-danger" as tone_class %}
 {% elif tone == "neutral" %}{% define "bg-current text-tertiary" as tone_class %}
 {% else %}{% define "bg-info" as tone_class %}
 {% endif %}
+
 <li class="group/event flex list-none items-start gap-md {{ class }}" {{ attrs }}>
   <div class="flex shrink-0 flex-col items-center gap-2xs self-stretch">
-    {% if icon and state != "upcoming" %}
-      <span class="flex size-7 shrink-0 items-center justify-center rounded-full {{ tone_class }}">
-        <c-icon name="{{ icon }}" class="size-4 text-on-nav" />
-      </span>
-    {% elif state == "upcoming" %}
+    {% if state == "upcoming" %}
       <span
         class="size-7 shrink-0 rounded-full border border-strong bg-surface"
         role="img"
         aria-label="{% translate "Upcoming" %}"
       ></span>
-    {% elif state == "action-needed" %}
-      <span class="flex size-7 shrink-0 items-center justify-center rounded-full bg-warning">
-        <c-icon name="alert-triangle" class="size-4 text-on-nav" label="{% translate "Action needed" %}" />
-      </span>
-    {% elif state == "rejected" %}
-      <span class="flex size-7 shrink-0 items-center justify-center rounded-full bg-danger">
-        <c-icon name="x" class="size-4 text-on-nav" label="{% translate "Rejected" %}" />
-      </span>
-    {% elif state == "withdrawn" %}
-      <span class="flex size-7 shrink-0 items-center justify-center rounded-full bg-current text-tertiary">
-        <c-icon name="x" class="size-4 text-on-nav" label="{% translate "Withdrawn" %}" />
+    {% elif icon %}
+      <span class="flex size-7 shrink-0 items-center justify-center rounded-full {{ tone_class }}">
+        <c-icon name="{{ icon }}" label="{{ icon_label }}" class="size-4 text-on-nav" />
       </span>
     {% else %}
       <span class="flex size-7 shrink-0 items-center justify-center rounded-full bg-success">

@@ -1,9 +1,10 @@
 {% comment %}
-  Timeline tab of the access case: correspondence & status events, then the expected
+  Timeline tab of the access case: correspondence & state events, then the expected
   decision; the project context card on the right. Figma's "Silent for too long?" info
   card is left out for now.
-  Context: case, project, status (current CaseStatusEvent status),
-  status_events (the case's CaseStatusEvents, oldest first; icons via case_ui|status_icon)
+  Context: case, project, state (the case's current state),
+  state_events (the case's CaseEvents, oldest first). Messages are titled with their
+  type (e.g. "Inquiry") and show their text; other events with their state.
 {% endcomment %}
 
 {% load i18n case_ui %}
@@ -21,34 +22,47 @@
         {% blocktranslate with id=case.id %}Case ID {{ id }}{% endblocktranslate %}
       </p>
     </div>
+
     <ol class="flex flex-col">
-      {% for event in status_events %}
-        {# Past events: the default green tick; only the latest gets its own icon and tone #}
-        {% with marker=event.status|status_icon %}
+      {% for event in state_events %}
+        {# Every event shows its own marker: its state's, or its direction's for a message #}
+        {% with marker=event|event_icon %}
           <c-timeline-event
-            icon="{% if forloop.last %}{{ marker.icon }}{% endif %}"
-            tone="{% if forloop.last %}{{ marker.color }}{% endif %}"
-            :title="event.get_status_display"
-            date="{{ event.registered_at|date:'j M Y'|default:'—' }}"
-            datetime="{{ event.registered_at|date:'Y-m-d' }}"
+            :icon="marker.icon"
+            :icon-label="marker.label"
+            :tone="marker.color"
+            title="{% if event.is_message %}{{ event.communication.get_message_type_display }}{% else %}{{ event.get_state_display }}{% endif %}"
+            date="{{ event.event_date|date:'j M Y' }}"
+            datetime="{{ event.event_date|date:'Y-m-d' }}"
           >
             {% if event.access_application %}
               <p>
                 {% blocktranslate with application=event.access_application %}Belongs to application {{ application }}{% endblocktranslate %}
               </p>
             {% endif %}
+
+            {% if event.is_message and event.communication.message %}<p class="whitespace-pre-line">
+                {{ event.communication.message }}
+              </p>{% endif %}
+
             {# Only the latest event can still need an answer #}
-            {% if forloop.last and status == "infos_requested" %}
+            {% if forloop.last and state == "REQUIRES_RESPONSE" %}
               <div class="flex flex-wrap gap-xs pt-xs">
-                {# TODO: missing — link to the platform's e-mail, href of the reply editor and the "mark as sent" action #}
-                <c-button variant="brand" label="{% translate 'Write your reply' %} <todo>" href="#" />
-                <c-button variant="ghost" label="{% translate 'Mark reply as sent' %} <todo>" />
+                {# Opens the log dialog on page 2, as a sent "Requested information provided" #}
+                <c-button
+                  variant="brand"
+                  label="{% translate 'Log your reply' %}"
+                  aria-haspopup="dialog"
+                  x-data
+                  x-on:click="$dispatch('open-dialog', { id: 'log-platform-reply', preset: { message_direction: 'SENT', sent_type: 'SENT_INFO_RESPONSE' } })"
+                />
               </div>
             {% endif %}
           </c-timeline-event>
         {% endwith %}
       {% endfor %}
-      {% if status != "granted" and status != "rejected" and status != "withdrawn" %}
+
+      {% if state != "ACCEPTED" and state != "REJECTED" and state != "WITHDRAWN" %}
         {# TODO: missing — expected decision date and community median, e.g. "expected ~ Dec 2026" · "Community median for TikTok: 9 weeks after submission (n = 23)." (only with n ≥ 10) #}
         <c-timeline-event state="upcoming" title="{% translate 'Decision' %}" date="—" />
       {% endif %}

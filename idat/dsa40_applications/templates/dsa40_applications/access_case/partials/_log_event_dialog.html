@@ -1,0 +1,101 @@
+{% comment %}
+  "Log message" dialog of the access case: logs a CaseEvent with its
+  Communication (forms.CommunicationForm, saved by service.log_communication).
+
+  Two pages in one form; the Alpine state (page switching, focus, reset and preset on
+  open, opening on the page with errors) is logMessageDialog in log_message_dialog.js.
+  - Page 1: the direction, then the type question of that direction (<c-tile-radio-group>,
+    shown and required only while its direction is chosen).
+  - Page 2: date, message, upload (scaffold: not saved yet) and note. "Save update"
+    works here only, so Enter on page 1 doesn't submit.
+  Pages toggle with a bound `hidden`, not x-show: x-show reveals a frame too late to
+  focus the new page at $nextTick.
+
+  Open with $dispatch('open-dialog', { id: 'log-platform-reply', preset: {…} }); a preset
+  answers the questions and opens page 2. Opens by itself when the form has errors.
+
+  Context: event_form (CommunicationForm), case_url (POST target), tab (open tab, kept
+  after an error)
+{% endcomment %}
+
+{% load i18n %}
+<c-dialog
+  id="log-platform-reply"
+  action="{{ case_url }}?tab={{ tab }}"
+  multipart
+  title="{% translate "Log message" %}"
+  description="{% translate "Record a new status of your application and/or a message related to your application. These communication logs are stored in the case documents and make your case traceable." %}"
+  alpine-data="logMessageDialog({
+    message_direction: '{{ event_form.message_direction.value|default_if_none:""|escapejs }}',
+    received_type: '{{ event_form.received_type.value|default_if_none:""|escapejs }}',
+    sent_type: '{{ event_form.sent_type.value|default_if_none:""|escapejs }}',
+    dateLabels: { RECEIVED: '{{ event_form.DATE_LABELS.RECEIVED|escapejs }}', SENT: '{{ event_form.DATE_LABELS.SENT|escapejs }}' },
+  })"
+  x-init="{% if event_form.errors %}$el.showModal(){% endif %}"
+>
+  {# Page 1: 1. message_direction; 2. the type question of the chosen direction #}
+  <div
+    x-ref="step1"
+    x-bind:hidden="step !== 1"
+    class="flex flex-col gap-md"
+  >
+    <c-tile-radio-group :field="event_form.message_direction" x-model="message_direction" />
+    <div
+      class="flex flex-col gap-md"
+      x-bind:hidden="message_direction !== 'RECEIVED'"
+      {% if event_form.message_direction.value != "RECEIVED" %}hidden{% endif %}
+    >
+      <hr class="border-default" />
+      <c-tile-radio-group
+        :field="event_form.received_type"
+        required
+        x-model="received_type"
+        x-bind:required="message_direction === 'RECEIVED'"
+      />
+    </div>
+    <div
+      class="flex flex-col gap-md"
+      x-bind:hidden="message_direction !== 'SENT'"
+      {% if event_form.message_direction.value != "SENT" %}hidden{% endif %}
+    >
+      <hr class="border-default" />
+      <c-tile-radio-group
+        :field="event_form.sent_type"
+        required
+        x-model="sent_type"
+        x-bind:required="message_direction === 'SENT'"
+      />
+    </div>
+  </div>
+  {# Page 2: the other fields #}
+  <div
+    x-ref="step2"
+    x-bind:hidden="step !== 2"
+    class="flex flex-col gap-md"
+  >
+    {# The label follows the direction: "Date you received the message" / "Date you sent the reply" #}
+    <div x-effect="$el.querySelector('label').textContent = dateLabel">
+      <c-date-field :field="event_form.event_date" />
+    </div>
+    <c-textarea :field="event_form.message" />
+    {# TODO: scaffold — the upload is not saved yet #}
+    <c-file-upload
+      :field="event_form.upload"
+      plain
+      accept=".pdf,.eml,.msg"
+      max-size="10485760"
+      hint="{% translate "PDF, EML or MSG · max. 10 MB" %}"
+    />
+    <c-textarea :field="event_form.note" />
+  </div>
+  <c-slot name="footer">
+    <div x-bind:hidden="step !== 1" class="flex flex-wrap gap-sm">
+      <c-button variant="secondary" label="{% translate "Cancel" %}" x-on:click="$el.closest('dialog').close()" />
+      <c-button label="{% translate "Next" %}" icon="arrow-right" x-bind:disabled="!details" x-on:click="goTo(2)" />
+    </div>
+    <div x-bind:hidden="step !== 2" class="flex flex-wrap gap-sm">
+      <c-button variant="secondary" leading-icon="arrow-left" label="{% translate "Back" %}" x-on:click="goTo(1)" />
+      <c-button label="{% translate "Save update" %}" type="submit" x-bind:disabled="step !== 2" />
+    </div>
+  </c-slot>
+</c-dialog>

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from datetime import timedelta
 from http import HTTPStatus
+from typing import ClassVar
 
 import pytest
 from django.test import RequestFactory
@@ -11,7 +12,7 @@ from django.utils import timezone
 from idat.dsa40_applications.models import (
     AccessApplication,
     AccessCase,
-    CaseStatusEvent,
+    CaseEvent,
     VersionedUploadedFile,
     VLOPSEAnswer,
 )
@@ -19,10 +20,7 @@ from idat.dsa40_applications.tests.factories import (
     AccessCaseFactory,
     ResearchProjectFactory,
 )
-from idat.dsa40_applications.views import (
-    AccessCaseOverview,
-    ProjectOverview,
-)
+from idat.dsa40_applications.views import AccessCaseOverview, ProjectOverview
 from idat.dsa40_form_handler.models import InputType
 from idat.dsa40_form_handler.tests.factories import VlopseQuestionFactory
 from idat.users.tests.factories import UserFactory
@@ -47,7 +45,7 @@ def case_overview_url() -> tuple[str, object]:
     )
 
 
-# TODO: Maybe refactor to a factory (onces the File model has settled)
+# TODO: Maybe refactor to a factory (ones the File model has settled)
 def upload_case_file(
     case: AccessCase, key: str, name: str, versions: int = 1
 ) -> list[VersionedUploadedFile]:
@@ -174,19 +172,20 @@ class TestAccessCaseOverview:
 
         assert response.status_code == HTTPStatus.NOT_FOUND
 
-    def test_lists_only_the_cases_status_events_oldest_first(self, client) -> None:
-        case = AccessCaseFactory.create()  # registers its own draft event
-        AccessCaseFactory.create()  # another case's draft event
-        now = timezone.now()
-        later = CaseStatusEvent.objects.create(
+    def test_lists_only_the_cases_state_events_oldest_first(self, client) -> None:
+        case = AccessCaseFactory.create()
+        draft = AccessApplication.objects.create(access_case=case).caseevent_set.get()
+        AccessApplication.objects.create(access_case=AccessCaseFactory.create())
+        today = timezone.localdate()
+        later = CaseEvent.objects.create(
             access_case=case,
-            status=CaseStatusEvent.State.GRANTED,
-            registered_at=now + timedelta(days=2),
+            state=AccessApplication.State.ACCEPTED,
+            event_date=today + timedelta(days=2),
         )
-        earlier = CaseStatusEvent.objects.create(
+        earlier = CaseEvent.objects.create(
             access_case=case,
-            status=CaseStatusEvent.State.SUBMITTED,
-            registered_at=now + timedelta(days=1),
+            state=AccessApplication.State.SUBMITTED,
+            event_date=today + timedelta(days=1),
         )
         client.force_login(case.project.owner)
 
@@ -194,11 +193,7 @@ class TestAccessCaseOverview:
             reverse("dsa40_applications:case_overview", args=[case.pk])
         )
 
-        assert response.context["status_events"] == [
-            case.case_states.get(status=CaseStatusEvent.State.DRAFT),
-            earlier,
-            later,
-        ]
+        assert response.context["state_events"] == [draft, earlier, later]
 
     def test_lists_the_application_versions_newest_first(self, client) -> None:
         case = AccessCaseFactory.create()
@@ -232,6 +227,53 @@ class TestAccessCaseOverview:
         documents = response.context["case_files"]
         assert documents == [agreement, ethics_v2]
         assert [d.history for d in documents] == [[agreement], [ethics_v2, ethics_v1]]
+
+
+class TestLogCommunication:
+    DATA: ClassVar = {
+        "message_direction": "SENT",
+        "sent_type": "SENT_INQUIRY",
+        "event_date": "2026-10-31",
+        "message": "When will you decide?",
+    }
+
+    def post(self, client, case, **data):
+        return client.post(
+            reverse("dsa40_applications:case_overview", args=[case.pk]),
+            {**self.DATA, **data},
+        )
+
+    def test_valid_form_logs_the_message_and_returns_to_the_timeline(
+        self, client
+    ) -> None:
+        case = AccessCaseFactory.create()
+        client.force_login(case.project.owner)
+
+        response = self.post(client, case)
+
+        assert response.status_code == HTTPStatus.FOUND
+        assert response.url.endswith("?tab=timeline")
+        event = case.events.get()
+        assert event.communication.message == "When will you decide?"
+
+    def test_invalid_form_shows_the_page_again(self, client) -> None:
+        case = AccessCaseFactory.create()
+        client.force_login(case.project.owner)
+
+        response = self.post(client, case, message="")
+
+        assert response.status_code == HTTPStatus.OK
+        assert "message" in response.context["event_form"].errors
+        assert not case.events.exists()
+
+    def test_other_user_cannot_log(self, client) -> None:
+        case = AccessCaseFactory.create()
+        client.force_login(UserFactory.create())
+
+        response = self.post(client, case)
+
+        assert response.status_code == HTTPStatus.NOT_FOUND
+        assert not case.events.exists()
 
 
 class TestDocumentDownload:
