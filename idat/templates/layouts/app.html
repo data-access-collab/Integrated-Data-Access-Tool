@@ -9,7 +9,7 @@
                   in_account_area around it to highlight the user block:
                     {% block sidebar %}{% with in_account_area=True %}{{ block.super }}{% endwith %}{% endblock sidebar %}
     sidebar_nav   <c-nav.app-item> items, default: Home and My projects
-    content       the page; messages are shown above it
+    content       the page; messages are shown as toasts (partials/_toasts.html)
     page          wraps content; override it to put a frame around content (the
                   allauth pages: account/base_manage.html)
 {% endcomment %}
@@ -65,10 +65,10 @@
     {% endblock sidebar %}
 
     <div class="flex min-w-0 flex-1 flex-col gap-lg px-md py-lg sm:px-2xl sm:py-xl">
-      {% include "partials/_messages.html" %}
       {% block page %}
         {% block content %}{% endblock content %}
       {% endblock page %}
     </div>
   </div>
+  {% include "partials/_toasts.html" %}
 {% endblock main %}
