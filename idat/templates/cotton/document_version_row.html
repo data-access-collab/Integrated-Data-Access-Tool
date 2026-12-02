@@ -11,6 +11,8 @@
     status-tone    badge tone (see <c-badge>); default from state: draft → warning,
                    sent → info, superseded → neutral
     download-href  download link; the icon is omitted when empty
+    badges         named slot for more badges after the status, e.g. a neutral
+                   "Superseded" next to the state the version ended in
 
   Renders an <li>: put the versions in a <ul>.
 
@@ -20,6 +22,10 @@
         meta="Edited by Jana Doe · 3 Nov 2026" status="Draft · not sent" download-href="…" />
       <c-document-version-row state="sent" version="v1" title="Generated application"
         meta="Generated 1 Oct 2026 · 18 fields" status="Sent to TikTok · 2 Oct" download-href="…" />
+      <c-document-version-row state="superseded" version="v1" title="Application · TikTok"
+        status="Requires response" status-tone="warning">
+        <c-slot name="badges"><c-badge tone="neutral" label="Superseded" :dot="False" /></c-slot>
+      </c-document-version-row>
     </ul>
 {% endcomment %}
 
@@ -32,12 +38,17 @@
   <div class="flex min-w-0 flex-1 flex-col items-start gap-2xs">
     <p class="type-label-lg text-primary">{{ title }}</p>
     {% if meta %}<p class="type-body-sm text-tertiary">{{ meta }}</p>{% endif %}
-    {% if status %}
-      <c-badge
-        tone="{% if status_tone %}{{ status_tone }}{% elif state == "sent" %}info{% elif state == "superseded" %}neutral{% else %}warning{% endif %}"
-        :label="status"
-        :dot="False"
-      />
+    {% if status or badges %}
+      <div class="flex flex-wrap gap-xs">
+        {% if status %}
+          <c-badge
+            tone="{% if status_tone %}{{ status_tone }}{% elif state == "sent" %}info{% elif state == "superseded" %}neutral{% else %}warning{% endif %}"
+            :label="status"
+            :dot="False"
+          />
+        {% endif %}
+        {{ badges }}
+      </div>
     {% endif %}
   </div>
   {% if download_href %}

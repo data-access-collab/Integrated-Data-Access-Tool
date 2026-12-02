@@ -5,7 +5,7 @@ import datetime
 import pytest
 from django.utils import timezone
 
-from idat.dsa40_applications.models import AccessApplication, Communication
+from idat.dsa40_applications.models import AccessApplication, AccessCase, Communication
 from idat.dsa40_applications.service import log_communication
 from idat.dsa40_applications.tests.factories import AccessCaseFactory
 
@@ -58,8 +58,8 @@ class TestLogCommunication:
         event = log(case, Received.GRANT)
 
         assert event.state == State.ACCEPTED
-        assert event.access_application == case.current_application
-        assert case.current_application.state == State.ACCEPTED
+        assert event.access_application == case.latest_application
+        assert case.latest_application.state == State.ACCEPTED
 
     def test_other_types_keep_the_state_of_event_and_application(self, case):
         log(case, Received.INFO_REQUEST)
@@ -67,8 +67,8 @@ class TestLogCommunication:
         event = log(case, Sent.INQUIRY, "SENT")
 
         assert event.state == State.REQUIRES_RESPONSE
-        assert event.access_application == case.current_application
-        assert case.current_application.state == State.REQUIRES_RESPONSE
+        assert event.access_application == case.latest_application
+        assert case.latest_application.state == State.REQUIRES_RESPONSE
 
     def test_an_unexpected_message_is_logged_all_the_same(self, case):
         log(case, Sent.SUBMISSION, "SENT")
@@ -77,17 +77,48 @@ class TestLogCommunication:
         event = log(case, Received.GRANT)
 
         assert event.state == State.ACCEPTED
-        assert case.current_application.state == State.ACCEPTED
+        assert case.latest_application.state == State.ACCEPTED
 
-    def test_state_changing_type_links_the_newest_application(self, case):
-        newest = AccessApplication.objects.create(access_case=case)
-        AccessApplication.objects.filter(pk=newest.pk).update(
-            created_at=timezone.now() + datetime.timedelta(seconds=1)
-        )
+    def test_a_message_concerns_the_active_version_while_a_newer_is_a_draft(self, case):
+        log(case, Sent.SUBMISSION, "SENT")
+        first = case.latest_application
+        AccessApplication.objects.create(access_case=case)  # v2, a draft
 
-        event = log(case, Received.SUBMISSION_CONFIRMATION)
+        event = log(case, Received.GRANT)
 
-        assert event.access_application == newest
+        first.refresh_from_db()
+        assert event.access_application == first
+        assert first.state == State.ACCEPTED
+        assert case.latest_application.state == State.DRAFT
+
+    def test_a_submission_sends_the_newest_draft_by_default(self, case):
+        log(case, Sent.SUBMISSION, "SENT")
+        second = AccessApplication.objects.create(access_case=case)
+
+        event = log(case, Sent.SUBMISSION, "SENT")
+
+        second.refresh_from_db()
+        assert event.access_application == second
+        assert second.state == State.PENDING
+
+    def test_a_late_message_for_an_older_version_keeps_the_case_state(self, case):
+        first = case.latest_application
+        log(case, Sent.SUBMISSION, "SENT")
+        AccessApplication.objects.create(access_case=case)
+        log(case, Sent.SUBMISSION, "SENT")  # v2 is now the active version
+
+        event = log(case, Received.REJECTION, application=first)
+
+        first.refresh_from_db()
+        assert event.access_application == first
+        assert first.state == State.REJECTED
+        assert case.case_state == AccessCase.State.OPEN
+
+    def test_a_version_of_another_case_is_refused(self, case):
+        other = AccessApplication.objects.create(access_case=AccessCaseFactory())
+
+        with pytest.raises(ValueError, match="another case"):
+            log(case, Received.GRANT, application=other)
 
     def test_logs_the_event_on_the_given_day(self, case):
         day = timezone.localdate() - datetime.timedelta(days=3)

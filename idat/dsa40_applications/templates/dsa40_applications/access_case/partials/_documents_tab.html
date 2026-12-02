@@ -116,15 +116,22 @@
       description="{% translate 'All versions of the application:' %}"
     >
       <ul class="flex flex-col">
+        {% translate "Superseded" as superseded_label %}
         {% for version in case_applications %}
-          <c-document-version-row
-            state="{% if version.state == 'DRAFT' %}draft{% else %}sent{% endif %}"
-            version="v{{ version.version }}"
-            :title="application_title"
-            meta="{% blocktranslate with date=version.created_at|date:'j M Y' %}Created {{ date }}{% endblocktranslate %}{% if version.submitted_at %} · {% blocktranslate with date=version.submitted_at|date:'j M Y' %}Submitted {{ date }}{% endblocktranslate %}{% endif %}"
-            :status="version.get_state_display"
-            status-tone="{{ version.state|application_tone }}"
-          />
+          {% with superseded=version.is_superseded %}
+            <c-document-version-row
+              state="{% if superseded %}superseded{% elif version.state == 'DRAFT' %}draft{% else %}sent{% endif %}"
+              version="v{{ version.version }}"
+              :title="application_title"
+              meta="{% blocktranslate with date=version.created_at|date:'j M Y' %}Created {{ date }}{% endblocktranslate %}{% if version.submitted_at %} · {% blocktranslate with date=version.submitted_at|date:'j M Y' %}Submitted {{ date }}{% endblocktranslate %}{% endif %}"
+              :status="version.get_state_display"
+              status-tone="{{ version.state|application_tone }}"
+            >
+              {% if superseded %}
+                <c-slot name="badges"><c-badge tone="neutral" :label="superseded_label" :dot="False" /></c-slot>
+              {% endif %}
+            </c-document-version-row>
+          {% endwith %}
         {% endfor %}
       </ul>
     </c-dialog>

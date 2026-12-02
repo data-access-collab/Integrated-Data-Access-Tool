@@ -6,7 +6,7 @@
   parameter.
 
   Context (AccessCaseOverview view):
-    case              AccessCase; the badge follows case.current_state
+    case              AccessCase; the badge shows its active application's state
     state_events      the case's CaseEvents, oldest first (timeline); a list, so
                       |last and negative |slice work
     case_files        files related to the case
@@ -21,7 +21,7 @@
 {% endblock title %}
 
 {% block content %}
-  {% with project=case.project application=case.current_application state=case.current_state.state|default:"DRAFT" tab=request.GET.tab|default:"timeline" %}
+  {% with project=case.project application=case.active_application state=case.active_application.state|default:"DRAFT" tab=request.GET.tab|default:"timeline" %}
     <c-breadcrumb>
       <c-breadcrumb.item>{% translate "My projects" %}</c-breadcrumb.item>
       <c-breadcrumb.item
@@ -37,14 +37,11 @@
         <h1 class="type-headline-lg text-primary">{{ case.vlopse.name }}</h1>
         <div class="flex flex-wrap items-center gap-xs">
           {# TODO: missing — reply deadline in the badge, e.g. "· reply by 10 Nov" #}
-          {# Same title and tone as the latest timeline event #}
-          {% with latest=state_events|last %}
-            {% if latest %}
-              {% with marker=latest.state|state_icon %}
-                <c-badge :tone="marker.color" :label="latest.get_state_display" />
-              {% endwith %}
-            {% endif %}
-          {% endwith %}
+          {% if application %}
+            {% with marker=state|state_icon %}
+              <c-badge :tone="marker.color" :label="application.get_state_display" />
+            {% endwith %}
+          {% endif %}
           <p class="type-body-sm text-tertiary">
             {% blocktranslate with id=case.id %}Case {{ id }}{% endblocktranslate %}
             {% if application.submitted_at %}

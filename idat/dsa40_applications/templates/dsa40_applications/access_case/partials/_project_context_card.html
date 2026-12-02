@@ -14,7 +14,7 @@
   <ul class="flex flex-wrap gap-1.5">
     {% for project_case in project.access_cases.all %}
       <li class="list-none">
-        {# The chip shows the state of the platform's current application #}
+        {# The chip shows the state of the platform's active application #}
         <c-platform-status-chip
           :name="project_case.vlopse.name"
           :logo="project_case.vlopse.logo"

@@ -18,19 +18,19 @@ pytestmark = pytest.mark.django_db
 
 
 class TestAccessCase:
-    def test_current_application_is_none_without_application(self):
+    def test_latest_application_is_none_without_application(self):
         case = AccessCaseFactory()
 
-        assert case.current_application is None
+        assert case.latest_application is None
 
-    def test_current_application_is_the_cases_application(self):
+    def test_latest_application_is_the_cases_application(self):
         case = AccessCaseFactory()
         application = AccessApplication.objects.create(access_case=case)
         AccessApplication.objects.create(access_case=AccessCaseFactory())
 
-        assert case.current_application == application
+        assert case.latest_application == application
 
-    def test_current_application_is_the_most_recently_created(self):
+    def test_latest_application_is_the_most_recently_created(self):
         case = AccessCaseFactory()
         now = timezone.now()
         older = AccessApplication.objects.create(access_case=case)
@@ -41,7 +41,7 @@ class TestAccessCase:
             created_at=now + timedelta(days=1)
         )
 
-        assert case.current_application == newer
+        assert case.latest_application == newer
 
     def test_new_case_has_no_events(self):
         case = AccessCaseFactory()
@@ -93,9 +93,27 @@ class TestAccessCase:
 
         assert case.current_state.state == AccessApplication.State.DRAFT
 
+    def test_active_application_is_the_newest_out_of_draft(self):
+        case = AccessCaseFactory()
+        first = AccessApplication.objects.create(access_case=case)
+        first.state = AccessApplication.State.PENDING
+        first.save()
+        AccessApplication.objects.create(access_case=case)  # v2, a draft
 
-class TestCaseState:
-    def test_follows_the_current_application(self):
+        assert case.active_application == first
+        assert case.latest_application.version == 2
+
+    def test_active_application_is_the_newest_while_all_are_drafts(self):
+        case = AccessCaseFactory()
+        AccessApplication.objects.create(access_case=case)
+        second = AccessApplication.objects.create(access_case=case)
+
+        assert case.active_application == second
+
+    def test_active_application_is_none_without_application(self):
+        assert AccessCaseFactory().active_application is None
+
+    def test_case_state_follows_the_active_application(self):
         case = AccessCaseFactory()
         assert case.case_state == AccessCase.State.DRAFT
 
@@ -104,6 +122,16 @@ class TestCaseState:
         application.save()
 
         assert case.case_state == AccessCase.State.OPEN
+
+    def test_a_newer_draft_does_not_change_case_state(self):
+        case = AccessCaseFactory()
+        application = AccessApplication.objects.create(access_case=case)
+        application.state = AccessApplication.State.ACCEPTED
+        application.save()
+
+        AccessApplication.objects.create(access_case=case)  # v2, a draft
+
+        assert case.case_state == AccessCase.State.DECIDED
 
     def test_an_independent_state_set_on_the_case_wins(self):
         case = AccessCaseFactory(state=AccessCase.State.DATA_RECEIVED)
@@ -197,3 +225,15 @@ class TestAccessApplication:
             AccessApplication.objects.bulk_create(
                 [AccessApplication(access_case=application.access_case, version=1)]
             )
+
+    def test_is_superseded_once_a_newer_version_is_out_of_draft(self):
+        case = AccessCaseFactory()
+        first = AccessApplication.objects.create(access_case=case)
+        second = AccessApplication.objects.create(access_case=case)
+        assert not first.is_superseded  # v2 is only a draft
+
+        second.state = AccessApplication.State.PENDING
+        second.save()
+
+        assert first.is_superseded
+        assert not second.is_superseded

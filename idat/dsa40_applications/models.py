@@ -153,14 +153,14 @@ class Communication(models.Model):
 
 
 class AccessCase(models.Model):
-    """An access case related to a specific VLOPSE. Contains one or more
-    applications; the most recently created one is the current application. Its state
-    is ``case_state``."""
+    """An access case related to a specific VLOPSE and ResearchProject.
+    Ties AccessApplications, CaseEvents, and case-specific settings together.
+    """
 
     State = CaseState
 
     # One of the INDEPENDENT_CASE_STATES set on the case (e.g. abandoned); empty means
-    # the state follows the current application (see case_state)
+    # the state follows the active application (see case_state)
     state = models.CharField(
         max_length=32,
         choices=[(state.value, state.label) for state in INDEPENDENT_CASE_STATES],
@@ -194,15 +194,21 @@ class AccessCase(models.Model):
         return f"Case for {self.vlopse.name}"
 
     @property
-    def current_application(self) -> AccessApplication | None:
-        try:
-            return self.applications.latest("created_at")
-        except AccessApplication.DoesNotExist:
-            return None
+    def latest_application(self) -> AccessApplication | None:
+        """The newest version, also while it is a draft."""
+        return self.applications.order_by("-version").first()
+
+    @property
+    def active_application(self) -> AccessApplication | None:
+        """The newest one out of draft. The case state follows it."""
+        versions = self.applications.order_by("-version")
+        return (
+            versions.exclude(state=ApplicationState.DRAFT).first() or versions.first()
+        )
 
     @property
     def current_state(self) -> CaseEvent | None:
-        """The latest event: its state is the current application's state."""
+        """The latest event (the timeline's last entry)."""
         try:
             return self.events.latest()
         except CaseEvent.DoesNotExist:
@@ -210,9 +216,9 @@ class AccessCase(models.Model):
 
     @property
     def case_state(self) -> CaseState:
-        """The case's state: the independent one set on it, else the one its current
-        application's state leads to (states.case_state)."""
-        application = self.current_application
+        """The case's state: the independent one set on it, else the state of
+        its active application."""
+        application = self.active_application
         return case_state(application.state if application else None, self.state)
 
 
@@ -276,6 +282,15 @@ class AccessApplication(models.Model):
                     access_application=self,
                     state=ApplicationState.DRAFT,
                 )
+
+    @property
+    def is_superseded(self) -> bool:
+        """True if a newer version is out of draft state."""
+        return (
+            self.access_case.applications.filter(version__gt=self.version)
+            .exclude(state=ApplicationState.DRAFT)
+            .exists()
+        )
 
     @property
     def project(self) -> ResearchProject:

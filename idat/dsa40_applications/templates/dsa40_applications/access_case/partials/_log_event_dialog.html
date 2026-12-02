@@ -6,7 +6,10 @@
   open, opening on the page with errors) is logMessageDialog in log_message_dialog.js.
   - Page 1: the direction, then the type question of that direction (<c-tile-radio-group>,
     shown and required only while its direction is chosen).
-  - Page 2: date, message, upload (scaffold: not saved yet) and note. While there is
+  - Both pages warn (not block) when the type isn't expected for the chosen version.
+  - Page 2: date, the version (only with several: "Logged for v1 · Change"; left empty,
+    the server picks the default for the type, see logMessageDialog), message, upload (scaffold: not saved yet)
+    and note. While there is
     neither message nor upload, a warning card with a checkbox to not record it shows,
     but only after a save failed for want of a message (or with the box ticked). "Save update"
     works here only, so Enter on page 1 doesn't submit.
@@ -17,10 +20,11 @@
   answers the questions and opens page 2. Opens by itself when the form has errors.
 
   Context: event_form (CommunicationForm), case_url (POST target), tab (open tab, kept
-  after an error)
+  after an error), case_applications (versions)
 {% endcomment %}
 
 {% load i18n %}
+{{ event_form.dialog_versions|json_script:"log-versions" }}
 <c-dialog
   id="log-platform-reply"
   action="{{ case_url }}?tab={{ tab }}"
@@ -31,6 +35,8 @@
     message_direction: '{{ event_form.message_direction.value|default_if_none:""|escapejs }}',
     received_type: '{{ event_form.received_type.value|default_if_none:""|escapejs }}',
     sent_type: '{{ event_form.sent_type.value|default_if_none:""|escapejs }}',
+    application: '{{ event_form.application.value|default_if_none:""|escapejs }}',
+    versionsId: 'log-versions',
     dateLabels: { RECEIVED: '{{ event_form.DATE_LABELS.RECEIVED|escapejs }}', SENT: '{{ event_form.DATE_LABELS.SENT|escapejs }}' },
   })"
   x-init="{% if event_form.errors %}$el.showModal(){% endif %}"
@@ -70,6 +76,8 @@
         x-bind:required="message_direction === 'SENT'"
       />
     </div>
+
+    {% include "dsa40_applications/access_case/partials/_unexpected_message.html" %}
   </div>
   {# Page 2: the other fields #}
   <div
@@ -81,6 +89,29 @@
     <div x-effect="$el.querySelector('label').textContent = dateLabel">
       <c-date-field :field="event_form.event_date" />
     </div>
+
+    {# Provide option to change linked application if there is more than one application #}
+    {% if case_applications|length > 1 %}
+      <div class="flex flex-col gap-xs">
+        <p class="type-body-sm text-secondary" x-show="!changingVersion">
+          {% translate "Logged for" %}
+          <span class="type-label-md text-primary" x-text="version?.label"></span>
+          ·
+          <button
+            type="button"
+            class="rounded-sm text-link underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            x-on:click="changeVersion(); $nextTick(() => $root.querySelector('[name=application]').focus())"
+          >
+            {% translate "Change" %}
+          </button>
+        </p>
+        <div x-show="changingVersion" x-cloak>
+          <c-select :field="event_form.application" x-model="application" />
+        </div>
+      </div>
+    {% endif %}
+
+    {% include "dsa40_applications/access_case/partials/_unexpected_message.html" %}
 
     <div class="flex flex-col gap-md" x-on:input="checkMessage()" x-on:change="checkMessage()">
       <c-textarea :field="event_form.message" />

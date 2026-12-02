@@ -6,16 +6,16 @@ versions, documents and a timeline of what happened with the platform.
 
 ## Models
 
-| Model                   | Is                                                                                |
-|-------------------------|-----------------------------------------------------------------------------------|
-| `ResearchProject`       | The project, owned by one user                                                    |
-| `AccessCase`            | The project's application to one VLOPSE (unique per project and VLOPSE)           |
-| `AccessApplication`     | One version of a case's application; the newest (`created_at`) is the current one |
-| `CaseEvent`             | One timeline entry: what happened, and the state it left its application in       |
-| `Communication`         | A message exchanged with the platform, attached to its `CaseEvent` (one-to-one)   |
-| `DSAAnswer`             | An answer to a DSA question, per project                                          |
-| `VLOPSEAnswer`          | An answer to a VLOPSE question, per application version                           |
-| `VersionedUploadedFile` | A stored file version, uploaded to an answer                                      |
+| Model                   | Is                                                                              |
+|-------------------------|---------------------------------------------------------------------------------|
+| `ResearchProject`       | The project, owned by one user                                                  |
+| `AccessCase`            | The project's application to one VLOPSE (unique per project and VLOPSE)         |
+| `AccessApplication`     | One version of a case's application (see Versions)                              |
+| `CaseEvent`             | One timeline entry: what happened, and the state it left its application in     |
+| `Communication`         | A message exchanged with the platform, attached to its `CaseEvent` (one-to-one) |
+| `DSAAnswer`             | An answer to a DSA question, per project                                        |
+| `VLOPSEAnswer`          | An answer to a VLOPSE question, per application version                         |
+| `VersionedUploadedFile` | A stored file version, uploaded to an answer                                    |
 
 Details: [code reference](../reference/code/applications.md).
 
@@ -45,7 +45,7 @@ every `CaseEvent` (the state the event left its application in).
 ### Case state
 
 `CaseState` is the state of an access case, `AccessCase.case_state`. It follows the
-current application's state (`states.case_state()`), unless the case has an
+active application's state (see Versions) (`states.case_state()`), unless the case has an
 **independent state** of its own:
 
 | Case state               | From                                                 |
@@ -76,6 +76,15 @@ Each `AccessApplication` gets a `version` number when it is created: the case's
 `last_application_version` plus one. The counter lives on the case, so numbers
 are never reused, even after a version is deleted. A version is unique per case.
 
+A new version always starts as `DRAFT`; submitting it makes it `PENDING`. Two versions
+matter:
+
+- **Latest** (`AccessCase.latest_application`): the newest, also while it is a draft.
+- **Active** (`AccessCase.active_application`): the newest out of draft, else the newest.
+
+A version is **superseded** once a newer version is out of draft
+(`AccessApplication.is_superseded`, derived, not stored).
+
 ## Timeline
 
 Everything that happens in a case is a `CaseEvent`. There are two kinds:
@@ -87,7 +96,7 @@ Everything that happens in a case is a `CaseEvent`. There are two kinds:
 
 ### Message types and state
 
-Every message belongs to the case's current application. `MESSAGE_TRANSITIONS` in
+Every message belongs to one application version. `MESSAGE_TRANSITIONS` in
 `states.py` gives each type the states it is expected from and the state it leads to:
 
 | Direction | Type                                  | Expected from                                                | Leads to                 |
@@ -103,11 +112,12 @@ Every message belongs to the case's current application. `MESSAGE_TRANSITIONS` i
 | Received  | Modification granted                  | `MODIFICATION_REQUESTED`                                     | `MODIFICATION_ACCEPTED`  |
 | Received  | Modification rejected                 | `MODIFICATION_REQUESTED`                                     | `MODIFICATION_REJECTED`  |
 | Sent      | Withdrawal                            | any submitted state                                          | `WITHDRAWN`              |
-| Both      | Inquiry, information provided, Other  | any submitted state                                          | unchanged                |
+| Both      | Inquiry, information provided         | `DRAFT` or any submitted state                               | unchanged                |
+| Both      | Other                                 | any submitted state                                          | unchanged                |
 
 The machine is **lenient**: A message outside its expected states is logged all the
 same and leads to its state (`next_state`); `is_expected` and `expected_messages` tell
-whether it was expected, but nothing shows that yet.
+whether it was expected, and the log dialog warns (without blocking) when it isn't.
 
 ### Logging a message
 
@@ -120,8 +130,8 @@ On the case page, "Log message" opens the log dialog
 
 1. **Page 1:** received or sent, then the type of that direction, as tiles
    (`<c-tile-radio-group>`).
-2. **Page 2:** date, the message (pasted) or the e-mail (upload, not stored yet), and a
-   note.
+2. **Page 2:** date, the version (only with several), the message (pasted) or the
+   e-mail (upload, not stored yet), and a note.
 
 #### Backend
 
@@ -140,7 +150,7 @@ pages show:
 | `state_icon`        | Icon, tone and label of a state (header badge)                                                                                       |
 | `application_tone`  | `<c-badge>` tone of an application state                                                                                             |
 | `case_tone`         | `<c-badge>` tone of a case's state; a decided case is green while access stands (also after a rejected modification), red if refused |
-| `chip_status`       | `<c-platform-status-chip>` status of a case: its current application's state                                                         |
+| `chip_status`       | `<c-platform-status-chip>` status of a case: its active application's state                                                          |
 
 ## Routes
 

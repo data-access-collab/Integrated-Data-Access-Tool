@@ -118,7 +118,7 @@ def test_every_application_state_has_a_chip_status():
 
 
 @pytest.mark.django_db
-def test_the_chip_shows_the_current_application():
+def test_the_chip_shows_the_latest_application():
     case = AccessCaseFactory()
     assert chip_status(case) == "draft"
 

@@ -172,13 +172,13 @@ def case_tone(case: AccessCase) -> Tone:
     state = case.case_state
     if state == CaseState.DECIDED:
         # Only derived, so the case has an application
-        return _DECIDED_TONE[case.current_application.state]
+        return _DECIDED_TONE[case.active_application.state]
     return _CASE_STATE_TONE[state]
 
 
 @register.filter
 def chip_status(case: AccessCase) -> str:
-    """<c-platform-status-chip> status of a case: its current application's state
+    """<c-platform-status-chip> status of a case: its active application's state
     ("draft" without an application)."""
-    application = case.current_application
+    application = case.active_application
     return _CHIP_STATUS[State(application.state)] if application else "draft"

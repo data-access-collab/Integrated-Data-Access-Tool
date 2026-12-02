@@ -10,15 +10,29 @@ from idat.dsa40_applications.models import (
     CaseEvent,
     Communication,
 )
-from idat.dsa40_applications.states import changes_state, next_state
+from idat.dsa40_applications.states import Sent, State, changes_state, next_state
 
 if TYPE_CHECKING:
     import datetime
 
 
+def default_application(
+    case: AccessCase, message_type: str | None
+) -> AccessApplication | None:
+    """The version a message is logged for unless the researcher picks another: a
+    Submission sends the newest version while it is a draft; anything else concerns
+    the active one (AccessCase.active_application). The log dialog follows the same
+    rule (logMessageDialog)."""
+    latest = case.latest_application
+    if message_type == Sent.SUBMISSION and latest and latest.state == State.DRAFT:
+        return latest
+    return case.active_application
+
+
 def log_communication(  # noqa: PLR0913 — keyword-only fields of the message
     case: AccessCase,
     *,
+    application: AccessApplication | None = None,
     event_date: datetime.date,
     message_direction: Communication.MessageDirection | str,
     message_type: str,
@@ -29,13 +43,14 @@ def log_communication(  # noqa: PLR0913 — keyword-only fields of the message
     """Logs a message exchanged with the platform on the case: a CaseEvent with its
     Communication.
 
-    Every message belongs to the case's current application (none while the case has
-    no application). Its type moves that application to the next state
-    (states.next_state), from whatever state it is in: an unexpected message is logged
-    all the same. The event records the state.
+    Every message belongs to one application version: the given one, else
+    default_application (none while the case has no application). Its type moves that
+    version to the next state (states.next_state), from whatever state it is in.
+    The event records the state.
 
     Args:
         case: The access case the message belongs to.
+        application: The version it concerns; a version of ``case``.
         event_date: The day the message was received or sent. Events of the same
             day keep the order they were logged in (created_at).
         message_direction: Whether it was received from or sent to the platform.
@@ -49,9 +64,15 @@ def log_communication(  # noqa: PLR0913 — keyword-only fields of the message
         The new CaseEvent; its Communication is ``event.communication``.
 
     Raises:
-        ValueError: The type changes the state, but the case has no application.
+        ValueError: The type changes the state, but the case has no application; or
+            the version belongs to another case.
     """
-    application = case.current_application
+    if application is None:
+        application = default_application(case, message_type)
+    elif application.access_case_id != case.pk:
+        msg = "The application belongs to another case."
+        raise ValueError(msg)
+
     if application is None:
         if changes_state(message_type):
             msg = "A message that changes the state needs an application."

@@ -45,7 +45,7 @@ class ApplicationState(models.TextChoices):
 
 
 class CaseState(models.TextChoices):
-    """The state of an access case: derived from its current application's state
+    """The state of an access case: derived from its active application's state
     (case_state), unless one of the INDEPENDENT_CASE_STATES is set on the case."""
 
     DRAFT = "DRAFT", _("Draft")
@@ -85,7 +85,7 @@ def case_state(application_state: str | None, independent_state: str = "") -> Ca
     """The state of an access case.
 
     Args:
-        application_state: The state of the case's current application; None while
+        application_state: The state of the case's active application; None while
             the case has no application.
         independent_state: The independent state set on the case
             (AccessCase.state), if any.
@@ -160,7 +160,7 @@ ACCESS_STANDS = {
     State.MODIFICATION_REJECTED,
 }
 
-# What each message type does to the case's current application
+# What each message type does to the application version it is logged for
 MESSAGE_TRANSITIONS: dict[str, Transition] = {
     # Submission
     Sent.SUBMISSION: Transition(
@@ -211,10 +211,16 @@ MESSAGE_TRANSITIONS: dict[str, Transition] = {
         expected_from=SUBMITTED,
         leads_to=State.WITHDRAWN,
     ),
-    # Keep the state
-    Received.INQUIRY_RESPONSE: Transition(expected_from=SUBMITTED, leads_to=None),
+    # Keep the state; a question may come before submitting
+    Received.INQUIRY_RESPONSE: Transition(
+        expected_from=set(State) - {State.WITHDRAWN},
+        leads_to=None,
+    ),
     Received.OTHER: Transition(expected_from=SUBMITTED, leads_to=None),
-    Sent.INQUIRY: Transition(expected_from=SUBMITTED, leads_to=None),
+    Sent.INQUIRY: Transition(
+        expected_from=set(State) - {State.WITHDRAWN},
+        leads_to=None,
+    ),
     Sent.OTHER: Transition(expected_from=SUBMITTED, leads_to=None),
 }
 

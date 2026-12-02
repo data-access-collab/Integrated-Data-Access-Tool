@@ -18,8 +18,16 @@
  * the page with the errors: page 1 if a question is marked invalid, else page 2. A
  * closed <dialog> isn't displayed, so nothing shows before this has run.
  *
- * Arguments: the submitted answers and the date field's label per direction
- * ({ RECEIVED, SENT }).
+ * Version (`application`): the message is logged for one application version. Empty
+ * means the default for the type, which the server picks on save
+ * (service.default_application); `version` shows which one that is. It stays empty
+ * until the researcher changes it, or holds the version submitted before a failed save.
+ * `unexpected`: the chosen type isn't expected in the chosen
+ * version's state (states.expected_messages); the dialog warns but doesn't block.
+ *
+ * Arguments: the submitted answers, the date field's label per direction
+ * ({ RECEIVED, SENT }) and the id of the json_script with the versions
+ * (CommunicationForm.dialog_versions).
  */
 const TYPE_FIELDS = { RECEIVED: "received_type", SENT: "sent_type" };
 
@@ -27,12 +35,21 @@ export default function logMessageDialog({
   message_direction = "",
   received_type = "",
   sent_type = "",
+  application = "",
   dateLabels = {},
+  versionsId = "",
 } = {}) {
+  const log = JSON.parse(document.getElementById(versionsId)?.textContent ?? "null") ?? {
+    versions: {},
+    defaults: {},
+  };
+
   return {
     message_direction,
     received_type,
     sent_type,
+    application,
+    changingVersion: false,
     step: 1,
     noMessage: true,
 
@@ -49,6 +66,30 @@ export default function logMessageDialog({
     get details() {
       const typeField = TYPE_FIELDS[this.message_direction];
       return Boolean(typeField && this[typeField]);
+    },
+
+    get messageType() {
+      return this[TYPE_FIELDS[this.message_direction]] ?? "";
+    },
+
+    // The version the message is logged for: the one picked, else the default for the
+    // type. { label, state, expected }
+    get version() {
+      return log.versions[this.application || this.defaultApplication];
+    },
+
+    get defaultApplication() {
+      return log.defaults[this.messageType] ?? log.defaults[""] ?? "";
+    },
+
+    // "Change" opens the select on the version shown instead of the empty choice.
+    changeVersion() {
+      this.application ||= this.defaultApplication;
+      this.changingVersion = true;
+    },
+
+    get unexpected() {
+      return Boolean(this.version && this.messageType && !this.version.expected.includes(this.messageType));
     },
 
     get dateLabel() {
@@ -74,6 +115,8 @@ export default function logMessageDialog({
       this.$root.querySelector("form").reset();
       this.checkMessage();
       Object.assign(this, { message_direction: "", received_type: "", sent_type: "" }, preset);
+      this.application = "";
+      this.changingVersion = false;
       this.goTo(this.details ? 2 : 1);
     },
   };

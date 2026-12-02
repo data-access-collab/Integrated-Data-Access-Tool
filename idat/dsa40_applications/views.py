@@ -77,13 +77,12 @@ class AccessCaseOverview(ProjectOwnerRequiredMixin, DetailView):
         form = self.get_event_form(request.POST, request.FILES)
         if not form.is_valid():
             return self.render_to_response(self.get_context_data(event_form=form))
-        form.save(self.object)
+        form.save()
         url = reverse("dsa40_applications:case_overview", args=[self.object.pk])
         return HttpResponseRedirect(f"{url}?tab=timeline")
 
     def get_event_form(self, data=None, files=None) -> CommunicationForm:  # noqa: ANN001
-        has_application = self.object.current_application is not None
-        return CommunicationForm(data, files, has_application=has_application)
+        return CommunicationForm(data, files, case=self.object)
 
     def get_context_data(self, **kwargs) -> dict[str, Any]:
         kwargs.setdefault("event_form", self.get_event_form())
@@ -99,7 +98,9 @@ class AccessCaseOverview(ProjectOwnerRequiredMixin, DetailView):
                 "cases": self.object.project.access_cases.all(),
                 "state_events": state_events,
                 "case_files": self.case_files,
-                "case_applications": self.object.applications.order_by("-created_at"),
+                "case_applications": list(
+                    self.object.applications.order_by("-version")
+                ),
             }
         )
         return context

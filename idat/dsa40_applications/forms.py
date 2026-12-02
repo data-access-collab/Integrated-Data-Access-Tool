@@ -7,9 +7,14 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from idat.core.forms.widgets import TileRadioSelect
-from idat.dsa40_applications.models import AccessCase, CaseEvent, Communication
-from idat.dsa40_applications.service import log_communication
-from idat.dsa40_applications.states import changes_state
+from idat.dsa40_applications.models import (
+    AccessApplication,
+    AccessCase,
+    CaseEvent,
+    Communication,
+)
+from idat.dsa40_applications.service import default_application, log_communication
+from idat.dsa40_applications.states import changes_state, expected_messages
 
 RECEIVED = Communication.MessageDirection.RECEIVED
 SENT = Communication.MessageDirection.SENT
@@ -54,7 +59,8 @@ class CommunicationForm(forms.Form):
     service.log_communication.
 
     Built on the following models:
-    - AccessCase (for has_application)
+    - AccessCase (the case the message is logged on) and AccessApplication (the
+      version it concerns)
     - CaseEvent (event_type, note)
     - Communication (message_direction, message_type, message, upload,
       message_withheld)
@@ -117,9 +123,21 @@ class CommunicationForm(forms.Form):
         required=False,
     )
 
-    def __init__(self, *args, has_application: bool = True, **kwargs) -> None:
+    # The version the message concerns; empty means the default for the type
+    # (service.default_application, set in clean). The dialog shows the choice only
+    # with several versions.
+    application = forms.ModelChoiceField(
+        label=_("Application"),
+        queryset=AccessApplication.objects.none(),
+        required=False,
+    )
+
+    def __init__(self, *args, case: AccessCase, **kwargs) -> None:
         super().__init__(*args, **kwargs)
-        self.has_application = has_application  # from related AccessCase
+        self.case = case
+
+        self.fields["application"].queryset = case.applications.order_by("-version")
+        self.fields["application"].label_from_instance = lambda app: f"v{app.version}"
 
         # Only the type question of the chosen direction is asked, so only it is
         # required (runs before validation: the form gets its data here)
@@ -127,14 +145,47 @@ class CommunicationForm(forms.Form):
         if direction in self.TYPE_FIELDS:
             self.fields[self.TYPE_FIELDS[direction]].required = True
 
+    @property
+    def dialog_versions(self) -> dict[str, Any]:
+        """What the log dialog needs to pick a version and to warn about an
+        unexpected message (logMessageDialog): per version its label, state and
+        expected message types; the default version by message type."""
+
+        def pk(application: AccessApplication | None) -> str:
+            return str(application.pk) if application else ""
+
+        return {
+            "versions": {
+                str(version.pk): {
+                    "label": f"v{version.version}",
+                    "state": version.get_state_display(),
+                    "expected": sorted(expected_messages(version.state)),
+                }
+                for version in self.fields["application"].queryset
+            },
+            # The version an empty choice stands for (service.default_application),
+            # shown by the dialog; "" for every type without its own default
+            "defaults": {
+                "": pk(default_application(self.case, None)),
+                Sent.SUBMISSION: pk(default_application(self.case, Sent.SUBMISSION)),
+            },
+        }
+
     def clean(self) -> dict[str, Any]:
         cleaned_data = super().clean()
 
         type_field = self.TYPE_FIELDS.get(cleaned_data.get("message_direction"))
         message_type = cleaned_data.get(type_field) if type_field else None
 
+        if not cleaned_data.get("application"):
+            cleaned_data["application"] = default_application(self.case, message_type)
+
         # Types that change the application state need an application to change
-        if message_type and changes_state(message_type) and not self.has_application:
+        if (
+            message_type
+            and changes_state(message_type)
+            and not cleaned_data["application"]
+        ):
             self.add_error(type_field, _("This case has no application yet."))
         cleaned_data["message_type"] = message_type
 
@@ -146,10 +197,11 @@ class CommunicationForm(forms.Form):
             self.add_error("message", _("Paste the message or upload the e-mail."))
         return cleaned_data
 
-    def save(self, case: AccessCase) -> CaseEvent:
-        # TODO: scaffold — the upload is not saved yet
+    def save(self) -> CaseEvent:
+        # TODO: the upload is not saved yet
         return log_communication(
-            case,
+            self.case,
+            application=self.cleaned_data["application"],
             event_date=self.cleaned_data["event_date"],
             message_direction=self.cleaned_data["message_direction"],
             message_type=self.cleaned_data["message_type"],
