@@ -9,13 +9,10 @@
   (CASE_ACTION_TRANSITIONS).
 
 A state is a condition that changes over time; a message type is a fixed fact about one
-event, and many types change no state at all.
+event (does not necessarily affect a state).
 
-The machine is lenient: the timeline records what really happened, and platforms don't
-always follow the rules. Each transition lists the states it is expected from
-(is_expected), but an event is never refused: it leads to its state from any state.
-
-No model imports: models.py imports from here.
+The machine is lenient: Each transition lists the states it is expected from
+(is_expected), but an event is never refused.
 """
 
 from __future__ import annotations
