@@ -27,7 +27,10 @@ pytestmark = pytest.mark.django_db
 
 
 def add_authenticator(user: User, type_: str) -> None:
-    Authenticator.objects.create(user=user, type=type_, data={"secret": "test"})
+    # str() of a WebAuthn authenticator reads its name (auditlog logs it on create)
+    Authenticator.objects.create(
+        user=user, type=type_, data={"secret": "test", "name": "test"}
+    )
 
 
 @pytest.fixture

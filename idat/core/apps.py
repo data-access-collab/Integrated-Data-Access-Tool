@@ -7,6 +7,4 @@ class CoreConfig(AppConfig):
     verbose_name = _("IDAT Core App")
 
     def ready(self) -> None:
-        """
-        Override this method in subclasses to run code when Django starts.
-        """
+        from idat.core import checks  # noqa: F401, PLC0415 registers the system checks

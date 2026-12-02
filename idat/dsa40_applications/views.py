@@ -11,6 +11,7 @@ from django.urls import reverse
 from django.views import View
 from django.views.generic.detail import DetailView, SingleObjectMixin
 
+from idat.core.audit import log_foreign_access
 from idat.dsa40_applications.forms import CommunicationForm
 from idat.dsa40_applications.models import (
     AccessCase,
@@ -19,7 +20,7 @@ from idat.dsa40_applications.models import (
 )
 
 if TYPE_CHECKING:
-    from django.db.models import QuerySet
+    from django.db.models import Model, QuerySet
     from django.http import HttpRequest, HttpResponse
 
 
@@ -33,6 +34,9 @@ class ProjectOwnerRequiredMixin(LoginRequiredMixin):
     Set ``project_owner_lookup`` to the ORM path from the view's model to the
     project owner, e.g. ``"owner"`` on ResearchProject, ``"project__owner"`` on
     AccessCase, ``"access_case__project__owner"`` on AccessApplication.
+
+    A superuser opening an object of someone else's project is written to the audit
+    log (see idat.core.audit.log_foreign_access).
     """
 
     project_owner_lookup: ClassVar[str] = "project__owner"
@@ -42,6 +46,12 @@ class ProjectOwnerRequiredMixin(LoginRequiredMixin):
         if self.request.user.is_superuser:
             return queryset
         return queryset.filter(**{self.project_owner_lookup: self.request.user})
+
+    def get_object(self, queryset: QuerySet | None = None) -> Model:
+        obj = super().get_object(queryset)
+        if self.request.user.is_superuser:
+            log_foreign_access(self.request, obj, self.project_owner_lookup)
+        return obj
 
 
 class ProjectOverview(ProjectOwnerRequiredMixin, DetailView):
