@@ -34,12 +34,24 @@ fixes it in Figma.
 The code name wins; match by node id. Treat these as the same component (not "new in
 Figma" or "missing"), keep the code name, and drop a row once Figma uses the new name.
 
-| Node  | Figma name now     | Code name             | Code                                             |
-|-------|--------------------|-----------------------|--------------------------------------------------|
-| 7:464 | Wizard Sidebar     | Wizard / Sidebar      | wizard/sidebar.html → c-wizard.sidebar           |
-| 5:128 | Nav / Phase Step   | Wizard / Step Item    | wizard/step_item.html → c-wizard.step-item       |
-| 5:175 | Nav / Section Item | Wizard / Section Item | wizard/section_item.html → c-wizard.section-item |
-| 5:181 | Nav / Sub Item     | Wizard / Sub Item     | wizard/sub_item.html → c-wizard.sub-item         |
+| Node     | Figma name now     | Code name             | Code                                             |
+|----------|--------------------|-----------------------|--------------------------------------------------|
+| 7:464    | Wizard Sidebar     | Wizard / Sidebar      | wizard/sidebar.html → c-wizard.sidebar           |
+| 5:128    | Nav / Phase Step   | Wizard / Step Item    | wizard/step_item.html → c-wizard.step-item       |
+| 5:175    | Nav / Section Item | Wizard / Section Item | wizard/section_item.html → c-wizard.section-item |
+| 5:181    | Nav / Sub Item     | Wizard / Sub Item     | wizard/sub_item.html → c-wizard.sub-item         |
+
+## Inlined in code, not components
+Used in one place only, so the markup lives there (CLAUDE.md: markup used once stays
+inline), or covered by another component. Not "new in Figma": a change to one of these
+is applied to that template.
+
+| Node     | Figma name             | Code                                                      |
+|----------|------------------------|-----------------------------------------------------------|
+| 314:1260 | Legal / Section Header | idat/legal/templates/legal/document.html (`<section>`)    |
+| 314:1263 | Legal / Question       | idat/legal/templates/legal/document.html (subsection div) |
+| 322:1324 | Legal / Summary Item   | none: "At a glance" is plain text in the document body    |
+| 314:1296 | Legal / Callout        | c-help.insight-card tone="info"/"warning" (icon in tone)  |
 
 "Phase" in Figma (component names, props, descriptions) is "step" in code
 (current-step prop, current_step context).

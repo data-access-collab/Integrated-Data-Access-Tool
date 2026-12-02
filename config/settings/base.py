@@ -101,6 +101,7 @@ LOCAL_APPS = [
     "idat.vlopse",
     "idat.dsa40_form_handler",
     "idat.dsa40_applications",
+    "idat.legal",
 ]
 # https://docs.djangoproject.com/en/dev/ref/settings/#installed-apps
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
