@@ -30,7 +30,7 @@ def html_of(msg: EmailMultiAlternatives) -> str:
     return html
 
 
-def test_signup_verification_email(client: Client):
+def test_signup_verification_email(client: Client, terms):
     client.post(
         reverse("account_signup"),
         {
@@ -40,6 +40,7 @@ def test_signup_verification_email(client: Client):
             "password1": PASSWORD,
             "password2": PASSWORD,
             "terms": "on",
+            "terms_version": terms.pk,
         },
     )
     [msg] = mail.outbox

@@ -36,7 +36,7 @@ urlpatterns = [
     ),
     path("accounts/", include("allauth.urls")),
     # Django apps
-    path("", include("idat.core.urls", namespace="core")),
+    path("legal/", include("idat.legal.urls", namespace="legal")),
     path(
         "applications/",
         include("idat.dsa40_wizard.urls", namespace="dsa40_wizard"),
