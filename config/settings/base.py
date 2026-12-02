@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 
 import environ
+from django.contrib.messages import constants as message_constants
 
 BASE_DIR = Path(__file__).resolve(strict=True).parent.parent.parent
 # idat/
@@ -168,8 +169,19 @@ MIDDLEWARE = [
     "allauth.account.middleware.AccountMiddleware",
     "idat.users.middleware.StaffSecurityMiddleware",
     "django_htmx.middleware.HtmxMiddleware",
+    "idat.core.middleware.HtmxMessagesMiddleware",
     "auditlog.middleware.AuditlogMiddleware",
 ]
+
+# MESSAGES
+# ------------------------------------------------------------------------------
+# https://docs.djangoproject.com/en/dev/ref/settings/#message-tags
+# level_tag = the UI tone (c-toast, partials/_messages.html): error → danger,
+# debug → info; success, info and warning keep their names.
+MESSAGE_TAGS = {
+    message_constants.ERROR: "danger",
+    message_constants.DEBUG: "info",
+}
 
 # STATIC
 # ------------------------------------------------------------------------------

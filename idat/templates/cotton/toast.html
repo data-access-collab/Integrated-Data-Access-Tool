@@ -1,0 +1,78 @@
+{% comment %}
+  Toast / Snackbar for short, temporary confirmations.
+  Tone sets the icon and the 4px status edge.
+
+  - Success and info hide after ~5s (paused while hovered or focused); warning and
+    danger stay until closed, so a failure is never missed.
+  - role="status"; danger: role="alert".
+  - Shown in the toast region (partials/_toasts.html): bottom centre on mobile, bottom
+    right on desktop. Django messages become toasts there, also on htmx responses
+    (idat.core.middleware.HtmxMessagesMiddleware). From JS, in any Alpine expression:
+    $toast(message, tone = "success") (components/toast.js).
+
+  Props:
+    tone        success (default) · info · warning · danger
+    message     text (or use the slot)
+    close       show the close button, default True (:close="False" hides it)
+    persistent  keep a success/info toast until closed (e.g. the gallery)
+    action      named slot for an action button (e.g. Undo)
+
+  Usage:
+    <c-toast message="{% translate 'Sharing settings saved.' %}" />
+    <c-toast tone="danger" message="Couldn't save." />
+    <c-toast message="Appeal recorded.">
+      <c-slot name="action"><button type="button" class="type-label-lg text-link">Undo</button></c-slot>
+    </c-toast>
+{% endcomment %}
+
+{% load i18n %}
+<c-vars tone="success" message="" :close="True" :persistent="False" class="" />
+{% if tone == "info" %}
+  {% define "bg-info" as edge_class %}
+  {% define "text-info" as icon_class %}
+  {% define "info" as icon_name %}
+  {% define True as timed %}
+{% elif tone == "warning" %}
+  {% define "bg-warning" as edge_class %}
+  {% define "text-warning" as icon_class %}
+  {% define "alert-triangle" as icon_name %}
+  {% define False as timed %}
+{% elif tone == "danger" %}
+  {% define "bg-danger" as edge_class %}
+  {% define "text-danger" as icon_class %}
+  {% define "alert-circle" as icon_name %}
+  {% define False as timed %}
+{% else %}
+  {% define "bg-success" as edge_class %}
+  {% define "text-success" as icon_class %}
+  {% define "check" as icon_name %}
+  {% define True as timed %}
+{% endif %}
+
+<div
+  role="{% if tone == 'danger' %}alert{% else %}status{% endif %}"
+  class="relative flex w-full max-w-100 items-center gap-sm overflow-hidden rounded-md border border-default bg-surface px-md py-sm shadow-2 {{ class }}"
+  x-data="toast({% if timed and not persistent %}true{% else %}false{% endif %})"
+  x-on:mouseenter="pause()"
+  x-on:mouseleave="resume()"
+  x-on:focusin="pause()"
+  x-on:focusout="resume()"
+  {{ attrs }}
+>
+  <span class="absolute inset-y-0 left-0 w-1 {{ edge_class }}" aria-hidden="true"></span>
+  <c-icon :name="icon_name" class="size-5 shrink-0 {{ icon_class }}" />
+  <p class="min-w-0 flex-1 type-body-md text-primary" data-toast-message>
+    {% if message %}{{ message }}{% else %}{{ slot }}{% endif %}
+  </p>
+  {% if action %}<div class="flex shrink-0">{{ action }}</div>{% endif %}
+  {% if close %}
+    <button
+      type="button"
+      class="flex shrink-0 cursor-pointer rounded-sm text-icon-default hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      aria-label="{% translate 'Dismiss' %}"
+      x-on:click="dismiss()"
+    >
+      <c-icon name="x" class="size-4.5" />
+    </button>
+  {% endif %}
+</div>

@@ -1,0 +1,27 @@
+{# persistent: the gallery's success/info toasts would otherwise hide after ~5s #}
+<div class="flex max-w-100 flex-col gap-md">
+  <c-toast message="Application saved." persistent />
+  <c-toast tone="info" message="Application saved." persistent />
+  <c-toast tone="warning" message="Application saved." />
+  <c-toast tone="danger" message="Application saved." />
+  <c-toast message="Appeal recorded. Send it to TikTok — we track the reply here." persistent>
+    <c-slot name="action">
+      <button
+        type="button"
+        class="cursor-pointer rounded-sm type-label-lg text-link hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      >
+        Undo
+      </button>
+    </c-slot>
+  </c-toast>
+  <c-toast message="Without close button." :close="False" persistent />
+  <div class="flex flex-col gap-xs">
+    <span class="type-overline text-tertiary">From JS: $toast(message, tone)</span>
+    <div class="flex flex-wrap gap-xs" x-data>
+      <c-button variant="secondary" label="Success" x-on:click="$toast('Application saved.')" />
+      <c-button variant="secondary" label="Info" x-on:click="$toast('Application saved.', 'info')" />
+      <c-button variant="secondary" label="Warning" x-on:click="$toast('Application saved.', 'warning')" />
+      <c-button variant="secondary" label="Danger" x-on:click="$toast('Application saved.', 'danger')" />
+    </div>
+  </div>
+</div>

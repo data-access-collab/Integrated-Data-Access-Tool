@@ -19,7 +19,7 @@
         {% define "border-warning bg-warning-subtle" as tone_class %}
         {% define "alert-triangle" as icon_name %}
         {% define "text-warning" as icon_class %}
-      {% elif message.level_tag == "error" %}
+      {% elif message.level_tag == "danger" %}
         {% define "border-danger bg-danger-subtle" as tone_class %}
         {% define "alert-circle" as icon_name %}
         {% define "text-danger" as icon_class %}
@@ -29,7 +29,7 @@
         {% define "text-info" as icon_class %}
       {% endif %}
       <div
-        role="{% if message.level_tag == "error" or message.level_tag == "warning" %}alert{% else %}status{% endif %}"
+        role="{% if message.level_tag == "danger" or message.level_tag == "warning" %}alert{% else %}status{% endif %}"
         class="flex items-start gap-sm rounded-md border px-md py-sm {{ tone_class }}"
         data-message
       >
