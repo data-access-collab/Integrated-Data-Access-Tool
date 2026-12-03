@@ -500,6 +500,11 @@ class GenerateStep(ReviewStep):
             )
         }
 
+
+class SubmitStep(GenerateStep):
+    step = WizardStep.SUBMIT
+    template_name = "dsa40_wizard/_submit.html"
+
     def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
         # TODO: Allow application creation if logged in
         # TODO: Validate uploaded files against their content (type, size, SHA-256)
@@ -515,11 +520,18 @@ class WizardDraftUnavailableView(TemplateView):
 VlopseSelectionStep.next_step = QuestionsStep
 QuestionsStep.next_step = ReviewStep
 ReviewStep.next_step = GenerateStep
+GenerateStep.next_step = SubmitStep
 
 
 STEP_VIEWS: dict[WizardStep, Callable[..., HttpResponseBase]] = {
     view.step: view.as_view()
-    for view in (VlopseSelectionStep, QuestionsStep, ReviewStep, GenerateStep)
+    for view in (
+        VlopseSelectionStep,
+        QuestionsStep,
+        ReviewStep,
+        GenerateStep,
+        SubmitStep,
+    )
 }
 
 

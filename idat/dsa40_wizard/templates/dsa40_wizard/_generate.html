@@ -1,28 +1,24 @@
 {% load i18n %}
 
-<h1 class="type-headline-lg">{% translate "Your applications" %}</h1>
+<div class="flex flex-col gap-xs">
+  <h1 class="type-headline-lg text-primary">{% translate "Your applications are generated" %}</h1>
+  <p class="type-body-lg text-secondary">
+    {% blocktranslate trimmed %}
+      One application per platform, in the format each platform asks for. Check them here — you submit in the next
+      step.
+    {% endblocktranslate %}
+  </p>
+</div>
 
-{# TODO: Render multiple applications in their own tab #}
+{% include "dsa40_wizard/_application_tabs.html" %}
 
-{% for preview in application_previews %}
-  <section class="flex flex-col gap-lg rounded-lg border border-default bg-surface p-lg">
-    <h2 class="type-title-lg">
-      {% blocktranslate with name=preview.vlopse_name %}{{ name }} application{% endblocktranslate %}
-    </h2>
-
-    {% if preview.mapping_errors %}
-      <ul class="flex flex-col gap-2xs">
-        {% for question, message in preview.mapping_errors.items %}
-          <li><c-field-message>{{ question }}: {{ message }}</c-field-message></li>
-        {% endfor %}
-      </ul>
-    {% endif %}
-
-    {% include "dsa40_wizard/_answers.html" with answers_form=preview.form %}
-  </section>
-{% endfor %}
-
-<div class="flex flex-col gap-sm">
+<form
+  hx-post="{% url 'dsa40_wizard:wizard_submit' current_step %}"
+  hx-target="#application-wizard-body"
+  hx-swap="innerHTML"
+  class="flex flex-col gap-sm"
+>
+  {% csrf_token %}
   <p class="type-body-md text-secondary">{% translate "To save progress, create an account." %}</p>
   <div class="flex justify-between gap-sm">
     <c-button
@@ -32,7 +28,6 @@
       hx-post="{% url 'dsa40_wizard:wizard_step' WizardStep.REVIEW %}"
       hx-target="#application-wizard-body"
     />
-    {# GenerateStep.post isn't implemented yet #}
-    <c-button icon="arrow-right" label="{% translate "Submit applications" %}" disabled />
+    <c-button type="submit" icon="arrow-right" label="{% translate "Continue to submission" %}" />
   </div>
-</div>
+</form>
