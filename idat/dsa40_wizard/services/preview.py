@@ -5,7 +5,8 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Any
+from typing import Any
+from warnings import deprecated
 
 from idat.dsa40_form_handler.schema import Answer as MappingInput
 from idat.dsa40_form_handler.services.form_engine import FormService, TransformResult
@@ -46,6 +47,7 @@ def to_mapping_input_value(value: Any, input_type: str | None) -> str | None:  #
     return value
 
 
+@deprecated("Pretty useless, maps all unanswered to None using to_mapping_input_value")
 def build_mapping_input(
     state_answers: dict[str, Any], input_types: dict[str, str]
 ) -> dict[str, MappingInput]:
@@ -90,6 +92,27 @@ def build_application_preview(result: TransformResult) -> VlopseApplicationPrevi
             for key, errs in errors.items()
         },
     )
+
+
+def build_application_previews_new(
+    vlopse_ids: list[int],
+    state_answers: dict[str, Any],
+) -> list[VlopseApplicationPreview]:
+    """One preview per selected VLOPSE, in state["vlopses"] order;
+    unknown ids are skipped.
+    """
+
+    questionaire = form_service.build_questionaire(
+        Vlopse.objects.filter(pk__in=vlopse_ids)
+    )
+    mapping_input = build_mapping_input(state_answers, {})
+    # TODO: transform handles list anyhow so we don't need seperation
+    results = form_service.transform(questionaire, mapping_input)
+    # TODO: turn this into a dict once we want tabbed previews
+    return [
+        convert_transform_result_to_preview(result, vlopse)
+        for vlopse, result in results.items()
+    ]
 
 
 def build_application_previews(

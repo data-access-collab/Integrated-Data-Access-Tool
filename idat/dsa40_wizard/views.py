@@ -5,6 +5,7 @@ from http import HTTPStatus
 from typing import Any, NamedTuple
 
 from django.core.exceptions import SuspiciousOperation
+from django.db.models import QuerySet
 from django.http import (
     Http404,
     HttpResponse,
@@ -22,6 +23,7 @@ from django.views.generic import TemplateView
 from django_htmx.http import push_url, replace_url
 
 from idat.dsa40_form_handler.services.form_engine import FormService
+from idat.dsa40_form_handler.validation.questionaire import Questionaire
 from idat.dsa40_wizard.forms import (
     FormQuestion,
     QuestionsForm,
@@ -355,9 +357,13 @@ class VlopseSelectionStep(WizardFormStep):
             str(fq.question.key) for fq in get_mapped_vlopse_questions(vlopse_ids)
         }
         self.state["vlopses"] = vlopse_ids
+        active_qs = {
+            str(dsa_q) for dsa_q in self.questionaire().dsa_questions_dict().keys()
+        }
         self.state["answers"] = {
             k: v for k, v in self.state["answers"].items() if k in active_qs
         }
+        print(f"AFTER: {self.state}, {active_qs=}")
 
 
 class QuestionsStep(WizardFormStep):
