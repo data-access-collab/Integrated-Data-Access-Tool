@@ -6,6 +6,7 @@ from typing import ClassVar
 
 import pytest
 from auditlog.models import LogEntry
+from django.contrib.messages import get_messages
 from django.test import RequestFactory
 from django.urls import reverse
 from django.utils import timezone
@@ -304,6 +305,94 @@ class TestLogCommunication:
 
         assert response.status_code == HTTPStatus.NOT_FOUND
         assert not case.events.exists()
+
+
+class TestCaseSharingUpdate:
+    @staticmethod
+    def post(client, case, view="case_sharing", **data):
+        return client.post(reverse(f"dsa40_applications:{view}", args=[case.pk]), data)
+
+    def test_saves_the_settings_and_returns_to_the_sharing_tab(self, client) -> None:
+        case = AccessCaseFactory.create(allow_citation=True)
+        client.force_login(case.project.owner)
+
+        # an unchecked switch is not posted, so it switches the setting off
+        response = self.post(client, case, allow_in_stats="on")
+
+        assert response.status_code == HTTPStatus.FOUND
+        assert response.url.endswith("?tab=sharing")
+        case.refresh_from_db()
+        assert case.allow_in_stats
+        assert not case.allow_citation
+        assert not case.allow_research
+
+    def test_htmx_save_answers_with_the_saved_toast(self, client) -> None:
+        case = AccessCaseFactory.create()
+        client.force_login(case.project.owner)
+
+        response = client.post(
+            reverse("dsa40_applications:case_sharing", args=[case.pk]),
+            {"allow_research": "on"},
+            headers={"HX-Request": "true"},
+        )
+
+        assert response.status_code == HTTPStatus.OK
+        # the message went out with this response (HtmxMessagesMiddleware)
+        assert b'hx-swap-oob="beforeend"' in response.content
+        assert get_messages(response.wsgi_request).used
+        case.refresh_from_db()
+        assert case.allow_research
+
+    def test_get_is_not_allowed(self, client) -> None:
+        case = AccessCaseFactory.create()
+        client.force_login(case.project.owner)
+
+        response = client.get(
+            reverse("dsa40_applications:case_sharing", args=[case.pk])
+        )
+
+        assert response.status_code == HTTPStatus.METHOD_NOT_ALLOWED
+
+
+class TestCaseSharingApply:
+    @staticmethod
+    def post(client, case, view="case_sharing", **data):
+        return client.post(reverse(f"dsa40_applications:{view}", args=[case.pk]), data)
+
+    def test_apply_copies_the_settings_to_the_projects_other_cases(
+        self, client
+    ) -> None:
+        case = AccessCaseFactory.create(allow_in_stats=True, allow_research=True)
+        sibling = AccessCaseFactory.create(project=case.project, allow_citation=True)
+        elsewhere = AccessCaseFactory.create()
+        client.force_login(case.project.owner)
+
+        response = self.post(client, case, view="case_sharing_apply")
+
+        assert response.status_code == HTTPStatus.FOUND
+        assert response.url.endswith("?tab=sharing")
+        sibling.refresh_from_db()
+        assert (
+            sibling.allow_in_stats,
+            sibling.allow_citation,
+            sibling.allow_research,
+        ) == (True, False, True)
+        elsewhere.refresh_from_db()
+        assert not elsewhere.allow_in_stats
+
+    @pytest.mark.parametrize("view", ["case_sharing", "case_sharing_apply"])
+    def test_other_user_cannot_change_settings(self, client, view) -> None:
+        case = AccessCaseFactory.create(allow_in_stats=True)
+        sibling = AccessCaseFactory.create(project=case.project)
+        client.force_login(UserFactory.create())
+
+        response = self.post(client, case, view=view)
+
+        assert response.status_code == HTTPStatus.NOT_FOUND
+        case.refresh_from_db()
+        sibling.refresh_from_db()
+        assert case.allow_in_stats
+        assert not sibling.allow_in_stats
 
 
 class TestDocumentDownload:

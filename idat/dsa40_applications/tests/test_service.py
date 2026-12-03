@@ -3,10 +3,14 @@ from __future__ import annotations
 import datetime
 
 import pytest
+from auditlog.models import LogEntry
 from django.utils import timezone
 
 from idat.dsa40_applications.models import AccessApplication, AccessCase, Communication
-from idat.dsa40_applications.service import log_communication
+from idat.dsa40_applications.service import (
+    apply_sharing_settings_to_project,
+    log_communication,
+)
 from idat.dsa40_applications.tests.factories import AccessCaseFactory
 
 pytestmark = pytest.mark.django_db
@@ -142,3 +146,25 @@ class TestLogCommunication:
             log(case, Received.GRANT)
 
         assert not case.events.exists()
+
+
+class TestApplySharingSettingsToProject:
+    def test_copies_settings_to_other_cases_with_an_audit_entry(self) -> None:
+        case = AccessCaseFactory.create(allow_citation=True)
+        siblings = AccessCaseFactory.create_batch(2, project=case.project)
+        LogEntry.objects.all().delete()
+
+        assert apply_sharing_settings_to_project(case) == len(siblings)
+
+        for sibling in siblings:
+            sibling.refresh_from_db()
+            assert sibling.allow_citation
+            assert (
+                LogEntry.objects.get_for_object(sibling)
+                .filter(action=LogEntry.Action.UPDATE)
+                .exists()
+            )
+        assert not LogEntry.objects.get_for_object(case).exists()
+
+    def test_only_case_updates_nothing(self) -> None:
+        assert apply_sharing_settings_to_project(AccessCaseFactory.create()) == 0

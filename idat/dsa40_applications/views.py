@@ -2,26 +2,32 @@ from __future__ import annotations
 
 from collections import defaultdict
 from functools import cached_property
+from http import HTTPStatus
 from io import BytesIO
 from typing import TYPE_CHECKING, Any, ClassVar
 
+from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.http import FileResponse, HttpResponseRedirect
+from django.http import FileResponse, HttpResponse, HttpResponseRedirect
 from django.urls import reverse
+from django.utils.translation import gettext as _
+from django.utils.translation import ngettext
 from django.views import View
 from django.views.generic.detail import DetailView, SingleObjectMixin
+from django.views.generic.edit import UpdateView
 
 from idat.core.audit import log_foreign_access
-from idat.dsa40_applications.forms import CommunicationForm
+from idat.dsa40_applications.forms import CaseSettingsForm, CommunicationForm
 from idat.dsa40_applications.models import (
     AccessCase,
     ResearchProject,
     VersionedUploadedFile,
 )
+from idat.dsa40_applications.service import apply_sharing_settings_to_project
 
 if TYPE_CHECKING:
     from django.db.models import Model, QuerySet
-    from django.http import HttpRequest, HttpResponse
+    from django.http import HttpRequest
 
 
 class ProjectOwnerRequiredMixin(LoginRequiredMixin):
@@ -74,6 +80,11 @@ class ProjectOverview(ProjectOwnerRequiredMixin, DetailView):
         return context
 
 
+def redirect_to_case_tab(case: AccessCase, tab: str) -> HttpResponseRedirect:
+    url = reverse("dsa40_applications:case_overview", args=[case.pk])
+    return HttpResponseRedirect(f"{url}?tab={tab}")
+
+
 class AccessCaseOverview(ProjectOwnerRequiredMixin, DetailView):
     model = AccessCase
     project_owner_lookup = "project__owner"
@@ -88,14 +99,14 @@ class AccessCaseOverview(ProjectOwnerRequiredMixin, DetailView):
         if not form.is_valid():
             return self.render_to_response(self.get_context_data(event_form=form))
         form.save()
-        url = reverse("dsa40_applications:case_overview", args=[self.object.pk])
-        return HttpResponseRedirect(f"{url}?tab=timeline")
+        return redirect_to_case_tab(self.object, "timeline")
 
     def get_event_form(self, data=None, files=None) -> CommunicationForm:  # noqa: ANN001
         return CommunicationForm(data, files, case=self.object)
 
     def get_context_data(self, **kwargs) -> dict[str, Any]:
         kwargs.setdefault("event_form", self.get_event_form())
+        kwargs.setdefault("settings_form", CaseSettingsForm(instance=self.object))
         context = super().get_context_data(**kwargs)
         state_events = list(
             # oldest first (CaseEvent.Meta.ordering)
@@ -135,6 +146,59 @@ class AccessCaseOverview(ProjectOwnerRequiredMixin, DetailView):
             newest.history = versions
             file_documents.append(newest)
         return sorted(file_documents, key=lambda document: document.name)
+
+
+class CaseSharingUpdate(ProjectOwnerRequiredMixin, UpdateView):
+    """Saves the case's sharing settings (CaseSettingsForm, Sharing tab).
+
+    The switches post on change via htmx and keep their own state: the response is
+    empty apart from the "saved" toast (HtmxMessagesMiddleware). An invalid form
+    answers 422, so the page shows an error toast and switches back (toast.js).
+    Without htmx it redirects to the Sharing tab with a message.
+    """
+
+    model = AccessCase
+    form_class = CaseSettingsForm
+    project_owner_lookup = "project__owner"
+    http_method_names = ["post"]
+
+    success_msg = _("Sharing settings saved.")
+    failed_msg = _("Sharing settings could not be saved.")
+
+    def form_valid(self, form: CaseSettingsForm) -> HttpResponse:
+        self.object = form.save()
+        messages.success(self.request, self.success_msg)
+        if self.request.htmx:
+            return HttpResponse()
+        return redirect_to_case_tab(self.object, "sharing")
+
+    def form_invalid(self, form: CaseSettingsForm) -> HttpResponse:
+        if self.request.htmx:
+            return HttpResponse(status=HTTPStatus.UNPROCESSABLE_CONTENT)
+        messages.error(self.request, self.failed_msg)
+        return redirect_to_case_tab(self.object, "sharing")
+
+
+class CaseSharingApply(ProjectOwnerRequiredMixin, SingleObjectMixin, View):
+    """Copies the case's saved sharing settings to the other cases of its project."""
+
+    model = AccessCase
+    project_owner_lookup = "project__owner"
+    http_method_names = ["post"]
+
+    def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
+        case = self.get_object()
+        count = apply_sharing_settings_to_project(case)
+        messages.success(
+            request,
+            ngettext(
+                "Sharing settings applied to %(count)d other application.",
+                "Sharing settings applied to %(count)d other applications.",
+                count,
+            )
+            % {"count": count},
+        )
+        return redirect_to_case_tab(case, "sharing")
 
 
 class DocumentDownload(ProjectOwnerRequiredMixin, SingleObjectMixin, View):

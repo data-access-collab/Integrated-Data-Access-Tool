@@ -178,6 +178,18 @@ class AccessCase(models.Model):
     # applications are deleted, so a number is never reused
     last_application_version = models.PositiveIntegerField(default=0, editable=False)
 
+    # Sharing settings
+    allow_in_stats = models.BooleanField(
+        default=False, verbose_name="Include in aggregate statistics"
+    )
+    allow_citation = models.BooleanField(
+        default=False,
+        verbose_name="Allow case to be cited in reports and policy papers",
+    )
+    allow_research = models.BooleanField(
+        default=False, verbose_name="Allow case to be used for DSA40 research"
+    )
+
     applications: QuerySet[AccessApplication]
     events: QuerySet[CaseEvent]
 
