@@ -34,6 +34,7 @@ from idat.dsa40_wizard.views import (
     STEP_VIEWS,
     QuestionsStep,
     ReviewStep,
+    SubmitStep,
     VlopseSelectionStep,
     get_wizard_steps,
 )
@@ -586,13 +587,41 @@ class WizardViewTests(TestCase):
         )
 
         previews = response.context["application_previews"]
-        self.assertEqual([p.vlopse_name for p in previews], ["Mastodon", "TikTok"])
-        mastodon, tiktok = (p.form for p in previews)
-        self.assertEqual(mastodon["mastodon-email"].value(), "a@example.org")
-        self.assertIsNone(mastodon["mastodon-title"].value())
-        self.assertEqual(tiktok["tiktok-role"].value(), "PI")
+        self.assertEqual([p.vlopse.name for p in previews], ["Mastodon", "TikTok"])
+        mastodon, tiktok = ({f.key: f.value for f in p.fields} for p in previews)
+        self.assertEqual(
+            mastodon, {"mastodon-email": "a@example.org", "mastodon-title": ""}
+        )
+        self.assertEqual(tiktok["tiktok-role"], "PI")
         # the unanswered optional title is empty, not a mapping error
-        self.assertEqual([p.mapping_errors for p in previews], [{}, {}])
+        self.assertFalse(any(f.error for p in previews for f in p.fields))
+
+    def test_generate_advances_to_submit(self):
+        answers = {"email": "a@example.org", "project-title": "Audit"}
+        state = create_state([self.mastodon.pk], answers)
+
+        response = self.client.post(
+            get_submit_url(WizardStep.GENERATE),
+            data=step_data(state),
+            headers=HTMX_HEADERS,
+        )
+
+        self.assertEqual(response["HX-Push-Url"], get_step_url(WizardStep.SUBMIT))
+        self.assertTemplateUsed(response, SubmitStep.template_name)
+
+    def test_submit_with_invalid_stored_answers_falls_back_to_questions(self):
+        # a background save stored the empty required e-mail as entered
+        state = create_state([self.mastodon.pk], {"email": "", "project-title": ""})
+
+        response = self.client.post(
+            get_step_url(WizardStep.SUBMIT),
+            data=step_data(state),
+            headers=HTMX_HEADERS,
+        )
+
+        self.assertEqual(
+            response["HX-Replace-Url"], get_step_url(WizardStep.ENTER_DETAILS)
+        )
 
     def test_review_step_with_missing_or_invalid_stored_answers_falls_back(self):
         for answers in (
