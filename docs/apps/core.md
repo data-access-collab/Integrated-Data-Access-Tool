@@ -37,7 +37,9 @@ entries, newest first, with a *Download CSV* link (one row per changed field).
 changed certain fields, e.g. on `AccessCaseAdmin`:
 
 ```python
-auditlog_field_filters = {"sharing": ("Only sharing settings", SHARING_FIELDS)}
+auditlog_field_filters = {
+    "sharing": ("Only sharing settings", AccessCase.SHARING_FIELDS)
+}
 ```
 
 This differs from the admin's own *History* button, which only shows edits made in the

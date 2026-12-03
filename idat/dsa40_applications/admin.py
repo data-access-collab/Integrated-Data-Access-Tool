@@ -11,7 +11,6 @@ from idat.dsa40_applications.models import (
     CaseEvent,
     Communication,
 )
-from idat.dsa40_applications.service import SHARING_FIELDS
 
 
 class AccessApplicationInline(admin.TabularInline):
@@ -33,7 +32,7 @@ class AccessApplicationInline(admin.TabularInline):
 class AccessCaseAdmin(OwnerAccessLogMixin, IdatAuditlogMixin, admin.ModelAdmin):
     owner_lookup = "project__owner"
     auditlog_field_filters: ClassVar = {
-        "sharing": ("Only sharing settings", SHARING_FIELDS)
+        "sharing": ("Only sharing settings", AccessCase.SHARING_FIELDS)
     }
 
     list_display = ["case", "project", "vlopse", "case_state"]

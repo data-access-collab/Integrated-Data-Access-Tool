@@ -189,6 +189,7 @@ class AccessCase(models.Model):
     allow_research = models.BooleanField(
         default=False, verbose_name="Allow case to be used for DSA40 research"
     )
+    SHARING_FIELDS: ClassVar = ("allow_in_stats", "allow_citation", "allow_research")
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
