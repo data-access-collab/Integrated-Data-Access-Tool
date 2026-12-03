@@ -1,10 +1,10 @@
 """Preview what each VLOPSE's application contains: the stored wizard answers mapped to
-the platform's questions. Shown in the generate step."""
+the platform's questions. Shown in the generate and submit steps."""
 
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 from warnings import deprecated
 
@@ -19,18 +19,32 @@ form_service = FormService()
 
 
 @dataclass
-class VlopseApplicationPreview:
-    """A VLOPSE application preview in the generate step: its answers in a
-    read-only form.
+class GeneratedField:
+    """One question of a VLOPSE application with its generated answer.
 
-    `mapping_errors` maps question text to message for answers the platform's
-    mapping could not use (e.g. an unknown country). Unanswered questions are not
-    errors: they show as empty in the form.
+    - `value`: the answer as shown and copied.
+    - `sources` names the DSA questions the answer is built from, as
+      (section label, question text) pairs: several when the mapping combines
+      answers.
+    - `error` explains why the platform's mapping could not use an answer
+      (e.g. an unknown country).
     """
 
-    vlopse_name: str
-    form: QuestionsForm
-    mapping_errors: dict[str, str] = field(default_factory=dict)
+    key: str
+    label: str
+    value: str
+    is_file: bool
+    sources: list[tuple[str, str]]
+    error: str = ""
+
+
+@dataclass
+class VlopseApplicationPreview:
+    """A VLOPSE application preview in the generate and submit steps: one
+    GeneratedField per question, in the mapping's order."""
+
+    vlopse: Vlopse
+    fields: list[GeneratedField]
 
 
 def to_mapping_input_value(value: Any, input_type: str | None) -> str | None:  # noqa: ANN401
@@ -107,33 +121,101 @@ def build_mapping_input(
 def build_application_preview(result: TransformResult) -> VlopseApplicationPreview:
     """Map the DSAQuestion answers to the VLOPSEQuestions and bind them to a
     read-only form.
+def describe_source(key: str, dsa_questions: dict[str, DSAQuestion]) -> tuple[str, str]:
+    """(section label, question text) of a DSA question key; ("", key) if the
+    mapping names a DSA question that doesn't exist (a config error)."""
+    question = dsa_questions.get(key)
+    if question is None:
+        return "", key
+    return str(section_label(question.category)), question.text
 
-    Lists every question the VLOPSE maps, answered or not.
+
+def describe_file(value: str) -> str:
+    """ "name (size)" for a mapped file answer (the file metadata as JSON)."""
+    try:
+        meta = json.loads(value)
+        return f"{meta['name']} ({filesizeformat(meta['size'])})"
+    except ValueError, TypeError, KeyError:
+        return value
+
+
+def get_source_keys(mappings: dict[str, PlatformMapping]) -> dict[str, list[str]]:
+    """The DSA question keys each VLOPSE question's answer is built from."""
+    return {
+        key: hydrate_mapping(key, definition).dsa_ids
+        for key, definition in mappings.items()
+    }
+
+
+def map_answers(
+    mappings: dict[str, PlatformMapping],
+    mapping_input: list[MappingInput],
+    source_keys: dict[str, list[str]],
+) -> tuple[dict[str, str], dict[str, str]]:
+    """Run the VLOPSE's mapping over the DSA answers.
+
+    Returns the mapped answers and the error messages, both by VLOPSE question key.
+    Operators reject empty input, so a question whose DSA questions are all
+    unanswered stays empty instead of becoming an error.
+    """
+    answered = {i.question_id for i in mapping_input if i.value is not None}
+    values: dict[str, str] = {}
+    errors: dict[str, str] = {}
+    for result in AnswerTransformer(mappings).map(mapping_input):
+        key = result.question_id
+        if isinstance(result, MappedAnswer):
+            values[key] = result.value
+            continue
+        has_answer = not answered.isdisjoint(source_keys[key])
+        if isinstance(result, MappingError) and has_answer:
+            errors[key] = "; ".join(e.message for e in result.errors)
+    return values, errors
+
+
+def get_mapped_questions(
+    vlopse: Vlopse, mappings: dict[str, PlatformMapping]
+) -> list[VLOPSEQuestion]:
+    """The VLOPSE's questions that its mapping fills, in the mapping's order."""
+    questions = VLOPSEQuestion.objects.filter(vlopse=vlopse, key__in=mappings.keys())
+    by_key = {q.key: q for q in questions}
+    return [by_key[key] for key in mappings if key in by_key]
+
+
+def build_application_preview(
+    vlopse: Vlopse,
+    mapping_input: list[MappingInput],
+    dsa_questions: dict[str, DSAQuestion],
+) -> VlopseApplicationPreview:
+    """Map the DSA answers to the VLOPSE's questions.
+
+    Lists every question the VLOPSE maps, answered or not, in the mapping's order.
+    `dsa_questions` ({key: DSAQuestion}) names the sources of each answer.
     Assumes that all required questions are answered when this stage is reached.
     """
-    questionnaire = result.questionnaire
-    vlopse = result.vlopse
-    texts = questionnaire.texts
-    errors = result.errors
+    # TODO: Update the form_handler site to not read files from disk on every call
+    mappings = get_vlopse_configuration_for(vlopse.name).mappings
+    source_keys = get_source_keys(mappings)
+    values, errors = map_answers(mappings, mapping_input, source_keys)
+    questions = get_mapped_questions(vlopse, mappings)
 
-    answered = {
-        key: mapped.value
-        for key, mapped in result.form_initials.items()
-        if not is_unanswered(mapped.value)
-    }
-    return VlopseApplicationPreview(
-        vlopse_name=vlopse.name,
-        form=QuestionsForm(
-            data=answered,
-            form_questions=[
-                FormQuestion(q, q.required) for (q, _) in result.result_form()
-            ],
-        ),
-        mapping_errors={
-            texts.get(key, key): "; ".join(e.message for e in errs)
-            for key, errs in errors.items()
-        },
-    )
+    fields = []
+    for question in questions:
+        is_file = question.input_type == InputType.FILE_UPLOAD
+        value = values.get(question.key, "")
+        fields.append(
+            GeneratedField(
+                key=question.key,
+                label=question.text,
+                value=describe_file(value) if is_file and value else value,
+                is_file=is_file,
+                sources=[
+                    describe_source(key, dsa_questions)
+                    for key in source_keys[question.key]
+                ],
+                error=errors.get(question.key, ""),
+            )
+        )
+    return VlopseApplicationPreview(vlopse=vlopse, fields=fields)
 
 
 def build_application_previews(
@@ -165,6 +247,11 @@ def build_application_previews(
 ) -> list[VlopseApplicationPreview]:
     """One preview per selected VLOPSE, in state["vlopses"] order;
     unknown ids are skipped. `not_asked`: see build_mapping_input.
+    dsa_questions: dict[str, DSAQuestion],
+) -> list[VlopseApplicationPreview]:
+    """One preview per selected VLOPSE, in state["vlopses"] order;
+    unknown ids are skipped. `dsa_questions` ({key: DSAQuestion}) gives each
+    answer's input type and names its sources.
     """
     mapping_input = build_mapping_input(state_answers, {})
     result = form_service.transform_answers(questionnaire, mapping_input)
