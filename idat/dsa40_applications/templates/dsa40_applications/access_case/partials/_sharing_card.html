@@ -1,15 +1,15 @@
 {% comment %}
   Sharing card of the access case: the case's sharing settings (CaseSettingsForm).
 
-  - Each switch saves on change: htmx posts the whole form to CaseSharingUpdate.
+  - Each switch saves on change: htmx posts the whole form to CaseSharing.
     The switches keep their state; the response only adds a "saved" toast.
     If the save fails (error status or no connection) a danger toast shows and
-    the switch flips back. Without JS a Save button shows and the view redirects
+    the switch flips back. Without JS a Save button shows and the view returns
     to the Sharing tab.
   - "Apply these settings …" posts to CaseSharingApply, which copies the saved
     settings to the project's other cases; hidden while the case is the project's only
     one.
-  Context: case, project, settings_form
+  Context: case, project, form (CaseSettingsForm)
 {% endcomment %}
 
 {% load i18n %}
@@ -36,7 +36,7 @@
     data-revert-on-error
   >
     {% csrf_token %}
-    {% for field in settings_form %}
+    {% for field in form %}
       <c-settings-row :field="field" title="{{ field.label }}" description="{{ field.help_text }}" />
     {% endfor %}
     <noscript>

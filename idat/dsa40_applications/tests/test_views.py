@@ -22,7 +22,7 @@ from idat.dsa40_applications.tests.factories import (
     AccessCaseFactory,
     ResearchProjectFactory,
 )
-from idat.dsa40_applications.views import AccessCaseOverview, ProjectOverview
+from idat.dsa40_applications.views import CaseTimeline, ProjectOverview
 from idat.dsa40_form_handler.models import InputType
 from idat.dsa40_form_handler.tests.factories import VlopseQuestionFactory
 from idat.users.tests.factories import UserFactory
@@ -39,12 +39,21 @@ def project_overview_url() -> tuple[str, object]:
     )
 
 
-def case_overview_url() -> tuple[str, object]:
-    case = AccessCaseFactory.create()
-    return (
-        reverse("dsa40_applications:case_overview", args=[case.pk]),
-        case.project.owner,
-    )
+CASE_TABS = ["case_overview", "case_documents", "case_sharing", "case_reminders"]
+
+
+def case_tab_url(name: str):
+    """Returns a make_url for one tab of the case page."""
+
+    def make_url() -> tuple[str, object]:
+        case = AccessCaseFactory.create()
+        return (
+            reverse(f"dsa40_applications:{name}", args=[case.pk]),
+            case.project.owner,
+        )
+
+    make_url.__name__ = name
+    return make_url
 
 
 # TODO: Maybe refactor to a factory (ones the File model has settled)
@@ -81,7 +90,13 @@ def document_download_url() -> tuple[str, object]:
 
 
 @pytest.mark.parametrize(
-    "make_url", [project_overview_url, case_overview_url, document_download_url]
+    "make_url",
+    [
+        project_overview_url,
+        *(case_tab_url(name) for name in CASE_TABS),
+        document_download_url,
+    ],
+    ids=lambda make_url: make_url.__name__,
 )
 class TestProjectOwnerRequired:
     """Each view builds its URL and returns (url, project owner). A superuser opening
@@ -182,7 +197,24 @@ class TestProjectOverview:
         assert response.status_code == HTTPStatus.NOT_FOUND
 
 
-class TestAccessCaseOverview:
+class TestCaseTabs:
+    @staticmethod
+    def get(client, case, name="case_overview"):
+        return client.get(reverse(f"dsa40_applications:{name}", args=[case.pk]))
+
+    @pytest.mark.parametrize("name", CASE_TABS)
+    def test_renders_the_case_with_its_tab(self, client, name) -> None:
+        case = AccessCaseFactory.create()
+        client.force_login(case.project.owner)
+
+        response = self.get(client, case, name)
+
+        assert response.status_code == HTTPStatus.OK
+        assert response.context["case"] == case
+        assert response.context["tab"] == (
+            "timeline" if name == "case_overview" else name.removeprefix("case_")
+        )
+
     def test_renders_case(self, client) -> None:
         case = AccessCaseFactory.create()
         client.force_login(case.project.owner)
@@ -251,13 +283,24 @@ class TestAccessCaseOverview:
         upload_case_file(other_case, "TEST-DOC-3", "Other platform.pdf")
         client.force_login(case.project.owner)
 
-        response = client.get(
-            reverse("dsa40_applications:case_overview", args=[case.pk])
-        )
+        response = self.get(client, case, "case_documents")
 
         documents = response.context["case_files"]
         assert documents == [agreement, ethics_v2]
         assert [d.history for d in documents] == [[agreement], [ethics_v2, ethics_v1]]
+
+    def test_document_count_counts_files_once_plus_the_application(
+        self, client
+    ) -> None:
+        case = AccessCaseFactory.create()
+        upload_case_file(case, "TEST-DOC-1", "Ethics approval.pdf", versions=2)
+        upload_case_file(case, "TEST-DOC-2", "Data use agreement.pdf")
+        client.force_login(case.project.owner)
+
+        response = self.get(client, case)
+
+        # two files (one with two versions) and the application they hang on
+        assert response.context["document_count"] == 3
 
 
 class TestLogCommunication:
@@ -270,7 +313,7 @@ class TestLogCommunication:
 
     def post(self, client, case, **data):
         return client.post(
-            reverse("dsa40_applications:case_overview", args=[case.pk]),
+            reverse("dsa40_applications:case_log_message", args=[case.pk]),
             {**self.DATA, **data},
         )
 
@@ -283,17 +326,20 @@ class TestLogCommunication:
         response = self.post(client, case)
 
         assert response.status_code == HTTPStatus.FOUND
-        assert response.url.endswith("?tab=timeline")
+        assert response.url == reverse(
+            "dsa40_applications:case_overview", args=[case.pk]
+        )
         event = case.events.get()
         assert event.communication.message == "When will you decide?"
 
-    def test_invalid_form_shows_the_page_again(self, client) -> None:
+    def test_invalid_form_shows_the_timeline_again(self, client) -> None:
         case = AccessCaseFactory.create()
         client.force_login(case.project.owner)
 
         response = self.post(client, case, message="")
 
         assert response.status_code == HTTPStatus.OK
+        assert response.context["tab"] == "timeline"
         assert "message" in response.context["event_form"].errors
         assert not case.events.exists()
 
@@ -307,7 +353,7 @@ class TestLogCommunication:
         assert not case.events.exists()
 
 
-class TestCaseSharingUpdate:
+class TestCaseSharing:
     @staticmethod
     def post(client, case, view="case_sharing", **data):
         return client.post(reverse(f"dsa40_applications:{view}", args=[case.pk]), data)
@@ -320,7 +366,9 @@ class TestCaseSharingUpdate:
         response = self.post(client, case, allow_in_stats="on")
 
         assert response.status_code == HTTPStatus.FOUND
-        assert response.url.endswith("?tab=sharing")
+        assert response.url == reverse(
+            "dsa40_applications:case_sharing", args=[case.pk]
+        )
         case.refresh_from_db()
         assert case.allow_in_stats
         assert not case.allow_citation
@@ -343,7 +391,7 @@ class TestCaseSharingUpdate:
         case.refresh_from_db()
         assert case.allow_research
 
-    def test_get_is_not_allowed(self, client) -> None:
+    def test_get_shows_the_sharing_tab_with_the_form(self, client) -> None:
         case = AccessCaseFactory.create()
         client.force_login(case.project.owner)
 
@@ -351,7 +399,8 @@ class TestCaseSharingUpdate:
             reverse("dsa40_applications:case_sharing", args=[case.pk])
         )
 
-        assert response.status_code == HTTPStatus.METHOD_NOT_ALLOWED
+        assert response.status_code == HTTPStatus.OK
+        assert response.context["form"].instance == case
 
 
 class TestCaseSharingApply:
@@ -370,7 +419,9 @@ class TestCaseSharingApply:
         response = self.post(client, case, view="case_sharing_apply")
 
         assert response.status_code == HTTPStatus.FOUND
-        assert response.url.endswith("?tab=sharing")
+        assert response.url == reverse(
+            "dsa40_applications:case_sharing", args=[case.pk]
+        )
         sibling.refresh_from_db()
         assert (
             sibling.allow_in_stats,
@@ -432,7 +483,7 @@ def owner_of(obj: object) -> object:
     ("view_class", "make_objects"),
     [
         (ProjectOverview, owned_project),
-        (AccessCaseOverview, owned_cases),
+        (CaseTimeline, owned_cases),
     ],
 )
 class TestProjectOwnerLookup:
