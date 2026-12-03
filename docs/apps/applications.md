@@ -136,7 +136,8 @@ On the case page, "Log message" opens the log dialog
 #### Backend
 
 - `service.log_communication()` is the only place that logs a message.
-- The log dialog POSTs to the case page (`AccessCaseOverview.post`)
+- The log dialog POSTs to `CaseLogMessage`, which returns to the Timeline (also
+  after an error, with the dialog open).
 
 ### Display
 
@@ -182,15 +183,20 @@ to each of them. See [Audit log](core.md#audit-log).
 Every view is limited to the project's owner
 (`ProjectOwnerRequiredMixin`, superusers see everything, others get 404):
 
-| URL                       | Name                 | View                 | Shows                                                                                            |
-|---------------------------|----------------------|----------------------|--------------------------------------------------------------------------------------------------|
-| `project/<pk>`            | `project_overview`   | `ProjectOverview`    | The project with a card per access case; shared answers, documents and reminders are scaffolding |
-| `case/<pk>`               | `case_overview`      | `AccessCaseOverview` | One case; POST logs a message                                                                    |
-| `case/<pk>/sharing`       | `case_sharing`       | `CaseSharingUpdate`  | POST only: saves the sharing settings                                                            |
-| `case/<pk>/sharing/apply` | `case_sharing_apply` | `CaseSharingApply`   | POST only: copies the settings to the project's other cases                                      |
-| `document/<pk>/download`  | `document_download`  | `DocumentDownload`   | One file version, as an attachment                                                               |
+| URL                       | Name                 | View               | Shows                                                                                            |
+|---------------------------|----------------------|--------------------|--------------------------------------------------------------------------------------------------|
+| `project/<pk>`            | `project_overview`   | `ProjectOverview`  | The project with a card per access case; shared answers, documents and reminders are scaffolding |
+| `case/<pk>`               | `case_overview`      | `CaseTimeline`     | One case, Timeline tab                                                                           |
+| `case/<pk>/documents`     | `case_documents`     | `CaseDocuments`    | Documents tab                                                                                    |
+| `case/<pk>/sharing`       | `case_sharing`       | `CaseSharing`      | Sharing tab; POST saves the sharing settings                                                     |
+| `case/<pk>/sharing/apply` | `case_sharing_apply` | `CaseSharingApply` | POST only: copies the settings to the project's other cases                                      |
+| `case/<pk>/reminders`     | `case_reminders`     | `CaseReminders`    | Reminders tab                                                                                    |
+| `case/<pk>/messages/log`  | `case_log_message`   | `CaseLogMessage`   | POST only: logs a message from the log dialog                                                    |
+| `document/<pk>/download`  | `document_download`  | `DocumentDownload` | One file version, as an attachment                                                               |
 
-The case page has four tabs, picked by `?tab=`:
+The case page has four tabs. Each is its own URL, view and template
+(`access_case/<tab>.html`, extending `access_case/base.html`) and loads only its own
+data; `CaseTabMixin` adds what the header, the tab bar and the log dialog need:
 
 | Tab                | Shows                                                                                                                                      |
 |--------------------|--------------------------------------------------------------------------------------------------------------------------------------------|

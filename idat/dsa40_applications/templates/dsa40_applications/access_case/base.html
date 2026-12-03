@@ -1,18 +1,19 @@
 {% extends "layouts/app.html" %}
 
 {% comment %}
-  Access case overview: one platform application with its state and four tabs
-  (Timeline [default], Documents, Sharing, Reminders). The open tab is the ?tab= query
-  parameter.
+  Access case page: one platform application with its state and four tabs (Timeline,
+  Documents, Sharing, Reminders), each its own URL, view and template that extends this
+  one and fills {% block tab %}.
 
-  Context (AccessCaseOverview view):
+  Context (views.CaseTabMixin, on every tab):
     case              AccessCase; the badge shows its active application's state
-    state_events      the case's CaseEvents, oldest first (timeline); a list, so
-                      |last and negative |slice work
-    case_files        files related to the case
-    case_applications versions of the case's application; counted once, with case_files, in the Documents tab
-    event_form        CommunicationForm for the log dialog (partials/_log_event_dialog.html); POSTs here
-    settings_form     CaseSettingsForm for the Sharing tab; POSTs to CaseSharingUpdate
+    project           the case's project
+    tab               the tab shown: timeline, documents, sharing or reminders
+    case_applications versions of the case's application, newest first
+    document_count    files plus the application, for "Documents · n"
+    event_form        CommunicationForm for the log dialog (partials/_log_event_dialog.html),
+                      POSTs to CaseLogMessage
+  Inside the block also: application (the active one) and state (its state, or DRAFT).
 {% endcomment %}
 
 {% load i18n case_ui %}
@@ -22,7 +23,7 @@
 {% endblock title %}
 
 {% block content %}
-  {% with project=case.project application=case.active_application state=case.active_application.state|default:"DRAFT" tab=request.GET.tab|default:"timeline" %}
+  {% with application=case.active_application state=case.active_application.state|default:"DRAFT" %}
     <c-breadcrumb>
       <c-breadcrumb.item>{% translate "My projects" %}</c-breadcrumb.item>
       <c-breadcrumb.item
@@ -65,39 +66,31 @@
       </div>
     </header>
 
-    {% url 'dsa40_applications:case_overview' case.pk as case_url %}
     <c-tabs label="{% translate 'Case sections' %}">
       <c-tabs.tab
         label="{% translate 'Timeline' %}"
-        href="{{ case_url }}"
+        href="{% url 'dsa40_applications:case_overview' case.pk %}"
         current="{% if tab == 'timeline' %}true{% endif %}"
       />
       <c-tabs.tab
-        label="{% with application_count=case_applications|yesno:'1,0' %}{% blocktranslate with count=case_files|length|add:application_count %}Documents · {{ count }}{% endblocktranslate %}{% endwith %}"
-        href="{{ case_url }}?tab=documents"
+        label="{% blocktranslate with count=document_count %}Documents · {{ count }}{% endblocktranslate %}"
+        href="{% url 'dsa40_applications:case_documents' case.pk %}"
         current="{% if tab == 'documents' %}true{% endif %}"
       />
       <c-tabs.tab
         label="{% translate 'Sharing' %}"
-        href="{{ case_url }}?tab=sharing"
+        href="{% url 'dsa40_applications:case_sharing' case.pk %}"
         current="{% if tab == 'sharing' %}true{% endif %}"
       />
       <c-tabs.tab
         label="{% translate 'Reminders' %}"
-        href="{{ case_url }}?tab=reminders"
+        href="{% url 'dsa40_applications:case_reminders' case.pk %}"
         current="{% if tab == 'reminders' %}true{% endif %}"
       />
     </c-tabs>
 
-    {% if tab == "documents" %}
-      {% include "dsa40_applications/access_case/partials/_documents_tab.html" %}
-    {% elif tab == "sharing" %}
-      {% include "dsa40_applications/access_case/partials/_sharing_tab.html" %}
-    {% elif tab == "reminders" %}
-      {% include "dsa40_applications/access_case/partials/_reminders_tab.html" %}
-    {% else %}
-      {% include "dsa40_applications/access_case/partials/_timeline_tab.html" %}
-    {% endif %}
+    {% block tab %}
+    {% endblock tab %}
 
     {% include "dsa40_applications/access_case/partials/_log_event_dialog.html" %}
   {% endwith %}

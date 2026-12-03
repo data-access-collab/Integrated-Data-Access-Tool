@@ -19,15 +19,15 @@
   Open with $dispatch('open-dialog', { id: 'log-platform-reply', preset: {…} }); a preset
   answers the questions and opens page 2. Opens by itself when the form has errors.
 
-  Context: event_form (CommunicationForm), case_url (POST target), tab (open tab, kept
-  after an error), case_applications (versions)
+  Context: event_form (CommunicationForm), case, case_applications (versions). POSTs to
+  CaseLogMessage, which shows the timeline after an error.
 {% endcomment %}
 
 {% load i18n %}
 {{ event_form.dialog_versions|json_script:"log-versions" }}
 <c-dialog
   id="log-platform-reply"
-  action="{{ case_url }}?tab={{ tab }}"
+  action="{% url 'dsa40_applications:case_log_message' case.pk %}"
   multipart
   title="{% translate "Log message" %}"
   description="{% translate "Record a new status of your application and/or a message related to your application. These communication logs are stored in the case documents and make your case traceable." %}"
