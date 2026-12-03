@@ -166,7 +166,7 @@ class TestIdatAuditlogCsv:
 
         assert response["Content-Type"].startswith("text/csv")
         assert (
-            f"emailaddress-{address.pk}-audit-log.csv"
+            f'filename="emailaddress-{address.pk}_audit-log_'
             in response["Content-Disposition"]
         )
         rows = self.rows(response)
