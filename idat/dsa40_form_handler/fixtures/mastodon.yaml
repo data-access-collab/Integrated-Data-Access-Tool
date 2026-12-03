@@ -52,7 +52,7 @@
   fields:
     key: test6
     text: "Please upload your most recent cv"
-    input_type: file_upload
+    input_type: file-upload
     required: False
     vlopse: 1
 - model: dsa40_form_handler.VLOPSEQuestion
