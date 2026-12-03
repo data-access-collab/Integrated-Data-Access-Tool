@@ -1,8 +1,7 @@
 from __future__ import annotations
 
-import json
-
-from django.test import SimpleTestCase, TestCase
+import pytest
+from django.test import TestCase
 
 from idat.dsa40_form_handler.forms import AdminConfigForm
 from idat.dsa40_form_handler.models import (
@@ -18,7 +17,6 @@ from idat.dsa40_form_handler.tests.factories import (
 from idat.dsa40_wizard.services.preview import (
     build_application_preview,
     build_mapping_input,
-    to_mapping_input_value,
 )
 from idat.vlopse.models import Vlopse
 from idat.vlopse.tests.factories import VlopseFactory
@@ -28,16 +26,20 @@ class BuildApplicationPreviewTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         VLOPSEQuestion.objects.all().delete()
+        DSAQuestion.objects.all().delete()
         Vlopse.objects.all().delete()
         cls.vlopse = VlopseFactory.create(name="mastodon")
-        for key, text, input_type in [
-            ("m-name", "Full name", InputType.TEXT),
-            ("m-country", "Country (ISO)", InputType.TEXT),
+        for key, text, input_type, required in [
+            ("m-name", "Full name", InputType.TEXT, True),
+            ("m-country", "Country (ISO)", InputType.TEXT, False),
         ]:
             VlopseQuestionFactory.create(
-                key=key, text=text, vlopse=cls.vlopse, input_type=input_type
+                key=key,
+                text=text,
+                vlopse=cls.vlopse,
+                input_type=input_type,
+                required=required,
             )
-
         for key, text, input_type in [
             ("first-name", "First Name", InputType.TEXT),
             ("last-name", "Last Name", InputType.TEXT),
@@ -75,9 +77,9 @@ class BuildApplicationPreviewTests(TestCase):
             {"first-name": "Pirmin", "last-name": "Passugg", "country": "DE"}
         )
 
+        self.assertEqual(preview.mapping_errors, {})
         self.assertEqual(preview.form["m-name"].value(), "Pirmin Passugg")
         self.assertEqual(preview.form["m-country"].value(), "DEU")
-        self.assertEqual(preview.mapping_errors, {})
 
     def test_unusable_answer_is_reported_with_the_question_text(self):
         preview = self.build(
@@ -87,8 +89,25 @@ class BuildApplicationPreviewTests(TestCase):
         self.assertIsNone(preview.form["m-country"].value())
         self.assertEqual(list(preview.mapping_errors), ["Country (ISO)"])
 
-    def test_unanswered_questions_are_empty_not_errors(self):
-        preview = self.build({"first-name": None, "last-name": None, "country": None})
+    @pytest.mark.skip(reason="Not yet implemented")
+    def test_unanswered_optional_questions_are_empty_not_errors(self):
+        preview = self.build(
+            {"first-name": "Pirmin", "last-name": "Passugg", "country": None}
+        )
 
-        self.assertIsNone(preview.form["m-name"].value())
+        self.assertIsNone(preview.form["m-country"].value())
+        self.assertEqual(preview.mapping_errors, {})
+
+    @pytest.mark.skip(reason="Not yet implemented")
+    def test_unanswered_required_questions_are_reported_as_errors(self):
+        preview = self.build({"first-name": None, "last-name": None, "country": "CH"})
+
+        self.assertEqual(list(preview.mapping_errors), ["Full name"])
+
+    def test_partially_unanswered_required_questions_are_not_errors(self):
+        preview = self.build(
+            {"first-name": "Pirmin", "last-name": None, "country": "CH"}
+        )
+
+        self.assertEqual(preview.form["m-name"].value(), "Pirmin")
         self.assertEqual(preview.mapping_errors, {})

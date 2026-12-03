@@ -44,14 +44,14 @@
     key: test5
     text: "When does the access end?"
     input_type: free-form
-    required: True
+    required: False
     vlopse: 1
 - model: dsa40_form_handler.VLOPSEQuestion
   fields:
     key: test6
     text: "Please upload your most recent cv"
     input_type: file-upload
-    required: True
+    required: False
     vlopse: 1
 - model: dsa40_form_handler.VLOPSEQuestion
   fields:

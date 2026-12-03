@@ -1,5 +1,5 @@
 from enum import StrEnum
-from typing import Literal
+from typing import Any, Literal, TypedDict
 
 from pydantic import BaseModel
 
@@ -12,9 +12,16 @@ class PlatformMappingComplex(BaseModel):
 PlatformMapping = str | PlatformMappingComplex
 
 
+class FileUpload(TypedDict):
+    name: str
+    size: int
+    type: str
+    sha256: str
+
+
 class Answer(BaseModel):
     question_id: str
-    value: str | None
+    value: str | FileUpload | Any | None
 
 
 class MappingResult(BaseModel):
@@ -23,12 +30,12 @@ class MappingResult(BaseModel):
 
 class MappedAnswer(MappingResult):
     type: Literal["result"] = "result"
-    value: str
+    value: str | FileUpload | None
 
 
 class ErrorDetails(BaseModel):
-    type: Literal["type_error", "value_error"]
-    loc: list[str]
+    type: Literal["type_error", "value_error", "transformation_error"]
+    loc: tuple[str, ...]
     message: str
 
 

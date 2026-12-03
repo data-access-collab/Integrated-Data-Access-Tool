@@ -4,7 +4,10 @@ from idat.dsa40_form_handler.form_field_types import Selection
 from idat.dsa40_form_handler.models import DSAQuestion, InputType
 from idat.dsa40_form_handler.schema import Answer
 from idat.dsa40_form_handler.validation.mapping import Mapping
-from idat.dsa40_form_handler.validation.operator import JoinOperator, MakeISOOperator
+from idat.dsa40_form_handler.validation.operator import (
+    Alpha2ToAlpha3Operator,
+    JoinOperator,
+)
 from idat.dsa40_form_handler.validation.transform import (
     Transformation,
     TransformationError,
@@ -53,7 +56,7 @@ def test_transforming_missing_argument():
 
 def test_transforming_invalid_argument_type():
     mapper = Mapping("V1", ["first-name", "last-name"])
-    op = MakeISOOperator()
+    op = Alpha2ToAlpha3Operator()
     transformation = Transformation(mapper, op)
     with pytest.raises(TransformationError) as exc_info:
         _ = transformation.transform(
