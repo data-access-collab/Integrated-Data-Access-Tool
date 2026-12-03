@@ -27,6 +27,15 @@ changed or deleted what. Entries are in the admin under *Auditlog*.
 - **Access:** opening an object someone else owns writes an `access` entry
   (`audit.log_foreign_access`), e.g. a superuser viewing another user's project.
 
+### Reading an object's history
+
+The *Auditlog* admin lists all entries and can filter them by model. An admin view
+that adds `AuditlogHistoryAdminMixin` and sets `show_auditlog_history_link = True` also
+gets an *Audit log* column; its *View* link shows one object's entries, newest first.
+This differs from the admin's own *History* button, which only shows edits made in the
+admin. With `OwnerAccessLogMixin`, opening someone else's object history is logged as
+access too.
+
 ### Wiring up
 
 - **A new model:** add it to `AUDITLOG_INCLUDE_TRACKING_MODELS`, excluding or
