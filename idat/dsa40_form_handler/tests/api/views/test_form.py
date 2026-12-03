@@ -8,9 +8,6 @@ from django.core.management import call_command
 from django.test import TestCase
 
 from idat.conftest import api_prefix
-from idat.dsa40_form_handler.api.views import AnswerRequest
-from idat.dsa40_form_handler.models import MappingRule
-from idat.dsa40_form_handler.schema import Answer
 
 if TYPE_CHECKING:
     from django.test import Client
