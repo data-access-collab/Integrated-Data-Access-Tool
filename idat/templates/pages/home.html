@@ -1,1 +1,152 @@
 {% extends "base.html" %}
+
+{% load i18n %}
+
+{% block main %}
+  <div class="flex flex-1 flex-col bg-canvas">
+    {# Hero #}
+    <section class="flex flex-col items-center gap-2xl px-md pt-2xl pb-14 sm:px-2xl lg:px-30 lg:pt-22">
+      <div class="flex w-full max-w-220 flex-col items-center gap-lg text-center">
+        <p class="type-overline text-accent">
+          {% translate "DSA Art. 40 · researcher data access" %}
+        </p>
+        <h1 class="type-display-lg text-primary">
+          {% translate "Better applications for you." %}
+          <br />
+          {% translate "Better evidence for all." %}
+        </h1>
+        <p class="type-body-lg text-secondary">
+          {% blocktranslate trimmed %}
+            Are you applying for platform data access?<br />Use IDAT to get support, save time and help the community
+            to enforce data access rights.
+          {% endblocktranslate %}
+        </p>
+        <c-button
+          label="{% translate 'Create application' %}"
+          leading-icon="plus"
+          href="{% url 'dsa40_wizard:create' %}"
+          class="h-13"
+        />
+      </div>
+
+      {# Two-part card #}
+      <div class="relative flex w-full max-w-300 flex-col md:flex-row">
+        <div class="flex flex-1 flex-col gap-sm rounded-t-lg border border-default bg-surface px-lg py-xl md:rounded-tr-none md:rounded-l-lg md:border-r-0 md:pr-26 md:pl-10">
+          <p class="type-overline text-accent">{% translate "1 · For your research" %}</p>
+          <h2 class="type-title-lg text-primary">
+            {% translate "Stronger applications, no duplicate work" %}
+          </h2>
+          <ul class="flex flex-col gap-sm pt-2xs">
+            <li class="flex items-start gap-2.5 type-body-md text-secondary">
+              <c-icon name="check" class="size-4.5 shrink-0 text-success" />
+              {% translate "Track replies, deadlines and documents for every case" %}
+            </li>
+            <li class="flex items-start gap-2.5 type-body-md text-secondary">
+              <c-icon name="check" class="size-4.5 shrink-0 text-success" />
+              {% translate "Answer once, get filled out forms for all platforms you apply to" %}
+            </li>
+            <li class="flex items-start gap-2.5 type-body-md text-secondary">
+              <c-icon name="check" class="size-4.5 shrink-0 text-success" />
+              {% translate "Organise and persist your applications" %}
+            </li>
+            <li class="flex items-start gap-2.5 type-body-md text-secondary">
+              <c-icon name="check" class="size-4.5 shrink-0 text-success" />
+              {% translate "See what each platform asks for before you submit" %}
+            </li>
+          </ul>
+        </div>
+
+        <div class="z-10 -my-md self-center rounded-full bg-surface p-0.75 md:absolute md:top-1/2 md:left-1/2 md:my-0 md:-translate-x-1/2 md:-translate-y-1/2">
+          <p class="flex items-center gap-1.5 rounded-full bg-accent px-3.5 py-xs type-label-md whitespace-nowrap text-on-accent">
+            {% translate "with your consent" %}
+            <c-icon name="arrow-right" class="size-4" />
+          </p>
+        </div>
+
+        <div class="flex flex-1 flex-col gap-sm rounded-b-lg bg-nav px-lg py-xl md:rounded-bl-none md:rounded-r-lg md:pr-10 md:pl-26">
+          <p class="type-overline text-on-nav-muted">
+            {% translate "2 · For the research community and policy makers" %}
+          </p>
+          <h2 class="type-title-lg text-on-nav">
+            {% translate "Evidence on how platforms handle data access" %}
+          </h2>
+          <ul class="flex flex-col gap-sm pt-2xs">
+            <li class="flex items-start gap-2.5 type-body-md text-on-nav">
+              <c-icon name="check" class="size-4.5 shrink-0 text-success-on-nav" />
+              {% translate "Anonymised reply times, outcomes and reasons" %}
+            </li>
+            <li class="flex items-start gap-2.5 type-body-md text-on-nav">
+              <c-icon name="check" class="size-4.5 shrink-0 text-success-on-nav" />
+              {% translate "Shared issues show where platforms block or delay access" %}
+            </li>
+            <li class="flex items-start gap-2.5 type-body-md text-on-nav">
+              <c-icon name="check" class="size-4.5 shrink-0 text-success-on-nav" />
+              {% translate "Gives Digital Services Coordinators and the European Commission evidence to act on" %}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    {# Info card #}
+    <section class="flex justify-center px-md pb-20 sm:px-2xl lg:px-30">
+      <div class="flex w-full max-w-300 flex-col gap-lg rounded-lg bg-info-subtle px-lg py-5 lg:flex-row lg:items-center">
+        <c-icon name="info" class="size-6 shrink-0 text-info" />
+        <div class="flex flex-1 flex-col gap-2xs">
+          <h2 class="type-title-lg text-primary">
+            {% translate "You stay the applicant — IDAT doesn’t submit for you" %}
+          </h2>
+          <p class="type-body-md text-secondary">
+            {% blocktranslate trimmed %}
+              IDAT puts your own answers into each platform’s form.<br />You check every application and submit it
+              yourself — by web form, portal or e-mail — then track the case here.
+            {% endblocktranslate %}
+          </p>
+        </div>
+        <ol class="flex flex-wrap items-center gap-xs">
+          <li class="flex items-center gap-xs">
+            <c-badge tone="neutral" label="{% translate 'You answer once' %}" :dot="False" />
+            <c-icon name="arrow-right" class="size-3.5 text-icon-default" />
+          </li>
+          <li class="flex items-center gap-xs">
+            <c-badge tone="neutral" label="{% translate 'IDAT fills each form' %}" :dot="False" />
+            <c-icon name="arrow-right" class="size-3.5 text-icon-default" />
+          </li>
+          <li class="flex items-center gap-xs">
+            <c-badge tone="accent" label="{% translate 'You submit' %}" :dot="False" />
+            <c-icon name="arrow-right" class="size-3.5 text-icon-default" />
+          </li>
+          <li>
+            <c-badge tone="neutral" label="{% translate 'You track' %}" :dot="False" />
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    {# Community section #}
+    <section class="flex justify-center bg-nav px-md py-20 sm:px-2xl lg:px-30">
+      <div class="flex w-full max-w-300 flex-col items-start gap-xl">
+        <div class="flex max-w-190 flex-col gap-sm">
+          <p class="type-overline text-warning-on-nav">{% translate "Community · why we do this" %}</p>
+          <h2 class="type-headline-lg text-on-nav">
+            {% translate "Every case makes access easier for the next researcher" %}
+          </h2>
+          <p class="type-body-md text-on-nav-muted">
+            {% blocktranslate trimmed %}
+              Researchers using IDAT Tracker can share what platforms ask, how long they take to respond and where they
+              block access. The gathered insights will help to improve the application process and make the next
+              application easier — for you and others.
+            {% endblocktranslate %}
+          </p>
+        </div>
+        {% if not user.is_authenticated %}
+          <c-button
+            label="{% translate 'Create an account and join' %}"
+            icon="arrow-right"
+            href="{% url 'account_signup' %}"
+          />
+        {% endif %}
+      </div>
+    </section>
+  </div>
+{% endblock main %}

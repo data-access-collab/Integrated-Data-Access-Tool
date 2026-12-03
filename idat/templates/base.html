@@ -48,32 +48,7 @@
           {% include "partials/_messages.html" with class="px-md pt-md" %}
         {% endblock messages %}
 
-        {% block main %}
-          <div id="hero" class="text-center grid gap-4">
-            <p class="type-overline text-accent">
-              {% translate "DSA Art. 40 · researcher data access" %}
-            </p>
-            <h1>
-              {% translate "Better applications for you." %}
-              <br />
-              {% translate "Better evidence for all." %}
-            </h1>
-            <p class="type-body-lg text-secondary">
-              {% blocktranslate %}
-                Are you applying for platform data access? Use IDAT to get support,
-                save time for multiple platforms and help the community to
-                enforce data access rights.
-              {% endblocktranslate %}
-            </p>
-            <div>
-              <c-button
-                label="{% translate 'Create Application' %}"
-                leading-icon="plus"
-                href="{% url 'dsa40_wizard:create' %}"
-              />
-            </div>
-          </div>
-        {% endblock main %}
+        {% block main %}{% endblock main %}
       </main>
 
       {% block footer_wrapper %}
