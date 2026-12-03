@@ -56,7 +56,7 @@ class ResearchProject(models.Model):
         verbose_name = "DSA40 Research Project"
 
     def __str__(self) -> str:
-        return f"{self.title}"
+        return f"{self.title} (#{self.pk})"
 
 
 class CaseEvent(models.Model):
@@ -189,6 +189,9 @@ class AccessCase(models.Model):
     allow_research = models.BooleanField(
         default=False, verbose_name="Allow case to be used for DSA40 research"
     )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
 
     applications: QuerySet[AccessApplication]
     events: QuerySet[CaseEvent]
