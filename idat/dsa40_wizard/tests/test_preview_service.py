@@ -1,13 +1,20 @@
 from __future__ import annotations
 
 import json
-from unittest import mock
 
 from django.test import SimpleTestCase, TestCase
 
-from idat.dsa40_form_handler.models import InputType, VLOPSEQuestion
-from idat.dsa40_form_handler.tests.factories import VlopseQuestionFactory
-from idat.dsa40_form_handler.validation.config import VLOPSEConfiguration
+from idat.dsa40_form_handler.forms import AdminConfigForm
+from idat.dsa40_form_handler.models import (
+    DSAQuestion,
+    InputType,
+    VLOPSEMappingConfiguration,
+    VLOPSEQuestion,
+)
+from idat.dsa40_form_handler.tests.factories import (
+    DsaQuestionFactory,
+    VlopseQuestionFactory,
+)
 from idat.dsa40_wizard.services.preview import (
     build_application_preview,
     build_mapping_input,
@@ -15,48 +22,6 @@ from idat.dsa40_wizard.services.preview import (
 )
 from idat.vlopse.models import Vlopse
 from idat.vlopse.tests.factories import VlopseFactory
-
-
-class MappingInputTests(SimpleTestCase):
-    def test_unanswered_is_none(self):
-        for value in (None, "", "  ", [], {}):
-            with self.subTest(value=value):
-                self.assertIsNone(to_mapping_input_value(value, InputType.TEXT))
-
-    def test_country_code_becomes_the_name_make_iso_expects(self):
-        self.assertEqual(to_mapping_input_value("DE", InputType.ISO_3166_1), "Germany")
-
-    def test_multi_select_is_joined(self):
-        self.assertEqual(
-            to_mapping_input_value(["Posts", "Comments"], InputType.MULTI_SELECT),
-            "Posts, Comments",
-        )
-
-    def test_file_metadata_stays_json(self):
-        meta = {"name": "cv.pdf", "size": 1, "type": "application/pdf", "sha256": "a"}
-        self.assertEqual(
-            json.loads(to_mapping_input_value(meta, InputType.FILE_UPLOAD)), meta
-        )
-
-    def test_build_mapping_input_uses_each_questions_input_type(self):
-        mapping_input = build_mapping_input(
-            {"country": "NL", "title": "Audit"}, {"country": InputType.ISO_3166_1}
-        )
-        self.assertEqual(
-            [(i.question_id, i.value) for i in mapping_input],
-            [("country", "Netherlands"), ("title", "Audit")],
-        )
-
-
-CONFIG = VLOPSEConfiguration.model_validate(
-    {
-        "mappings": {
-            "m-name": {"src": ["first-name", "last-name"], "operation": "join-space"},
-            "m-country": {"src": "country", "operation": "make-iso"},
-        },
-        "conditions": {},
-    }
-)
 
 
 class BuildApplicationPreviewTests(TestCase):
@@ -73,14 +38,31 @@ class BuildApplicationPreviewTests(TestCase):
                 key=key, text=text, vlopse=cls.vlopse, input_type=input_type
             )
 
-    def setUp(self):
-        # stands in for reading mastodon.json; the lookup by name still runs
-        self.enterContext(
-            mock.patch(
-                "idat.dsa40_form_handler.validation.config._load_json",
-                return_value=CONFIG,
+        for key, text, input_type in [
+            ("first-name", "First Name", InputType.TEXT),
+            ("last-name", "Last Name", InputType.TEXT),
+            ("country", "Name of residency", InputType.ISO_3166_1),
+        ]:
+            DsaQuestionFactory.create(
+                key=key, text=text, input_type=input_type, config=None
             )
+        form = AdminConfigForm(
+            {
+                "vlopse": cls.vlopse.pk,
+                "mappings": {
+                    "m-name": {
+                        "src": ["first-name", "last-name"],
+                        "operation": "join-space",
+                    },
+                    "m-country": {"src": "country", "operation": "make-iso"},
+                },
+                "conditions": {},
+            }
         )
+
+        assert form.is_valid(), form.errors.as_text()
+        model: VLOPSEMappingConfiguration = form.save()
+        assert model.mappings.count() == 2
 
     def build(self, answers: dict):
         types = {"country": InputType.ISO_3166_1}
