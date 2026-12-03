@@ -214,7 +214,7 @@ class CommunicationForm(forms.Form):
 class CaseSettingsForm(forms.ModelForm):
     class Meta:
         model = AccessCase
-        fields = ["allow_in_stats", "allow_citation", "allow_research"]
+        fields = AccessCase.SHARING_FIELDS
         labels = {
             "allow_in_stats": _("Aggregate statistics"),
             "allow_citation": _("Citations"),
