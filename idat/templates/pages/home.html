@@ -2,6 +2,9 @@
 
 {% load i18n %}
 
+{# no nav links or actions here: the top bar shows only "Sign in" (or the avatar) #}
+{% block header %}<c-top-bar />{% endblock header %}
+
 {% block main %}
   <div class="flex flex-1 flex-col bg-canvas">
     {# Hero #}
