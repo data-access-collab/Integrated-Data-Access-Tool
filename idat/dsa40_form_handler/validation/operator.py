@@ -120,7 +120,11 @@ def hydrate_operator(operator: PlatformMapping) -> AbstractOperator:
     """
     if isinstance(operator, str):
         return NoopOperator()
-    match operator.operation:
+    return get_operator_by_identifier(operator.operation)
+
+
+def get_operator_by_identifier(identifier: str) -> AbstractOperator:
+    match identifier:
         case "make-iso":
             return MakeISOOperator()
         case "join-space":
@@ -128,5 +132,5 @@ def hydrate_operator(operator: PlatformMapping) -> AbstractOperator:
         case "join-comma":
             return JoinOperator(", ")
         case _:
-            msg = f"Invalid operator description: {operator}"
+            msg = f"Invalid operator identifier: {identifier}"
             raise ValueError(msg)
