@@ -10,6 +10,7 @@
 
   Props:
     variant       primary (default) · brand · secondary · ghost · danger
+    size          md (default, 44px) · sm (32px, inline actions inside a card, e.g. "Copy")
     label         button text
     icon          trailing Lucide icon name, e.g. "arrow-right"
     leading-icon  leading Lucide icon name
@@ -24,9 +25,10 @@
     <c-button variant="ghost" label="Why are we doing this?" leading-icon="help-circle" x-on:click="open = true" />
     <c-button variant="brand" label="Start application" href="{% url 'home' %}" />
     <c-button label="Submit" disabled />
+    <c-button variant="secondary" size="sm" label="Copy" leading-icon="copy" />
 {% endcomment %}
 
-<c-vars variant="primary" label="" icon="" leading-icon="" href="" type="button" class="" />
+<c-vars variant="primary" size="md" label="" icon="" leading-icon="" href="" type="button" class="" />
 {# Set button variant classes #}
 {% if variant == "brand" %}
   {% define "bg-brand text-on-brand hover:bg-nav-hover disabled:bg-disabled disabled:text-disabled" as variant_class %}
@@ -46,7 +48,7 @@
 {% else %}
   <button type="{{ type }}"
 {% endif %}
-  class="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-xs whitespace-nowrap rounded-md px-lg type-label-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed
+  class="inline-flex {% if size == "sm" %}h-8{% else %}h-11{% endif %} shrink-0 cursor-pointer items-center justify-center gap-xs whitespace-nowrap rounded-md px-lg type-label-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed
          {{ variant_class }} {{ class }}"
   {{ attrs }}
 >

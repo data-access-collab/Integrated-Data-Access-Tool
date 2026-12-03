@@ -1,0 +1,18 @@
+<div class="flex flex-col gap-sm">
+  <span class="type-overline text-tertiary">Generate (read-only)</span>
+  <c-wizard.generated-field number="1" label="Project title" :sources="generated_field.title"
+  >Political ads transparency in the 2026 elections</c-wizard.generated-field>
+  <span class="type-overline text-tertiary">Combined answers</span>
+  <c-wizard.generated-field number="2" label="Full name" :sources="generated_field.name"
+  >Jana Doe</c-wizard.generated-field>
+  <span class="type-overline text-tertiary">Empty and mapping error</span>
+  <c-wizard.generated-field
+    number="3"
+    label="Country (ISO)"
+    :sources="generated_field.country"
+    error="Unknown country: Atlantis"
+  ></c-wizard.generated-field>
+  <span class="type-overline text-tertiary">Submit (copyable)</span>
+  <c-wizard.generated-field number="1" label="Project title" :sources="generated_field.title" copyable
+  >Political ads transparency in the 2026 elections</c-wizard.generated-field>
+</div>
