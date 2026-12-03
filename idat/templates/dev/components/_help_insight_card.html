@@ -21,6 +21,25 @@
     </c-help.insight-card>
   </div>
   <div class="flex flex-col gap-xs">
+    <span class="type-overline text-tertiary">Tip</span>
+    <c-help.insight-card
+      tone="tip"
+      eyebrow="Tip"
+      body="Anonymised reply times and reasons show how platforms really handle Art. 40 requests — and help spot unfair rejections."
+    />
+  </div>
+  <div class="flex flex-col gap-xs">
+    <span class="type-overline text-tertiary">Warning with actions (not in Figma)</span>
+    <c-help.insight-card
+      tone="warning"
+      body="Recording the message is important to hold platforms accountable."
+    >
+      <c-slot name="actions">
+        <c-checkbox name="withheld_{{ theme }}" label="I don't want to record the message" />
+      </c-slot>
+    </c-help.insight-card>
+  </div>
+  <div class="flex flex-col gap-xs">
     <span class="type-overline text-tertiary">Danger (Figma: Review / Warning Item, Blocking)</span>
     <c-help.insight-card
       tone="danger"

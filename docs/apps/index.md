@@ -14,3 +14,4 @@ the application forms of each selected Very Large Online Platform or Search Engi
 | [VLOPSE](vlopse.md)             | `idat.vlopse`             | The platforms and how to apply to them                              |
 | [Form handler](form-handler.md) | `idat.dsa40_form_handler` | Questions, mapping, validation and transformation                   |
 | [Application Wizard](wizard.md) | `idat.dsa40_wizard`       | Application create wizard                                           |
+| [Applications](applications.md) | `idat.dsa40_applications` | Projects, access cases, application versions and their timelines    |

@@ -1,0 +1,34 @@
+{% comment %}
+  Toast region (#toasts): the pending Django messages as <c-toast>s, bottom centre on
+  mobile, bottom right on desktop. Once per page (layouts/app.html); JS and htmx
+  target it by id.
+
+  - The message level is the tone (MESSAGE_TAGS: error → danger, debug → info).
+  - JS adds toasts with $toast() / showToast() from the templates below, one per tone
+    (components/toast.js).
+  - oob=True renders only the messages, appended to the page's region out of band:
+    the messages of an htmx response (idat.core.middleware.HtmxMessagesMiddleware).
+
+  Context: messages, oob (optional)
+{% endcomment %}
+
+{% if oob %}
+  <div id="toasts" hx-swap-oob="beforeend">
+    {% for message in messages %}
+      <c-toast tone="{{ message.level_tag }}" message="{{ message }}" />
+    {% endfor %}
+  </div>
+{% else %}
+  <div
+    id="toasts"
+    class="pointer-events-none fixed inset-x-md bottom-md z-50 flex flex-col items-center gap-xs *:pointer-events-auto sm:inset-x-auto sm:right-lg sm:bottom-lg sm:items-end"
+  >
+    {% for message in messages %}
+      <c-toast tone="{{ message.level_tag }}" message="{{ message }}" />
+    {% endfor %}
+    <template data-toast-template="success"><c-toast tone="success" /></template>
+    <template data-toast-template="info"><c-toast tone="info" /></template>
+    <template data-toast-template="warning"><c-toast tone="warning" /></template>
+    <template data-toast-template="danger"><c-toast tone="danger" /></template>
+  </div>
+{% endif %}

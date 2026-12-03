@@ -1,0 +1,97 @@
+{% extends "layouts/app.html" %}
+
+{% comment %}
+  Access case page: one platform application with its state and four tabs (Timeline,
+  Documents, Sharing, Reminders), each its own URL, view and template that extends this
+  one and fills {% block tab %}.
+
+  Context (views.CaseTabMixin, on every tab):
+    case              AccessCase; the badge shows its active application's state
+    project           the case's project
+    tab               the tab shown: timeline, documents, sharing or reminders
+    case_applications versions of the case's application, newest first
+    document_count    files plus the application, for "Documents · n"
+    event_form        CommunicationForm for the log dialog (partials/_log_event_dialog.html),
+                      POSTs to CaseLogMessage
+  Inside the block also: application (the active one) and state (its state, or DRAFT).
+{% endcomment %}
+
+{% load i18n case_ui %}
+
+{% block title %}
+  {{ case.vlopse.name }} · {{ case.project.title }}
+{% endblock title %}
+
+{% block content %}
+  {% with application=case.active_application state=case.active_application.state|default:"DRAFT" %}
+    <c-breadcrumb>
+      <c-breadcrumb.item>{% translate "My projects" %}</c-breadcrumb.item>
+      <c-breadcrumb.item
+        href="{% url 'dsa40_applications:project_overview' project.pk %}"
+      >{{ project.title }}</c-breadcrumb.item>
+      <c-breadcrumb.item
+        current
+      >{% blocktranslate with platform=case.vlopse.name %}{{ platform }} · access case{% endblocktranslate %}</c-breadcrumb.item>
+    </c-breadcrumb>
+
+    <header class="flex flex-col gap-md sm:flex-row sm:items-start">
+      <div class="flex min-w-0 flex-1 flex-col gap-xs">
+        <h1 class="type-headline-lg text-primary">{{ case.vlopse.name }}</h1>
+        <div class="flex flex-wrap items-center gap-xs">
+          {# TODO: missing — reply deadline in the badge, e.g. "· reply by 10 Nov" #}
+          {% if application %}
+            {% with marker=state|state_icon %}
+              <c-badge :tone="marker.color" :label="application.get_state_display" />
+            {% endwith %}
+          {% endif %}
+          <p class="type-body-sm text-tertiary">
+            {% blocktranslate with id=case.id %}Case {{ id }}{% endblocktranslate %}
+            {% if application.submitted_at %}
+              ·
+              {% blocktranslate with date=application.submitted_at|date:"j M Y" %}submitted {{ date }}{% endblocktranslate %}
+            {% endif %}
+            {# TODO: missing — platform case reference (e.g. TT-RA-2026-1187) and day count ("· day 32") #}
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-md">
+        <c-button
+          leading-icon="pencil"
+          label="{% translate 'Log message' %}"
+          aria-haspopup="dialog"
+          x-data
+          x-on:click="$dispatch('open-dialog', { id: 'log-platform-reply' })"
+        />
+      </div>
+    </header>
+
+    <c-tabs label="{% translate 'Case sections' %}">
+      <c-tabs.tab
+        label="{% translate 'Timeline' %}"
+        href="{% url 'dsa40_applications:case_overview' case.pk %}"
+        current="{% if tab == 'timeline' %}true{% endif %}"
+      />
+      <c-tabs.tab
+        label="{% blocktranslate with count=document_count %}Documents · {{ count }}{% endblocktranslate %}"
+        href="{% url 'dsa40_applications:case_documents' case.pk %}"
+        current="{% if tab == 'documents' %}true{% endif %}"
+      />
+      <c-tabs.tab
+        label="{% translate 'Sharing' %}"
+        href="{% url 'dsa40_applications:case_sharing' case.pk %}"
+        current="{% if tab == 'sharing' %}true{% endif %}"
+      />
+      <c-tabs.tab
+        label="{% translate 'Reminders' %}"
+        href="{% url 'dsa40_applications:case_reminders' case.pk %}"
+        current="{% if tab == 'reminders' %}true{% endif %}"
+      />
+    </c-tabs>
+
+    {% block tab %}
+    {% endblock tab %}
+
+    {% include "dsa40_applications/access_case/partials/_log_event_dialog.html" %}
+  {% endwith %}
+{% endblock content %}

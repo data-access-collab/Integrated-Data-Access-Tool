@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 
 import environ
+from django.contrib.messages import constants as message_constants
 
 BASE_DIR = Path(__file__).resolve(strict=True).parent.parent.parent
 # idat/
@@ -92,6 +93,7 @@ THIRD_PARTY_APPS = [
     "corsheaders",
     "django_htmx",
     "django_cotton",
+    "auditlog",
 ]
 
 LOCAL_APPS = [
@@ -167,7 +169,19 @@ MIDDLEWARE = [
     "allauth.account.middleware.AccountMiddleware",
     "idat.users.middleware.StaffSecurityMiddleware",
     "django_htmx.middleware.HtmxMiddleware",
+    "idat.core.middleware.HtmxMessagesMiddleware",
+    "auditlog.middleware.AuditlogMiddleware",
 ]
+
+# MESSAGES
+# ------------------------------------------------------------------------------
+# https://docs.djangoproject.com/en/dev/ref/settings/#message-tags
+# level_tag = the UI tone (c-toast, partials/_messages.html): error → danger,
+# debug → info; success, info and warning keep their names.
+MESSAGE_TAGS = {
+    message_constants.ERROR: "danger",
+    message_constants.DEBUG: "info",
+}
 
 # STATIC
 # ------------------------------------------------------------------------------
@@ -347,3 +361,50 @@ MFA_FORMS = {
 # Staff are logged out after this many seconds without a request
 # (see idat.users.middleware.StaffSecurityMiddleware)
 STAFF_SESSION_IDLE_TIMEOUT = 60 * 60 * 8
+
+# AUDITLOG
+# ------------------------------------------------------------------------------
+# https://django-auditlog.readthedocs.io/en/latest/usage.html#settings
+# Only the models listed here are logged; a new model is not audited until it is
+# added. Sessions, content types, permissions and sites are left out on purpose.
+AUDITLOG_INCLUDE_TRACKING_MODELS = (
+    # Accounts: privilege changes (is_staff, is_superuser, groups) and password changes
+    {
+        "model": "users.User",
+        "exclude_fields": ["last_login"],  # changes on every sign-in
+        "mask_fields": ["password"],
+        "mask_callable": "idat.core.audit.redact",
+        "m2m_fields": ["groups", "user_permissions"],
+    },
+    "account.EmailAddress",
+    # 2FA added or removed; data holds the TOTP secret and recovery-code seed
+    {"model": "mfa.Authenticator", "exclude_fields": ["data", "last_used_at"]},
+    # Content managed in the admin
+    "vlopse.Vlopse",
+    "dsa40_form_handler.DSAQuestion",
+    "dsa40_form_handler.VLOPSEQuestion",
+    "dsa40_wizard.WizardInfo",
+    # Research projects and their cases
+    "dsa40_applications.ResearchProject",
+    "dsa40_applications.AccessCase",
+    "dsa40_applications.AccessApplication",
+    "dsa40_applications.CaseEvent",
+    "dsa40_applications.Communication",
+    # The children of Answer; their entries include the inherited _value
+    "dsa40_applications.DSAAnswer",
+    "dsa40_applications.VLOPSEAnswer",
+    # data is the file itself
+    {"model": "dsa40_applications.VersionedUploadedFile", "exclude_fields": ["data"]},
+)
+# Models of the idat apps that are deliberately not audited. Every other idat model
+# must be in AUDITLOG_INCLUDE_TRACKING_MODELS (system check idat.core.checks).
+AUDITLOG_UNTRACKED_MODELS = (
+    # Parent table of DSAAnswer and VLOPSEAnswer, which are audited
+    "dsa40_applications.Answer",
+)
+# Changes as typed JSON (numbers, booleans, null) rather than strings
+AUDITLOG_STORE_JSON_CHANGES = True
+# Fixtures (loaddata) are not user actions
+AUDITLOG_DISABLE_ON_RAW_SAVE = True
+# No IP addresses in the log: entries keep actor, time and correlation id (cid).
+AUDITLOG_DISABLE_REMOTE_ADDR = True

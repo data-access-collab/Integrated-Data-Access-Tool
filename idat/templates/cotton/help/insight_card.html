@@ -2,14 +2,13 @@
   Help-panel card.
 
   Props:
-    tone     "insight" (default) · "info" · "warning" (the Figma tones) · "danger"
-             (colours and icon from Figma Review / Warning Item, Severity=Blocking,
-             43:5387) · "neutral" (grey, the colours of Figma's Tone=Not enough data).
+    tone     "insight" (default) · "info" · "warning" · "tip" · "danger" · "neutral" (grey).
              Same names as WizardInfo.Tone.
     eyebrow  overline, e.g. "Community insight"
     body     text (or use the slot)
-    icon     icon name; defaults per tone: target · info · alert-triangle · alert-circle ·
-             info
+    icon     icon name; defaults per tone: target · info · alert-triangle · lightbulb ·
+             alert-circle · info
+    actions  named slot under the text, for controls (e.g. a checkbox); not in Figma
 
   Usage:
     <c-help.insight-card eyebrow="Community insight"
@@ -30,6 +29,11 @@
   {% define "text-warning" as accent_class %}
   {% define "text-warning" as icon_class %}
   {% define "alert-triangle" as default_icon %}
+{% elif tone == "tip" %}
+  {% define "bg-success-subtle" as card_class %}
+  {% define "text-success" as accent_class %}
+  {% define "text-success" as icon_class %}
+  {% define "lightbulb" as default_icon %}
 {% elif tone == "danger" %}
   {% define "bg-danger-subtle" as card_class %}
   {% define "text-danger" as accent_class %}
@@ -51,5 +55,6 @@
   <div class="flex min-w-0 flex-1 flex-col gap-1">
     {% if eyebrow %}<p class="type-overline {{ accent_class }}">{{ eyebrow }}</p>{% endif %}
     <p class="type-body-md text-primary">{% if body %}{{ body }}{% else %}{{ slot }}{% endif %}</p>
+    {% if actions %}<div class="pt-xs">{{ actions }}</div>{% endif %}
   </div>
 </div>

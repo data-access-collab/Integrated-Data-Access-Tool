@@ -60,6 +60,8 @@ export default function plainFile() {
       this.$refs.input.value = "";
       this.metadata = null;
       this.error = "";
+      // like choosing no file: listeners around the upload see it's gone
+      this.$refs.input.dispatchEvent(new Event("change", { bubbles: true }));
     },
   };
 }

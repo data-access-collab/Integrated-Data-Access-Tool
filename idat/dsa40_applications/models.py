@@ -3,13 +3,24 @@ logged-in user submits it."""
 
 from __future__ import annotations
 
+from pathlib import PurePath
 from typing import TYPE_CHECKING, ClassVar
 
 from django.conf import settings
-from django.db import models
+from django.db import models, transaction
 from django.db.models import Q
-from django.utils.translation import gettext_lazy as _
+from django.utils import timezone
 
+from idat.dsa40_applications.states import (
+    INDEPENDENT_CASE_STATES,
+    ApplicationState,
+    CaseState,
+    MessageDirection,
+    ReceivedMessageType,
+    SentMessageType,
+    case_state,
+    changes_state,
+)
 from idat.dsa40_form_handler.models import DSAQuestion, InputType, VLOPSEQuestion
 from idat.users.models import User
 from idat.vlopse.models import Vlopse
@@ -35,30 +46,126 @@ class ResearchProject(models.Model):
         related_name="projects",
     )
 
+    created_on = models.DateTimeField(auto_now_add=True)
+
+    files: QuerySet[VersionedUploadedFile]
+    answers: QuerySet[DSAAnswer]
+    access_cases: QuerySet[AccessCase]
+
     class Meta:
         verbose_name = "DSA40 Research Project"
 
     def __str__(self) -> str:
-        return f"{self.title}"
+        return f"{self.title} (#{self.pk})"
 
-    answers: QuerySet[DSAAnswer]
 
-    access_cases: QuerySet[AccessCase]
+class CaseEvent(models.Model):
+    """One entry in an access case's timeline: something that happened on a given day,
+    with the state it left its application in. Either an event of the app (e.g.
+    a new application version) or a message exchanged with the platform
+    (``communication``)."""
+
+    access_case = models.ForeignKey(
+        "AccessCase",
+        on_delete=models.CASCADE,
+        related_name="events",
+    )
+    access_application = models.ForeignKey(
+        "AccessApplication", on_delete=models.CASCADE, null=True, blank=True
+    )
+
+    # The state the event left its application in; the latest event's is the case's
+    state = models.CharField(
+        max_length=32, choices=ApplicationState, default=ApplicationState.DRAFT
+    )
+
+    # The researcher's own note on the event
+    note = models.TextField(blank=True)
+
+    # The day the event happened (entered by the researcher)
+    event_date = models.DateField(default=timezone.localdate)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    communication: Communication
+
+    class Meta:
+        ordering: ClassVar = ["event_date", "created_at"]
+        get_latest_by: ClassVar = ["event_date", "created_at"]
+
+    def __str__(self) -> str:
+        return f"{self.get_state_display()} ({self.event_date})"
+
+    @property
+    def is_message(self) -> bool:
+        """Whether the event is a message exchanged with the platform."""
+        return hasattr(self, "communication")
+
+
+class Communication(models.Model):
+    """A message exchanged with the platform, logged by the researcher.
+    Its CaseEvent places it in the timeline and holds the application state after it."""
+
+    MessageDirection = MessageDirection
+    ReceivedType = ReceivedMessageType
+    SentType = SentMessageType
+
+    event = models.OneToOneField(
+        CaseEvent, on_delete=models.CASCADE, related_name="communication"
+    )
+    message_direction = models.CharField(max_length=8, choices=MessageDirection)
+    message_type = models.CharField(
+        max_length=32, choices=[*ReceivedType.choices, *SentType.choices]
+    )
+
+    # The message as pasted by the researcher
+    message = models.TextField(blank=True)
+    # The researcher chose not to record the message (no text, no upload)
+    message_withheld = models.BooleanField(default=False)
+    # TODO: Add nullable file link so researchers can also upload messages
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints: ClassVar = [
+            models.CheckConstraint(
+                condition=Q(
+                    message_direction=MessageDirection.RECEIVED,
+                    message_type__in=ReceivedMessageType.values,
+                )
+                | Q(
+                    message_direction=MessageDirection.SENT,
+                    message_type__in=SentMessageType.values,
+                ),
+                name="communication_type_matches_direction",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.get_message_type_display()
+
+    @property
+    def changes_state(self) -> bool:
+        """Whether a message of this type sets the application state
+        (states.MESSAGE_TRANSITIONS)."""
+        return changes_state(self.message_type)
 
 
 class AccessCase(models.Model):
-    """An access case related to a specific VLOPSE. Contains one
-    application object"""
+    """An access case related to a specific VLOPSE and ResearchProject.
+    Ties AccessApplications, CaseEvents, and case-specific settings together.
+    """
 
-    class State(models.TextChoices):
-        DRAFT = "draft", _("Draft")
-        OPEN = "open", _("Open")
-        SUBMITTED = "submitted", _("Submitted")
+    State = CaseState
 
+    # One of the INDEPENDENT_CASE_STATES set on the case (e.g. abandoned); empty means
+    # the state follows the active application (see case_state)
     state = models.CharField(
-        max_length=16,
-        choices=State,
-        default=State.DRAFT,
+        max_length=32,
+        choices=[(state.value, state.label) for state in INDEPENDENT_CASE_STATES],
+        blank=True,
+        default="",
     )
     project = models.ForeignKey(
         ResearchProject,
@@ -66,6 +173,29 @@ class AccessCase(models.Model):
         related_name="access_cases",
     )
     vlopse = models.ForeignKey(Vlopse, on_delete=models.PROTECT)
+
+    # The last version number given to an application of the case; kept when
+    # applications are deleted, so a number is never reused
+    last_application_version = models.PositiveIntegerField(default=0, editable=False)
+
+    # Sharing settings
+    allow_in_stats = models.BooleanField(
+        default=False, verbose_name="Include in aggregate statistics"
+    )
+    allow_citation = models.BooleanField(
+        default=False,
+        verbose_name="Allow case to be cited in reports and policy papers",
+    )
+    allow_research = models.BooleanField(
+        default=False, verbose_name="Allow case to be used for DSA40 research"
+    )
+    SHARING_FIELDS: ClassVar = ("allow_in_stats", "allow_citation", "allow_research")
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    applications: QuerySet[AccessApplication]
+    events: QuerySet[CaseEvent]
 
     class Meta:
         ordering: ClassVar = ["vlopse__name"]
@@ -77,22 +207,41 @@ class AccessCase(models.Model):
         ]
 
     def __str__(self) -> str:
-        return f"Case {self.vlopse.name} ({self.project.title})"
+        return f"Case for {self.vlopse.name}"
+
+    @property
+    def latest_application(self) -> AccessApplication | None:
+        """The newest version, also while it is a draft."""
+        return self.applications.order_by("-version").first()
+
+    @property
+    def active_application(self) -> AccessApplication | None:
+        """The newest one out of draft. The case state follows it."""
+        versions = self.applications.order_by("-version")
+        return (
+            versions.exclude(state=ApplicationState.DRAFT).first() or versions.first()
+        )
+
+    @property
+    def current_state(self) -> CaseEvent | None:
+        """The latest event (the timeline's last entry)."""
+        try:
+            return self.events.latest()
+        except CaseEvent.DoesNotExist:
+            return None
+
+    @property
+    def case_state(self) -> CaseState:
+        """The case's state: the independent one set on it, else the state of
+        its active application."""
+        application = self.active_application
+        return case_state(application.state if application else None, self.state)
 
 
 class AccessApplication(models.Model):
     """The application to one VLOPSE within a research project."""
 
-    class State(models.TextChoices):
-        DRAFT = "draft", "Draft"
-        SUBMITTED = "submitted", "Submitted"
-        PENDING = "pending", "Pending"
-        REQUIRES_RESPONSE = "requires_response", "Requires Response"
-        APPEALED = "appealed", "Appealed"
-        ACCEPTED = "accepted", "Accepted"
-        REJECTED = "rejected", "Rejected"
-        MODIFICATION_ACCEPTED = "modification_accepted", "Modification Accepted"
-        MODIFICATION_REJECTED = "modification_rejected", "Modification Rejected"
+    State = ApplicationState
 
     state = models.CharField(
         max_length=32,
@@ -100,13 +249,64 @@ class AccessApplication(models.Model):
         default=State.DRAFT,
     )
 
-    access_case = models.OneToOneField(AccessCase, on_delete=models.CASCADE)
+    access_case = models.ForeignKey(
+        AccessCase,
+        on_delete=models.CASCADE,
+        related_name="applications",
+    )
+    # The version number within the case: 1 for the first, set on create from
+    # AccessCase.last_application_version
+    version = models.PositiveIntegerField(editable=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    # TODO: May not be needed: could be derived from the case's CaseEvents
+    #   (the SENT_SUBMISSION Communication of this application)
     submitted_at = models.DateTimeField(null=True, blank=True)
 
     answers: QuerySet[VLOPSEAnswer]
 
+    class Meta:
+        constraints: ClassVar = [
+            models.UniqueConstraint(
+                fields=["access_case", "version"],
+                name="unique_application_version_per_case",
+            ),
+        ]
+
     def __str__(self) -> str:
-        return f"AccessApplication[{self.state.value}]({self.access_case.vlopse.name})"
+        return f"{self.access_case.vlopse.name} v{self.version}"
+
+    def save(self, *args, **kwargs) -> None:
+        """A new application (version) gets the case's next version number and logs
+        a draft CaseEvent linked to it."""
+        is_new = not self.pk
+        with transaction.atomic():
+            if is_new:
+                # The lock makes applications created at the same time wait their turn
+                case = AccessCase.objects.select_for_update().get(
+                    pk=self.access_case_id
+                )
+                case.last_application_version += 1
+                case.save(update_fields=["last_application_version"])
+                self.access_case.last_application_version = (
+                    case.last_application_version
+                )
+                self.version = case.last_application_version
+            super().save(*args, **kwargs)
+            if is_new:
+                CaseEvent.objects.create(
+                    access_case=self.access_case,
+                    access_application=self,
+                    state=ApplicationState.DRAFT,
+                )
+
+    @property
+    def is_superseded(self) -> bool:
+        """True if a newer version is out of draft state."""
+        return (
+            self.access_case.applications.filter(version__gt=self.version)
+            .exclude(state=ApplicationState.DRAFT)
+            .exists()
+        )
 
     @property
     def project(self) -> ResearchProject:
@@ -216,7 +416,7 @@ class VersionedUploadedFile(models.Model):
     project = models.ForeignKey(
         ResearchProject,
         on_delete=models.CASCADE,
-        related_name="answers",
+        related_name="files",
     )
     data = models.BinaryField()
     uploaded_at = models.DateTimeField(auto_now_add=True)
@@ -252,8 +452,13 @@ class VersionedUploadedFile(models.Model):
             return self.dsa_answer
         return self.vlopse_answer
 
+    @property
+    def file_type(self) -> str:
+        """The file extension in capitals, e.g. "PDF"; "" without an extension."""
+        return PurePath(self.name).suffix.lstrip(".").upper()
+
     def _answer_lookup(self) -> dict[str, int]:
-        if self.dsa_answer.id is not None:
+        if self.dsa_answer_id is not None:
             return {"dsa_answer_id": self.dsa_answer_id}
         return {"vlopse_answer_id": self.vlopse_answer_id}
 

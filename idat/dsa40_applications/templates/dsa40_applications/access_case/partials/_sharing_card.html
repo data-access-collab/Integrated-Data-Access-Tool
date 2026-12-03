@@ -1,0 +1,59 @@
+{% comment %}
+  Sharing card of the access case: the case's sharing settings (CaseSettingsForm).
+
+  - Each switch saves on change: htmx posts the whole form to CaseSharing.
+    The switches keep their state; the response only adds a "saved" toast.
+    If the save fails (error status or no connection) a danger toast shows and
+    the switch flips back. Without JS a Save button shows and the view returns
+    to the Sharing tab.
+  - "Apply these settings …" posts to CaseSharingApply, which copies the saved
+    settings to the project's other cases; hidden while the case is the project's only
+    one.
+  Context: case, project, form (CaseSettingsForm)
+{% endcomment %}
+
+{% load i18n %}
+<section
+  class="flex w-full flex-col gap-1 rounded-lg border border-default bg-surface p-lg"
+  aria-labelledby="sharing-heading"
+>
+  <h2 id="sharing-heading" class="type-title-lg text-primary">{% translate "Sharing" %}</h2>
+  <p class="type-body-md text-secondary">
+    {% blocktranslate trimmed %}
+      Everything is off until you switch it on, and you can change it any time. Switching something off later stops
+      future use; it does not undo reports that are already published.
+    {% endblocktranslate %}
+  </p>
+  <form
+    method="post"
+    action="{% url 'dsa40_applications:case_sharing' case.pk %}"
+    class="flex flex-col"
+    hx-post="{% url 'dsa40_applications:case_sharing' case.pk %}"
+    hx-trigger="change"
+    hx-swap="none"
+    hx-sync="this:queue all"
+    data-error-message="{% translate 'Sharing settings could not be saved. Check your connection and try again.' %}"
+    data-revert-on-error
+  >
+    {% csrf_token %}
+    {% for field in form %}
+      <c-settings-row :field="field" title="{{ field.label }}" description="{{ field.help_text }}" />
+    {% endfor %}
+    <noscript>
+      <div class="pt-sm"><c-button variant="secondary" label="{% translate 'Save' %}" type="submit" /></div>
+    </noscript>
+  </form>
+  {% with case_count=project.access_cases.count %}
+    {% if case_count > 1 %}
+      <form method="post" action="{% url 'dsa40_applications:case_sharing_apply' case.pk %}" class="pt-sm">
+        {% csrf_token %}
+        <button
+          type="submit"
+          class="cursor-pointer text-left type-label-lg text-link hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        >
+          {% blocktranslate count counter=case_count %}Apply these settings to {{ counter }} application in this project{% plural %}Apply these settings to all {{ counter }} applications in this project{% endblocktranslate %}
+        </button>
+      </form>
+    {% endif %}
+  {% endwith %}
+</section>

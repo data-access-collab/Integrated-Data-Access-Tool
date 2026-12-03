@@ -1,0 +1,78 @@
+{% comment %}
+  Tile Radio Group: a single-choice question as tiles, a fieldset with
+  the field's label as legend and one tile per choice. Picked by field.html for a
+  TileRadioSelect (idat/core/forms/widgets.py), whose options carry the tile data
+  (radio.data: label, icon, description).
+
+  Props:
+    field     Django BoundField with a TileRadioSelect: name, label, choices, value,
+              required, help_text and errors come from it
+    required  boolean: show the asterisk and require a choice although the field isn't
+              required (a question the page shows conditionally; bind x-bind:required)
+
+  {{ attrs }} go on every radio (x-model, x-bind:required, disabled …), so no id.
+
+  Usage:
+    {{ form.access_route.as_field_group }}
+    <c-tile-radio-group :field="form.message_direction" x-model="message_direction" />
+{% endcomment %}
+
+<c-vars field="" :required="False" class="" />
+
+{% if field.field.widget.html_labels %}
+  {% define "type-body-md [&_b]:type-label-lg" as title_class %}
+{% else %}
+  {% define "type-label-lg" as title_class %}
+{% endif %}
+
+{% with group_id=field.auto_id %}
+  <fieldset
+    class="flex flex-col gap-xs {{ class }}"
+    {% if field.errors %}
+      aria-describedby="{{ group_id }}-error"
+    {% elif field.help_text %}
+      aria-describedby="{{ group_id }}-help"
+    {% endif %}
+  >
+    <legend class="flex items-center gap-1.5 pb-xs">
+      <span class="type-label-lg text-primary">{{ field.label }}</span>
+      {% if required or field.field.required %}
+        <span class="type-label-lg text-danger" aria-hidden="true">*</span>
+      {% endif %}
+    </legend>
+
+    <div class="grid gap-sm sm:grid-cols-2">
+      {% for radio in field %}
+        {% with tile=radio.data %}
+          <label
+            for="{{ radio.id_for_label }}"
+            class="flex cursor-pointer flex-col gap-2xs rounded-md border p-md has-checked:border-accent has-checked:bg-accent-subtle has-checked:ring-1 has-checked:ring-inset has-checked:ring-accent has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus {% if field.errors %}border-danger{% else %}border-strong{% endif %}"
+          >
+            <input
+              type="radio"
+              id="{{ radio.id_for_label }}"
+              name="{{ field.html_name }}"
+              value="{{ tile.value }}"
+              class="sr-only"
+              {% if required or field.field.required %}required{% endif %}
+              {% if tile.selected %}checked{% endif %}
+              {% if field.errors %}aria-invalid="true"{% endif %}
+              {{ attrs }}
+            />
+            <span class="flex items-center gap-sm">
+              {% if tile.icon %}<c-icon :name="tile.icon" class="size-5 shrink-0 text-icon-default" />{% endif %}
+              <span class="text-primary {{ title_class }}">{{ tile.label }}</span>
+            </span>
+            {% if tile.description %}<span class="type-body-sm text-secondary">{{ tile.description }}</span>{% endif %}
+          </label>
+        {% endwith %}
+      {% endfor %}
+    </div>
+
+    {% if field.errors %}
+      <c-field-message id="{{ group_id }}-error">{{ field.errors|join:" " }}</c-field-message>
+    {% elif field.help_text %}
+      <p id="{{ group_id }}-help" class="type-body-sm text-tertiary">{{ field.help_text }}</p>
+    {% endif %}
+  </fieldset>
+{% endwith %}
