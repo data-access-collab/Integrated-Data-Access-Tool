@@ -209,3 +209,28 @@ class CommunicationForm(forms.Form):
             message_withheld=self.cleaned_data["message_withheld"],
             note=self.cleaned_data["note"],
         )
+
+
+class CaseSettingsForm(forms.ModelForm):
+    class Meta:
+        model = AccessCase
+        fields = ["allow_in_stats", "allow_citation", "allow_research"]
+        labels = {
+            "allow_in_stats": _("Aggregate statistics"),
+            "allow_citation": _("Citations"),
+            "allow_research": _("Research data"),
+        }
+        help_texts = {
+            "allow_in_stats": _(
+                "Count this case in anonymised community numbers, e.g. median "
+                "reply time per platform (shown only with n ≥ 10)."
+            ),
+            "allow_citation": _(
+                "The collaboratory may cite this case, anonymised, in reports "
+                "and policy papers."
+            ),
+            "allow_research": _(
+                "Your answers and the platform's correspondence may be used in "
+                "DSA40 research on data access."
+            ),
+        }
