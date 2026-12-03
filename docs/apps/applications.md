@@ -172,8 +172,10 @@ copies the saved flags to the other cases in the project.
 
 Every change to the flags is recorded in the audit log. In the admin, the access case
 list has an *Audit log* column; its *View* link lists the case's changes, newest
-first, with who changed which flag and when. Copying the settings to the project's
-other cases adds an entry to each of them. See [Audit log](core.md#audit-log).
+first, with who changed which flag and when. *Only sharing settings* narrows the list
+to the entries that changed a flag, and *Download CSV* exports the entries shown, one
+row per changed field. Copying the settings to the project's other cases adds an entry
+to each of them. See [Audit log](core.md#audit-log).
 
 ## Routes
 

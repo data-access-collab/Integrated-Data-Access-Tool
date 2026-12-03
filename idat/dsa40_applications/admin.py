@@ -1,15 +1,17 @@
 from __future__ import annotations
 
-from auditlog.mixins import AuditlogHistoryAdminMixin
+from typing import ClassVar
+
 from django.contrib import admin
 
-from idat.core.audit import OwnerAccessLogMixin
+from idat.core.audit import IdatAuditlogMixin, OwnerAccessLogMixin
 from idat.dsa40_applications.models import (
     AccessApplication,
     AccessCase,
     CaseEvent,
     Communication,
 )
+from idat.dsa40_applications.service import SHARING_FIELDS
 
 
 class AccessApplicationInline(admin.TabularInline):
@@ -28,10 +30,11 @@ class AccessApplicationInline(admin.TabularInline):
 
 
 @admin.register(AccessCase)
-class AccessCaseAdmin(OwnerAccessLogMixin, AuditlogHistoryAdminMixin, admin.ModelAdmin):
-    show_auditlog_history_link = True
-
+class AccessCaseAdmin(OwnerAccessLogMixin, IdatAuditlogMixin, admin.ModelAdmin):
     owner_lookup = "project__owner"
+    auditlog_field_filters: ClassVar = {
+        "sharing": ("Only sharing settings", SHARING_FIELDS)
+    }
 
     list_display = ["case", "project", "vlopse", "case_state"]
     list_filter = ["vlopse"]

@@ -1,0 +1,38 @@
+{% extends "auditlog/object_history.html" %}
+
+{% comment %}
+  One object's audit log (core.audit.IdatAuditlogMixin): auditlog's history page
+  with a link per field filter (auditlog_field_filters) and a CSV download of the
+  entries shown. Admin page: Django admin styles, plain strings.
+  Context: auditlog's, plus field_filters [(key, label)] and active_filter
+{% endcomment %}
+
+{% block content %}
+  <div id="content-main">
+    <ul class="object-tools">
+      {% if active_filter %}
+        <li><a href="{% querystring only=None p=None %}">Show all changes</a></li>
+      {% endif %}
+      {% for key, label in field_filters %}
+        {% if key != active_filter %}
+          <li><a href="{% querystring only=key p=None %}">{{ label }}</a></li>
+        {% endif %}
+      {% endfor %}
+      <li><a href="{% querystring format='csv' p=None %}">Download CSV</a></li>
+    </ul>
+    <div id="auditlog-history" class="module">
+      {% if log_entries %}
+        <div class="auditlog-entries">
+          {% for entry in log_entries %}
+            {% include "auditlog/entry_detail.html" with entry=entry %}
+          {% endfor %}
+        </div>
+        {% if pagination_required %}
+          {% include "admin/auditlog/_pagination.html" with page_obj=log_entries %}
+        {% endif %}
+      {% else %}
+        <p>{% if active_filter %}No matching log entries.{% else %}No log entries found.{% endif %}</p>
+      {% endif %}
+    </div>
+  </div>
+{% endblock content %}

@@ -1,0 +1,17 @@
+{% comment %}
+  auditlog's pagination (auditlog/pagination.html), keeping the other query
+  parameters (?only=…) on the page links. Context: page_obj
+{% endcomment %}
+
+<div class="pagination">
+  {% for i in page_obj.paginator.page_range %}
+    {% if i == page_obj.paginator.ELLIPSIS %}
+      <span>...</span>
+    {% elif i == page_obj.number %}
+      <span class="current">{{ i }}</span>
+    {% else %}
+      <a href="{% querystring p=i %}">{{ i }}</a>
+    {% endif %}
+  {% endfor %}
+</div>
+<p class="pagination-info">{{ page_obj.paginator.count }} entr{{ page_obj.paginator.count|pluralize:"y,ies" }}</p>
