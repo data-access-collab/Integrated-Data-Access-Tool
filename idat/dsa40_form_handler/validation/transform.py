@@ -8,7 +8,11 @@ from idat.dsa40_form_handler.schema import (
 )
 
 from .mapping import Mapping, QuestionMapping, hydrate_mapping
-from .operator import AbstractOperator, OperatorExecutionError, hydrate_operator
+from .operator import (
+    AbstractOperator,
+    OperatorExecutionError,
+    hydrate_operator,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Sequence
@@ -167,6 +171,7 @@ class AnswerTransformer:
         return answer
 
     def map(self, answers: dict[str, Answer]) -> list[MappedAnswer | MappingError]:
+        # FIXME: The hydration may be unnecessary now that QuestionMapper exists.
         result = []
         for transformation in self.transformations:
             res = self.transform_safe(answers, transformation)
