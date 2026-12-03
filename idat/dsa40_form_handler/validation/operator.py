@@ -46,7 +46,28 @@ class AbstractOperator(ABC):
             raise OperatorExecutionError(message, inputs) from None
 
 
-class MakeISOOperator(AbstractOperator):
+class Alpha2ToAlpha3Operator(AbstractOperator):
+    """Convert a country ISO 3166-1 alpha-2 code string to its alpha-3 code.
+
+    Accepts a single string (e.g. ``"DE"``), returns the three-letter code
+    (``"DEU"``).
+    """
+
+    def _apply(self, inputs: Inputs) -> str:
+        if inputs is None:
+            msg = "Cannot create ISO from None argument."
+            raise TypeError(msg)
+        if isinstance(inputs, list):
+            msg = "Cannot create ISO from list argument."
+            raise TypeError(msg)
+        result = countries.get(alpha_2=inputs)
+        if not result:
+            msg = f"Unknown country {inputs}"
+            raise ValueError(msg)
+        return result.alpha_3
+
+
+class NameToISO(AbstractOperator):
     """Convert a country name string to its ISO 3166-1 alpha-3 code.
 
     Accepts a single string (e.g. ``"Germany"``), returns the three-letter code
@@ -86,6 +107,7 @@ class JoinOperator(AbstractOperator):
         if isinstance(inputs, str):
             msg = "Cannot join str type"
             raise TypeError(msg)
+        inputs = [i for i in inputs if i is not None]
         return self.delimiter.join(inputs)
 
 
@@ -96,12 +118,6 @@ class NoopOperator(AbstractOperator):
     """
 
     def _apply(self, inputs: Inputs) -> str:
-        if isinstance(inputs, list):
-            msg = "Cannot transform lists"
-            raise TypeError(msg)
-        if inputs is None:
-            msg = "Cannot transform None"
-            raise TypeError(msg)
         return inputs
 
 
@@ -111,10 +127,14 @@ def hydrate_operator(operator: PlatformMapping) -> AbstractOperator:
     *operator* is either a bare string (direct field mapping -> ``NoopOperator``)
     or a ``PlatformMappingComplex`` whose ``operation`` field selects the
     operator:
-
-    - ``"make-iso"``:   ``MakeISOOperator``: country name -> ISO 3166-1 alpha-3
     - ``"join-space"``: ``JoinOperator(" ")``: list of strings joined by a space
-    - ``"join-comma"``: ``JoinOperator(", ")``: list of strings joined by ``", "``
+    - ``"join-comma"``: ``JoinOperator(", ")``: list of strings joined by ``", "
+
+    # ISO 3166-1 Conversions
+    - ``"make-iso"``:   ``Alpha2ToAlpha3Operator``: name (en) -> alpha-3
+    - ``"name-to-iso"``: ``NameToISO``: name (en) ->  alpha-3
+    - ``"alpha2-to-alpha3"``: ``Alpha2ToAlpha3Operator``: alpha-2 code -> alpha-3
+    ``
 
     Raises ``ValueError`` for unrecognised operation strings.
     """
@@ -125,8 +145,15 @@ def hydrate_operator(operator: PlatformMapping) -> AbstractOperator:
 
 def get_operator_by_identifier(identifier: str) -> AbstractOperator:
     match identifier:
+        case "id":
+            return NoopOperator()
         case "make-iso":
-            return MakeISOOperator()
+            # FIXME: Deprecated, use name-to-iso or alpha2-to-alpha3 instead
+            return Alpha2ToAlpha3Operator()
+        case "name-to-iso":
+            return NameToISO()
+        case "alpha2-to-alpha3":
+            return Alpha2ToAlpha3Operator()
         case "join-space":
             return JoinOperator(" ")
         case "join-comma":
