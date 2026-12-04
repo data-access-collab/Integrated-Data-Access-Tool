@@ -458,7 +458,7 @@ class WizardViewTests(TestCase):
             )
 
         response = self.client.post(
-            get_save_url("enter-details"),
+            get_save_url(WizardStep.ENTER_DETAILS),
             data=step_data(
                 create_state([self.mastodon.pk]),
                 {"email": "", "project-title": "Audit", "start": "2026-13"},
@@ -640,7 +640,7 @@ class WizardViewTests(TestCase):
             )
 
         response = self.client.post(
-            get_submit_url("enter-details"),
+            get_submit_url(WizardStep.ENTER_DETAILS),
             data=step_data(
                 create_state([self.mastodon.pk]),
                 {
