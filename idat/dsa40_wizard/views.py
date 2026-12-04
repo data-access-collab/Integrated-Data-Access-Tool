@@ -27,6 +27,7 @@ from idat.dsa40_wizard.forms import (
     FormQuestion,
     QuestionsForm,
     VlopseSelectionForm,
+    add_controlling_questions,
 )
 from idat.dsa40_wizard.help import HelpTips, find_help_tips
 from idat.dsa40_wizard.services.preview import build_application_previews
@@ -108,14 +109,18 @@ def get_steps_context(current_step: WizardStep) -> dict[str, Any]:
 
 def get_mapped_vlopse_questions(vlopse_ids: list[int]) -> list[FormQuestion]:
     """The DSA questions the selected VLOPSEs map to, each required if at least one
-    of them requires it.
+    of them requires it, plus the questions those depend on (show_when).
     """
     vlopses = Vlopse.objects.filter(id__in=vlopse_ids).values_list("name", flat=True)
-    mapper = QuestionMapper.from_vlopse_names(list(vlopses), QuestionService())
-    return [
-        FormQuestion(question, required)
-        for required, question in mapper.map_vlopse_to_unified()
-    ]
+    service = QuestionService()
+    mapper = QuestionMapper.from_vlopse_names(list(vlopses), service)
+    return add_controlling_questions(
+        [
+            FormQuestion(question, required)
+            for required, question in mapper.map_vlopse_to_unified()
+        ],
+        service,
+    )
 
 
 def has_vlopse_configs(state: WizardState) -> bool:
@@ -463,12 +468,15 @@ class GenerateStep(ReviewStep):
     template_name = "dsa40_wizard/_generate.html"
 
     def get_step_context(self) -> dict[str, list[VlopseApplicationPreview]]:
-        input_types = {
-            fq.question.key: fq.question.input_type for fq in self.form_questions()
-        }
+        form_questions = self.form_questions()
+        input_types = {fq.question.key: fq.question.input_type for fq in form_questions}
+        # the questions show_when hid, with what platforms receive for them
+        not_asked = QuestionsForm(
+            initial=self.state["answers"], form_questions=form_questions
+        ).not_asked()
         return {
             "application_previews": build_application_previews(
-                self.state["vlopses"], self.state["answers"], input_types
+                self.state["vlopses"], self.state["answers"], input_types, not_asked
             )
         }
 

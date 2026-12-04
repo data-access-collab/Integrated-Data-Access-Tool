@@ -38,6 +38,27 @@ class MappingInputTests(SimpleTestCase):
             json.loads(to_mapping_input_value(meta, InputType.FILE_UPLOAD)), meta
         )
 
+    def test_not_asked_questions_are_marked_with_their_default(self):
+        mapping_input = build_mapping_input(
+            {"collab-binary": "No", "collab-list": "", "org-role-other": "stale"},
+            {},
+            {
+                "collab-list": "No collaborations are planned",
+                "org-role-other": "",
+                "x": "",
+            },
+        )
+
+        self.assertEqual(
+            [(i.question_id, i.value, i.hidden, i.when_hidden) for i in mapping_input],
+            [
+                ("collab-list", None, True, "No collaborations are planned"),
+                ("org-role-other", None, True, None),
+                ("x", None, True, None),
+                ("collab-binary", "No", False, None),
+            ],
+        )
+
     def test_build_mapping_input_uses_each_questions_input_type(self):
         mapping_input = build_mapping_input(
             {"country": "NL", "title": "Audit"}, {"country": InputType.ISO_3166_1}
