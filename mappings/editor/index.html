@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapping Editor</title>
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="live.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">IDAT <span>Mapping editor</span></div>
+    <nav class="tabs" aria-label="Views">
+      <a href="#/platform" data-tab="platform">Platforms</a>
+      <a href="#/main" data-tab="main">MAIN questions</a>
+      <a href="#/operations" data-tab="operations">Operations</a>
+      <a href="#/flow" data-tab="flow">Wizard flow</a>
+      <a href="#/categories" data-tab="categories">Groups</a>
+      <a href="#/profile" data-tab="profile">Profile</a>
+      <a href="#/legal" data-tab="legal">Legal</a>
+      <a href="#/live" data-tab="live" title="formwatch: captures of the live forms, runs and their progress">Live forms</a>
+      <a href="#/issues" data-tab="issues">Issues <span class="count" id="issue-count"></span></a>
+    </nav>
+    <div class="save">
+      <label class="check" title="Show the DSA Data Access Portal (Art. 40(4)) in the views, counts and issues"><input type="checkbox" id="with404"> Art. 40(4)</label>
+      <span id="status" class="status" aria-live="polite"></span>
+      <button type="button" id="export" class="btn">Export</button>
+      <button type="button" id="save" class="btn btn-primary" disabled>Save</button>
+    </div>
+  </header>
+  <main id="app" class="app"><p class="muted pad">Loading…</p></main>
+  <dialog id="dialog"><form method="dialog"><div id="dialog-body"></div>
+    <div class="dialog-actions"><button class="btn" value="close">Close</button></div></form></dialog>
+  <datalist id="main-keys"></datalist>
+  <datalist id="orda-terms"></datalist>
+  <datalist id="legal-doc-ids"></datalist>
+  <datalist id="icon-names"></datalist>
+  <script src="app.js"></script>
+  <script src="live.js"></script>
+  <script src="legal.js"></script>
+</body>
+</html>

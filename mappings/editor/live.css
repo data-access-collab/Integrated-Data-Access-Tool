@@ -1,0 +1,73 @@
+/* Live forms page (live.js). Uses the editor's tokens from app.css. */
+.lv-card { margin-bottom: var(--sp-lg); }
+.lv-head { display: flex; gap: var(--sp-xs); align-items: center; flex-wrap: wrap; }
+.lv-note { background: var(--bg-accent-subtle); border-radius: var(--r-sm); padding: var(--sp-xs) var(--sp-sm); display: flex; gap: var(--sp-xs); align-items: center; }
+.lv-bar { position: relative; height: 8px; border-radius: 999px; background: var(--bg-surface-muted); overflow: visible; }
+.lv-bar > span { display: block; height: 100%; border-radius: 999px; background: var(--info); transition: width .4s ease; }
+.lv-bar-big { height: 12px; }
+.lv-bar-big > span { background: var(--bg-accent); }
+.lv-ok .lv-bar > span { background: var(--success); }
+.lv-error .lv-bar > span, .lv-failed .lv-bar > span { background: var(--danger); }
+.lv-login_required .lv-bar > span, .lv-blocked .lv-bar > span, .lv-no_fields .lv-bar > span, .lv-stopped .lv-bar > span { background: var(--warning); }
+.lv-queued .lv-bar > span, .lv-skipped .lv-bar > span { width: 0 !important; }
+.lv-budget { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--danger); }
+.lv-rows { display: flex; flex-direction: column; gap: var(--sp-xs); max-height: 60vh; overflow: auto; }
+.lv-row { display: grid; grid-template-columns: minmax(180px, 260px) minmax(120px, 1fr) minmax(160px, 1.2fr); gap: 2px var(--sp-sm); align-items: center;
+  padding: var(--sp-2xs) var(--sp-xs); border-radius: var(--r-sm); }
+.lv-row.lv-running { background: var(--bg-info-subtle); }
+.lv-row.lv-queued, .lv-row.lv-skipped { opacity: .65; }
+.lv-name { display: flex; gap: var(--sp-2xs); align-items: center; min-width: 0; }
+.lv-name span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lv-current, .lv-strip { grid-column: 2 / -1; }
+.lv-current { color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lv-strip { display: flex; flex-wrap: wrap; gap: 2px; }
+.lv-cell { display: inline-block; width: 8px; height: 12px; border-radius: 2px; }
+.lv-plus { background: var(--success); }
+.lv-same { background: var(--border-strong); }
+.lv-fail { background: var(--danger); }
+.lv-pulse { animation: lv-pulse 1.2s ease-in-out infinite; }
+@keyframes lv-pulse { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .lv-pulse { animation: none; } .lv-bar > span { transition: none; } }
+.lv-log { max-height: 240px; overflow: auto; font-size: 11px; line-height: 15px; background: var(--bg-surface-muted); padding: var(--sp-xs); border-radius: var(--r-sm); }
+.lv-table td { vertical-align: top; }
+.lv-attn td:first-child { box-shadow: inset 3px 0 0 var(--warning); }
+.lv-detail > td { background: var(--bg-surface-muted); }
+.lv-detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--sp-lg); padding: var(--sp-xs); }
+.lv-detail-grid h3 { font-size: 14px; margin-bottom: var(--sp-2xs); }
+.lv-detail-grid h4 { font-size: 12px; margin: var(--sp-xs) 0 0; text-transform: capitalize; }
+.lv-timeline { padding-left: var(--sp-md); margin: 0 0 var(--sp-xs); }
+.lv-difflist del, #live-changes del { color: var(--danger); }
+.lv-difflist ins, #live-changes ins { color: var(--success); text-decoration: none; }
+.lv-dialog { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--sp-sm); max-height: 55vh; overflow: auto; }
+.lv-dialog fieldset { min-width: 0; border: 1px solid var(--border-default); border-radius: var(--r-sm); display: flex; flex-direction: column; gap: 2px; }
+.lv-dialog label { display: flex; gap: 4px; align-items: baseline; min-width: 0; }
+.lv-dialog label > span { margin-left: auto; white-space: nowrap; }
+.lv-dialog label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tabs a.lv-running::after { content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 6px; border-radius: 50%;
+  background: var(--bg-accent); animation: lv-pulse 1.2s ease-in-out infinite; }
+
+/* Legal documents (legal.js) */
+.lg-bar { margin-bottom: var(--sp-xs); }
+.lg-body { overflow: hidden; }
+.lg-text { padding: var(--sp-md) var(--sp-lg); max-width: 960px; font-size: 14px; line-height: 22px; }
+.lg-text p { margin: 0 0 2px; white-space: pre-wrap; }
+.lg-diff .lg-eq { color: var(--text-secondary); }
+.lg-diff del { background: var(--bg-danger-subtle); color: var(--danger); }
+.lg-diff ins { background: var(--bg-success-subtle); color: var(--success); text-decoration: none; }
+.lg-diff .lg-del, .lg-diff .lg-ins, .lg-diff .lg-mod { padding-left: var(--sp-xs); }
+.lg-diff .lg-del { box-shadow: inset 3px 0 0 var(--danger); }
+.lg-diff .lg-ins { box-shadow: inset 3px 0 0 var(--success); }
+.lg-diff .lg-mod { box-shadow: inset 3px 0 0 var(--warning); }
+.lg-fold summary { cursor: pointer; padding: 2px 0; }
+.lg-frame { width: 100%; height: 75vh; border: 0; background: #fff; }
+.lg-wait { background: var(--bg-surface-muted); outline: 1px solid var(--border-default); }
+.lg-mode { border: 0; padding: 0; margin: 0 0 var(--sp-sm); display: flex; flex-direction: column; gap: 2px; }
+.lg-split { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--sp-md); align-items: start; }
+.lg-flow { white-space: pre-wrap; }
+.lg-side { position: sticky; top: 96px; max-height: calc(100vh - 120px); overflow: auto; padding: var(--sp-sm); border-left: 1px solid var(--border-default); display: flex; flex-direction: column; gap: var(--sp-sm); }
+.lg-passage { display: flex; flex-direction: column; gap: 4px; padding: var(--sp-xs); border: 1px solid var(--border-default); border-radius: var(--r-sm); background: var(--bg-surface); }
+.lg-passage blockquote { margin: 0; padding-left: var(--sp-xs); border-left: 3px solid var(--border-accent); color: var(--text-secondary); }
+.lg-mark { background: var(--bg-accent-subtle); color: inherit; border-bottom: 2px solid var(--border-accent); scroll-margin: 120px; }
+.lg-mark.lg-beyond { border-bottom-color: var(--danger); }
+.lg-mark.lg-within { border-bottom-color: var(--success); }
+.lg-mark-changed { background: var(--bg-warning-subtle); }

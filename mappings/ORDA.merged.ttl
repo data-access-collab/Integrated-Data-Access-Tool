@@ -1,0 +1,4016 @@
+@prefix as: <https://www.w3.org/ns/activitystreams#> .
+@prefix cerif: <https://w3id.org/cerif2/> .
+@prefix cerif-acknowledgement-statement: <https://w3id.org/cerif2/Acknowledgement_Statement#> .
+@prefix cerif-activity: <https://w3id.org/cerif2/Activity#> .
+@prefix cerif-affiliation-statement: <https://w3id.org/cerif2/Affiliation_Statement#> .
+@prefix cerif-agent: <https://w3id.org/cerif2/Agent#> .
+@prefix cerif-contribution-to-document: <https://w3id.org/cerif2/Contribution_to_Document#> .
+@prefix cerif-contribution-to-project: <https://w3id.org/cerif2/Contribution_to_Project#> .
+@prefix cerif-date-range: <https://w3id.org/cerif2/Date_Range#> .
+@prefix cerif-document: <https://w3id.org/cerif2/Document#> .
+@prefix cerif-document-publication: <https://w3id.org/cerif2/Document_Publication#> .
+@prefix cerif-doi-identifier: <https://w3id.org/cerif2/DOI_Identifier#> .
+@prefix cerif-electronic-address: <https://w3id.org/cerif2/Electronic_Address#> .
+@prefix cerif-funding: <https://w3id.org/cerif2/Funding#> .
+@prefix cerif-group-or-organisation-unit: <https://w3id.org/cerif2/Group_or_Organisation_Unit#> .
+@prefix cerif-orcid-identifier: <https://w3id.org/cerif2/ORCID_Identifier#> .
+@prefix cerif-person: <https://w3id.org/cerif2/Person#> .
+@prefix cerif-person-name: <https://w3id.org/cerif2/Person_Name#> .
+@prefix cerif-physical-address: <https://w3id.org/cerif2/Physical_Address#> .
+@prefix cerif-postal-address: <https://w3id.org/cerif2/Postal_Address#> .
+@prefix cerif-project: <https://w3id.org/cerif2/Project#> .
+@prefix cerif-resource: <https://w3id.org/cerif2/Resource#> .
+@prefix cerif-ror-identifier: <https://w3id.org/cerif2/ROR_Identifier#> .
+@prefix csvw: <http://www.w3.org/ns/csvw#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dpv: <https://w3id.org/dpv/owl#> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix eli: <http://data.europa.eu/eli/ontology#> .
+@prefix legal-eu: <https://w3id.org/dpv/legal/eu#> .
+@prefix loc: <https://w3id.org/dpv/loc#> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix orda: <https://w3id.org/orda#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix vs: <http://www.w3.org/2003/06/sw-vocab-status/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@base <https://w3id.org/orda#> .
+
+<https://w3id.org/orda> a owl:Ontology ;
+    dcterms:creator "Jake Stein, University of Oxford",
+        "LK Seiling, DSA40 Collaboratory" ;
+    dcterms:description "Models DSA Art. 40 data access (ORDA + OWL Time + PROV), CERIF Core 2 research metadata, and DQV quality annotations on platform data (DCAT distributions). Procedural phases use time:Interval; CRIS-facing project description uses cerif:Project, cerif:Person, cerif:Organisation_Unit, cerif:Funding, cerif:Document. See ORDA.md and ORDA.shacl.ttl."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:title "ORDA — Ontology for Research Data Access"@en ;
+    vann:preferredNamespacePrefix "orda" ;
+    vann:preferredNamespaceUri "https://w3id.org/orda#" ;
+    rdfs:comment "Draft 1.1.0: merges 0.8.0 (CERIF 2 research metadata, OWL Time/PROV process model, SHACL vocabularies) with the DPV safeguards, access period, justification, platform accounts, platform individuals and request status scheme of 1.0.0. 1.0.0 terms replaced by the merge are kept as owl:deprecated with dcterms:isReplacedBy."@en ;
+    rdfs:seeAlso csvw:,
+        dcat:,
+        dqv:,
+        odrl:,
+        cerif:,
+        dpv:,
+        <https://w3id.org/orda/shapes> ;
+    owl:imports <http://www.w3.org/2006/time>,
+        <http://www.w3.org/ns/prov-o#>,
+        <https://w3id.org/dpv/2.3/owl#> ;
+    owl:priorVersion <https://w3id.org/orda/1.0.0> ;
+    owl:versionIRI <https://w3id.org/orda/1.1.0> ;
+    owl:versionInfo "1.1.0-draft" .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://purl.org/dc/terms/description
+dcterms:description a owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/license
+dcterms:license a owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/title
+dcterms:title a owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2003/06/sw-vocab-status/ns#term_status
+vs:term_status a owl:AnnotationProperty .
+
+
+###  http://www.w3.org/ns/prov#wasRevisionOf
+prov:wasRevisionOf a owl:AnnotationProperty,
+        owl:ObjectProperty ;
+    rdfs:label "was revision of"@en ;
+    rdfs:comment "The newer entity supersedes an earlier entity in a version chain."@en ;
+    rdfs:domain prov:Entity ;
+    rdfs:range prov:Entity .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://data.europa.eu/eli/ontology#based_on
+eli:based_on a owl:ObjectProperty ;
+    rdfs:label "based on"@en ;
+    rdfs:comment "Legal basis link between acts (e.g. delegated regulation supplementing a parent regulation)."@en ;
+    rdfs:domain eli:LegalResource ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/ontology> ;
+    rdfs:range eli:LegalResource .
+
+
+###  http://data.europa.eu/eli/ontology#is_part_of
+eli:is_part_of a owl:ObjectProperty ;
+    rdfs:label "is part of"@en ;
+    rdfs:domain eli:LegalResource ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/ontology> ;
+    rdfs:range eli:LegalResource .
+
+
+###  http://data.europa.eu/eli/ontology#type_document
+eli:type_document a owl:ObjectProperty ;
+    rdfs:label "type of document"@en ;
+    rdfs:domain eli:LegalResource ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/ontology> ;
+    rdfs:seeAlso <https://op.europa.eu/en/web/eu-vocabularies/at-dataset/-/resource/dataset/resource-type> .
+
+
+###  http://purl.org/dc/terms/format
+dcterms:format a owl:ObjectProperty ;
+    rdfs:label "format"@en ;
+    rdfs:domain dcat:Distribution ;
+    rdfs:isDefinedBy dcterms: ;
+    rdfs:range dcterms:MediaTypeOrExtent .
+
+
+###  http://purl.org/dc/terms/hasFormat
+dcterms:hasFormat a owl:ObjectProperty ;
+    rdfs:label "has format"@en ;
+    rdfs:comment "Links a dcat:Distribution to a machine-readable schema description (csvw:Schema for CSV, cerif:Document for OpenAPI/JSON Schema)."@en ;
+    rdfs:domain dcat:Distribution ;
+    rdfs:isDefinedBy dcterms: .
+
+
+###  http://www.w3.org/2006/time#after
+time:after a owl:ObjectProperty .
+
+
+###  http://www.w3.org/2006/time#hasBeginning
+time:hasBeginning a owl:ObjectProperty ;
+    rdfs:domain time:Interval ;
+    rdfs:range time:Instant .
+
+
+###  http://www.w3.org/2006/time#hasEnd
+time:hasEnd a owl:ObjectProperty ;
+    rdfs:domain time:Interval ;
+    rdfs:range time:Instant .
+
+
+###  http://www.w3.org/ns/csvw#column
+csvw:column a owl:ObjectProperty ;
+    rdfs:label "column"@en ;
+    rdfs:domain csvw:Schema ;
+    rdfs:isDefinedBy csvw: ;
+    rdfs:range csvw:Column .
+
+
+###  http://www.w3.org/ns/dqv#computedOn
+dqv:computedOn a owl:ObjectProperty ;
+    rdfs:label "computed on"@en ;
+    rdfs:domain dqv:QualityMeasurement ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dqv> .
+
+
+###  http://www.w3.org/ns/dqv#hasQualityAnnotation
+dqv:hasQualityAnnotation a owl:ObjectProperty ;
+    rdfs:label "has quality annotation"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dqv> ;
+    rdfs:range dqv:QualityAnnotation .
+
+
+###  http://www.w3.org/ns/dqv#hasQualityMeasurement
+dqv:hasQualityMeasurement a owl:ObjectProperty ;
+    rdfs:label "has quality measurement"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dqv> ;
+    rdfs:range dqv:QualityMeasurement .
+
+
+###  http://www.w3.org/ns/dqv#hasQualityMetadata
+dqv:hasQualityMetadata a owl:ObjectProperty ;
+    rdfs:label "has quality metadata"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dqv> ;
+    rdfs:range dqv:QualityMetadata .
+
+
+###  http://www.w3.org/ns/dqv#inDimension
+dqv:inDimension a owl:ObjectProperty ;
+    rdfs:label "in dimension"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dqv> ;
+    rdfs:range dqv:Dimension .
+
+
+###  http://www.w3.org/ns/dqv#isMeasurementOf
+dqv:isMeasurementOf a owl:ObjectProperty ;
+    rdfs:label "is measurement of"@en ;
+    rdfs:domain dqv:QualityMeasurement ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dqv> ;
+    rdfs:range dqv:Metric .
+
+
+###  http://www.w3.org/ns/oa#motivation
+<http://www.w3.org/ns/oa#motivation> a owl:ObjectProperty ;
+    rdfs:label "motivation"@en ;
+    rdfs:domain <http://www.w3.org/ns/oa#Annotation> ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/oa#> ;
+    rdfs:range <http://www.w3.org/ns/oa#Motivation> .
+
+
+###  http://www.w3.org/ns/odrl/2/action
+odrl:action a owl:ObjectProperty ;
+    rdfs:label "action"@en ;
+    rdfs:domain odrl:Rule ;
+    rdfs:isDefinedBy odrl: ;
+    rdfs:range odrl:Action .
+
+
+###  http://www.w3.org/ns/odrl/2/assignee
+odrl:assignee a owl:ObjectProperty ;
+    rdfs:label "assignee"@en ;
+    rdfs:domain odrl:Rule ;
+    rdfs:isDefinedBy odrl: ;
+    rdfs:range odrl:Party .
+
+
+###  http://www.w3.org/ns/odrl/2/assigner
+odrl:assigner a owl:ObjectProperty ;
+    rdfs:label "assigner"@en ;
+    rdfs:domain odrl:Rule ;
+    rdfs:isDefinedBy odrl: ;
+    rdfs:range odrl:Party .
+
+
+###  http://www.w3.org/ns/odrl/2/constraint
+odrl:constraint a owl:ObjectProperty ;
+    rdfs:label "constraint"@en ;
+    rdfs:domain odrl:Rule ;
+    rdfs:isDefinedBy odrl: ;
+    rdfs:range odrl:Constraint .
+
+
+###  http://www.w3.org/ns/odrl/2/obligation
+odrl:obligation a owl:ObjectProperty ;
+    rdfs:label "obligation"@en ;
+    rdfs:domain odrl:Policy ;
+    rdfs:isDefinedBy odrl: ;
+    rdfs:range odrl:Duty .
+
+
+###  http://www.w3.org/ns/odrl/2/permission
+odrl:permission a owl:ObjectProperty ;
+    rdfs:label "permission"@en ;
+    rdfs:domain odrl:Policy ;
+    rdfs:isDefinedBy odrl: ;
+    rdfs:range odrl:Permission .
+
+
+###  http://www.w3.org/ns/odrl/2/prohibition
+odrl:prohibition a owl:ObjectProperty ;
+    rdfs:label "prohibition"@en ;
+    rdfs:domain odrl:Policy ;
+    rdfs:isDefinedBy odrl: ;
+    rdfs:range odrl:Prohibition .
+
+
+###  http://www.w3.org/ns/odrl/2/target
+odrl:target a owl:ObjectProperty ;
+    rdfs:label "target"@en ;
+    rdfs:domain odrl:Rule ;
+    rdfs:isDefinedBy odrl: ;
+    rdfs:range odrl:Asset .
+
+
+###  http://www.w3.org/ns/prov#used
+prov:used a owl:ObjectProperty ;
+    rdfs:label "used"@en ;
+    rdfs:comment "An activity consumed or built upon a prior entity (e.g. a draft application revised into a submitted one)."@en ;
+    rdfs:domain prov:Activity ;
+    rdfs:range prov:Entity .
+
+
+###  http://www.w3.org/ns/prov#wasAssociatedWith
+prov:wasAssociatedWith a owl:ObjectProperty .
+
+
+###  http://www.w3.org/ns/prov#wasDerivedFrom
+prov:wasDerivedFrom a owl:ObjectProperty ;
+    rdfs:label "was derived from"@en ;
+    rdfs:comment "A weaker derivation link between entities when wasRevisionOf is too strict."@en ;
+    rdfs:domain prov:Entity ;
+    rdfs:range prov:Entity .
+
+
+###  http://www.w3.org/ns/prov#wasGeneratedBy
+prov:wasGeneratedBy a owl:ObjectProperty ;
+    rdfs:domain prov:Entity ;
+    rdfs:range prov:Activity ;
+    owl:inverseOf orda:produces .
+
+
+###  http://www.w3.org/ns/prov#wasInformedBy
+prov:wasInformedBy a owl:ObjectProperty ;
+    rdfs:label "was informed by"@en ;
+    rdfs:comment "One activity followed or depended on another in the process."@en ;
+    rdfs:domain prov:Activity ;
+    rdfs:range prov:Activity .
+
+
+###  https://w3id.org/cerif2/Acknowledgement_Statement#testify
+cerif-acknowledgement-statement:testify a owl:ObjectProperty ;
+    rdfs:label "testify"@en ;
+    rdfs:isDefinedBy cerif: .
+
+
+###  https://w3id.org/cerif2/Activity#hasActor
+cerif-activity:hasActor a owl:ObjectProperty ;
+    rdfs:label "has actor"@en ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:range cerif:Agent .
+
+
+###  https://w3id.org/cerif2/Affiliation_Statement#hasInstitution
+cerif-affiliation-statement:hasInstitution a owl:ObjectProperty ;
+    rdfs:label "has institution"@en ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:range cerif:Organisation_Unit .
+
+
+###  https://w3id.org/cerif2/Affiliation_Statement#hasPerson
+cerif-affiliation-statement:hasPerson a owl:ObjectProperty ;
+    rdfs:label "has person"@en ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:range cerif:Person ;
+    owl:inverseOf cerif-person:isThePersonIn .
+
+
+###  https://w3id.org/cerif2/Agent#contacts
+cerif-agent:contacts a owl:ObjectProperty ;
+    rdfs:label "contacts"@en ;
+    rdfs:domain cerif:Agent ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:range cerif:Contact_Information .
+
+
+###  https://w3id.org/cerif2/Agent#hasIdentifier
+cerif-agent:hasIdentifier a owl:ObjectProperty ;
+    rdfs:label "has identifier"@en ;
+    rdfs:domain cerif:Agent ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:range cerif:Agent_Identifier .
+
+
+###  https://w3id.org/cerif2/Contribution_to_Document#hasTarget
+cerif-contribution-to-document:hasTarget a owl:ObjectProperty ;
+    rdfs:label "has target"@en ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:range cerif:Document .
+
+
+###  https://w3id.org/cerif2/Contribution_to_Project#hasTarget
+cerif-contribution-to-project:hasTarget a owl:ObjectProperty ;
+    rdfs:label "has target"@en ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:range cerif:Project ;
+    owl:inverseOf cerif-project:hasContribution .
+
+
+###  https://w3id.org/cerif2/Document#hasContribution
+cerif-document:hasContribution a owl:ObjectProperty ;
+    rdfs:label "has contribution"@en ;
+    rdfs:domain cerif:Document ;
+    rdfs:isDefinedBy cerif: .
+
+
+###  https://w3id.org/cerif2/Document#publishedAs
+cerif-document:publishedAs a owl:ObjectProperty ;
+    rdfs:label "published as"@en ;
+    rdfs:domain cerif:Document ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:range cerif:Document_Publication .
+
+
+###  https://w3id.org/cerif2/Funding#covers
+cerif-funding:covers a owl:ObjectProperty ;
+    rdfs:label "covers"@en ;
+    rdfs:domain cerif:Funding ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:range cerif:Project ;
+    owl:inverseOf cerif-project:fundedBy .
+
+
+###  https://w3id.org/cerif2/Person#isThePersonIn
+cerif-person:isThePersonIn a owl:ObjectProperty ;
+    rdfs:label "is the person in"@en ;
+    rdfs:domain cerif:Person ;
+    rdfs:isDefinedBy cerif: .
+
+
+###  https://w3id.org/cerif2/Person#name
+cerif-person:name a owl:ObjectProperty ;
+    rdfs:label "name"@en ;
+    rdfs:domain cerif:Person ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:range cerif:Person_Name .
+
+
+###  https://w3id.org/cerif2/Physical_Address#country
+cerif-physical-address:country a owl:ObjectProperty ;
+    rdfs:label "country"@en ;
+    rdfs:domain cerif:Physical_Address ;
+    rdfs:isDefinedBy cerif: .
+
+
+###  https://w3id.org/cerif2/Postal_Address#physicalAddress
+cerif-postal-address:physicalAddress a owl:ObjectProperty ;
+    rdfs:label "physical address"@en ;
+    rdfs:domain cerif:Postal_Address ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:range cerif:Physical_Address .
+
+
+###  https://w3id.org/cerif2/Project#fundedBy
+cerif-project:fundedBy a owl:ObjectProperty ;
+    rdfs:label "funded by"@en ;
+    rdfs:domain orda:ResearchProject ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:range cerif:Funding .
+
+
+###  https://w3id.org/cerif2/Project#hasContribution
+cerif-project:hasContribution a owl:ObjectProperty ;
+    rdfs:label "has contribution"@en ;
+    rdfs:domain cerif:Project ;
+    rdfs:isDefinedBy cerif: .
+
+
+###  https://w3id.org/cerif2/Resource#hasDescription
+cerif-resource:hasDescription a owl:ObjectProperty ;
+    rdfs:label "has description"@en ;
+    rdfs:domain cerif:Resource ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:range cerif:Document .
+
+
+###  https://w3id.org/cerif2/Resource#hasIdentifier
+cerif-resource:hasIdentifier a owl:ObjectProperty ;
+    rdfs:label "has identifier"@en ;
+    rdfs:domain cerif:Resource ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:range cerif:Resource_Identifier .
+
+
+###  https://w3id.org/dpv/owl#hasLegalBasis
+dpv:hasLegalBasis a owl:ObjectProperty ;
+    rdfs:comment "Links an entity to the legal act or provision that authorises or defines it (DPV pattern). Used for projects, processes, and taxonomy categories."@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( orda:DataAccessProcess orda:DataAccessRequest orda:ResearchOrganisation orda:ResearchProject ) ] ;
+    rdfs:range dpv:LegalBasis .
+
+
+###  https://w3id.org/orda#addressesSystemicRiskCategory
+orda:addressesSystemicRiskCategory a owl:ObjectProperty ;
+    rdfs:label "addresses systemic risk category"@en ;
+    rdfs:comment "Links a research project to one or more DSA Art. 34(1) systemic risk categories. Use named vocabulary individuals (e.g. :IllegalContentRiskCategory). Validated by ORDA.shacl.ttl."@en ;
+    rdfs:domain orda:ResearchProject ;
+    rdfs:range orda:SystemicRiskCategory .
+
+
+###  https://w3id.org/orda#affiliatedWith
+orda:affiliatedWith a owl:ObjectProperty ;
+    rdfs:label "affiliated with"@en ;
+    dcterms:isReplacedBy orda:hasAffiliationStatement ;
+    rdfs:comment "Deprecated in 1.1.0. People, organisations, projects, funding and publications are modelled with CERIF 2. Use orda:hasAffiliationStatement instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true .
+
+
+###  https://w3id.org/orda#amendmentOutcome
+orda:amendmentOutcome a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "amendment outcome"@en ;
+    dcterms:isReplacedBy orda:hasDecision ;
+    rdfs:comment "Deprecated in 1.1.0. Covered by the process model (OWL Time phases, PROV activities). Use orda:hasDecision instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true .
+
+
+###  https://w3id.org/orda#amendmentRequestedBy
+orda:amendmentRequestedBy a owl:ObjectProperty ;
+    rdfs:label "amendment requested by"@en ;
+    rdfs:domain orda:AmendmentRequest ;
+    rdfs:range orda:DataProvider .
+
+
+###  https://w3id.org/orda#amendsRequest
+orda:amendsRequest a owl:ObjectProperty ;
+    rdfs:label "amends request"@en ;
+    rdfs:comment "Links an amendment request to the reasoned request it seeks to modify under Art. 40(5) DSA."@en ;
+    rdfs:domain orda:AmendmentRequest ;
+    rdfs:range orda:ReasonedRequest .
+
+
+###  https://w3id.org/orda#appliesMeasure
+orda:appliesMeasure a owl:ObjectProperty ;
+    rdfs:label "applies measure"@en ;
+    rdfs:comment "Links an access modality to the technical, legal or organisational measures that constitute it, e.g. a technical modality applying pseudonymisation, or a legal modality applying standard contractual clauses."@en ;
+    rdfs:domain orda:AccessModality ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    rdfs:range dpv:TechnicalOrganisationalMeasure .
+
+
+###  https://w3id.org/orda#assessedBy
+orda:assessedBy a owl:ObjectProperty ;
+    rdfs:label "assessed by"@en ;
+    rdfs:comment "DSC-E: final vetting and reasoned request formulation."@en ;
+    rdfs:domain orda:Art40_4_DataAccessRequest ;
+    rdfs:range orda:DigitalServicesCoordinatorOfEstablishment .
+
+
+###  https://w3id.org/orda#assessesMitigation
+orda:assessesMitigation a owl:ObjectProperty ;
+    rdfs:label "assesses mitigation"@en ;
+    dcterms:isReplacedBy orda:assessesMitigationMeasures ;
+    rdfs:comment "Deprecated in 1.1.0. Covered by the Art. 34(1)/35 vocabularies (orda:SystemicRiskCategory, orda:MitigationMeasureCategory). Use orda:assessesMitigationMeasures instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true .
+
+
+###  https://w3id.org/orda#assessesMitigationMeasure
+orda:assessesMitigationMeasure a owl:ObjectProperty ;
+    rdfs:label "assesses mitigation measure"@en ;
+    dcterms:isReplacedBy orda:assessesMitigationMeasureCategory ;
+    rdfs:comment "Deprecated in 1.1.0. Covered by the Art. 34(1)/35 vocabularies (orda:SystemicRiskCategory, orda:MitigationMeasureCategory). Use orda:assessesMitigationMeasureCategory instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true .
+
+
+###  https://w3id.org/orda#assessesMitigationMeasureCategory
+orda:assessesMitigationMeasureCategory a owl:ObjectProperty ;
+    rdfs:label "assesses mitigation measure category"@en ;
+    rdfs:comment "Links a research project to mitigation measure categories assessed under Art. 40(4). Use named vocabulary individuals (e.g. :ServiceDesignMitigationCategory). Validated by ORDA.shacl.ttl."@en ;
+    rdfs:domain orda:ResearchProject ;
+    rdfs:range orda:MitigationMeasureCategory .
+
+
+###  https://w3id.org/orda#assessesMitigationMeasures
+orda:assessesMitigationMeasures a owl:ObjectProperty ;
+    rdfs:label "assesses mitigation measures"@en ;
+    rdfs:comment "The VLOP or VLOSE whose risk mitigation measures under DSA Art. 35 the project assesses for adequacy, efficiency and impact (Art. 40(4) purpose)."@en ;
+    rdfs:domain orda:ResearchProject ;
+    rdfs:range orda:DataProvider .
+
+
+###  https://w3id.org/orda#belongsToCase
+orda:belongsToCase a owl:ObjectProperty ;
+    rdfs:label "belongs to case"@en ;
+    rdfs:comment "Places an application, request, document, process activity or issue in the access case it is part of."@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( orda:DataAccessApplication orda:DataAccessRequest orda:ProcessDocument orda:ProcessActivity orda:AccessIssue ) ] ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    rdfs:range orda:AccessCase ;
+    vs:term_status "proposed" .
+
+
+###  https://w3id.org/orda#catalogueEntry
+orda:catalogueEntry a owl:ObjectProperty ;
+    rdfs:label "catalogue entry"@en ;
+    dcterms:isReplacedBy orda:hasDistribution ;
+    rdfs:comment "Deprecated in 1.1.0. Covered by orda:hasDistribution / orda:hasDataCatalogue. Use orda:hasDistribution instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true ;
+    owl:equivalentProperty orda:hasDistribution .
+
+
+###  https://w3id.org/orda#communicationBetween
+orda:communicationBetween a owl:ObjectProperty ;
+    rdfs:label "communication between"@en ;
+    rdfs:domain orda:CommunicationEvent ;
+    rdfs:range cerif:Agent .
+
+
+###  https://w3id.org/orda#concerns
+orda:concerns a owl:ObjectProperty ;
+    rdfs:label "concerns"@en ;
+    rdfs:comment "Links a document or action to the dataset or resource it pertains to."@en .
+
+
+###  https://w3id.org/orda#concernsProject
+orda:concernsProject a owl:ObjectProperty ;
+    rdfs:label "concerns project"@en ;
+    rdfs:comment "Links an access case to the research project the requested data is for."@en ;
+    rdfs:domain orda:AccessCase ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    rdfs:range orda:ResearchProject ;
+    vs:term_status "proposed" .
+
+
+###  https://w3id.org/orda#concernsRequest
+orda:concernsRequest a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "concerns request"@en ;
+    rdfs:comment "Links an access case to the one data access request it records."@en ;
+    rdfs:domain orda:AccessCase ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    rdfs:range orda:DataAccessRequest ;
+    vs:term_status "proposed" .
+
+
+###  https://w3id.org/orda#concernsService
+orda:concernsService a owl:ObjectProperty ;
+    rdfs:label "concerns service"@en ;
+    rdfs:comment "Links an access case to the designated service (VLOP or VLOSE) data is requested from, e.g. Instagram rather than its provider."@en ;
+    rdfs:domain orda:AccessCase ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( orda:VeryLargeOnlinePlatform orda:VeryLargeOnlineSearchEngine ) ] ;
+    vs:term_status "proposed" .
+
+
+###  https://w3id.org/orda#consultationConductedWith
+orda:consultationConductedWith a owl:ObjectProperty ;
+    rdfs:label "consultation conducted with"@en ;
+    rdfs:comment "The data protection authority involved in a consultation on GDPR or LED aspects of an application."@en ;
+    rdfs:domain orda:DataProtectionConsultation ;
+    rdfs:range orda:DataProtectionAuthority .
+
+
+###  https://w3id.org/orda#consultationRequestedBy
+orda:consultationRequestedBy a owl:ObjectProperty ;
+    rdfs:label "consultation requested by"@en ;
+    rdfs:comment "The DSC that requested an expert consultation during Art. 40(4) assessment (DA Art. 14)."@en ;
+    rdfs:domain orda:ExpertConsultation ;
+    rdfs:range orda:DigitalServicesCoordinator .
+
+
+###  https://w3id.org/orda#containsHistory
+orda:containsHistory a owl:ObjectProperty ;
+    rdfs:label "contains history"@en ;
+    rdfs:comment "Links a dcat:Distribution to the collection of platform activity it serialises. This is what connects the request side of the ontology to the content side: a researcher follows orda:catalogueEntry to a distribution, requests it with orda:requestsData, and reads what it holds from the collection reached here. The range is the stock as:OrderedCollection: ORDA does not currently classify activity histories by the ActivityStreams type of their members, so the category of data a request concerns is carried by the members themselves rather than by a class over them."@en ;
+    rdfs:domain dcat:Distribution ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    rdfs:range as:OrderedCollection .
+
+
+###  https://w3id.org/orda#dataCatalogueOf
+orda:dataCatalogueOf a owl:ObjectProperty ;
+    rdfs:label "data catalogue of"@en ;
+    dcterms:isReplacedBy orda:hasDataCatalogue ;
+    rdfs:comment "Deprecated in 1.1.0. Covered by orda:hasDistribution / orda:hasDataCatalogue. Use orda:hasDataCatalogue instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true ;
+    owl:inverseOf orda:hasDataCatalogue .
+
+
+###  https://w3id.org/orda#dataRequestedBy
+orda:dataRequestedBy a owl:ObjectProperty ;
+    rdfs:label "data requested by"@en ;
+    dcterms:isReplacedBy orda:requestsData ;
+    rdfs:comment "Deprecated in 1.1.0. Covered by orda:hasDistribution / orda:hasDataCatalogue. Use orda:requestsData instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true ;
+    owl:inverseOf orda:requestsData .
+
+
+###  https://w3id.org/orda#decisionMadeBy
+orda:decisionMadeBy a owl:ObjectProperty ;
+    rdfs:label "decision made by"@en ;
+    rdfs:domain orda:Decision ;
+    rdfs:range cerif:Agent ;
+    rdfs:subPropertyOf prov:wasAssociatedWith .
+
+
+###  https://w3id.org/orda#documentStage
+orda:documentStage a owl:ObjectProperty ;
+    rdfs:label "document stage"@en ;
+    rdfs:comment "Links a document to its controlled DocumentStage individual (procedural status). Link versions with prov:wasRevisionOf; prov:used and :usesDocument connect activities to prior snapshots."@en ;
+    rdfs:domain orda:ProcessDocument ;
+    rdfs:range orda:DocumentStage .
+
+
+###  https://w3id.org/orda#employsMethod
+orda:employsMethod a owl:ObjectProperty ;
+    rdfs:label "employs method"@en ;
+    rdfs:comment "Links a research activity to the research method it employs."@en ;
+    rdfs:domain orda:ResearchActivity ;
+    rdfs:range orda:ResearchMethod .
+
+
+###  https://w3id.org/orda#eventActor
+orda:eventActor a owl:ObjectProperty ;
+    rdfs:label "event actor"@en ;
+    dcterms:isReplacedBy orda:performedBy ;
+    rdfs:comment "Deprecated in 1.1.0. Covered by the process model (OWL Time phases, PROV activities). Use orda:performedBy instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true .
+
+
+###  https://w3id.org/orda#eventStatus
+orda:eventStatus a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "event status"@en ;
+    dcterms:isReplacedBy orda:requestStatus ;
+    rdfs:comment "Deprecated in 1.1.0. Covered by the process model (OWL Time phases, PROV activities). Use orda:requestStatus instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true .
+
+
+###  https://w3id.org/orda#filedWith
+orda:filedWith a owl:ObjectProperty ;
+    rdfs:label "filed with"@en ;
+    rdfs:comment "Links a complaint filing to the European Commission and/or relevant Digital Services Coordinator(s) receiving it under Art. 40(12)."@en ;
+    rdfs:domain orda:ComplaintFiling ;
+    rdfs:range cerif:Agent .
+
+
+###  https://w3id.org/orda#formulatedBy
+orda:formulatedBy a owl:ObjectProperty ;
+    rdfs:label "formulated by"@en ;
+    rdfs:comment "The DSC of establishment that formulated the reasoned request."@en ;
+    rdfs:domain orda:ReasonedRequest ;
+    rdfs:range orda:DigitalServicesCoordinatorOfEstablishment .
+
+
+###  https://w3id.org/orda#hasAccessAgreement
+orda:hasAccessAgreement a owl:ObjectProperty ;
+    rdfs:label "has access agreement"@en ;
+    rdfs:comment "Instantiated ODRL Agreement when access is granted (assigner: data provider; assignee: research organisation). Terms should align with the reasoned request's :hasAccessModality offer."@en ;
+    rdfs:domain orda:DataAccessProcess ;
+    rdfs:range odrl:Agreement .
+
+
+###  https://w3id.org/orda#hasAccessJustification
+orda:hasAccessJustification a owl:ObjectProperty ;
+    rdfs:label "has access justification"@en ;
+    rdfs:comment "Links a data access request to a statement in the application justifying the access sought. DSA Art. 40(8)(e) requires the application to demonstrate that the data and the time frames requested are necessary for, and proportionate to, the purposes of the research. Every data access request must carry at least one orda:NecessityStatement and at least one orda:ProportionalityStatement; a single statement addressing both limbs may be typed as both."@en ;
+    rdfs:domain orda:DataAccessRequest ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    rdfs:range orda:AccessJustification ;
+    rdfs:subPropertyOf dpv:hasJustification .
+
+
+###  https://w3id.org/orda#hasAccessModality
+orda:hasAccessModality a owl:ObjectProperty ;
+    rdfs:label "has access modality"@en ;
+    rdfs:comment "Access modality determined by DSC-E per DA Art. 9. Values are typically odrl:Offer individuals (typed also as :DeterminedAccessOffer) specifying permissions, targets, and constraints."@en ;
+    rdfs:domain orda:ReasonedRequest ;
+    rdfs:range orda:AccessModality .
+
+
+###  https://w3id.org/orda#hasAccount
+orda:hasAccount a owl:ObjectProperty ;
+    rdfs:label "has account"@en ;
+    rdfs:comment "Links a real-world person to a platform account they hold. ActivityStreams has no term for this: it models accounts, not the people behind them, and as:Person is an account held by a human rather than the human themselves. The domain is dpv:NaturalPerson. DPV already names the concept ('A human'), so ORDA states the relation rather than coining a class for one of its ends. ORDA needs the relation because it is what separates the two Article 40 access routes: Art. 40(12) public data concerns accounts and their public activity, whereas Art. 40(4) non-public data may permit linkage back to the person holding them, which is the source of the re-identification risk the safeguards address. Note that a dpv:DataSubject is not automatically in this domain: DPV places data subjects under dpv:LegalEntity rather than dpv:NaturalPerson, so a platform user who holds accounts should carry both types. ORDA researchers are typed cerif:Person, so this property does not reach them either unless a researcher's own account is being described."@en ;
+    rdfs:domain dpv:NaturalPerson ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    rdfs:range orda:PlatformAccount .
+
+
+###  https://w3id.org/orda#hasActivities
+orda:hasActivities a owl:ObjectProperty ;
+    rdfs:label "has activities"@en ;
+    rdfs:comment "Links a platform account to a collection of its activities. Corresponds to the ActivityPub notion of an actor's streams, but is stated natively because the ActivityPub collection properties are not part of the ActivityStreams 2.0 Recommendation. The range is the stock as:OrderedCollection: ORDA adds no history classes of its own to ActivityStreams at present."@en ;
+    rdfs:domain orda:PlatformAccount ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    rdfs:range as:OrderedCollection .
+
+
+###  https://w3id.org/orda#hasAffiliatedResearcher
+orda:hasAffiliatedResearcher a owl:ObjectProperty ;
+    rdfs:label "has affiliated researcher"@en ;
+    dcterms:isReplacedBy orda:hasContribution ;
+    rdfs:comment "Deprecated in 1.1.0. People, organisations, projects, funding and publications are modelled with CERIF 2. Use orda:hasContribution instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true .
+
+
+###  https://w3id.org/orda#hasAffiliationStatement
+orda:hasAffiliationStatement a owl:ObjectProperty ;
+    rdfs:label "has affiliation statement"@en ;
+    rdfs:comment "CERIF affiliation of a researcher. Link the statement to :ResearchOrganisation via cerifaff:hasInstitution."@en ;
+    rdfs:domain orda:Researcher ;
+    rdfs:subPropertyOf cerif-person:isThePersonIn .
+
+
+###  https://w3id.org/orda#hasApplication
+orda:hasApplication a owl:ObjectProperty ;
+    rdfs:label "has application"@en ;
+    rdfs:comment "Links a data access process to an application document (version chain via prov:wasRevisionOf)."@en ;
+    rdfs:domain orda:DataAccessProcess ;
+    rdfs:range orda:DataAccessApplication .
+
+
+###  https://w3id.org/orda#hasCommunication
+orda:hasCommunication a owl:ObjectProperty ;
+    rdfs:label "has communication"@en ;
+    rdfs:range orda:CommunicationEvent .
+
+
+###  https://w3id.org/orda#hasContact
+orda:hasContact a owl:ObjectProperty ;
+    rdfs:label "has contact"@en ;
+    rdfs:comment "Postal, electronic, or other CERIF contact information for an agent."@en ;
+    rdfs:domain cerif:Agent ;
+    rdfs:range cerif:Contact_Information ;
+    rdfs:subPropertyOf cerif-agent:contacts .
+
+
+###  https://w3id.org/orda#hasContribution
+orda:hasContribution a owl:ObjectProperty ;
+    rdfs:label "has contribution"@en ;
+    rdfs:comment "CERIF project membership or participation. Each contribution is a cerif:Contribution_to_Project with cerifctr:hasTarget pointing at the project and cerifact:hasActor pointing at the participating cerif:Person."@en ;
+    rdfs:domain orda:ResearchProject ;
+    rdfs:subPropertyOf cerif-project:hasContribution .
+
+
+###  https://w3id.org/orda#hasDataAccessProcess
+orda:hasDataAccessProcess a owl:ObjectProperty ;
+    rdfs:label "has data access process"@en ;
+    rdfs:comment "Links a research project to a procedural data access workflow governed by a specific Art. 40 paragraph."@en ;
+    rdfs:domain orda:ResearchProject ;
+    rdfs:range orda:DataAccessProcess .
+
+
+###  https://w3id.org/orda#hasDataAccessRequest
+orda:hasDataAccessRequest a owl:ObjectProperty ;
+    rdfs:label "has data access request"@en ;
+    rdfs:comment "Links a research project to a formal data access request. Inverse of :isPartOf."@en ;
+    rdfs:domain orda:ResearchProject ;
+    rdfs:range orda:DataAccessRequest ;
+    owl:inverseOf orda:isPartOf .
+
+
+###  https://w3id.org/orda#hasDataCatalogue
+orda:hasDataCatalogue a owl:ObjectProperty ;
+    rdfs:label "has data catalogue"@en ;
+    rdfs:comment "Platform catalogue per DA Art. 6(4)."@en ;
+    rdfs:domain orda:DataProvider ;
+    rdfs:range orda:DSADataCatalogue .
+
+
+###  https://w3id.org/orda#hasDataManagementPlan
+orda:hasDataManagementPlan a owl:ObjectProperty ;
+    rdfs:label "has data management plan"@en ;
+    rdfs:comment "Links a research project to the data management plan that governs how accessed data will be stored, processed and protected."@en ;
+    rdfs:domain orda:ResearchProject ;
+    rdfs:range orda:DataManagementPlan .
+
+
+###  https://w3id.org/orda#hasDataProtectionConsultation
+orda:hasDataProtectionConsultation a owl:ObjectProperty ;
+    rdfs:label "has data protection consultation"@en ;
+    rdfs:comment "Consultation with a national data protection authority or the European Data Protection Board on personal-data aspects of the request."@en ;
+    rdfs:domain orda:Art40_4_DataAccessRequest ;
+    rdfs:range orda:DataProtectionConsultation .
+
+
+###  https://w3id.org/orda#hasDataProvider
+orda:hasDataProvider a owl:ObjectProperty ;
+    rdfs:label "has data provider"@en ;
+    rdfs:comment "Links a research project to the VLOP or VLOSE whose data is requested or whose mitigation measures are assessed."@en ;
+    rdfs:domain orda:ResearchProject ;
+    rdfs:range orda:DataProvider .
+
+
+###  https://w3id.org/orda#hasDateRange
+orda:hasDateRange a owl:ObjectProperty ;
+    rdfs:label "has date range"@en ;
+    rdfs:comment "Project schedule using CERIF Date_Range (cerifdr:startDate / cerifdr:endDate on the range individual)."@en ;
+    rdfs:domain orda:ResearchProject ;
+    rdfs:range cerif:Date_Range .
+
+
+###  https://w3id.org/orda#hasDecision
+orda:hasDecision a owl:ObjectProperty ;
+    rdfs:label "has decision"@en ;
+    rdfs:comment "Links a process activity or phase to a formal Decision."@en ;
+    rdfs:range orda:Decision .
+
+
+###  https://w3id.org/orda#hasDirectRequest
+orda:hasDirectRequest a owl:ObjectProperty ;
+    rdfs:label "has direct request"@en ;
+    dcterms:isReplacedBy orda:requestedFrom ;
+    rdfs:comment "Deprecated in 1.1.0. Covered by the process model (OWL Time phases, PROV activities). Use orda:requestedFrom instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true ;
+    owl:inverseOf orda:requestedFrom .
+
+
+###  https://w3id.org/orda#hasDistribution
+orda:hasDistribution a owl:ObjectProperty ;
+    rdfs:label "has distribution"@en ;
+    rdfs:comment "A data asset offered in the catalogue."@en ;
+    rdfs:domain orda:DSADataCatalogue ;
+    rdfs:range dcat:Distribution .
+
+
+###  https://w3id.org/orda#hasDuration
+orda:hasDuration a owl:ObjectProperty ;
+    rdfs:label "has duration"@en ;
+    rdfs:domain time:Interval ;
+    rdfs:range time:Duration .
+
+
+###  https://w3id.org/orda#hasExpertConsultation
+orda:hasExpertConsultation a owl:ObjectProperty ;
+    rdfs:label "has expert consultation"@en ;
+    rdfs:comment "Optional expert consultation during assessment of an Art. 40(4) application (DA Art. 14)."@en ;
+    rdfs:domain orda:Art40_4_DataAccessRequest ;
+    rdfs:range orda:ExpertConsultation .
+
+
+###  https://w3id.org/orda#hasFormalRequest
+orda:hasFormalRequest a owl:ObjectProperty ;
+    rdfs:label "has formal request"@en ;
+    rdfs:comment "Links a data access process to the formal request it realises (typed as :Art40_4_DataAccessRequest or :Art40_12_DataAccessRequest)."@en ;
+    rdfs:domain orda:DataAccessProcess ;
+    rdfs:range orda:DataAccessRequest .
+
+
+###  https://w3id.org/orda#hasMeasure
+orda:hasMeasure a owl:ObjectProperty ;
+    rdfs:label "has measure"@en ;
+    rdfs:comment "Links a dcat:Distribution to a technical, legal or organisational measure governing how the data it describes may be accessed and handled."@en ;
+    rdfs:domain dcat:Distribution ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    rdfs:range dpv:TechnicalOrganisationalMeasure .
+
+
+###  https://w3id.org/orda#hasMethod
+orda:hasMethod a owl:ObjectProperty ;
+    rdfs:label "has method"@en ;
+    rdfs:comment "Links a research project to the research methods it employs."@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( orda:ResearchActivity orda:ResearchProject ) ] ;
+    rdfs:range orda:ResearchMethod .
+
+
+###  https://w3id.org/orda#hasMitigationMeasure
+orda:hasMitigationMeasure a owl:ObjectProperty ;
+    rdfs:label "has mitigation measure"@en ;
+    rdfs:comment "Deprecated in 1.1.0. Covered by the Art. 34(1)/35 vocabularies (orda:SystemicRiskCategory, orda:MitigationMeasureCategory)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true .
+
+
+###  https://w3id.org/orda#hasOrcidIdentifier
+orda:hasOrcidIdentifier a owl:ObjectProperty ;
+    rdfs:label "has ORCID identifier"@en ;
+    rdfs:comment "ORCID iD for a researcher (CERIF Agent identifier)."@en ;
+    rdfs:domain orda:Researcher ;
+    rdfs:range cerif:ORCID_Identifier ;
+    rdfs:subPropertyOf cerif-agent:hasIdentifier .
+
+
+###  https://w3id.org/orda#hasOutput
+orda:hasOutput a owl:ObjectProperty ;
+    rdfs:label "has output"@en ;
+    rdfs:comment "Links a process phase to its document output."@en ;
+    rdfs:domain time:Interval ;
+    rdfs:range orda:ProcessDocument .
+
+
+###  https://w3id.org/orda#hasParticipant
+orda:hasParticipant a owl:ObjectProperty ;
+    rdfs:label "has participant"@en ;
+    dcterms:isReplacedBy orda:hasContribution ;
+    rdfs:comment "Deprecated in 1.1.0. People, organisations, projects, funding and publications are modelled with CERIF 2. Use orda:hasContribution instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true .
+
+
+###  https://w3id.org/orda#hasPersonName
+orda:hasPersonName a owl:ObjectProperty ;
+    rdfs:label "has person name"@en ;
+    rdfs:comment "Structured person name (cerifpn:firstNames, cerifpn:familyNames on the range individual)."@en ;
+    rdfs:domain orda:Researcher ;
+    rdfs:range cerif:Person_Name ;
+    rdfs:subPropertyOf cerif-person:name .
+
+
+###  https://w3id.org/orda#hasPhase
+orda:hasPhase a owl:ObjectProperty ;
+    rdfs:label "has phase"@en ;
+    rdfs:comment "Links a data access process to one of its temporal phases."@en ;
+    rdfs:domain orda:DataAccessProcess ;
+    rdfs:range time:Interval ;
+    owl:inverseOf orda:occursInProcess .
+
+
+###  https://w3id.org/orda#hasQualityAssessment
+orda:hasQualityAssessment a owl:ObjectProperty ;
+    rdfs:label "has quality assessment"@en ;
+    rdfs:comment "Documents known data quality limitations or assessments for a platform dataset or distribution (DQV). Use dqv:inDimension and dcterms:description on the annotation, or dqv:hasQualityMeasurement for numeric metrics."@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( dcat:Dataset dcat:Distribution ) ] ;
+    rdfs:range dqv:QualityAnnotation ;
+    rdfs:subPropertyOf dqv:hasQualityAnnotation .
+
+
+###  https://w3id.org/orda#hasResearchActivity
+orda:hasResearchActivity a owl:ObjectProperty ;
+    rdfs:label "has research activity"@en ;
+    rdfs:comment "Links a research project to the research activities it comprises."@en ;
+    rdfs:domain orda:ResearchProject ;
+    rdfs:range orda:ResearchActivity .
+
+
+###  https://w3id.org/orda#hasResearchOutput
+orda:hasResearchOutput a owl:ObjectProperty ;
+    rdfs:label "has research output"@en ;
+    rdfs:comment "Links a project to a CERIF research output (publication, report, or dataset resource) produced using accessed data."@en ;
+    rdfs:domain orda:ResearchProject ;
+    rdfs:range orda:ResearchOutput ;
+    owl:inverseOf orda:isOutputOf .
+
+
+###  https://w3id.org/orda#hasResearchQuestion
+orda:hasResearchQuestion a owl:ObjectProperty ;
+    rdfs:label "has research question"@en ;
+    rdfs:comment "Links a research project to the research questions it addresses."@en ;
+    rdfs:domain orda:ResearchProject ;
+    rdfs:range orda:ResearchQuestion .
+
+
+###  https://w3id.org/orda#hasReview
+orda:hasReview a owl:ObjectProperty ;
+    rdfs:label "has review"@en ;
+    rdfs:comment "Links a research method to an expert consultation (e.g. :MethodologicalReview) reviewing necessity and proportionality."@en ;
+    rdfs:domain orda:ResearchMethod ;
+    rdfs:range orda:ExpertConsultation .
+
+
+###  https://w3id.org/orda#hasRorIdentifier
+orda:hasRorIdentifier a owl:ObjectProperty ;
+    rdfs:label "has ROR identifier"@en ;
+    rdfs:comment "ROR identifier for a research organisation (CERIF Agent identifier)."@en ;
+    rdfs:domain orda:ResearchOrganisation ;
+    rdfs:range cerif:ROR_Identifier ;
+    rdfs:subPropertyOf cerif-agent:hasIdentifier .
+
+
+###  https://w3id.org/orda#hasStartInstant
+orda:hasStartInstant a owl:ObjectProperty ;
+    rdfs:label "has start instant"@en ;
+    rdfs:comment "Links an activity to the time:Instant at which it starts. Phase triggers use this instant as the interval beginning via :isTriggeredBy."@en ;
+    rdfs:domain prov:Activity ;
+    rdfs:range time:Instant ;
+    owl:inverseOf orda:startInstantOf .
+
+
+###  https://w3id.org/orda#hasStatusEvent
+orda:hasStatusEvent a owl:ObjectProperty ;
+    rdfs:label "has status event"@en ;
+    dcterms:isReplacedBy orda:hasPhase ;
+    rdfs:comment "Deprecated in 1.1.0. Covered by the process model (OWL Time phases, PROV activities). Use orda:hasPhase instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true .
+
+
+###  https://w3id.org/orda#hasSubPhase
+orda:hasSubPhase a owl:ObjectProperty ;
+    rdfs:label "has sub-phase"@en ;
+    rdfs:domain time:Interval ;
+    rdfs:range time:Interval .
+
+
+###  https://w3id.org/orda#hasSystemicRisk
+orda:hasSystemicRisk a owl:ObjectProperty ;
+    rdfs:label "has systemic risk"@en ;
+    dcterms:isReplacedBy orda:addressesSystemicRiskCategory ;
+    rdfs:comment "Deprecated in 1.1.0. Covered by the Art. 34(1)/35 vocabularies (orda:SystemicRiskCategory, orda:MitigationMeasureCategory). Use orda:addressesSystemicRiskCategory instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true .
+
+
+###  https://w3id.org/orda#hasTopic
+orda:hasTopic a owl:ObjectProperty ;
+    rdfs:label "has topic"@en ;
+    rdfs:comment "Links a research project to the research topics it covers."@en ;
+    rdfs:domain orda:ResearchProject ;
+    rdfs:range orda:ResearchTopic .
+
+
+###  https://w3id.org/orda#includesResearcher
+orda:includesResearcher a owl:ObjectProperty ;
+    rdfs:label "includes researcher"@en ;
+    rdfs:comment "Additional researchers covered by the same application (DA Art. 10)."@en ;
+    rdfs:domain orda:DataAccessRequest ;
+    rdfs:range orda:Researcher .
+
+
+###  https://w3id.org/orda#initiallyAssessedBy
+orda:initiallyAssessedBy a owl:ObjectProperty ;
+    rdfs:label "initially assessed by"@en ;
+    rdfs:comment "DSC-M initial assessment under Art. 40(9)."@en ;
+    rdfs:domain orda:Art40_4_DataAccessRequest ;
+    rdfs:range orda:DigitalServicesCoordinatorOfMemberState .
+
+
+###  https://w3id.org/orda#investigates
+orda:investigates a owl:ObjectProperty ;
+    rdfs:label "investigates"@en ;
+    rdfs:domain orda:ResearchQuestion ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( orda:ResearchTopic orda:SystemicRiskCategory ) ] .
+
+
+###  https://w3id.org/orda#isCatalogueEntryOf
+orda:isCatalogueEntryOf a owl:ObjectProperty ;
+    rdfs:label "is catalogue entry of"@en ;
+    dcterms:isReplacedBy orda:hasDistribution ;
+    rdfs:comment "Deprecated in 1.1.0. Covered by orda:hasDistribution / orda:hasDataCatalogue. Use orda:hasDistribution instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true ;
+    owl:inverseOf orda:hasDistribution .
+
+
+###  https://w3id.org/orda#isOutputOf
+orda:isOutputOf a owl:ObjectProperty ;
+    rdfs:label "is output of"@en ;
+    rdfs:comment "Inverse of :hasResearchOutput."@en ;
+    rdfs:domain orda:ResearchOutput ;
+    rdfs:range orda:ResearchProject .
+
+
+###  https://w3id.org/orda#isPartOf
+orda:isPartOf a owl:ObjectProperty ;
+    rdfs:label "is part of"@en ;
+    rdfs:comment "Links a data access request to the research project it supports."@en ;
+    rdfs:domain orda:DataAccessRequest ;
+    rdfs:range orda:ResearchProject .
+
+
+###  https://w3id.org/orda#issuedBy
+orda:issuedBy a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "issued by"@en ;
+    dcterms:isReplacedBy orda:formulatedBy ;
+    rdfs:comment "Deprecated in 1.1.0. Covered by the process model (OWL Time phases, PROV activities). Use orda:formulatedBy instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true ;
+    owl:equivalentProperty orda:formulatedBy .
+
+
+###  https://w3id.org/orda#issuedTo
+orda:issuedTo a owl:ObjectProperty ;
+    rdfs:label "issued to"@en ;
+    rdfs:comment "Links a reasoned request to the VLOP or VLOSE to which it is addressed."@en ;
+    rdfs:domain orda:ReasonedRequest ;
+    rdfs:range orda:DataProvider .
+
+
+###  https://w3id.org/orda#isTargetOf
+orda:isTargetOf a owl:ObjectProperty ;
+    rdfs:label "is target of"@en ;
+    dcterms:isReplacedBy orda:targets ;
+    rdfs:comment "Deprecated in 1.1.0. Covered by the process model (OWL Time phases, PROV activities). Use orda:targets instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true ;
+    owl:inverseOf orda:targets .
+
+
+###  https://w3id.org/orda#isTriggeredBy
+orda:isTriggeredBy a owl:ObjectProperty ;
+    rdfs:label "is triggered by"@en ;
+    rdfs:comment "Links a process phase to the trigger activity that marks its beginning. Inferred when the phase's time:hasBeginning instant is the activity's :hasStartInstant."@en ;
+    rdfs:domain time:Interval ;
+    rdfs:range orda:TriggerActivity ;
+    owl:propertyChainAxiom ( time:hasBeginning orda:startInstantOf ) .
+
+
+###  https://w3id.org/orda#madeBy
+orda:madeBy a owl:ObjectProperty ;
+    rdfs:label "made by"@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( orda:DataAccessApplication orda:DataAccessRequest ) ] ;
+    rdfs:range orda:PrincipalResearcher .
+
+
+###  https://w3id.org/orda#mitigatesRisk
+orda:mitigatesRisk a owl:ObjectProperty ;
+    rdfs:label "mitigates risk"@en ;
+    rdfs:comment "Deprecated in 1.1.0. Covered by the Art. 34(1)/35 vocabularies (orda:SystemicRiskCategory, orda:MitigationMeasureCategory)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true .
+
+
+###  https://w3id.org/orda#occursInProcess
+orda:occursInProcess a owl:ObjectProperty ;
+    rdfs:label "occurs in process"@en ;
+    rdfs:comment "Scopes a temporal phase to the data access process it belongs to."@en ;
+    rdfs:domain time:Interval ;
+    rdfs:range orda:DataAccessProcess .
+
+
+###  https://w3id.org/orda#occursWithin
+orda:occursWithin a owl:ObjectProperty ;
+    rdfs:label "occurs within"@en ;
+    rdfs:comment "Links a process activity or document to the process phase in which it occurs."@en ;
+    rdfs:domain prov:Activity ;
+    rdfs:range time:Interval .
+
+
+###  https://w3id.org/orda#openedBy
+orda:openedBy a owl:ObjectProperty ;
+    rdfs:label "opened by"@en ;
+    rdfs:comment "Links an access case to the researcher who opened it and fills in the application. Distinct from orda:madeBy, which names the principal researcher responsible for the application; the two can differ."@en ;
+    rdfs:domain orda:AccessCase ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    rdfs:range orda:Researcher ;
+    vs:term_status "proposed" .
+
+
+###  https://w3id.org/orda#operatedBy
+orda:operatedBy a owl:ObjectProperty ;
+    rdfs:label "operated by"@en ;
+    rdfs:comment "The public authority operating the central Art. 40(4) data access portal (European Commission under DA Art. 3)."@en ;
+    rdfs:domain orda:DSADataAccessPortal ;
+    rdfs:range orda:RegulatoryAuthority .
+
+
+###  https://w3id.org/orda#participatesIn
+orda:participatesIn a owl:ObjectProperty ;
+    rdfs:label "participates in"@en ;
+    dcterms:isReplacedBy orda:hasContribution ;
+    rdfs:comment "Deprecated in 1.1.0. People, organisations, projects, funding and publications are modelled with CERIF 2. Use orda:hasContribution instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true .
+
+
+###  https://w3id.org/orda#performedBy
+orda:performedBy a owl:ObjectProperty ;
+    rdfs:label "performed by"@en ;
+    rdfs:comment "Links a process activity to the agent who performed it. Subproperty of prov:wasAssociatedWith."@en ;
+    rdfs:domain prov:Activity ;
+    rdfs:range cerif:Agent ;
+    rdfs:subPropertyOf prov:wasAssociatedWith .
+
+
+###  https://w3id.org/orda#produces
+orda:produces a owl:ObjectProperty ;
+    rdfs:label "produces"@en ;
+    rdfs:comment "Links a process activity to the :ProcessDocument it produces. Inverse of prov:wasGeneratedBy."@en ;
+    rdfs:domain prov:Activity ;
+    rdfs:range orda:ProcessDocument .
+
+
+###  https://w3id.org/orda#providedBy
+orda:providedBy a owl:ObjectProperty ;
+    rdfs:label "provided by"@en ;
+    rdfs:comment "Links a designated service to the provider that operates it, e.g. orda:InstagramVLOP to Meta Platforms Ireland. The DSA designates services as VLOPs/VLOSEs, while obligations and contacts sit with the provider. Open question: VeryLargeOnlinePlatform is currently a subclass of orda:DataProvider, which conflates the two."@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( orda:VeryLargeOnlinePlatform orda:VeryLargeOnlineSearchEngine ) ] ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    rdfs:range orda:DataProvider ;
+    vs:term_status "proposed" .
+
+
+###  https://w3id.org/orda#publishedIn
+orda:publishedIn a owl:ObjectProperty ;
+    rdfs:label "published in"@en ;
+    rdfs:comment "Overview published per DA Art. 11."@en ;
+    rdfs:domain orda:ReasonedRequest ;
+    rdfs:range orda:DSADataAccessPortal .
+
+
+###  https://w3id.org/orda#questionInvestigates
+orda:questionInvestigates a owl:ObjectProperty ;
+    rdfs:label "question investigates"@en ;
+    dcterms:isReplacedBy orda:investigates ;
+    rdfs:comment "Deprecated in 1.1.0. Covered by the Art. 34(1)/35 vocabularies (orda:SystemicRiskCategory, orda:MitigationMeasureCategory). Use orda:investigates instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true .
+
+
+###  https://w3id.org/orda#raisesIssue
+orda:raisesIssue a owl:ObjectProperty ;
+    rdfs:label "raises issue"@en ;
+    rdfs:domain orda:IssueRaised ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    rdfs:range orda:AccessIssue ;
+    vs:term_status "proposed" .
+
+
+###  https://w3id.org/orda#referencesDataCatalogue
+orda:referencesDataCatalogue a owl:ObjectProperty ;
+    rdfs:label "references data catalogue"@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( orda:DataAccessApplication orda:DataAccessRequest ) ] ;
+    rdfs:range orda:DSADataCatalogue .
+
+
+###  https://w3id.org/orda#requestedBy
+orda:requestedBy a owl:ObjectProperty ;
+    rdfs:label "requested by"@en ;
+    dcterms:isReplacedBy orda:amendmentRequestedBy ;
+    rdfs:comment "Deprecated in 1.1.0. Covered by the process model (OWL Time phases, PROV activities). Use orda:amendmentRequestedBy instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true ;
+    owl:equivalentProperty orda:amendmentRequestedBy .
+
+
+###  https://w3id.org/orda#requestedFrom
+orda:requestedFrom a owl:ObjectProperty ;
+    rdfs:label "requested from"@en ;
+    rdfs:domain orda:Art40_12_DataAccessRequest ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( orda:VeryLargeOnlinePlatform orda:VeryLargeOnlineSearchEngine ) ] .
+
+
+###  https://w3id.org/orda#requestsData
+orda:requestsData a owl:ObjectProperty ;
+    rdfs:label "requests data"@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( orda:DataAccessApplication orda:DataAccessRequest ) ] ;
+    rdfs:range dcat:Distribution .
+
+
+###  https://w3id.org/orda#requestStatus
+orda:requestStatus a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "request status"@en ;
+    rdfs:comment "The current status of the request, drawn from orda:RequestStatusScheme. For the full history, see the process phases and activities (orda:hasPhase)."@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( orda:DataAccessRequest orda:AccessCase ) ] ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    rdfs:range [ a owl:Class ;
+            owl:oneOf ( orda:StatusAmendmentAccepted orda:StatusAmendmentRejected orda:StatusAmendmentRequested orda:StatusDataProvided orda:StatusInMediation orda:StatusReasonedRequestFormulated orda:StatusRejected orda:StatusSubmitted orda:StatusTerminated orda:StatusUnderAssessment orda:StatusDraft orda:StatusInformationRequested orda:StatusWithdrawn ) ] .
+
+
+###  https://w3id.org/orda#resultingStatus
+orda:resultingStatus a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "resulting status"@en ;
+    rdfs:comment "The status a request or case is in after this activity, drawn from orda:RequestStatusScheme. Gives the process history the explicit status of 1.0.0's StatusEvent while keeping 0.8.0's timestamps (time:Instant), agents (cerif:Agent) and documents; the previous status is the resulting status of the preceding activity."@en ;
+    rdfs:domain orda:ProcessActivity ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    rdfs:range skos:Concept ;
+    vs:term_status "proposed" .
+
+
+###  https://w3id.org/orda#resultsFrom
+orda:resultsFrom a owl:ObjectProperty ;
+    rdfs:label "results from"@en ;
+    dcterms:isReplacedBy orda:resultsIn ;
+    rdfs:comment "Deprecated in 1.1.0. Covered by the process model (OWL Time phases, PROV activities). Use orda:resultsIn instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true ;
+    owl:inverseOf orda:resultsIn .
+
+
+###  https://w3id.org/orda#resultsIn
+orda:resultsIn a owl:ObjectProperty ;
+    rdfs:label "results in"@en ;
+    rdfs:comment "Links an Art. 40(4) data access application to the reasoned request formulated by the DSC of establishment. The reasoned request is the operative legal instrument that triggers the platform's obligation to provide data."@en ;
+    rdfs:domain orda:Art40_4_DataAccessRequest ;
+    rdfs:range orda:ReasonedRequest .
+
+
+###  https://w3id.org/orda#riskArisesOn
+orda:riskArisesOn a owl:ObjectProperty ;
+    rdfs:label "risk arises on"@en ;
+    rdfs:comment "Deprecated in 1.1.0. Covered by the Art. 34(1)/35 vocabularies (orda:SystemicRiskCategory, orda:MitigationMeasureCategory)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true .
+
+
+###  https://w3id.org/orda#startInstantOf
+orda:startInstantOf a owl:ObjectProperty ;
+    rdfs:label "start instant of"@en ;
+    rdfs:domain time:Instant ;
+    rdfs:range prov:Activity .
+
+
+###  https://w3id.org/orda#submittedBy
+orda:submittedBy a owl:ObjectProperty ;
+    rdfs:label "submitted by"@en ;
+    rdfs:domain prov:Activity ;
+    rdfs:subPropertyOf orda:performedBy .
+
+
+###  https://w3id.org/orda#submittedRequest
+orda:submittedRequest a owl:ObjectProperty ;
+    rdfs:label "submitted request"@en ;
+    dcterms:isReplacedBy orda:submittedBy ;
+    rdfs:comment "Deprecated in 1.1.0. Covered by the process model (OWL Time phases, PROV activities). Use orda:submittedBy instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true .
+
+
+###  https://w3id.org/orda#submittedVia
+orda:submittedVia a owl:ObjectProperty ;
+    rdfs:label "submitted via"@en ;
+    rdfs:comment "Art. 40(4) applications must use the portal (DA Art. 3). Prefer linking to :DSADataAccessPortalInstance."@en ;
+    rdfs:domain orda:Art40_4_DataAccessRequest ;
+    rdfs:range orda:DSADataAccessPortal .
+
+
+###  https://w3id.org/orda#suggestsModality
+orda:suggestsModality a owl:ObjectProperty ;
+    rdfs:label "suggests modality"@en ;
+    rdfs:comment "Researcher-proposed access terms at application stage. Range individuals should be typed as :ProposedAccessOffer (odrl:Offer + :AccessModality) with odrl:permission rules targeting requested dcat:Distribution assets."@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( orda:DataAccessApplication orda:DataAccessRequest ) ] ;
+    rdfs:range orda:AccessModality .
+
+
+###  https://w3id.org/orda#targets
+orda:targets a owl:ObjectProperty ;
+    rdfs:label "targets"@en ;
+    rdfs:comment "Links a data access request to the VLOP or VLOSE from which data is requested."@en ;
+    rdfs:domain orda:DataAccessRequest ;
+    rdfs:range orda:DataProvider .
+
+
+###  https://w3id.org/orda#usesAccessInterface
+orda:usesAccessInterface a owl:ObjectProperty ;
+    rdfs:label "uses access interface"@en ;
+    rdfs:comment "A concrete technical interface (REST API, scraping, bulk download, etc.) realising an access modality."@en ;
+    rdfs:domain orda:AccessModality ;
+    rdfs:range orda:AccessInterface .
+
+
+###  https://w3id.org/orda#usesDocument
+orda:usesDocument a owl:ObjectProperty ;
+    rdfs:label "uses document"@en ;
+    rdfs:comment "An activity used a prior :ProcessDocument as input. Subproperty of prov:used."@en ;
+    rdfs:domain prov:Activity ;
+    rdfs:range orda:ProcessDocument ;
+    rdfs:subPropertyOf prov:used .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://www.w3.org/2006/time#inXSDDateTimeStamp
+time:inXSDDateTimeStamp a owl:DatatypeProperty ;
+    rdfs:label "in XSD dateTimeStamp"@en ;
+    rdfs:comment "The timestamp of a time:Instant, expressed as an XSD dateTimeStamp."@en ;
+    rdfs:domain time:Instant ;
+    rdfs:range xsd:dateTimeStamp .
+
+
+###  http://www.w3.org/ns/csvw#datatype
+csvw:datatype a owl:DatatypeProperty ;
+    rdfs:label "datatype"@en ;
+    rdfs:domain csvw:Column ;
+    rdfs:isDefinedBy csvw: ;
+    rdfs:range xsd:string .
+
+
+###  http://www.w3.org/ns/csvw#name
+csvw:name a owl:DatatypeProperty ;
+    rdfs:label "name"@en ;
+    rdfs:domain csvw:Column ;
+    rdfs:isDefinedBy csvw: ;
+    rdfs:range xsd:string .
+
+
+###  http://www.w3.org/ns/csvw#required
+csvw:required a owl:DatatypeProperty ;
+    rdfs:label "required"@en ;
+    rdfs:domain csvw:Column ;
+    rdfs:isDefinedBy csvw: ;
+    rdfs:range xsd:boolean .
+
+
+###  http://www.w3.org/ns/csvw#titles
+csvw:titles a owl:DatatypeProperty ;
+    rdfs:label "titles"@en ;
+    rdfs:domain csvw:Column ;
+    rdfs:isDefinedBy csvw: ;
+    rdfs:range xsd:string .
+
+
+###  http://www.w3.org/ns/dqv#value
+dqv:value a owl:DatatypeProperty ;
+    rdfs:label "value"@en ;
+    rdfs:domain dqv:QualityMeasurement ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dqv> .
+
+
+###  https://w3id.org/cerif2/Acknowledgement_Statement#statement
+cerif-acknowledgement-statement:statement a owl:DatatypeProperty ;
+    rdfs:label "statement"@en ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:range cerif:Multilingual_String .
+
+
+###  https://w3id.org/cerif2/Date_Range#endDate
+cerif-date-range:endDate a owl:DatatypeProperty ;
+    rdfs:label "end date"@en ;
+    rdfs:domain cerif:Date_Range ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:range cerif:Date .
+
+
+###  https://w3id.org/cerif2/Date_Range#startDate
+cerif-date-range:startDate a owl:DatatypeProperty ;
+    rdfs:label "start date"@en ;
+    rdfs:domain cerif:Date_Range ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:range cerif:Date .
+
+
+###  https://w3id.org/cerif2/Document#title
+cerif-document:title a owl:DatatypeProperty ;
+    rdfs:label "title"@en ;
+    rdfs:domain cerif:Document ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:range cerif:Multilingual_String .
+
+
+###  https://w3id.org/cerif2/Document_Publication#publicationDate
+cerif-document-publication:publicationDate a owl:DatatypeProperty ;
+    rdfs:label "publication date"@en ;
+    rdfs:domain cerif:Document_Publication ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:range cerif:Date .
+
+
+###  https://w3id.org/cerif2/DOI_Identifier#doiId
+cerif-doi-identifier:doiId a owl:DatatypeProperty ;
+    rdfs:label "DOI"@en ;
+    rdfs:domain cerif:DOI_Identifier ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:range cerif:DOI_ID .
+
+
+###  https://w3id.org/cerif2/Electronic_Address#uri
+cerif-electronic-address:uri a owl:DatatypeProperty ;
+    rdfs:label "uri"@en ;
+    rdfs:domain cerif:Electronic_Address ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:range cerif:URI .
+
+
+###  https://w3id.org/cerif2/Group_or_Organisation_Unit#name
+cerif-group-or-organisation-unit:name a owl:DatatypeProperty ;
+    rdfs:label "name"@en ;
+    rdfs:domain cerif:Group_or_Organisation_Unit ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:range cerif:Multilingual_String .
+
+
+###  https://w3id.org/cerif2/ORCID_Identifier#orcidId
+cerif-orcid-identifier:orcidId a owl:DatatypeProperty ;
+    rdfs:label "ORCID iD"@en ;
+    rdfs:domain cerif:ORCID_Identifier ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:range cerif:ORCID_iD .
+
+
+###  https://w3id.org/cerif2/Person_Name#familyNames
+cerif-person-name:familyNames a owl:DatatypeProperty ;
+    rdfs:label "family names"@en ;
+    rdfs:domain cerif:Person_Name ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:range cerif:Multilingual_String .
+
+
+###  https://w3id.org/cerif2/Person_Name#firstNames
+cerif-person-name:firstNames a owl:DatatypeProperty ;
+    rdfs:label "first names"@en ;
+    rdfs:domain cerif:Person_Name ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:range cerif:Multilingual_String .
+
+
+###  https://w3id.org/cerif2/Physical_Address#locality
+cerif-physical-address:locality a owl:DatatypeProperty ;
+    rdfs:label "locality"@en ;
+    rdfs:domain cerif:Physical_Address ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:range cerif:Multilingual_String .
+
+
+###  https://w3id.org/cerif2/Project#name
+cerif-project:name a owl:DatatypeProperty ;
+    rdfs:label "name"@en ;
+    rdfs:domain orda:ResearchProject ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:range cerif:Multilingual_String .
+
+
+###  https://w3id.org/cerif2/ROR_Identifier#rorId
+cerif-ror-identifier:rorId a owl:DatatypeProperty ;
+    rdfs:label "ROR ID"@en ;
+    rdfs:domain cerif:ROR_Identifier ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:range cerif:ROR_ID .
+
+
+###  https://w3id.org/orda#accessEndDate
+orda:accessEndDate a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "access end date"@en ;
+    rdfs:comment "The date on which the period of access ends. Required on a data access request, where it is proposed by the researcher: DSA Art. 40(8)(e) requires the application to demonstrate that the data and 'the time frames requested' are necessary and proportionate, which presupposes that the application states them. Optional on a reasoned request, where per DA Art. 10 the DSC determines the period of access rather than proposing it, and on an amendment request, where a platform may propose a different period under DSA Art. 40(5)."@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( orda:AmendmentRequest orda:DataAccessRequest orda:ReasonedRequest ) ] ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    rdfs:range xsd:date .
+
+
+###  https://w3id.org/orda#accessStartDate
+orda:accessStartDate a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "access start date"@en ;
+    rdfs:comment "The date from which the data is to be made available. Required on a data access request, where it is proposed by the researcher: DSA Art. 40(8)(e) requires the application to demonstrate that the data and 'the time frames requested' are necessary and proportionate, which presupposes that the application states them. Optional on a reasoned request, where per DA Art. 10 the DSC determines the period of access rather than proposing it, and on an amendment request, where a platform may propose a different period under DSA Art. 40(5)."@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( orda:AmendmentRequest orda:DataAccessRequest orda:ReasonedRequest ) ] ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    rdfs:range xsd:date .
+
+
+###  https://w3id.org/orda#amendmentGrounds
+orda:amendmentGrounds a owl:DatatypeProperty ;
+    rdfs:label "amendment grounds"@en ;
+    rdfs:comment "Grounds per Art. 40(5) DSA: (a) no access to data, or (b) significant security vulnerabilities."@en ;
+    rdfs:domain orda:AmendmentRequest ;
+    rdfs:range xsd:string .
+
+
+###  https://w3id.org/orda#decisionDate
+orda:decisionDate a owl:DatatypeProperty ;
+    rdfs:label "decision date"@en ;
+    rdfs:domain orda:Decision ;
+    rdfs:range xsd:dateTime .
+
+
+###  https://w3id.org/orda#decisionOutcome
+orda:decisionOutcome a owl:DatatypeProperty ;
+    rdfs:label "decision outcome"@en ;
+    rdfs:comment "The result of a Decision: accepted, rejected, conditional."@en ;
+    rdfs:domain orda:Decision ;
+    rdfs:range xsd:string .
+
+
+###  https://w3id.org/orda#eventDate
+orda:eventDate a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "event date"@en ;
+    dcterms:isReplacedBy orda:hasStartInstant ;
+    rdfs:comment "Deprecated in 1.1.0. Covered by the process model (OWL Time phases, PROV activities). Use orda:hasStartInstant instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true .
+
+
+###  https://w3id.org/orda#hasPublicationCommitment
+orda:hasPublicationCommitment a owl:DatatypeProperty ;
+    rdfs:label "has publication commitment"@en ;
+    rdfs:comment "Commitment to publish results publicly and free of charge (Art. 40(8)(g) DSA)."@en ;
+    rdfs:domain orda:DataAccessApplication ;
+    rdfs:range xsd:boolean .
+
+
+###  https://w3id.org/orda#independenceDeclaration
+orda:independenceDeclaration a owl:DatatypeProperty ;
+    rdfs:label "independence declaration"@en ;
+    rdfs:comment "Declaration of independence from commercial interests (Art. 40(8)(b) DSA)."@en ;
+    rdfs:domain orda:DataAccessApplication ;
+    rdfs:range xsd:string .
+
+
+###  https://w3id.org/orda#maxWorkingDays
+orda:maxWorkingDays a owl:DatatypeProperty ;
+    rdfs:label "maximum working days"@en ;
+    rdfs:comment "Statutory time limit for a process phase, expressed in working days."@en ;
+    rdfs:domain time:Interval ;
+    rdfs:range xsd:integer .
+
+
+###  https://w3id.org/orda#projectEndDate
+orda:projectEndDate a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "project end date"@en ;
+    dcterms:isReplacedBy orda:hasDateRange ;
+    rdfs:comment "Deprecated in 1.1.0. People, organisations, projects, funding and publications are modelled with CERIF 2. Use orda:hasDateRange instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true .
+
+
+###  https://w3id.org/orda#projectStartDate
+orda:projectStartDate a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "project start date"@en ;
+    dcterms:isReplacedBy orda:hasDateRange ;
+    rdfs:comment "Deprecated in 1.1.0. People, organisations, projects, funding and publications are modelled with CERIF 2. Use orda:hasDateRange instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true .
+
+
+###  https://w3id.org/orda#projectTitle
+orda:projectTitle a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "project title"@en ;
+    dcterms:isReplacedBy cerif-project:name ;
+    rdfs:comment "Deprecated in 1.1.0. People, organisations, projects, funding and publications are modelled with CERIF 2. Use <https://w3id.org/cerif2/Project#name> instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true .
+
+
+###  https://w3id.org/orda#publicationTimeline
+orda:publicationTimeline a owl:DatatypeProperty ;
+    rdfs:label "publication timeline"@en ;
+    rdfs:comment "Planned timeline for making results publicly available."@en ;
+    rdfs:domain orda:DataAccessApplication ;
+    rdfs:range xsd:string .
+
+
+###  https://w3id.org/orda#requestDate
+orda:requestDate a owl:DatatypeProperty ;
+    rdfs:label "request date"@en ;
+    rdfs:comment "The date on which the data access request was submitted."@en ;
+    rdfs:domain orda:DataAccessRequest ;
+    rdfs:range xsd:date .
+
+
+###  https://w3id.org/orda#researcherEmail
+orda:researcherEmail a owl:DatatypeProperty,
+        owl:DeprecatedProperty ;
+    rdfs:label "researcher email"@en ;
+    rdfs:comment "Deprecated: use cerif:Electronic_Address via :hasContact."@en ;
+    rdfs:domain orda:Researcher ;
+    rdfs:range xsd:string .
+
+
+###  https://w3id.org/orda#researcherName
+orda:researcherName a owl:DatatypeProperty,
+        owl:DeprecatedProperty ;
+    rdfs:label "researcher name"@en ;
+    rdfs:comment "Deprecated: use cerif:Person_Name via :hasPersonName."@en ;
+    rdfs:domain orda:Researcher ;
+    rdfs:range xsd:string .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://data.europa.eu/eli/ontology#LegalResource
+eli:LegalResource a owl:Class ;
+    rdfs:label "Legal Resource"@en ;
+    rdfs:comment "A legal resource such as a law, regulation or treaty."@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/ontology> .
+
+
+###  http://data.europa.eu/eli/ontology#LegalResourceSubdivision
+eli:LegalResourceSubdivision a owl:Class ;
+    rdfs:label "Legal Resource Subdivision"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/ontology> ;
+    rdfs:subClassOf eli:LegalResource .
+
+
+###  http://purl.org/dc/terms/MediaTypeOrExtent
+dcterms:MediaTypeOrExtent a owl:Class ;
+    rdfs:label "Media Type or Extent"@en ;
+    rdfs:isDefinedBy dcterms: .
+
+
+###  http://www.w3.org/2006/time#Duration
+time:Duration a owl:Class .
+
+
+###  http://www.w3.org/2006/time#Instant
+time:Instant a owl:Class .
+
+
+###  http://www.w3.org/2006/time#Interval
+time:Interval a owl:Class .
+
+
+###  http://www.w3.org/ns/csvw#Column
+csvw:Column a owl:Class ;
+    rdfs:label "Column"@en ;
+    rdfs:isDefinedBy csvw: .
+
+
+###  http://www.w3.org/ns/csvw#Schema
+csvw:Schema a owl:Class ;
+    rdfs:label "Schema"@en ;
+    rdfs:isDefinedBy csvw: .
+
+
+###  http://www.w3.org/ns/dcat#Catalog
+dcat:Catalog a owl:Class ;
+    rdfs:label "Catalog"@en ;
+    rdfs:isDefinedBy dcat: .
+
+
+###  http://www.w3.org/ns/dcat#Dataset
+dcat:Dataset a owl:Class .
+
+
+###  http://www.w3.org/ns/dcat#Distribution
+dcat:Distribution a owl:Class ;
+    rdfs:label "Distribution"@en ;
+    rdfs:isDefinedBy dcat: .
+
+
+###  http://www.w3.org/ns/dqv#Category
+dqv:Category a owl:Class ;
+    rdfs:label "Category"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dqv> ;
+    rdfs:seeAlso <http://www.w3.org/TR/vocab-dqv/> .
+
+
+###  http://www.w3.org/ns/dqv#Dimension
+dqv:Dimension a owl:Class ;
+    rdfs:label "Dimension"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dqv> ;
+    rdfs:seeAlso <http://www.w3.org/TR/vocab-dqv/> .
+
+
+###  http://www.w3.org/ns/dqv#Metric
+dqv:Metric a owl:Class ;
+    rdfs:label "Metric"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dqv> ;
+    rdfs:seeAlso <http://www.w3.org/TR/vocab-dqv/> .
+
+
+###  http://www.w3.org/ns/dqv#QualityAnnotation
+dqv:QualityAnnotation a owl:Class ;
+    rdfs:label "Quality Annotation"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dqv> ;
+    rdfs:seeAlso <http://www.w3.org/TR/vocab-dqv/> ;
+    rdfs:subClassOf <http://www.w3.org/ns/oa#Annotation> .
+
+
+###  http://www.w3.org/ns/dqv#QualityMeasurement
+dqv:QualityMeasurement a owl:Class ;
+    rdfs:label "Quality Measurement"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dqv> ;
+    rdfs:seeAlso <http://www.w3.org/TR/vocab-dqv/> .
+
+
+###  http://www.w3.org/ns/dqv#QualityMetadata
+dqv:QualityMetadata a owl:Class ;
+    rdfs:label "Quality Metadata"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dqv> ;
+    rdfs:seeAlso <http://www.w3.org/TR/vocab-dqv/> .
+
+
+###  http://www.w3.org/ns/oa#Annotation
+<http://www.w3.org/ns/oa#Annotation> a owl:Class ;
+    rdfs:label "Annotation"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/oa#> .
+
+
+###  http://www.w3.org/ns/oa#Motivation
+<http://www.w3.org/ns/oa#Motivation> a owl:Class ;
+    rdfs:label "Motivation"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/oa#> .
+
+
+###  http://www.w3.org/ns/odrl/2/Action
+odrl:Action a owl:Class ;
+    rdfs:label "Action"@en ;
+    rdfs:isDefinedBy odrl: .
+
+
+###  http://www.w3.org/ns/odrl/2/Agreement
+odrl:Agreement a owl:Class ;
+    rdfs:label "Agreement"@en ;
+    rdfs:isDefinedBy odrl: ;
+    rdfs:subClassOf odrl:Policy .
+
+
+###  http://www.w3.org/ns/odrl/2/Asset
+odrl:Asset a owl:Class ;
+    rdfs:label "Asset"@en ;
+    rdfs:isDefinedBy odrl: .
+
+
+###  http://www.w3.org/ns/odrl/2/Constraint
+odrl:Constraint a owl:Class ;
+    rdfs:label "Constraint"@en ;
+    rdfs:isDefinedBy odrl: .
+
+
+###  http://www.w3.org/ns/odrl/2/Duty
+odrl:Duty a owl:Class ;
+    rdfs:label "Duty"@en ;
+    rdfs:isDefinedBy odrl: ;
+    rdfs:subClassOf odrl:Rule .
+
+
+###  http://www.w3.org/ns/odrl/2/Offer
+odrl:Offer a owl:Class ;
+    rdfs:label "Offer"@en ;
+    rdfs:isDefinedBy odrl: ;
+    rdfs:subClassOf odrl:Policy .
+
+
+###  http://www.w3.org/ns/odrl/2/Party
+odrl:Party a owl:Class ;
+    rdfs:label "Party"@en ;
+    rdfs:isDefinedBy odrl: .
+
+
+###  http://www.w3.org/ns/odrl/2/Permission
+odrl:Permission a owl:Class ;
+    rdfs:label "Permission"@en ;
+    rdfs:isDefinedBy odrl: ;
+    rdfs:subClassOf odrl:Rule .
+
+
+###  http://www.w3.org/ns/odrl/2/Policy
+odrl:Policy a owl:Class ;
+    rdfs:label "Policy"@en ;
+    rdfs:isDefinedBy odrl: ;
+    rdfs:seeAlso <https://www.w3.org/TR/odrl-vocab/> .
+
+
+###  http://www.w3.org/ns/odrl/2/Prohibition
+odrl:Prohibition a owl:Class ;
+    rdfs:label "Prohibition"@en ;
+    rdfs:isDefinedBy odrl: ;
+    rdfs:subClassOf odrl:Rule .
+
+
+###  http://www.w3.org/ns/odrl/2/Request
+odrl:Request a owl:Class ;
+    rdfs:label "Request"@en ;
+    rdfs:isDefinedBy odrl: ;
+    rdfs:subClassOf odrl:Policy .
+
+
+###  http://www.w3.org/ns/odrl/2/Rule
+odrl:Rule a owl:Class ;
+    rdfs:label "Rule"@en ;
+    rdfs:isDefinedBy odrl: .
+
+
+###  http://www.w3.org/ns/odrl/2/Set
+odrl:Set a owl:Class ;
+    rdfs:label "Set"@en ;
+    rdfs:isDefinedBy odrl: ;
+    rdfs:subClassOf odrl:Policy .
+
+
+###  http://www.w3.org/ns/prov#Activity
+prov:Activity a owl:Class .
+
+
+###  http://www.w3.org/ns/prov#Entity
+prov:Entity a owl:Class .
+
+
+###  https://w3id.org/cerif2/Agent
+cerif:Agent a owl:Class ;
+    rdfs:label "Agent"@en ;
+    rdfs:isDefinedBy cerif: .
+
+
+###  https://w3id.org/cerif2/Agent_Identifier
+cerif:Agent_Identifier a owl:Class ;
+    rdfs:label "Agent Identifier"@en ;
+    rdfs:isDefinedBy cerif: .
+
+
+###  https://w3id.org/cerif2/Contact_Information
+cerif:Contact_Information a owl:Class ;
+    rdfs:label "Contact Information"@en ;
+    rdfs:isDefinedBy cerif: .
+
+
+###  https://w3id.org/cerif2/Date_Range
+cerif:Date_Range a owl:Class ;
+    rdfs:label "Date Range"@en ;
+    rdfs:isDefinedBy cerif: .
+
+
+###  https://w3id.org/cerif2/Document
+cerif:Document a owl:Class ;
+    rdfs:label "Document"@en ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:subClassOf cerif:Resource .
+
+
+###  https://w3id.org/cerif2/Document_Publication
+cerif:Document_Publication a owl:Class ;
+    rdfs:label "Document Publication"@en ;
+    rdfs:isDefinedBy cerif: .
+
+
+###  https://w3id.org/cerif2/DOI_Identifier
+cerif:DOI_Identifier a owl:Class ;
+    rdfs:label "DOI Identifier"@en ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:subClassOf cerif:Resource_Identifier .
+
+
+###  https://w3id.org/cerif2/Electronic_Address
+cerif:Electronic_Address a owl:Class ;
+    rdfs:label "Electronic Address"@en ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:subClassOf cerif:Contact_Information .
+
+
+###  https://w3id.org/cerif2/Funding
+cerif:Funding a owl:Class ;
+    rdfs:label "Funding"@en ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:subClassOf cerif:Resource .
+
+
+###  https://w3id.org/cerif2/Group_or_Organisation_Unit
+cerif:Group_or_Organisation_Unit a owl:Class ;
+    rdfs:label "Group or Organisation Unit"@en ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:subClassOf cerif:Agent .
+
+
+###  https://w3id.org/cerif2/ORCID_Identifier
+cerif:ORCID_Identifier a owl:Class ;
+    rdfs:label "ORCID Identifier"@en ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:subClassOf cerif:Agent_Identifier .
+
+
+###  https://w3id.org/cerif2/Organisation_Unit
+cerif:Organisation_Unit a owl:Class ;
+    rdfs:label "Organisation Unit"@en ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:subClassOf cerif:Group_or_Organisation_Unit .
+
+
+###  https://w3id.org/cerif2/Person
+cerif:Person a owl:Class ;
+    rdfs:label "Person"@en ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:subClassOf cerif:Agent .
+
+
+###  https://w3id.org/cerif2/Person_Name
+cerif:Person_Name a owl:Class ;
+    rdfs:label "Person Name"@en ;
+    rdfs:isDefinedBy cerif: .
+
+
+###  https://w3id.org/cerif2/Physical_Address
+cerif:Physical_Address a owl:Class ;
+    rdfs:label "Physical Address"@en ;
+    rdfs:isDefinedBy cerif: .
+
+
+###  https://w3id.org/cerif2/Postal_Address
+cerif:Postal_Address a owl:Class ;
+    rdfs:label "Postal Address"@en ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:subClassOf cerif:Contact_Information .
+
+
+###  https://w3id.org/cerif2/Project
+cerif:Project a owl:Class ;
+    rdfs:label "Project"@en ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:seeAlso <https://github.com/EuroCRIS/CERIF-Core> .
+
+
+###  https://w3id.org/cerif2/Resource
+cerif:Resource a owl:Class ;
+    rdfs:label "Resource"@en ;
+    rdfs:isDefinedBy cerif: .
+
+
+###  https://w3id.org/cerif2/Resource_Identifier
+cerif:Resource_Identifier a owl:Class ;
+    rdfs:label "Resource Identifier"@en ;
+    rdfs:isDefinedBy cerif: .
+
+
+###  https://w3id.org/cerif2/ROR_Identifier
+cerif:ROR_Identifier a owl:Class ;
+    rdfs:label "ROR Identifier"@en ;
+    rdfs:isDefinedBy cerif: ;
+    rdfs:subClassOf cerif:Agent_Identifier .
+
+
+###  https://w3id.org/dpv/legal/eu#DSA
+legal-eu:DSA a eli:LegalResource,
+        owl:Class,
+        owl:NamedIndividual,
+        dpv:LegalBasis,
+        orda:EURegulation ;
+    rdfs:label "Digital Services Act"@en ;
+    eli:type_document <http://publications.europa.eu/resource/authority/resource-type/REG> ;
+    rdfs:comment "Regulation (EU) 2022/2064 (Digital Services Act). Art. 40 grants vetted researchers access to platform data to investigate systemic risks within the EU."@en ;
+    rdfs:isDefinedBy <https://w3id.org/dpv/legal/eu> ;
+    rdfs:seeAlso <http://data.europa.eu/eli/reg/2022/2065/oj> .
+
+
+###  https://w3id.org/dpv/owl#LegalBasis
+dpv:LegalBasis a owl:Class .
+
+
+###  https://w3id.org/orda#AccessCase
+orda:AccessCase a owl:Class ;
+    rdfs:label "Access Case"@en ;
+    rdfs:comment "The record of everything associated with one data access request: the application and its versions, the platform's responses and decisions, communications, issues raised, the quality of the data received, and the current status. Distinct from orda:DataAccessRequest, the formal request itself, and from orda:DataAccessProcess, the procedure as it unfolds over time. Items join a case via orda:belongsToCase."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    rdfs:subClassOf prov:Entity ;
+    vs:term_status "proposed" .
+
+
+###  https://w3id.org/orda#AccessEndedEvent
+orda:AccessEndedEvent a owl:Class ;
+    rdfs:label "Access Ended"@en ;
+    rdfs:comment "The data access period ends as specified in the reasoned request. Ends the Data Access Phase."@en ;
+    rdfs:subClassOf orda:TriggerActivity .
+
+
+###  https://w3id.org/orda#AccessGrantedDecision
+orda:AccessGrantedDecision a owl:Class ;
+    rdfs:label "Access Granted Decision"@en ;
+    rdfs:comment "Outcome: DSC-E grants access. Distinct from :AccessGrantedEvent (phase trigger)."@en ;
+    rdfs:subClassOf orda:Decision ;
+    owl:disjointWith orda:AccessGrantedEvent,
+        orda:AccessRejectedDecision,
+        orda:AccessRevokedDecision .
+
+
+###  https://w3id.org/orda#AccessGrantedEvent
+orda:AccessGrantedEvent a owl:Class ;
+    rdfs:label "Access Granted (trigger)"@en ;
+    rdfs:comment "DSC-E grants data access. Triggers the Data Access Phase. Distinct from the :AccessGrantedDecision outcome class."@en ;
+    rdfs:subClassOf orda:TriggerActivity ;
+    owl:disjointWith orda:AccessRejectedDecision,
+        orda:AccessRevokedDecision .
+
+
+###  https://w3id.org/orda#AccessInterface
+orda:AccessInterface a owl:Class ;
+    rdfs:label "Access Interface"@en ;
+    rdfs:comment "A concrete technical means of obtaining data, e.g. REST API, web scraping, bulk download, secure research environment."@en ;
+    rdfs:subClassOf orda:TechnicalModality .
+
+
+###  https://w3id.org/orda#AccessIssue
+orda:AccessIssue a owl:Class ;
+    rdfs:label "Access Issue"@en ;
+    rdfs:comment "A problem a researcher raises about data access, e.g. delays, missing or faulty data, or a platform not meeting its obligations. Described with dcterms:description; raised through an orda:IssueRaised activity."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    rdfs:subClassOf prov:Entity ;
+    vs:term_status "proposed" .
+
+
+###  https://w3id.org/orda#AccessJustification
+orda:AccessJustification a owl:Class ;
+    rdfs:label "Access Justification"@en ;
+    rdfs:comment "A statement made in a data access application justifying the access sought, reached via orda:hasAccessJustification. DSA Art. 40(8)(e) requires an application to demonstrate that access to the data and the time frames requested are necessary for, and proportionate to, the purposes of the research. The condition applies on both access routes: directly for Art. 40(4) applications as part of vetting under Art. 40(8), and for Art. 40(12) public data requests through that paragraph's cross-reference to Art. 40(8) points (b) to (e). The statement text is carried by dct:description. The class is a subclass of dpv:Justification and orda:hasAccessJustification a subproperty of dpv:hasJustification, so ORDA aligns with DPV without asserting anything about the DPV terms themselves."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    rdfs:seeAlso <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2065#art_40> ;
+    rdfs:subClassOf dpv:Justification .
+
+
+###  https://w3id.org/orda#AccessModality
+orda:AccessModality a owl:Class ;
+    rdfs:label "Access Modality"@en ;
+    rdfs:comment "Technical, legal or organisational access arrangement (DA Art. 9), modelled as an ODRL Set of rules. Proposals use :ProposedAccessOffer (odrl:Offer); DSC-determined terms use :DeterminedAccessOffer; granted access is recorded with :hasAccessAgreement (odrl:Agreement)."@en ;
+    rdfs:subClassOf odrl:Set .
+
+
+###  https://w3id.org/orda#AccessRejectedDecision
+orda:AccessRejectedDecision a owl:Class ;
+    rdfs:label "Access Rejected Decision"@en ;
+    rdfs:comment "Outcome: access is rejected."@en ;
+    rdfs:subClassOf orda:Decision ;
+    owl:disjointWith orda:AccessRevokedDecision .
+
+
+###  https://w3id.org/orda#AccessRevokedDecision
+orda:AccessRevokedDecision a owl:Class ;
+    rdfs:label "Access Revoked Decision"@en ;
+    rdfs:comment "Outcome: access is revoked before the agreed end date."@en ;
+    rdfs:subClassOf orda:Decision .
+
+
+###  https://w3id.org/orda#AccessRevokedEvent
+orda:AccessRevokedEvent a owl:Class ;
+    rdfs:label "Access Revoked"@en ;
+    rdfs:comment "Access is revoked before the end of the agreed period. Ends the Data Access Phase."@en ;
+    rdfs:subClassOf orda:TriggerActivity .
+
+
+###  https://w3id.org/orda#AdvertisingSystemsMitigation
+orda:AdvertisingSystemsMitigation a owl:Class ;
+    rdfs:label "Advertising systems mitigation"@en ;
+    rdfs:comment "Adapting their advertising systems and adopting targeted measures aimed at limiting or adjusting the presentation of advertisements in association with the service they provide."@en ;
+    rdfs:subClassOf orda:MitigationMeasureCategory .
+
+
+###  https://w3id.org/orda#AlgorithmicSystemsMitigation
+orda:AlgorithmicSystemsMitigation a owl:Class ;
+    rdfs:label "Algorithmic systems mitigation"@en ;
+    rdfs:comment "Testing and adapting their algorithmic systems, including their recommender systems."@en ;
+    rdfs:subClassOf orda:MitigationMeasureCategory .
+
+
+###  https://w3id.org/orda#AmendmentPhase
+orda:AmendmentPhase a owl:Class ;
+    rdfs:label "Amendment Phase"@en ;
+    rdfs:comment "Data provider or researcher may submit amendment requests. Max. 15 days. Triggered by a :ReasonedRequestIssued activity. Legal basis: Article 40, paragraph 5, of the DSA."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty time:after ;
+            owl:someValuesFrom orda:VettingPhase ],
+        [ a owl:Restriction ;
+            owl:onProperty dpv:hasLegalBasis ;
+            owl:someValuesFrom legal-eu:DSA ],
+        [ a owl:Restriction ;
+            owl:onProperty orda:isTriggeredBy ;
+            owl:someValuesFrom orda:ReasonedRequestIssued ],
+        orda:AuthorisationPhase .
+
+
+###  https://w3id.org/orda#AmendmentRequest
+orda:AmendmentRequest a owl:Class ;
+    rdfs:label "Amendment Request"@en ;
+    rdfs:comment "Submitted during the Amendment Phase by researcher or data provider."@en ;
+    rdfs:subClassOf orda:ProcessDocument .
+
+
+###  https://w3id.org/orda#AmendmentRequestSubmitted
+orda:AmendmentRequestSubmitted a owl:Class ;
+    rdfs:label "Amendment Request Submitted"@en ;
+    rdfs:comment "Researcher or data provider submits an amendment request during the Amendment Phase."@en ;
+    rdfs:subClassOf orda:TriggerActivity .
+
+
+###  https://w3id.org/orda#APIDistribution
+orda:APIDistribution a owl:Class ;
+    rdfs:label "API Distribution"@en ;
+    rdfs:comment "A dcat:Distribution accessible via an API; dcterms:hasFormat links to an OpenAPI or JSON Schema cerif:Document."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dcterms:hasFormat ;
+            owl:someValuesFrom cerif:Document ],
+        dcat:Distribution .
+
+
+###  https://w3id.org/orda#ApplicantResearcher
+orda:ApplicantResearcher a owl:Class ;
+    rdfs:label "Applicant Researcher"@en ;
+    rdfs:comment "A collaborating researcher that is part of the principal researcher's data access application."@en ;
+    rdfs:subClassOf orda:RequestingResearcher .
+
+
+###  https://w3id.org/orda#ApplicationDraftingPhase
+orda:ApplicationDraftingPhase a owl:Class ;
+    rdfs:label "Application Drafting Phase"@en ;
+    rdfs:comment "Formulation and submission of the data access application by the Principal Researcher. Occurs in both Art. 40(4) and Art. 40(12) processes."@en ;
+    rdfs:subClassOf time:Interval .
+
+
+###  https://w3id.org/orda#ApplicationSubmitted
+orda:ApplicationSubmitted a owl:Class ;
+    rdfs:label "Application Submitted"@en ;
+    rdfs:comment "The Principal Researcher submits the data access application. Triggers the Authorisation Phase."@en ;
+    rdfs:subClassOf orda:TriggerActivity .
+
+
+###  https://w3id.org/orda#ApplicationWithdrawn
+orda:ApplicationWithdrawn a owl:Class ;
+    rdfs:label "Application Withdrawn"@en ;
+    rdfs:comment "The researcher withdraws the application; the case ends without data access."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    rdfs:subClassOf orda:TriggerActivity ;
+    vs:term_status "proposed" .
+
+
+###  https://w3id.org/orda#Art40_12_DataAccessProcess
+orda:Art40_12_DataAccessProcess a owl:Class ;
+    rdfs:label "Art. 40(12) Data Access Process"@en ;
+    rdfs:comment "Public-data access under Art. 40(12): submitted directly to the platform; the platform vets the request. Researchers cannot use the Art. 40(4) DSC/DA procedure; if dissatisfied they may file a :Complaint to the European Commission and relevant DSCs via :ComplaintFiling."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dpv:hasLegalBasis ;
+            owl:someValuesFrom legal-eu:DSA ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom orda:Art40_12_DataAccessRequest ;
+            owl:onProperty orda:hasFormalRequest ],
+        orda:DataAccessProcess .
+
+
+###  https://w3id.org/orda#Art40_12_DataAccessRequest
+orda:Art40_12_DataAccessRequest a owl:Class ;
+    rdfs:label "Art. 40(12) Data Access Request"@en ;
+    rdfs:comment "Art. 40(12) DSA: public data access. The associated :ResearchProject contributes to the detection, identification and understanding of systemic risks in the Union pursuant to Article 34(1). Use :addressesSystemicRiskCategory for Art. 34(1) categories. Not governed by Delegated Regulation 2025/2050."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dpv:hasLegalBasis ;
+            owl:someValuesFrom legal-eu:DSA ],
+        orda:DataAccessRequest .
+
+
+###  https://w3id.org/orda#Art40_4_DataAccessProcess
+orda:Art40_4_DataAccessProcess a owl:Class ;
+    rdfs:label "Art. 40(4) Data Access Process"@en ;
+    rdfs:comment "Non-public data access under Art. 40(4) and Delegated Regulation 2025/2050: DSC completeness check, vetting, reasoned request, amendments, mediation, and data access phases modelled in this ontology."@en ;
+    rdfs:seeAlso <http://data.europa.eu/eli/reg_del/2025/2050/oj> ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dpv:hasLegalBasis ;
+            owl:someValuesFrom legal-eu:DSA ],
+        [ a owl:Restriction ;
+            owl:onProperty dpv:hasLegalBasis ;
+            owl:someValuesFrom orda:DataAccessDelegatedRegulation ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom orda:Art40_4_DataAccessRequest ;
+            owl:onProperty orda:hasFormalRequest ],
+        orda:DataAccessProcess .
+
+
+###  https://w3id.org/orda#Art40_4_DataAccessRequest
+orda:Art40_4_DataAccessRequest a owl:Class ;
+    rdfs:label "Art. 40(4) Data Access Request"@en ;
+    rdfs:comment "Art. 40(4) DSA: non-public data via DSC. The associated :ResearchProject contributes to the detection, identification and understanding of systemic risks in the Union as set out pursuant to Article 34(1), and to the assessment of the adequacy, efficiency and impacts of risk mitigation measures pursuant to Article 35. Use :addressesSystemicRiskCategory and :assessesMitigationMeasures. Governed by Delegated Regulation 2025/2050."@en ;
+    rdfs:seeAlso <http://data.europa.eu/eli/reg/2022/2065/oj>,
+        <http://data.europa.eu/eli/reg_del/2025/2050/oj> ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dpv:hasLegalBasis ;
+            owl:someValuesFrom legal-eu:DSA ],
+        [ a owl:Restriction ;
+            owl:onProperty dpv:hasLegalBasis ;
+            owl:someValuesFrom orda:DataAccessDelegatedRegulation ],
+        orda:DataAccessRequest .
+
+
+###  https://w3id.org/orda#AuthorisationPhase
+orda:AuthorisationPhase a owl:Class ;
+    rdfs:label "Authorisation Phase"@en ;
+    rdfs:comment "Covers completeness check, vetting, reasoned request, amendments, and mediation. Triggered by an :ApplicationSubmitted activity."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty time:after ;
+            owl:someValuesFrom orda:ApplicationDraftingPhase ],
+        [ a owl:Restriction ;
+            owl:onProperty dpv:hasLegalBasis ;
+            owl:someValuesFrom legal-eu:DSA ],
+        [ a owl:Restriction ;
+            owl:onProperty dpv:hasLegalBasis ;
+            owl:someValuesFrom orda:DataAccessDelegatedRegulation ],
+        [ a owl:Restriction ;
+            owl:onProperty orda:isTriggeredBy ;
+            owl:someValuesFrom orda:ApplicationSubmitted ],
+        [ a owl:Restriction ;
+            owl:onProperty orda:occursInProcess ;
+            owl:someValuesFrom orda:Art40_4_DataAccessProcess ],
+        time:Interval .
+
+
+###  https://w3id.org/orda#AwarenessRaisingMitigation
+orda:AwarenessRaisingMitigation a owl:Class ;
+    rdfs:label "Awareness-raising mitigation"@en ;
+    rdfs:comment "Taking awareness-raising measures and adapting their online interface in order to give recipients of the service more information."@en ;
+    rdfs:subClassOf orda:MitigationMeasureCategory .
+
+
+###  https://w3id.org/orda#CDSMDirective
+orda:CDSMDirective a eli:LegalResource,
+        owl:Class,
+        owl:NamedIndividual,
+        dpv:LegalBasis,
+        orda:EUDirective ;
+    rdfs:label "Copyright in the Digital Single Market Directive (EU) 2019/790"@en ;
+    eli:type_document <http://publications.europa.eu/resource/authority/resource-type/DIR> ;
+    rdfs:comment "Directive (EU) 2019/790 on copyright in the Digital Single Market. Article 2, point (1) defines research organisation."@en ;
+    rdfs:seeAlso <http://data.europa.eu/eli/dir/2019/790/oj> .
+
+
+###  https://w3id.org/orda#ChildProtectionMitigation
+orda:ChildProtectionMitigation a owl:Class ;
+    rdfs:label "Child protection mitigation"@en ;
+    rdfs:comment "Taking targeted measures to protect the rights of the child, including age verification and parental control tools, tools aimed at helping minors signal abuse or obtain support, as appropriate."@en ;
+    rdfs:subClassOf orda:MitigationMeasureCategory .
+
+
+###  https://w3id.org/orda#CivicDiscourseRisk
+orda:CivicDiscourseRisk a owl:Class ;
+    rdfs:label "Civic Discourse Risk"@en ;
+    rdfs:comment "Negative effects on civic discourse (Art. 34(1)(c))."@en ;
+    rdfs:subClassOf orda:SystemicRiskCategory .
+
+
+###  https://w3id.org/orda#CommunicationEvent
+orda:CommunicationEvent a owl:Class ;
+    rdfs:label "Communication Event"@en ;
+    rdfs:comment "An exchange between the platform and a researcher, modelled as a :ProcessActivity with agents linked via :communicationBetween."@en ;
+    rdfs:subClassOf orda:ProcessActivity .
+
+
+###  https://w3id.org/orda#Complaint
+orda:Complaint a owl:Class ;
+    rdfs:label "Complaint"@en ;
+    rdfs:comment "A formal complaint filed with the European Commission and/or relevant DSCs when Art. 40(12) public-data access is unsatisfactory. Not part of the Art. 40(4) DA procedure."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dpv:hasLegalBasis ;
+            owl:someValuesFrom legal-eu:DSA ],
+        orda:ProcessDocument .
+
+
+###  https://w3id.org/orda#ComplaintFiling
+orda:ComplaintFiling a owl:Class ;
+    rdfs:label "Complaint Filing"@en ;
+    rdfs:comment "A researcher files a :Complaint with the European Commission and/or relevant DSCs under the Art. 40(12) process."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dpv:hasLegalBasis ;
+            owl:someValuesFrom legal-eu:DSA ],
+        orda:TriggerActivity .
+
+
+###  https://w3id.org/orda#CompletenessCheckPassed
+orda:CompletenessCheckPassed a owl:Class ;
+    rdfs:label "Completeness Check Passed"@en ;
+    rdfs:comment "DSC-M and DSC-E confirm the application is complete. Triggers the Vetting Phase."@en ;
+    rdfs:subClassOf orda:TriggerActivity .
+
+
+###  https://w3id.org/orda#CompletenessCheckPhase
+orda:CompletenessCheckPhase a owl:Class ;
+    rdfs:label "Completeness Check Phase"@en ;
+    rdfs:comment "DSC-M and DSC-E verify completeness of the application. Art. 40(4) only."@en ;
+    rdfs:subClassOf orda:AuthorisationPhase .
+
+
+###  https://w3id.org/orda#ContentModerationMitigation
+orda:ContentModerationMitigation a owl:Class ;
+    rdfs:label "Content moderation mitigation"@en ;
+    rdfs:comment "Adapting content moderation processes, including the speed and quality of processing notices related to specific types of illegal content and, where appropriate, the expeditious removal of, or the disabling of access to, the content notified, in particular in respect of illegal hate speech or cyber violence, as well as adapting any relevant decision-making processes and dedicated resources for content moderation."@en ;
+    rdfs:subClassOf orda:MitigationMeasureCategory .
+
+
+###  https://w3id.org/orda#CSVDistribution
+orda:CSVDistribution a owl:Class ;
+    rdfs:label "CSV Distribution"@en ;
+    rdfs:comment "CSV distribution with csvw:Schema via dct:hasFormat. Attach :hasQualityAssessment for documented data quality limitations."@en ;
+    rdfs:seeAlso <https://www.w3.org/ns/csvw> ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dcterms:hasFormat ;
+            owl:someValuesFrom csvw:Schema ],
+        [ a owl:Restriction ;
+            owl:hasValue <http://publications.europa.eu/resource/authority/file-type/CSV> ;
+            owl:onProperty dcterms:format ],
+        dcat:Distribution .
+
+
+###  https://w3id.org/orda#DataAccessApplication
+orda:DataAccessApplication a owl:Class ;
+    rdfs:label "Data Access Application"@en ;
+    rdfs:comment "Formal application document. Carries application content (:independenceDeclaration, :hasPublicationCommitment, :publicationTimeline), data requests (:requestsData), catalogue references (:referencesDataCatalogue), and proposed modalities (:suggestsModality)."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty orda:submittedBy ;
+            owl:someValuesFrom orda:PrincipalResearcher ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( orda:StageAmended orda:StageDraft orda:StageSubmitted ) ] ;
+            owl:onProperty orda:documentStage ],
+        odrl:Request,
+        orda:ProcessDocument .
+
+
+###  https://w3id.org/orda#DataAccessDelegatedRegulation
+orda:DataAccessDelegatedRegulation a eli:LegalResource,
+        owl:Class,
+        owl:NamedIndividual,
+        dpv:LegalBasis,
+        orda:EUDelegatedRegulation ;
+    rdfs:label "Delegated Regulation on data access (EU) 2025/2050"@en ;
+    eli:based_on legal-eu:DSA ;
+    eli:type_document <http://publications.europa.eu/resource/authority/resource-type/REG_DEL> ;
+    rdfs:comment "Commission Delegated Regulation (EU) 2025/2050 supplementing the DSA with regard to data access by vetted researchers."@en ;
+    rdfs:seeAlso <http://data.europa.eu/eli/reg_del/2025/2050/oj> .
+
+
+###  https://w3id.org/orda#DataAccessPhase
+orda:DataAccessPhase a owl:Class ;
+    rdfs:label "Data Access Phase"@en ;
+    rdfs:comment "Period during which access is granted, exercised, ended, or revoked. Triggered by an :AccessGrantedEvent trigger activity."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty time:after ;
+            owl:someValuesFrom orda:AuthorisationPhase ],
+        [ a owl:Restriction ;
+            owl:onProperty orda:isTriggeredBy ;
+            owl:someValuesFrom orda:AccessGrantedEvent ],
+        [ a owl:Restriction ;
+            owl:onProperty orda:occursInProcess ;
+            owl:someValuesFrom orda:Art40_4_DataAccessProcess ],
+        time:Interval .
+
+
+###  https://w3id.org/orda#DataAccessProcess
+orda:DataAccessProcess a owl:Class ;
+    rdfs:label "Data Access Process"@en ;
+    rdfs:comment "A procedural workflow for obtaining platform data under a specific Art. 40 legal basis. Use :Art40_4_DataAccessProcess or :Art40_12_DataAccessProcess; link phases via :hasPhase, the formal request via :hasFormalRequest, and the parent :ResearchProject via :hasDataAccessProcess."@en .
+
+
+###  https://w3id.org/orda#DataAccessRequest
+orda:DataAccessRequest a owl:Class ;
+    rdfs:label "Data Access Request"@en ;
+    rdfs:comment "A formal request by a researcher to access data from a VLOP or VLOSE under DSA Art. 40. Superclass for Art. 40(4) and Art. 40(12) requests."@en ;
+    rdfs:seeAlso <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2065#art_40> ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dpv:hasLegalBasis ;
+            owl:someValuesFrom legal-eu:DSA ],
+        [ a owl:Restriction ;
+            owl:onProperty orda:hasAccessJustification ;
+            owl:someValuesFrom orda:NecessityStatement ],
+        [ a owl:Restriction ;
+            owl:onProperty orda:hasAccessJustification ;
+            owl:someValuesFrom orda:ProportionalityStatement ],
+        [ a owl:Restriction ;
+            owl:onDataRange xsd:date ;
+            owl:onProperty orda:accessEndDate ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onDataRange xsd:date ;
+            owl:onProperty orda:accessStartDate ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+
+###  https://w3id.org/orda#DataCatalogue
+orda:DataCatalogue a owl:Class ;
+    rdfs:label "Data Catalogue"@en ;
+    rdfs:subClassOf dcat:Catalog .
+
+
+###  https://w3id.org/orda#DataManagementPlan
+orda:DataManagementPlan a owl:Class ;
+    rdfs:label "Data Management Plan"@en ;
+    rdfs:comment "Plan governing storage, processing and protection of accessed data."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dpv:hasStorageCondition ;
+            owl:someValuesFrom dpv:StorageDeletion ],
+        [ a owl:Restriction ;
+            owl:onProperty dpv:hasStorageCondition ;
+            owl:someValuesFrom dpv:StorageDuration ],
+        [ a owl:Restriction ;
+            owl:onProperty dpv:hasTechnicalOrganisationalMeasure ;
+            owl:someValuesFrom dpv:TechnicalOrganisationalMeasure ],
+        dpv:TechnicalOrganisationalMeasure,
+        orda:ProcessDocument .
+
+
+###  https://w3id.org/orda#DataProtectionAuthority
+orda:DataProtectionAuthority a owl:Class ;
+    rdfs:label "Data Protection Authority"@en ;
+    rdfs:comment "Independent supervisory authority under Regulation (EU) 2016/679 (GDPR) or Directive (EU) 2016/680 (LED). Distinct from :DigitalServicesCoordinator."@en ;
+    rdfs:seeAlso <http://data.europa.eu/eli/reg/2016/679/oj> ;
+    rdfs:subClassOf orda:RegulatoryAuthority ;
+    owl:disjointWith orda:ResearchOrganisation .
+
+
+###  https://w3id.org/orda#DataProtectionConsultation
+orda:DataProtectionConsultation a owl:Class ;
+    rdfs:label "Data Protection Consultation"@en ;
+    rdfs:comment "Consultation with a data protection authority on GDPR/LED aspects of an Art. 40(4) request."@en ;
+    rdfs:subClassOf orda:ProcessActivity .
+
+
+###  https://w3id.org/orda#DataProvider
+orda:DataProvider a owl:Class ;
+    rdfs:label "Data Provider"@en ;
+    rdfs:comment "The organisation holding the data subject to the access request."@en ;
+    rdfs:subClassOf cerif:Organisation_Unit ;
+    owl:disjointWith orda:ResearchOrganisation .
+
+
+###  https://w3id.org/orda#Decision
+orda:Decision a owl:Class ;
+    rdfs:label "Decision"@en ;
+    rdfs:comment "A formal decision taken by an authorised agent within a process phase. Modelled separately from documents to capture provenance, conditions, and revisability."@en ;
+    rdfs:subClassOf orda:ProcessActivity .
+
+
+###  https://w3id.org/orda#DeterminedAccessOffer
+orda:DeterminedAccessOffer a owl:Class ;
+    rdfs:label "Determined Access Offer"@en ;
+    rdfs:comment "DSC-E-determined access terms linked from :ReasonedRequest via :hasAccessModality."@en ;
+    rdfs:subClassOf odrl:Offer,
+        orda:AccessModality .
+
+
+###  https://w3id.org/orda#DigitalServicesCoordinator
+orda:DigitalServicesCoordinator a owl:Class ;
+    rdfs:label "Digital Services Coordinator"@en ;
+    rdfs:comment "A Digital Services Coordinator as set out in Art. 49(2) DSA."@en ;
+    rdfs:seeAlso <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2065#art_49> ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dpv:hasLegalBasis ;
+            owl:someValuesFrom legal-eu:DSA ],
+        orda:RegulatoryAuthority ;
+    owl:disjointWith orda:ResearchOrganisation .
+
+
+###  https://w3id.org/orda#DigitalServicesCoordinatorOfEstablishment
+orda:DigitalServicesCoordinatorOfEstablishment a owl:Class ;
+    rdfs:label "DSC of Establishment"@en ;
+    rdfs:comment "DSC-E: primary vetting body responsible for formulating the reasoned request."@en ;
+    rdfs:subClassOf orda:DigitalServicesCoordinator .
+
+
+###  https://w3id.org/orda#DigitalServicesCoordinatorOfMemberState
+orda:DigitalServicesCoordinatorOfMemberState a owl:Class ;
+    rdfs:label "DSC of Member State"@en ;
+    rdfs:comment "DSC-M: performs the completeness check on the application."@en ;
+    rdfs:subClassOf orda:DigitalServicesCoordinator .
+
+
+###  https://w3id.org/orda#DocumentStage
+orda:DocumentStage a owl:Class ;
+    rdfs:label "Document Stage"@en ;
+    rdfs:comment "A controlled vocabulary class for typing the procedural stage of a document. Instances are named individuals. Not all stages are valid for all document types — see allValuesFrom restrictions on each document class."@en .
+
+
+###  https://w3id.org/orda#DSADataAccessPortal
+orda:DSADataAccessPortal a owl:Class ;
+    rdfs:label "DSA Data Access Portal"@en ;
+    rdfs:comment "Centralised infrastructure for Art. 40(4) application submission, process management, and publication of reasoned-request overviews (DA Art. 3, 11). Operated by the European Commission; link instances with :operatedBy."@en ;
+    rdfs:seeAlso <http://data.europa.eu/eli/reg_del/2025/2050/oj> .
+
+
+###  https://w3id.org/orda#DSADataCatalogue
+orda:DSADataCatalogue a owl:Class ;
+    rdfs:label "DSA Data Catalogue"@en ;
+    rdfs:comment "Platform data catalogue per DA Art. 6(4). Distributions may carry :hasQualityAssessment annotations documenting known completeness, timeliness, or other limitations."@en ;
+    rdfs:subClassOf orda:DataCatalogue .
+
+
+###  https://w3id.org/orda#DSALegalProvision
+orda:DSALegalProvision a owl:Class ;
+    rdfs:label "DSA Legal Provision"@en ;
+    rdfs:comment "A specific article or paragraph of the DSA, modelled as an ELI subdivision of legal-eu:DSA and a dpv:LegalBasis."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue legal-eu:DSA ;
+            owl:onProperty eli:is_part_of ],
+        eli:LegalResourceSubdivision,
+        dpv:LegalBasis .
+
+
+###  https://w3id.org/orda#DSCofEstablishment
+orda:DSCofEstablishment a owl:Class ;
+    rdfs:label "DSC of Establishment"@en ;
+    dcterms:isReplacedBy orda:DigitalServicesCoordinatorOfEstablishment ;
+    rdfs:comment "Deprecated in 1.1.0. Covered by the process model (OWL Time phases, PROV activities). Use orda:DigitalServicesCoordinatorOfEstablishment instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true ;
+    owl:equivalentClass orda:DigitalServicesCoordinatorOfEstablishment .
+
+
+###  https://w3id.org/orda#DSCofMemberState
+orda:DSCofMemberState a owl:Class ;
+    rdfs:label "DSC of Member State"@en ;
+    dcterms:isReplacedBy orda:DigitalServicesCoordinatorOfMemberState ;
+    rdfs:comment "Deprecated in 1.1.0. Covered by the process model (OWL Time phases, PROV activities). Use orda:DigitalServicesCoordinatorOfMemberState instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true ;
+    owl:equivalentClass orda:DigitalServicesCoordinatorOfMemberState .
+
+
+###  https://w3id.org/orda#ElectoralProcessesRisk
+orda:ElectoralProcessesRisk a owl:Class ;
+    rdfs:label "Electoral Processes Risk"@en ;
+    rdfs:comment "Negative effects on electoral processes (Art. 34(1)(c))."@en ;
+    rdfs:subClassOf orda:SystemicRiskCategory .
+
+
+###  https://w3id.org/orda#EthicalReview
+orda:EthicalReview a owl:Class ;
+    rdfs:label "Ethical Review"@en ;
+    rdfs:comment "Independent ethics committee or IRB review confirming the research design meets ethical standards before data access is granted. Distinct from orda:ExpertConsultation, which is the DSC-initiated consultation under DA Art. 14: an ethical review is commissioned by the research side, not by the assessing authority."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> .
+
+
+###  https://w3id.org/orda#EUDelegatedRegulation
+orda:EUDelegatedRegulation a owl:Class ;
+    rdfs:label "EU Delegated Regulation"@en ;
+    rdfs:comment "Commission delegated regulations supplementing a parent EU regulation (typically linked with eli:based_on)."@en ;
+    rdfs:subClassOf orda:EURegulation .
+
+
+###  https://w3id.org/orda#EUDirective
+orda:EUDirective a owl:Class ;
+    rdfs:label "EU Directive"@en ;
+    rdfs:comment "Grouping class for EU directives represented as eli:LegalResource individuals."@en ;
+    rdfs:subClassOf eli:LegalResource,
+        dpv:LegalBasis .
+
+
+###  https://w3id.org/orda#EURegulation
+orda:EURegulation a owl:Class ;
+    rdfs:label "EU Regulation"@en ;
+    rdfs:comment "Grouping class for EU regulations represented as eli:LegalResource individuals. Specific instrument kind uses eli:type_document with EU Publications Office resource-type concepts."@en ;
+    rdfs:subClassOf eli:LegalResource,
+        dpv:LegalBasis .
+
+
+###  https://w3id.org/orda#ExpertConsultation
+orda:ExpertConsultation a owl:Class ;
+    rdfs:label "Expert Consultation"@en ;
+    rdfs:comment "Optional consultation with independent experts during assessment of an Art. 40(4) application (DA Art. 14)."@en ;
+    rdfs:subClassOf orda:ProcessActivity .
+
+
+###  https://w3id.org/orda#FundamentalRightsRisk
+orda:FundamentalRightsRisk a owl:Class ;
+    rdfs:label "Fundamental Rights Risk"@en ;
+    rdfs:comment "Negative effects on the exercise of fundamental rights (Art. 34(1)(b))."@en ;
+    rdfs:subClassOf orda:SystemicRiskCategory .
+
+
+###  https://w3id.org/orda#GenderBasedViolenceRisk
+orda:GenderBasedViolenceRisk a owl:Class ;
+    rdfs:label "Gender-based Violence Risk"@en ;
+    rdfs:comment "Gender-based violence (Art. 34(1)(d))."@en ;
+    rdfs:subClassOf orda:SystemicRiskCategory .
+
+
+###  https://w3id.org/orda#IllegalContentRisk
+orda:IllegalContentRisk a owl:Class ;
+    rdfs:label "Illegal Content Risk"@en ;
+    rdfs:comment "Dissemination of illegal content (Art. 34(1)(a))."@en ;
+    rdfs:subClassOf orda:SystemicRiskCategory .
+
+
+###  https://w3id.org/orda#InformationProvided
+orda:InformationProvided a owl:Class ;
+    rdfs:label "Information Provided"@en ;
+    rdfs:comment "Answer to an orda:InformationRequested; relate the two with prov:wasInformedBy."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    rdfs:subClassOf orda:CommunicationEvent ;
+    vs:term_status "proposed" .
+
+
+###  https://w3id.org/orda#InformationRequested
+orda:InformationRequested a owl:Class ;
+    rdfs:label "Information Requested"@en ;
+    rdfs:comment "The platform (or the researcher) asks the other side for more information about the application or the data."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    rdfs:subClassOf orda:CommunicationEvent ;
+    vs:term_status "proposed" .
+
+
+###  https://w3id.org/orda#InternalProcessesMitigation
+orda:InternalProcessesMitigation a owl:Class ;
+    rdfs:label "Internal processes mitigation"@en ;
+    rdfs:comment "Reinforcing the internal processes, resources, testing, documentation, or supervision of any of their activities in particular as regards detection of systemic risk."@en ;
+    rdfs:subClassOf orda:MitigationMeasureCategory .
+
+
+###  https://w3id.org/orda#IssueRaised
+orda:IssueRaised a owl:Class ;
+    rdfs:label "Issue Raised"@en ;
+    rdfs:comment "A researcher raises an access issue; link it with orda:raisesIssue."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    rdfs:subClassOf orda:ProcessActivity ;
+    vs:term_status "proposed" .
+
+
+###  https://w3id.org/orda#LegalModality
+orda:LegalModality a owl:Class ;
+    rdfs:label "Legal Modality"@en ;
+    rdfs:comment "An access modality whose character is primarily legal, e.g. contractual undertakings, confidentiality agreements, transfer mechanisms."@en ;
+    rdfs:subClassOf orda:AccessModality .
+
+
+###  https://w3id.org/orda#MediationConcluded
+orda:MediationConcluded a owl:Class ;
+    rdfs:label "Mediation Concluded"@en ;
+    rdfs:comment "The mediator issues the result. Ends the Mediation Phase."@en ;
+    rdfs:subClassOf orda:TriggerActivity .
+
+
+###  https://w3id.org/orda#MediationPhase
+orda:MediationPhase a owl:Class ;
+    rdfs:label "Mediation Phase"@en ;
+    rdfs:comment "Mediation requested within max. 5 working days; conducted within max. 40 working days. Triggered by a :MediationRequested activity."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty time:after ;
+            owl:someValuesFrom orda:AmendmentPhase ],
+        [ a owl:Restriction ;
+            owl:onProperty dpv:hasLegalBasis ;
+            owl:someValuesFrom orda:DataAccessDelegatedRegulation ],
+        [ a owl:Restriction ;
+            owl:onProperty orda:isTriggeredBy ;
+            owl:someValuesFrom orda:MediationRequested ],
+        orda:AuthorisationPhase .
+
+
+###  https://w3id.org/orda#MediationRequest
+orda:MediationRequest a owl:Class ;
+    rdfs:label "Request for Mediation"@en ;
+    rdfs:comment "Filed within max. 5 working days of triggering event."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dpv:hasLegalBasis ;
+            owl:someValuesFrom orda:DataAccessDelegatedRegulation ],
+        orda:ProcessDocument .
+
+
+###  https://w3id.org/orda#MediationRequested
+orda:MediationRequested a owl:Class ;
+    rdfs:label "Mediation Requested"@en ;
+    rdfs:comment "A party requests mediation within max. 5 working days. Triggers the Mediation Phase."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dpv:hasLegalBasis ;
+            owl:someValuesFrom orda:DataAccessDelegatedRegulation ],
+        orda:TriggerActivity .
+
+
+###  https://w3id.org/orda#Mediator
+orda:Mediator a owl:Class ;
+    rdfs:label "Mediator"@en ;
+    rdfs:comment "An independent person conducting mediation between DSC-E and the data provider."@en ;
+    rdfs:subClassOf cerif:Person .
+
+
+###  https://w3id.org/orda#MethodologicalReview
+orda:MethodologicalReview a owl:Class ;
+    rdfs:label "Methodological Review"@en ;
+    rdfs:comment "Review of research methodology to ensure requested data is necessary and proportionate to stated objectives."@en ;
+    rdfs:subClassOf orda:ExpertConsultation .
+
+
+###  https://w3id.org/orda#MitigationMeasureCategory
+orda:MitigationMeasureCategory a owl:Class ;
+    rdfs:label "Mitigation Measure Category"@en ;
+    rdfs:comment "Flat taxonomy of risk mitigation measure types under DSA Article 35. In ABox data, use named individuals (e.g. :ServiceDesignMitigationCategory) with :assessesMitigationMeasureCategory; enforced by ORDA.shacl.ttl."@en ;
+    rdfs:seeAlso <http://data.europa.eu/eli/reg/2022/2065/oj> .
+
+
+###  https://w3id.org/orda#NationalDataProtectionAuthority
+orda:NationalDataProtectionAuthority a owl:Class ;
+    rdfs:label "National Data Protection Authority"@en ;
+    rdfs:comment "A member-state data protection authority (GDPR Art. 51)."@en ;
+    rdfs:subClassOf orda:DataProtectionAuthority .
+
+
+###  https://w3id.org/orda#NecessityStatement
+orda:NecessityStatement a owl:Class ;
+    rdfs:label "Necessity Statement"@en ;
+    rdfs:comment "The limb of the Art. 40(8)(e) demonstration addressing necessity: that the applicant cannot answer the research question without the data and time frames requested. Deliberately not declared disjoint from orda:ProportionalityStatement, because Art. 40(8)(e) states a single conjoint test ('necessary for, and proportionate to'), so one statement may discharge both limbs and be typed as both."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    rdfs:subClassOf orda:AccessJustification .
+
+
+###  https://w3id.org/orda#OrganisationalModality
+orda:OrganisationalModality a owl:Class ;
+    rdfs:label "Organisational Modality"@en ;
+    rdfs:comment "An access modality realised through organisational measures, e.g. on-site-only access, mediation by a trusted third party."@en ;
+    rdfs:subClassOf orda:AccessModality .
+
+
+###  https://w3id.org/orda#PhysicalMentalWellbeingRisk
+orda:PhysicalMentalWellbeingRisk a owl:Class ;
+    rdfs:label "Physical and Mental Well-being Risk"@en ;
+    rdfs:comment "Serious negative consequences to a person's physical and mental well-being (Art. 34(1)(d))."@en ;
+    rdfs:subClassOf orda:SystemicRiskCategory .
+
+
+###  https://w3id.org/orda#PlatformAccount
+orda:PlatformAccount a owl:Class ;
+    rdfs:label "Platform Account"@en ;
+    rdfs:comment "An account on a platform, held by a person, organisation, group or automated agent. ActivityStreams has no single class for this: it lists Application, Group, Organization, Person and Service as actor types but defines no common as:Actor superclass, so ORDA supplies the union. Automated or bot accounts are typed as:Application or as:Service. An account is not the human holding it; the two are related by orda:hasAccount, whose domain is dpv:NaturalPerson. ORDA deliberately stops short of declaring the two classes disjoint (see the note on deliberate non-disjointness in the documentation), so the separation is carried by that property rather than enforced by an axiom, and data typing one individual as both an account and a natural person will not be flagged."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:unionOf ( as:Application as:Group as:Organization as:Person as:Service ) ] .
+
+
+###  https://w3id.org/orda#PlatformVettingPhase
+orda:PlatformVettingPhase a owl:Class ;
+    rdfs:label "Platform Vetting Phase"@en ;
+    rdfs:comment "Period in which the VLOP or VLOSE assesses an Art. 40(12) public-data request. No DSC vetting or reasoned request under the Delegated Act."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dpv:hasLegalBasis ;
+            owl:someValuesFrom legal-eu:DSA ],
+        [ a owl:Restriction ;
+            owl:onProperty orda:occursInProcess ;
+            owl:someValuesFrom orda:Art40_12_DataAccessProcess ],
+        time:Interval .
+
+
+###  https://w3id.org/orda#PrincipalResearcher
+orda:PrincipalResearcher a owl:Class ;
+    rdfs:label "Principal Researcher"@en ;
+    rdfs:comment "The lead researcher responsible for submitting and managing the data access application."@en ;
+    rdfs:subClassOf orda:RequestingResearcher .
+
+
+###  https://w3id.org/orda#ProcessActivity
+orda:ProcessActivity a owl:Class ;
+    rdfs:label "Process Activity"@en ;
+    rdfs:comment "Any action in the data access process, including phase triggers, decisions, consultations, and communications."@en ;
+    rdfs:subClassOf prov:Activity .
+
+
+###  https://w3id.org/orda#ProcessDocument
+orda:ProcessDocument a owl:Class ;
+    rdfs:label "Process Document"@en ;
+    rdfs:comment "A document in the DSA data access procedure (applications, reasoned requests, amendments). Distinct from cerif:Document research outputs; use prov:wasRevisionOf for version chains."@en ;
+    rdfs:subClassOf prov:Entity .
+
+
+###  https://w3id.org/orda#ProportionalityStatement
+orda:ProportionalityStatement a owl:Class ;
+    rdfs:label "Proportionality Statement"@en ;
+    rdfs:comment "The limb of the Art. 40(8)(e) demonstration addressing proportionality: that the scope of the data and the time frames requested is no wider than the research purpose warrants. Deliberately not declared disjoint from orda:NecessityStatement; see that term."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    rdfs:subClassOf orda:AccessJustification .
+
+
+###  https://w3id.org/orda#ProposedAccessOffer
+orda:ProposedAccessOffer a owl:Class ;
+    rdfs:label "Proposed Access Offer"@en ;
+    rdfs:comment "Researcher-proposed access terms linked from :DataAccessApplication via :suggestsModality."@en ;
+    rdfs:subClassOf odrl:Offer,
+        orda:AccessModality .
+
+
+###  https://w3id.org/orda#ProviderCooperationMitigation
+orda:ProviderCooperationMitigation a owl:Class ;
+    rdfs:label "Provider cooperation mitigation"@en ;
+    rdfs:comment "Initiating or adjusting cooperation with other providers of online platforms or of online search engines through the codes of conduct and the crisis protocols referred to in Articles 45 and 48 respectively."@en ;
+    rdfs:subClassOf orda:MitigationMeasureCategory .
+
+
+###  https://w3id.org/orda#PublicHealthRisk
+orda:PublicHealthRisk a owl:Class ;
+    rdfs:label "Public Health Risk"@en ;
+    rdfs:comment "Public health (Art. 34(1)(d))."@en ;
+    rdfs:subClassOf orda:SystemicRiskCategory .
+
+
+###  https://w3id.org/orda#PublicSecurityRisk
+orda:PublicSecurityRisk a owl:Class ;
+    rdfs:label "Public Security Risk"@en ;
+    rdfs:comment "Negative effects on public security (Art. 34(1)(c))."@en ;
+    rdfs:subClassOf orda:SystemicRiskCategory .
+
+
+###  https://w3id.org/orda#PublicWellbeingRisk
+orda:PublicWellbeingRisk a owl:Class ;
+    rdfs:label "Public Wellbeing Risk"@en ;
+    dcterms:isReplacedBy orda:PhysicalMentalWellbeingRisk ;
+    rdfs:comment "Deprecated in 1.1.0. Covered by the Art. 34(1)/35 vocabularies (orda:SystemicRiskCategory, orda:MitigationMeasureCategory). Use orda:PhysicalMentalWellbeingRisk instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true .
+
+
+###  https://w3id.org/orda#ReasonedRequest
+orda:ReasonedRequest a owl:Class ;
+    rdfs:label "Reasoned Request"@en ;
+    rdfs:comment "Issued by DSC-E following vetting. Use :documentStage for procedural status and prov:wasRevisionOf to link amended or mediated versions."@en ;
+    rdfs:seeAlso <http://data.europa.eu/eli/reg_del/2025/2050/oj> ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dpv:hasLegalBasis ;
+            owl:someValuesFrom legal-eu:DSA ],
+        [ a owl:Restriction ;
+            owl:onProperty dpv:hasLegalBasis ;
+            owl:someValuesFrom orda:DataAccessDelegatedRegulation ],
+        [ a owl:Restriction ;
+            owl:onProperty orda:formulatedBy ;
+            owl:someValuesFrom orda:DigitalServicesCoordinatorOfEstablishment ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( orda:StageAmended orda:StageInitial orda:StageMediated ) ] ;
+            owl:onProperty orda:documentStage ],
+        orda:ProcessDocument .
+
+
+###  https://w3id.org/orda#ReasonedRequestIssued
+orda:ReasonedRequestIssued a owl:Class ;
+    rdfs:label "Reasoned Request Issued"@en ;
+    rdfs:comment "DSC-E issues the initial reasoned request. Triggers the Amendment Phase."@en ;
+    rdfs:subClassOf orda:TriggerActivity .
+
+
+###  https://w3id.org/orda#RegulatoryAuthority
+orda:RegulatoryAuthority a owl:Class ;
+    rdfs:label "Regulatory Authority"@en ;
+    rdfs:comment "Public authority with supervisory or coordination functions relevant to DSA Art. 40 (DSCs, data protection authorities, European Commission)."@en ;
+    rdfs:subClassOf cerif:Organisation_Unit .
+
+
+###  https://w3id.org/orda#RequestingResearcher
+orda:RequestingResearcher a owl:Class ;
+    rdfs:label "Requesting Researcher"@en ;
+    rdfs:comment "A researcher who has initiated or is party to a data access request."@en ;
+    rdfs:subClassOf orda:Researcher .
+
+
+###  https://w3id.org/orda#ResearchActivity
+orda:ResearchActivity a owl:Class ;
+    rdfs:label "Research Activity"@en ;
+    rdfs:comment "Actions taken with accessed data (analysis, modelling, comparison, etc.)."@en .
+
+
+###  https://w3id.org/orda#ResearchDataOutput
+orda:ResearchDataOutput a owl:Class ;
+    rdfs:label "Research Data Output"@en ;
+    rdfs:comment "A dataset released as a project output. Use cerifres:hasIdentifier (e.g. DOI) and DCAT properties for distribution details."@en ;
+    rdfs:subClassOf dcat:Dataset,
+        cerif:Resource,
+        orda:ResearchOutput .
+
+
+###  https://w3id.org/orda#Researcher
+orda:Researcher a owl:Class ;
+    rdfs:label "Researcher"@en ;
+    rdfs:comment "A researcher modelled as cerif:Person with :hasPersonName, :hasContact (postal and/or electronic), and optional :hasAffiliationStatement."@en ;
+    rdfs:seeAlso cerif:Person ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty orda:hasContact ;
+            owl:someValuesFrom cerif:Postal_Address ],
+        cerif:Person .
+
+
+###  https://w3id.org/orda#ResearchMethod
+orda:ResearchMethod a owl:Class ;
+    rdfs:label "Research Method"@en .
+
+
+###  https://w3id.org/orda#ResearchOrganisation
+orda:ResearchOrganisation a owl:Class ;
+    rdfs:label "Research Organisation"@en ;
+    rdfs:comment "A research organisation as defined in Article 2, point (1), of Directive (EU) 2019/790 (Copyright in the Digital Single Market). Researchers access platform data in an institutional capacity; distinct from :DataProvider (VLOP/VLOSE), :DigitalServicesCoordinator, and :DataProtectionAuthority."@en ;
+    rdfs:seeAlso <http://data.europa.eu/eli/dir/2019/790/oj> ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dpv:hasLegalBasis ;
+            owl:someValuesFrom orda:CDSMDirective ],
+        cerif:Organisation_Unit .
+
+
+###  https://w3id.org/orda#ResearchOutput
+orda:ResearchOutput a owl:Class ;
+    rdfs:label "Research Output"@en ;
+    rdfs:comment "A research result produced by a :ResearchProject. Superclass for CERIF documents and dataset resources."@en .
+
+
+###  https://w3id.org/orda#ResearchProject
+orda:ResearchProject a owl:Class ;
+    rdfs:label "Research Project"@en ;
+    rdfs:comment "A CERIF research project with contributors (:hasContribution), funding (cerifprj:fundedBy), schedule (:hasDateRange), outputs (:hasResearchOutput), name (cerifprj:name), description (dcterms:description), data providers, methodology, and Art. 34/35 categories. May have multiple :hasDataAccessProcess values."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dpv:hasLegalBasis ;
+            owl:someValuesFrom legal-eu:DSA ],
+        [ a owl:Restriction ;
+            owl:onProperty orda:hasDataProvider ;
+            owl:someValuesFrom orda:DataProvider ],
+        cerif:Project .
+
+
+###  https://w3id.org/orda#ResearchPublication
+orda:ResearchPublication a owl:Class ;
+    rdfs:label "Research Publication"@en ;
+    rdfs:comment "A scholarly publication (article, preprint, book chapter) modelled as cerif:Document with optional cerif:Document_Publication metadata."@en ;
+    rdfs:subClassOf cerif:Document,
+        orda:ResearchOutput .
+
+
+###  https://w3id.org/orda#ResearchQuestion
+orda:ResearchQuestion a owl:Class ;
+    rdfs:label "Research Question"@en .
+
+
+###  https://w3id.org/orda#ResearchReport
+orda:ResearchReport a owl:Class ;
+    rdfs:label "Research Report"@en ;
+    rdfs:comment "A technical or project report released as a CERIF document."@en ;
+    rdfs:subClassOf cerif:Document,
+        orda:ResearchOutput .
+
+
+###  https://w3id.org/orda#ResearchTopic
+orda:ResearchTopic a owl:Class ;
+    rdfs:label "Research Topic"@en .
+
+
+###  https://w3id.org/orda#RiskToMinors
+orda:RiskToMinors a owl:Class ;
+    rdfs:label "Risk to Minors"@en ;
+    rdfs:comment "Protection of minors (Art. 34(1)(d))."@en ;
+    rdfs:subClassOf orda:SystemicRiskCategory .
+
+
+###  https://w3id.org/orda#ServiceDesignMitigation
+orda:ServiceDesignMitigation a owl:Class ;
+    rdfs:label "Service design mitigation"@en ;
+    rdfs:comment "Adapting the design, features or functioning of their services, including their online interfaces."@en ;
+    rdfs:subClassOf orda:MitigationMeasureCategory .
+
+
+###  https://w3id.org/orda#StatusEvent
+orda:StatusEvent a owl:Class ;
+    rdfs:label "Status Event"@en ;
+    dcterms:isReplacedBy orda:ProcessActivity ;
+    rdfs:comment "Deprecated in 1.1.0. Covered by the process model (OWL Time phases, PROV activities). Use orda:ProcessActivity instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true .
+
+
+###  https://w3id.org/orda#SyntheticMediaMarkingMitigation
+orda:SyntheticMediaMarkingMitigation a owl:Class ;
+    rdfs:label "Synthetic media marking mitigation"@en ;
+    rdfs:comment "Ensuring that an item of information, whether it constitutes a generated or manipulated image, audio or video that appreciably resembles existing persons, objects, places or other entities or events and falsely appears to a person to be authentic or truthful is distinguishable through prominent markings when presented on their online interfaces, and, in addition, providing an easy to use functionality which enables recipients of the service to indicate such information."@en ;
+    rdfs:subClassOf orda:MitigationMeasureCategory .
+
+
+###  https://w3id.org/orda#SystemicRisk
+orda:SystemicRisk a owl:Class ;
+    rdfs:label "Systemic Risk"@en ;
+    dcterms:isReplacedBy orda:SystemicRiskCategory ;
+    rdfs:comment "Deprecated in 1.1.0. Covered by the Art. 34(1)/35 vocabularies (orda:SystemicRiskCategory, orda:MitigationMeasureCategory). Use orda:SystemicRiskCategory instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true .
+
+
+###  https://w3id.org/orda#SystemicRiskCategory
+orda:SystemicRiskCategory a owl:Class ;
+    rdfs:label "Systemic Risk Category"@en ;
+    rdfs:comment "Flat taxonomy of systemic risk types under DSA Article 34(1). Distinct from dpv:Risk (data-processing risks). In ABox data, link projects to named individuals (e.g. :CivicDiscourseRiskCategory) via :addressesSystemicRiskCategory; enforced by ORDA.shacl.ttl."@en ;
+    rdfs:seeAlso <http://data.europa.eu/eli/reg/2022/2065/oj> .
+
+
+###  https://w3id.org/orda#SystemicRiskMitigationMeasure
+orda:SystemicRiskMitigationMeasure a owl:Class ;
+    rdfs:label "Systemic Risk Mitigation Measure"@en ;
+    dcterms:isReplacedBy orda:MitigationMeasureCategory ;
+    rdfs:comment "Deprecated in 1.1.0. Covered by the Art. 34(1)/35 vocabularies (orda:SystemicRiskCategory, orda:MitigationMeasureCategory). Use orda:MitigationMeasureCategory instead."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    owl:deprecated true .
+
+
+###  https://w3id.org/orda#TechnicalModality
+orda:TechnicalModality a owl:Class ;
+    rdfs:label "Technical Modality"@en ;
+    rdfs:comment "Technical controls — APIs, scraping, secure enclaves, pseudonymisation, query-only access."@en ;
+    rdfs:subClassOf orda:AccessModality .
+
+
+###  https://w3id.org/orda#TermsAndConditionsMitigation
+orda:TermsAndConditionsMitigation a owl:Class ;
+    rdfs:label "Terms and conditions mitigation"@en ;
+    rdfs:comment "Adapting their terms and conditions and their enforcement."@en ;
+    rdfs:subClassOf orda:MitigationMeasureCategory .
+
+
+###  https://w3id.org/orda#TriggerActivity
+orda:TriggerActivity a owl:Class ;
+    rdfs:label "Trigger Activity"@en ;
+    rdfs:comment "A provenance activity that marks the start (or other key point) of a process phase. Must be linked to a start instant via :hasStartInstant; use time:inXSDDateTimeStamp on that instant for the timestamp."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty orda:hasStartInstant ;
+            owl:someValuesFrom time:Instant ],
+        orda:ProcessActivity .
+
+
+###  https://w3id.org/orda#TrustedFlaggerCooperationMitigation
+orda:TrustedFlaggerCooperationMitigation a owl:Class ;
+    rdfs:label "Trusted flagger cooperation mitigation"@en ;
+    rdfs:comment "Initiating or adjusting cooperation with trusted flaggers in accordance with Article 22 and the implementation of the decisions of out-of-court dispute settlement bodies pursuant to Article 21."@en ;
+    rdfs:subClassOf orda:MitigationMeasureCategory .
+
+
+###  https://w3id.org/orda#VeryLargeOnlinePlatform
+orda:VeryLargeOnlinePlatform a owl:Class ;
+    rdfs:label "Very Large Online Platform"@en ;
+    rdfs:comment "Designated online platforms with equal to or more than 45 million average monthly active recipients of the service in the Union."@en ;
+    rdfs:seeAlso <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2065#art_33> ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dpv:hasLegalBasis ;
+            owl:someValuesFrom legal-eu:DSA ],
+        orda:DataProvider .
+
+
+###  https://w3id.org/orda#VeryLargeOnlineSearchEngine
+orda:VeryLargeOnlineSearchEngine a owl:Class ;
+    rdfs:label "Very Large Online Search Engine"@en ;
+    rdfs:comment "Designated online search engines with equal to or more than 45 million average monthly active recipients of the service in the Union."@en ;
+    rdfs:seeAlso <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2065#art_33> ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dpv:hasLegalBasis ;
+            owl:someValuesFrom legal-eu:DSA ],
+        orda:DataProvider .
+
+
+###  https://w3id.org/orda#VettedResearcher
+orda:VettedResearcher a owl:Class ;
+    rdfs:label "Vetted Researcher"@en ;
+    rdfs:comment "A researcher vetted under DSA Art. 40(8) for Art. 40(4) non-public data access. Must have a cerif:Affiliation_Statement via :hasAffiliationStatement whose cerifaff:hasInstitution is a :ResearchOrganisation (CDSM Art. 2(1))."@en ;
+    rdfs:subClassOf orda:Researcher .
+
+
+###  https://w3id.org/orda#VettingPhase
+orda:VettingPhase a owl:Class ;
+    rdfs:label "Vetting Phase"@en ;
+    rdfs:comment "DSC-E formulates and issues the initial reasoned request. Max. 80 working days. Triggered by a :CompletenessCheckPassed activity."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty time:after ;
+            owl:someValuesFrom orda:CompletenessCheckPhase ],
+        [ a owl:Restriction ;
+            owl:onProperty dpv:hasLegalBasis ;
+            owl:someValuesFrom legal-eu:DSA ],
+        [ a owl:Restriction ;
+            owl:onProperty dpv:hasLegalBasis ;
+            owl:someValuesFrom orda:DataAccessDelegatedRegulation ],
+        [ a owl:Restriction ;
+            owl:onProperty orda:isTriggeredBy ;
+            owl:someValuesFrom orda:CompletenessCheckPassed ],
+        orda:AuthorisationPhase .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://publications.europa.eu/resource/authority/file-type/CSV
+<http://publications.europa.eu/resource/authority/file-type/CSV> a owl:NamedIndividual .
+
+
+###  http://publications.europa.eu/resource/authority/resource-type/DIR
+<http://publications.europa.eu/resource/authority/resource-type/DIR> a owl:NamedIndividual .
+
+
+###  http://publications.europa.eu/resource/authority/resource-type/REG
+<http://publications.europa.eu/resource/authority/resource-type/REG> a owl:NamedIndividual .
+
+
+###  http://publications.europa.eu/resource/authority/resource-type/REG_DEL
+<http://publications.europa.eu/resource/authority/resource-type/REG_DEL> a owl:NamedIndividual .
+
+
+###  http://www.w3.org/2001/XMLSchema#date
+xsd:date a rdfs:Datatype .
+
+
+###  http://www.w3.org/ns/dqv#accuracy
+dqv:accuracy a dqv:Dimension ;
+    rdfs:label "Accuracy"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dqv> ;
+    rdfs:seeAlso <http://www.w3.org/TR/vocab-dqv/> .
+
+
+###  http://www.w3.org/ns/dqv#completeness
+dqv:completeness a dqv:Dimension ;
+    rdfs:label "Completeness"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dqv> ;
+    rdfs:seeAlso <http://www.w3.org/TR/vocab-dqv/> .
+
+
+###  http://www.w3.org/ns/dqv#qualityAssessment
+dqv:qualityAssessment a <http://www.w3.org/ns/oa#Motivation> ;
+    rdfs:label "quality assessment"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dqv> .
+
+
+###  http://www.w3.org/ns/dqv#timeliness
+dqv:timeliness a dqv:Dimension ;
+    rdfs:label "Timeliness"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dqv> ;
+    rdfs:seeAlso <http://www.w3.org/TR/vocab-dqv/> .
+
+
+###  http://www.w3.org/ns/odrl/2/read
+odrl:read a odrl:Action ;
+    rdfs:label "read"@en ;
+    rdfs:isDefinedBy odrl: .
+
+
+###  http://www.w3.org/ns/odrl/2/use
+odrl:use a odrl:Action ;
+    rdfs:label "use"@en ;
+    rdfs:isDefinedBy odrl: .
+
+
+###  https://w3id.org/cerif2/Date
+cerif:Date a rdfs:Datatype ;
+    rdfs:isDefinedBy cerif: ;
+    owl:equivalentClass xsd:date .
+
+
+###  https://w3id.org/cerif2/DOI_ID
+cerif:DOI_ID a rdfs:Datatype ;
+    rdfs:isDefinedBy cerif: .
+
+
+###  https://w3id.org/cerif2/Multilingual_String
+cerif:Multilingual_String a rdfs:Datatype ;
+    rdfs:isDefinedBy cerif: .
+
+
+###  https://w3id.org/cerif2/ORCID_iD
+cerif:ORCID_iD a rdfs:Datatype ;
+    rdfs:isDefinedBy cerif: .
+
+
+###  https://w3id.org/cerif2/ROR_ID
+cerif:ROR_ID a rdfs:Datatype ;
+    rdfs:isDefinedBy cerif: .
+
+
+###  https://w3id.org/cerif2/URI
+cerif:URI a rdfs:Datatype ;
+    rdfs:isDefinedBy cerif: ;
+    owl:equivalentClass xsd:anyURI .
+
+
+###  https://w3id.org/orda#AdvertisingSystemsMitigationCategory
+orda:AdvertisingSystemsMitigationCategory a owl:NamedIndividual,
+        orda:AdvertisingSystemsMitigation ;
+    rdfs:label "Advertising systems"@en ;
+    dpv:hasLegalBasis orda:LegalBasis_DSA_35_e .
+
+
+###  https://w3id.org/orda#AlgorithmicSystemsMitigationCategory
+orda:AlgorithmicSystemsMitigationCategory a owl:NamedIndividual,
+        orda:AlgorithmicSystemsMitigation ;
+    rdfs:label "Algorithmic systems"@en ;
+    dpv:hasLegalBasis orda:LegalBasis_DSA_35_d .
+
+
+###  https://w3id.org/orda#AliExpressVLOP
+orda:AliExpressVLOP a owl:NamedIndividual,
+        orda:VeryLargeOnlinePlatform ;
+    rdfs:label "AliExpress"@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    rdfs:seeAlso <https://digital-strategy.ec.europa.eu/en/policies/list-designated-vlops-and-vloses> ;
+    dpv:hasLocation loc:NL .
+
+
+###  https://w3id.org/orda#AmazonStoreVLOP
+orda:AmazonStoreVLOP a owl:NamedIndividual,
+        orda:VeryLargeOnlinePlatform ;
+    rdfs:label "Amazon Store"@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    dpv:hasLocation loc:LU .
+
+
+###  https://w3id.org/orda#AmendmentPhaseInstance
+orda:AmendmentPhaseInstance a owl:NamedIndividual,
+        orda:AmendmentPhase ;
+    rdfs:label "Amendment Phase (statutory limit)"@en ;
+    orda:maxWorkingDays 15 .
+
+
+###  https://w3id.org/orda#AppStoreVLOP
+orda:AppStoreVLOP a owl:NamedIndividual,
+        orda:VeryLargeOnlinePlatform ;
+    rdfs:label "Apple App Store"@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    dpv:hasLocation loc:IE .
+
+
+###  https://w3id.org/orda#AwarenessRaisingMitigationCategory
+orda:AwarenessRaisingMitigationCategory a owl:NamedIndividual,
+        orda:AwarenessRaisingMitigation ;
+    rdfs:label "Awareness raising"@en ;
+    dpv:hasLegalBasis orda:LegalBasis_DSA_35_i .
+
+
+###  https://w3id.org/orda#BingVLOSE
+orda:BingVLOSE a owl:NamedIndividual,
+        orda:VeryLargeOnlineSearchEngine ;
+    rdfs:label "Bing"@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    dpv:hasLocation loc:IE .
+
+
+###  https://w3id.org/orda#BookingVLOP
+orda:BookingVLOP a owl:NamedIndividual,
+        orda:VeryLargeOnlinePlatform ;
+    rdfs:label "Booking.com"@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    dpv:hasLocation loc:NL .
+
+
+###  https://w3id.org/orda#ChildProtectionMitigationCategory
+orda:ChildProtectionMitigationCategory a owl:NamedIndividual,
+        orda:ChildProtectionMitigation ;
+    rdfs:label "Child protection"@en ;
+    dpv:hasLegalBasis orda:LegalBasis_DSA_35_j .
+
+
+###  https://w3id.org/orda#CivicDiscourseRiskCategory
+orda:CivicDiscourseRiskCategory a owl:NamedIndividual,
+        orda:CivicDiscourseRisk ;
+    rdfs:label "Civic discourse"@en ;
+    dpv:hasLegalBasis orda:LegalBasis_DSA_34_1_c .
+
+
+###  https://w3id.org/orda#ContentModerationMitigationCategory
+orda:ContentModerationMitigationCategory a owl:NamedIndividual,
+        orda:ContentModerationMitigation ;
+    rdfs:label "Content moderation"@en ;
+    dpv:hasLegalBasis orda:LegalBasis_DSA_35_c .
+
+
+###  https://w3id.org/orda#DSADataAccessPortalInstance
+orda:DSADataAccessPortalInstance a owl:NamedIndividual,
+        orda:DSADataAccessPortal ;
+    rdfs:label "DSA Data Access Portal"@en ;
+    rdfs:comment "The centralised portal through which Art. 40(4) applications are submitted and reasoned-request overviews published (DA Art. 3, 11)."@en ;
+    orda:operatedBy orda:EuropeanCommission .
+
+
+###  https://w3id.org/orda#ElectoralProcessesRiskCategory
+orda:ElectoralProcessesRiskCategory a owl:NamedIndividual,
+        orda:ElectoralProcessesRisk ;
+    rdfs:label "Electoral processes"@en ;
+    dpv:hasLegalBasis orda:LegalBasis_DSA_34_1_c .
+
+
+###  https://w3id.org/orda#EuropeanCommission
+orda:EuropeanCommission a owl:NamedIndividual,
+        orda:RegulatoryAuthority ;
+    rdfs:label "European Commission"@en ;
+    rdfs:comment "European Commission — operates the DSA data access portal (DA Art. 3) and receives Art. 40(12) complaints."@en ;
+    rdfs:seeAlso <https://commission.europa.eu/> .
+
+
+###  https://w3id.org/orda#EuropeanDataProtectionBoard
+orda:EuropeanDataProtectionBoard a owl:NamedIndividual,
+        orda:DataProtectionAuthority ;
+    rdfs:label "European Data Protection Board"@en ;
+    rdfs:comment "Independent European body ensuring consistent application of GDPR and LED (Regulation (EU) 2018/1725 for Union institutions; Art. 68 GDPR for cooperation)."@en ;
+    rdfs:seeAlso <https://www.edpb.europa.eu/> .
+
+
+###  https://w3id.org/orda#FacebookVLOP
+orda:FacebookVLOP a owl:NamedIndividual,
+        orda:VeryLargeOnlinePlatform ;
+    rdfs:label "Facebook"@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    dpv:hasLocation loc:IE .
+
+
+###  https://w3id.org/orda#FundamentalRightsRiskCategory
+orda:FundamentalRightsRiskCategory a owl:NamedIndividual,
+        orda:FundamentalRightsRisk ;
+    rdfs:label "Fundamental rights"@en ;
+    dpv:hasLegalBasis orda:LegalBasis_DSA_34_1_b .
+
+
+###  https://w3id.org/orda#GDPR
+orda:GDPR a eli:LegalResource,
+        owl:NamedIndividual,
+        dpv:LegalBasis,
+        orda:EURegulation ;
+    rdfs:label "General Data Protection Regulation (EU) 2016/679"@en ;
+    eli:type_document <http://publications.europa.eu/resource/authority/resource-type/REG> ;
+    rdfs:comment "Regulation (EU) 2016/679 (General Data Protection Regulation). Governs personal data in researcher applications and accessed datasets."@en ;
+    rdfs:seeAlso <http://data.europa.eu/eli/reg/2016/679/oj> .
+
+
+###  https://w3id.org/orda#GenderBasedViolenceRiskCategory
+orda:GenderBasedViolenceRiskCategory a owl:NamedIndividual,
+        orda:GenderBasedViolenceRisk ;
+    rdfs:label "Gender-based violence"@en ;
+    dpv:hasLegalBasis orda:LegalBasis_DSA_34_1_d .
+
+
+###  https://w3id.org/orda#GoogleMapsVLOP
+orda:GoogleMapsVLOP a owl:NamedIndividual,
+        orda:VeryLargeOnlinePlatform ;
+    rdfs:label "Google Maps"@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    dpv:hasLocation loc:IE .
+
+
+###  https://w3id.org/orda#GooglePlayVLOP
+orda:GooglePlayVLOP a owl:NamedIndividual,
+        orda:VeryLargeOnlinePlatform ;
+    rdfs:label "Google Play"@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    dpv:hasLocation loc:IE .
+
+
+###  https://w3id.org/orda#GoogleSearchVLOSE
+orda:GoogleSearchVLOSE a owl:NamedIndividual,
+        orda:VeryLargeOnlineSearchEngine ;
+    rdfs:label "Google Search"@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    dpv:hasLocation loc:IE .
+
+
+###  https://w3id.org/orda#GoogleShoppingVLOP
+orda:GoogleShoppingVLOP a owl:NamedIndividual,
+        orda:VeryLargeOnlinePlatform ;
+    rdfs:label "Google Shopping"@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    dpv:hasLocation loc:IE .
+
+
+###  https://w3id.org/orda#IllegalContentRiskCategory
+orda:IllegalContentRiskCategory a owl:NamedIndividual,
+        orda:IllegalContentRisk ;
+    rdfs:label "Illegal content"@en ;
+    dpv:hasLegalBasis orda:LegalBasis_DSA_34_1_a .
+
+
+###  https://w3id.org/orda#InstagramVLOP
+orda:InstagramVLOP a owl:NamedIndividual,
+        orda:VeryLargeOnlinePlatform ;
+    rdfs:label "Instagram"@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    dpv:hasLocation loc:IE .
+
+
+###  https://w3id.org/orda#InterfaceBulkDownload
+orda:InterfaceBulkDownload a owl:NamedIndividual,
+        orda:AccessInterface ;
+    rdfs:label "Bulk download"@en ;
+    rdfs:comment "Batch download of datasets as files (CSV, JSON, etc.)."@en .
+
+
+###  https://w3id.org/orda#InterfaceGraphQLAPI
+orda:InterfaceGraphQLAPI a owl:NamedIndividual,
+        orda:AccessInterface ;
+    rdfs:label "GraphQL API"@en ;
+    rdfs:comment "Programmatic access via a GraphQL API."@en .
+
+
+###  https://w3id.org/orda#InterfaceQueryOnly
+orda:InterfaceQueryOnly a owl:NamedIndividual,
+        orda:AccessInterface ;
+    rdfs:label "Query-only access"@en ;
+    rdfs:comment "Query-only access without raw data export (e.g. SQL or bespoke query UI)."@en .
+
+
+###  https://w3id.org/orda#InterfaceRESTAPI
+orda:InterfaceRESTAPI a owl:NamedIndividual,
+        orda:AccessInterface ;
+    rdfs:label "REST API"@en ;
+    rdfs:comment "Programmatic access via a REST HTTP API."@en .
+
+
+###  https://w3id.org/orda#InterfaceSecureResearchEnvironment
+orda:InterfaceSecureResearchEnvironment a owl:NamedIndividual,
+        orda:AccessInterface ;
+    rdfs:label "Secure research environment"@en ;
+    rdfs:comment "On-platform or third-party secure enclave / virtual research environment."@en .
+
+
+###  https://w3id.org/orda#InterfaceWebScraping
+orda:InterfaceWebScraping a owl:NamedIndividual,
+        orda:AccessInterface ;
+    rdfs:label "Web scraping"@en ;
+    rdfs:comment "Extraction of publicly available data from web interfaces where permitted."@en .
+
+
+###  https://w3id.org/orda#InternalProcessesMitigationCategory
+orda:InternalProcessesMitigationCategory a owl:NamedIndividual,
+        orda:InternalProcessesMitigation ;
+    rdfs:label "Internal processes"@en ;
+    dpv:hasLegalBasis orda:LegalBasis_DSA_35_f .
+
+
+###  https://w3id.org/orda#LegalBasis_DSA_34_1_a
+orda:LegalBasis_DSA_34_1_a a owl:NamedIndividual,
+        orda:DSALegalProvision ;
+    rdfs:label "DSA Art. 34(1)(a)"@en ;
+    eli:is_part_of legal-eu:DSA ;
+    rdfs:comment "DSA Art. 34(1)(a) — dissemination of illegal content."@en .
+
+
+###  https://w3id.org/orda#LegalBasis_DSA_34_1_b
+orda:LegalBasis_DSA_34_1_b a owl:NamedIndividual,
+        orda:DSALegalProvision ;
+    rdfs:label "DSA Art. 34(1)(b)"@en ;
+    eli:is_part_of legal-eu:DSA ;
+    rdfs:comment "DSA Art. 34(1)(b) — negative effects on fundamental rights."@en .
+
+
+###  https://w3id.org/orda#LegalBasis_DSA_34_1_c
+orda:LegalBasis_DSA_34_1_c a owl:NamedIndividual,
+        orda:DSALegalProvision ;
+    rdfs:label "DSA Art. 34(1)(c)"@en ;
+    eli:is_part_of legal-eu:DSA ;
+    rdfs:comment "DSA Art. 34(1)(c) — civic discourse, electoral processes or public security."@en .
+
+
+###  https://w3id.org/orda#LegalBasis_DSA_34_1_d
+orda:LegalBasis_DSA_34_1_d a owl:NamedIndividual,
+        orda:DSALegalProvision ;
+    rdfs:label "DSA Art. 34(1)(d)"@en ;
+    eli:is_part_of legal-eu:DSA ;
+    rdfs:comment "DSA Art. 34(1)(d) — public health, well-being, gender-based violence, minors."@en .
+
+
+###  https://w3id.org/orda#LegalBasis_DSA_35_a
+orda:LegalBasis_DSA_35_a a owl:NamedIndividual,
+        orda:DSALegalProvision ;
+    rdfs:label "DSA Art. 35(a)"@en ;
+    eli:is_part_of legal-eu:DSA ;
+    rdfs:comment "DSA Art. 35(a) — service design and online interfaces."@en .
+
+
+###  https://w3id.org/orda#LegalBasis_DSA_35_b
+orda:LegalBasis_DSA_35_b a owl:NamedIndividual,
+        orda:DSALegalProvision ;
+    rdfs:label "DSA Art. 35(b)"@en ;
+    eli:is_part_of legal-eu:DSA ;
+    rdfs:comment "DSA Art. 35(b) — terms and conditions."@en .
+
+
+###  https://w3id.org/orda#LegalBasis_DSA_35_c
+orda:LegalBasis_DSA_35_c a owl:NamedIndividual,
+        orda:DSALegalProvision ;
+    rdfs:label "DSA Art. 35(c)"@en ;
+    eli:is_part_of legal-eu:DSA ;
+    rdfs:comment "DSA Art. 35(c) — content moderation."@en .
+
+
+###  https://w3id.org/orda#LegalBasis_DSA_35_d
+orda:LegalBasis_DSA_35_d a owl:NamedIndividual,
+        orda:DSALegalProvision ;
+    rdfs:label "DSA Art. 35(d)"@en ;
+    eli:is_part_of legal-eu:DSA ;
+    rdfs:comment "DSA Art. 35(d) — algorithmic and recommender systems."@en .
+
+
+###  https://w3id.org/orda#LegalBasis_DSA_35_e
+orda:LegalBasis_DSA_35_e a owl:NamedIndividual,
+        orda:DSALegalProvision ;
+    rdfs:label "DSA Art. 35(e)"@en ;
+    eli:is_part_of legal-eu:DSA ;
+    rdfs:comment "DSA Art. 35(e) — advertising systems."@en .
+
+
+###  https://w3id.org/orda#LegalBasis_DSA_35_f
+orda:LegalBasis_DSA_35_f a owl:NamedIndividual,
+        orda:DSALegalProvision ;
+    rdfs:label "DSA Art. 35(f)"@en ;
+    eli:is_part_of legal-eu:DSA ;
+    rdfs:comment "DSA Art. 35(f) — internal processes and systemic-risk detection."@en .
+
+
+###  https://w3id.org/orda#LegalBasis_DSA_35_g
+orda:LegalBasis_DSA_35_g a owl:NamedIndividual,
+        orda:DSALegalProvision ;
+    rdfs:label "DSA Art. 35(g)"@en ;
+    eli:is_part_of legal-eu:DSA ;
+    rdfs:comment "DSA Art. 35(g) — trusted flaggers and dispute settlement."@en .
+
+
+###  https://w3id.org/orda#LegalBasis_DSA_35_h
+orda:LegalBasis_DSA_35_h a owl:NamedIndividual,
+        orda:DSALegalProvision ;
+    rdfs:label "DSA Art. 35(h)"@en ;
+    eli:is_part_of legal-eu:DSA ;
+    rdfs:comment "DSA Art. 35(h) — cooperation with other providers."@en .
+
+
+###  https://w3id.org/orda#LegalBasis_DSA_35_i
+orda:LegalBasis_DSA_35_i a owl:NamedIndividual,
+        orda:DSALegalProvision ;
+    rdfs:label "DSA Art. 35(i)"@en ;
+    eli:is_part_of legal-eu:DSA ;
+    rdfs:comment "DSA Art. 35(i) — awareness raising."@en .
+
+
+###  https://w3id.org/orda#LegalBasis_DSA_35_j
+orda:LegalBasis_DSA_35_j a owl:NamedIndividual,
+        orda:DSALegalProvision ;
+    rdfs:label "DSA Art. 35(j)"@en ;
+    eli:is_part_of legal-eu:DSA ;
+    rdfs:comment "DSA Art. 35(j) — child protection."@en .
+
+
+###  https://w3id.org/orda#LegalBasis_DSA_35_k
+orda:LegalBasis_DSA_35_k a owl:NamedIndividual,
+        orda:DSALegalProvision ;
+    rdfs:label "DSA Art. 35(k)"@en ;
+    eli:is_part_of legal-eu:DSA ;
+    rdfs:comment "DSA Art. 35(k) — synthetic media marking."@en .
+
+
+###  https://w3id.org/orda#LinkedInVLOP
+orda:LinkedInVLOP a owl:NamedIndividual,
+        orda:VeryLargeOnlinePlatform ;
+    rdfs:label "LinkedIn"@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    dpv:hasLocation loc:IE .
+
+
+###  https://w3id.org/orda#MediationPhaseInstance
+orda:MediationPhaseInstance a owl:NamedIndividual,
+        orda:MediationPhase ;
+    rdfs:label "Mediation Phase (statutory limit)"@en ;
+    orda:maxWorkingDays 40 .
+
+
+###  https://w3id.org/orda#PhysicalMentalWellbeingRiskCategory
+orda:PhysicalMentalWellbeingRiskCategory a owl:NamedIndividual,
+        orda:PhysicalMentalWellbeingRisk ;
+    rdfs:label "Physical and mental well-being"@en ;
+    dpv:hasLegalBasis orda:LegalBasis_DSA_34_1_d .
+
+
+###  https://w3id.org/orda#PinterestVLOP
+orda:PinterestVLOP a owl:NamedIndividual,
+        orda:VeryLargeOnlinePlatform ;
+    rdfs:label "Pinterest"@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    dpv:hasLocation loc:IE .
+
+
+###  https://w3id.org/orda#ProviderCooperationMitigationCategory
+orda:ProviderCooperationMitigationCategory a owl:NamedIndividual,
+        orda:ProviderCooperationMitigation ;
+    rdfs:label "Provider cooperation"@en ;
+    dpv:hasLegalBasis orda:LegalBasis_DSA_35_h .
+
+
+###  https://w3id.org/orda#PublicHealthRiskCategory
+orda:PublicHealthRiskCategory a owl:NamedIndividual,
+        orda:PublicHealthRisk ;
+    rdfs:label "Public health"@en ;
+    dpv:hasLegalBasis orda:LegalBasis_DSA_34_1_d .
+
+
+###  https://w3id.org/orda#PublicSecurityRiskCategory
+orda:PublicSecurityRiskCategory a owl:NamedIndividual,
+        orda:PublicSecurityRisk ;
+    rdfs:label "Public security"@en ;
+    dpv:hasLegalBasis orda:LegalBasis_DSA_34_1_c .
+
+
+###  https://w3id.org/orda#RequestStatusScheme
+orda:RequestStatusScheme a owl:NamedIndividual,
+        skos:ConceptScheme ;
+    rdfs:label "Request Status Scheme"@en ;
+    rdfs:comment "Controlled vocabulary for the lifecycle stages of a DSA Art. 40 data access request."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> .
+
+
+###  https://w3id.org/orda#RiskToMinorsCategory
+orda:RiskToMinorsCategory a owl:NamedIndividual,
+        orda:RiskToMinors ;
+    rdfs:label "Risk to minors"@en ;
+    dpv:hasLegalBasis orda:LegalBasis_DSA_34_1_d .
+
+
+###  https://w3id.org/orda#ServiceDesignMitigationCategory
+orda:ServiceDesignMitigationCategory a owl:NamedIndividual,
+        orda:ServiceDesignMitigation ;
+    rdfs:label "Service design"@en ;
+    dpv:hasLegalBasis orda:LegalBasis_DSA_35_a .
+
+
+###  https://w3id.org/orda#SnapchatVLOP
+orda:SnapchatVLOP a owl:NamedIndividual,
+        orda:VeryLargeOnlinePlatform ;
+    rdfs:label "Snapchat"@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    dpv:hasLocation loc:NL .
+
+
+###  https://w3id.org/orda#StageAmended
+orda:StageAmended a owl:NamedIndividual,
+        orda:DocumentStage ;
+    rdfs:label "Amended"@en ;
+    rdfs:comment "The document has been revised following a request for changes. Valid for DataAccessApplication and ReasonedRequest."@en .
+
+
+###  https://w3id.org/orda#StageDraft
+orda:StageDraft a owl:NamedIndividual,
+        orda:DocumentStage ;
+    rdfs:label "Draft"@en ;
+    rdfs:comment "The document is being prepared but has not yet been submitted. Valid for DataAccessApplication."@en .
+
+
+###  https://w3id.org/orda#StageInitial
+orda:StageInitial a owl:NamedIndividual,
+        orda:DocumentStage ;
+    rdfs:label "Initial"@en ;
+    rdfs:comment "The first issued version of the document. Valid for ReasonedRequest."@en .
+
+
+###  https://w3id.org/orda#StageMediated
+orda:StageMediated a owl:NamedIndividual,
+        orda:DocumentStage ;
+    rdfs:label "Mediated"@en ;
+    rdfs:comment "The version produced following mediation. Exclusive to ReasonedRequest."@en .
+
+
+###  https://w3id.org/orda#StageSubmitted
+orda:StageSubmitted a owl:NamedIndividual,
+        orda:DocumentStage ;
+    rdfs:label "Submitted"@en ;
+    rdfs:comment "The document has been formally submitted. Valid for DataAccessApplication."@en .
+
+
+###  https://w3id.org/orda#StandardContractualClauses
+orda:StandardContractualClauses a owl:NamedIndividual,
+        dpv:LegalMeasure ;
+    rdfs:label "Standard Contractual Clauses"@en ;
+    rdfs:comment "European Commission-approved Standard Contractual Clauses (SCCs) governing the transfer of personal data to a third country outside the EU/EEA under GDPR Art. 46(2)(c). Typed directly as a dpv:LegalMeasure: the transfer mechanism is a research-side safeguard, and ORDA documents those with DPV rather than through a class hierarchy of its own."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    rdfs:seeAlso <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679#chap_V>,
+        <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021D0914> .
+
+
+###  https://w3id.org/orda#StatusAmendmentAccepted
+orda:StatusAmendmentAccepted a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Amendment Accepted"@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    skos:definition "The DSC of establishment accepted the platform's amendment request under Art. 40(5) DSA and amended the reasoned request accordingly."@en ;
+    skos:inScheme orda:RequestStatusScheme ;
+    skos:prefLabel "Amendment Accepted"@en .
+
+
+###  https://w3id.org/orda#StatusAmendmentRejected
+orda:StatusAmendmentRejected a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Amendment Rejected"@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    skos:definition "The DSC of establishment rejected the platform's amendment request under Art. 40(5) DSA; the reasoned request stands as issued."@en ;
+    skos:inScheme orda:RequestStatusScheme ;
+    skos:prefLabel "Amendment Rejected"@en .
+
+
+###  https://w3id.org/orda#StatusAmendmentRequested
+orda:StatusAmendmentRequested a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Amendment Requested"@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    skos:definition "The platform has submitted an amendment request under Art. 40(5) DSA within 15 days of receiving the reasoned request."@en ;
+    skos:inScheme orda:RequestStatusScheme ;
+    skos:prefLabel "Amendment Requested"@en .
+
+
+###  https://w3id.org/orda#StatusDataProvided
+orda:StatusDataProvided a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Data Provided"@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    skos:definition "The platform has provided the requested data under the modalities specified in the reasoned request."@en ;
+    skos:inScheme orda:RequestStatusScheme ;
+    skos:prefLabel "Data Provided"@en .
+
+
+###  https://w3id.org/orda#StatusDraft
+orda:StatusDraft a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Draft"@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    vs:term_status "proposed" ;
+    skos:definition "Application being prepared; not submitted yet."@en ;
+    skos:inScheme orda:RequestStatusScheme ;
+    skos:prefLabel "Draft"@en .
+
+
+###  https://w3id.org/orda#StatusInformationRequested
+orda:StatusInformationRequested a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Information Requested"@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    vs:term_status "proposed" ;
+    skos:definition "The platform or DSC has asked for more information and is waiting for the answer."@en ;
+    skos:inScheme orda:RequestStatusScheme ;
+    skos:prefLabel "Information Requested"@en .
+
+
+###  https://w3id.org/orda#StatusInMediation
+orda:StatusInMediation a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "In Mediation"@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    skos:definition "The reasoned request is subject to dispute settlement per DA Art. 13, with up to 40 additional working days."@en ;
+    skos:inScheme orda:RequestStatusScheme ;
+    skos:prefLabel "In Mediation"@en .
+
+
+###  https://w3id.org/orda#StatusReasonedRequestFormulated
+orda:StatusReasonedRequestFormulated a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Reasoned Request Formulated"@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    skos:definition "The DSC of establishment has formulated a reasoned request and issued it to the platform."@en ;
+    skos:inScheme orda:RequestStatusScheme ;
+    skos:prefLabel "Reasoned Request Formulated"@en .
+
+
+###  https://w3id.org/orda#StatusRejected
+orda:StatusRejected a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Rejected"@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    skos:definition "The application was rejected by the DSC of establishment."@en ;
+    skos:inScheme orda:RequestStatusScheme ;
+    skos:prefLabel "Rejected"@en .
+
+
+###  https://w3id.org/orda#StatusSubmitted
+orda:StatusSubmitted a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Submitted"@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    skos:definition "Application submitted via the DSA Data Access Portal (Art. 40(4)) or directly to the platform (Art. 40(12))."@en ;
+    skos:inScheme orda:RequestStatusScheme ;
+    skos:prefLabel "Submitted"@en .
+
+
+###  https://w3id.org/orda#StatusTerminated
+orda:StatusTerminated a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Terminated"@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    skos:definition "Access has been terminated by the DSC under Art. 40(10) because the vetted researcher no longer meets Art. 40(8) conditions."@en ;
+    skos:inScheme orda:RequestStatusScheme ;
+    skos:prefLabel "Terminated"@en .
+
+
+###  https://w3id.org/orda#StatusUnderAssessment
+orda:StatusUnderAssessment a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Under Assessment"@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    skos:definition "Application is being assessed by the DSC of establishment against Art. 40(8) prerequisites. The DSC has 80 working days to decide (DA Art. 7)."@en ;
+    skos:inScheme orda:RequestStatusScheme ;
+    skos:prefLabel "Under Assessment"@en .
+
+
+###  https://w3id.org/orda#StatusWithdrawn
+orda:StatusWithdrawn a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Withdrawn"@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    vs:term_status "proposed" ;
+    skos:definition "The researcher withdrew the application."@en ;
+    skos:inScheme orda:RequestStatusScheme ;
+    skos:prefLabel "Withdrawn"@en .
+
+
+###  https://w3id.org/orda#SyntheticMediaMarkingMitigationCategory
+orda:SyntheticMediaMarkingMitigationCategory a owl:NamedIndividual,
+        orda:SyntheticMediaMarkingMitigation ;
+    rdfs:label "Synthetic media marking"@en ;
+    dpv:hasLegalBasis orda:LegalBasis_DSA_35_k .
+
+
+###  https://w3id.org/orda#TermsAndConditionsMitigationCategory
+orda:TermsAndConditionsMitigationCategory a owl:NamedIndividual,
+        orda:TermsAndConditionsMitigation ;
+    rdfs:label "Terms and conditions"@en ;
+    dpv:hasLegalBasis orda:LegalBasis_DSA_35_b .
+
+
+###  https://w3id.org/orda#TikTokVLOP
+orda:TikTokVLOP a owl:NamedIndividual,
+        orda:VeryLargeOnlinePlatform ;
+    rdfs:label "TikTok"@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    dpv:hasLocation loc:IE .
+
+
+###  https://w3id.org/orda#TransferImpactAssessment
+orda:TransferImpactAssessment a owl:NamedIndividual,
+        dpv:RiskAssessment ;
+    rdfs:label "Transfer Impact Assessment"@en ;
+    rdfs:comment "An assessment required before transferring personal data to a third country, evaluating whether the destination country's legal framework ensures adequate protection equivalent to EU standards. Typed as a dpv:RiskAssessment rather than a legal measure: what it produces is an appraisal of the destination framework, on which the choice of transfer mechanism then turns."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    rdfs:seeAlso <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679#chap_V> .
+
+
+###  https://w3id.org/orda#TrustedFlaggerCooperationMitigationCategory
+orda:TrustedFlaggerCooperationMitigationCategory a owl:NamedIndividual,
+        orda:TrustedFlaggerCooperationMitigation ;
+    rdfs:label "Trusted flaggers and dispute settlement"@en ;
+    dpv:hasLegalBasis orda:LegalBasis_DSA_35_g .
+
+
+###  https://w3id.org/orda#VettingPhaseInstance
+orda:VettingPhaseInstance a owl:NamedIndividual,
+        orda:VettingPhase ;
+    rdfs:label "Vetting Phase (statutory limit)"@en ;
+    orda:maxWorkingDays 80 .
+
+
+###  https://w3id.org/orda#WikipediaVLOP
+orda:WikipediaVLOP a owl:NamedIndividual,
+        orda:VeryLargeOnlinePlatform ;
+    rdfs:label "Wikipedia"@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    dpv:hasLocation loc:NL .
+
+
+###  https://w3id.org/orda#XVLOP
+orda:XVLOP a owl:NamedIndividual,
+        orda:VeryLargeOnlinePlatform ;
+    rdfs:label "X (formerly Twitter)"@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    dpv:hasLocation loc:IE .
+
+
+###  https://w3id.org/orda#YouTubeVLOP
+orda:YouTubeVLOP a owl:NamedIndividual,
+        orda:VeryLargeOnlinePlatform ;
+    rdfs:label "YouTube"@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    dpv:hasLocation loc:IE .
+
+
+###  https://w3id.org/orda#ZalandoVLOP
+orda:ZalandoVLOP a owl:NamedIndividual,
+        orda:VeryLargeOnlinePlatform ;
+    rdfs:label "Zalando"@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    dpv:hasLocation loc:DE .
+
+

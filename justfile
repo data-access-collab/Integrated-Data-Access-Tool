@@ -62,3 +62,15 @@ mailpit:
 stop-mailpit:
     @echo "Stopping Mailpit..."
     @docker compose --profile dev-tools stop
+
+# mapping-editor: Open the MAIN ↔ platform mapping editor (mappings/ground_truth.json).
+mapping-editor *args:
+    @python3 mappings/editor/serve.py {{args}}
+
+# mapping-export: Export the ground-truth mapping to mappings/export/ (--install writes idat fixtures).
+mapping-export *args:
+    @python3 mappings/tools/export_idat.py {{args}}
+
+# mapping-formwatch: Compare platform questions with formwatch's live-form snapshots (../formwatch); reports in mappings/live/.
+mapping-formwatch *args:
+    @python3 mappings/tools/formwatch_sync.py {{args}}

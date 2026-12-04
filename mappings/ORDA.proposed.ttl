@@ -1,0 +1,163 @@
+@prefix orda: <https://w3id.org/orda#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix vs: <http://www.w3.org/2003/06/sw-vocab-status/ns#> .
+
+# Terms proposed for ORDA 1.1.0, from the Integrated Data Access Tool's data model
+# (access case, issues, status history) and the Art. 40(12) process model.
+# Every term carries vs:term_status "proposed" until it is agreed.
+# Merged into ORDA.merged.ttl by mappings/tools/merge_orda.py --proposed.
+
+vs:term_status a owl:AnnotationProperty .
+
+#################################################################
+#    Access case
+#################################################################
+
+orda:AccessCase a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Access Case"@en ;
+    rdfs:comment "The record of everything associated with one data access request: the application and its versions, the platform's responses and decisions, communications, issues raised, the quality of the data received, and the current status. Distinct from orda:DataAccessRequest, the formal request itself, and from orda:DataAccessProcess, the procedure as it unfolds over time. Items join a case via orda:belongsToCase."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    vs:term_status "proposed" .
+
+orda:belongsToCase a owl:ObjectProperty ;
+    rdfs:label "belongs to case"@en ;
+    rdfs:comment "Places an application, request, document, process activity or issue in the access case it is part of."@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( orda:DataAccessApplication orda:DataAccessRequest orda:ProcessDocument
+                          orda:ProcessActivity orda:AccessIssue ) ] ;
+    rdfs:range orda:AccessCase ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    vs:term_status "proposed" .
+
+orda:concernsRequest a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "concerns request"@en ;
+    rdfs:comment "Links an access case to the one data access request it records."@en ;
+    rdfs:domain orda:AccessCase ;
+    rdfs:range orda:DataAccessRequest ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    vs:term_status "proposed" .
+
+orda:concernsProject a owl:ObjectProperty ;
+    rdfs:label "concerns project"@en ;
+    rdfs:comment "Links an access case to the research project the requested data is for."@en ;
+    rdfs:domain orda:AccessCase ;
+    rdfs:range orda:ResearchProject ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    vs:term_status "proposed" .
+
+orda:concernsService a owl:ObjectProperty ;
+    rdfs:label "concerns service"@en ;
+    rdfs:comment "Links an access case to the designated service (VLOP or VLOSE) data is requested from, e.g. Instagram rather than its provider."@en ;
+    rdfs:domain orda:AccessCase ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( orda:VeryLargeOnlinePlatform orda:VeryLargeOnlineSearchEngine ) ] ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    vs:term_status "proposed" .
+
+orda:openedBy a owl:ObjectProperty ;
+    rdfs:label "opened by"@en ;
+    rdfs:comment "Links an access case to the researcher who opened it and fills in the application. Distinct from orda:madeBy, which names the principal researcher responsible for the application; the two can differ."@en ;
+    rdfs:domain orda:AccessCase ;
+    rdfs:range orda:Researcher ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    vs:term_status "proposed" .
+
+#################################################################
+#    Issues
+#################################################################
+
+orda:AccessIssue a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Access Issue"@en ;
+    rdfs:comment "A problem a researcher raises about data access, e.g. delays, missing or faulty data, or a platform not meeting its obligations. Described with dcterms:description; raised through an orda:IssueRaised activity."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    vs:term_status "proposed" .
+
+orda:IssueRaised a owl:Class ;
+    rdfs:subClassOf orda:ProcessActivity ;
+    rdfs:label "Issue Raised"@en ;
+    rdfs:comment "A researcher raises an access issue; link it with orda:raisesIssue."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    vs:term_status "proposed" .
+
+orda:raisesIssue a owl:ObjectProperty ;
+    rdfs:label "raises issue"@en ;
+    rdfs:domain orda:IssueRaised ;
+    rdfs:range orda:AccessIssue ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    vs:term_status "proposed" .
+
+#################################################################
+#    Status history: process activities state the status they lead to
+#################################################################
+
+orda:resultingStatus a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "resulting status"@en ;
+    rdfs:comment "The status a request or case is in after this activity, drawn from orda:RequestStatusScheme. Gives the process history the explicit status of 1.0.0's StatusEvent while keeping 0.8.0's timestamps (time:Instant), agents (cerif:Agent) and documents; the previous status is the resulting status of the preceding activity."@en ;
+    rdfs:domain orda:ProcessActivity ;
+    rdfs:range skos:Concept ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    vs:term_status "proposed" .
+
+orda:ApplicationWithdrawn a owl:Class ;
+    rdfs:subClassOf orda:TriggerActivity ;
+    rdfs:label "Application Withdrawn"@en ;
+    rdfs:comment "The researcher withdraws the application; the case ends without data access."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    vs:term_status "proposed" .
+
+orda:InformationRequested a owl:Class ;
+    rdfs:subClassOf orda:CommunicationEvent ;
+    rdfs:label "Information Requested"@en ;
+    rdfs:comment "The platform (or the researcher) asks the other side for more information about the application or the data."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    vs:term_status "proposed" .
+
+orda:InformationProvided a owl:Class ;
+    rdfs:subClassOf orda:CommunicationEvent ;
+    rdfs:label "Information Provided"@en ;
+    rdfs:comment "Answer to an orda:InformationRequested; relate the two with prov:wasInformedBy."@en ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    vs:term_status "proposed" .
+
+orda:StatusDraft a owl:NamedIndividual, skos:Concept ;
+    rdfs:label "Draft"@en ;
+    skos:prefLabel "Draft"@en ;
+    skos:definition "Application being prepared; not submitted yet."@en ;
+    skos:inScheme orda:RequestStatusScheme ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    vs:term_status "proposed" .
+
+orda:StatusInformationRequested a owl:NamedIndividual, skos:Concept ;
+    rdfs:label "Information Requested"@en ;
+    skos:prefLabel "Information Requested"@en ;
+    skos:definition "The platform or DSC has asked for more information and is waiting for the answer."@en ;
+    skos:inScheme orda:RequestStatusScheme ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    vs:term_status "proposed" .
+
+orda:StatusWithdrawn a owl:NamedIndividual, skos:Concept ;
+    rdfs:label "Withdrawn"@en ;
+    skos:prefLabel "Withdrawn"@en ;
+    skos:definition "The researcher withdrew the application."@en ;
+    skos:inScheme orda:RequestStatusScheme ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    vs:term_status "proposed" .
+
+#################################################################
+#    Service and provider
+#################################################################
+
+orda:providedBy a owl:ObjectProperty ;
+    rdfs:label "provided by"@en ;
+    rdfs:comment "Links a designated service to the provider that operates it, e.g. orda:InstagramVLOP to Meta Platforms Ireland. The DSA designates services as VLOPs/VLOSEs, while obligations and contacts sit with the provider. Open question: VeryLargeOnlinePlatform is currently a subclass of orda:DataProvider, which conflates the two."@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( orda:VeryLargeOnlinePlatform orda:VeryLargeOnlineSearchEngine ) ] ;
+    rdfs:range orda:DataProvider ;
+    rdfs:isDefinedBy <https://w3id.org/orda> ;
+    vs:term_status "proposed" .
