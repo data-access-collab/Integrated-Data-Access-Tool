@@ -72,3 +72,11 @@ SECTION_META: dict[str, SectionMeta] = {
         label=_("Other"),
     ),
 }
+
+
+def section_label(category: str) -> str:
+    """The label of the section a question category is shown in: unknown
+    categories fall back to "Other", like in QuestionsForm.sections."""
+    if category not in SECTION_META:
+        category = QuestionCategory.GENERAL
+    return SECTION_META[category].label or QuestionCategory(category).label

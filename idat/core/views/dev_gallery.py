@@ -246,6 +246,14 @@ class ComponentGalleryView(TemplateView):
         # One set per theme copy, so ids are unique on the page.
         context["forms"] = {theme: self._forms(theme) for theme in ("light", "dark")}
         context["submission"] = self._submission_demo()
+        context["generated_field"] = {
+            "title": [("Research project", "Title & summary")],
+            "name": [
+                ("Contact details", "First name"),
+                ("Contact details", "Last name"),
+            ],
+            "country": [("Affiliation", "Country")],
+        }
         context["client_file"] = {
             "label": DPIA_LABEL,
             "types": json.dumps(CLIENT_FILE_TYPES),
