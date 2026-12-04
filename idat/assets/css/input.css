@@ -371,6 +371,19 @@
   text-transform: uppercase;
 }
 
+/* Text of help tips and cards rendered by |help_markup (bold, italic, links, lists,
+   paragraphs). Sets no size or colour: combine with a type role and a text colour. */
+@utility help-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  & strong { font-weight: 600; color: var(--color-text-primary); }
+  & em { font-style: italic; }
+  & a { color: var(--color-text-link); text-decoration: underline; text-underline-offset: 2px; }
+  & a:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; border-radius: var(--radius-sm); }
+  & ul { display: flex; flex-direction: column; gap: var(--spacing-2xs); list-style: disc; padding-left: var(--spacing-lg); }
+}
+
 /* Sensible defaults */
 @layer base {
   html {
