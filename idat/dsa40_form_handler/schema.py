@@ -6,7 +6,11 @@ from pydantic import BaseModel
 
 class PlatformMappingComplex(BaseModel):
     src: str | list[str]
-    operation: str
+    # None: the single source passes through unchanged (like a plain string mapping)
+    operation: str | None = None
+    # MAIN key -> what this platform question receives for that source when show_when
+    # hid it; overrides DSAQuestion.when_hidden
+    when_hidden: dict[str, str] = {}
 
 
 PlatformMapping = str | PlatformMappingComplex
@@ -15,6 +19,10 @@ PlatformMapping = str | PlatformMappingComplex
 class Answer(BaseModel):
     question_id: str
     value: str | None
+    # the question was not asked (show_when hid it); `when_hidden` is what platforms
+    # receive then unless their mapping overrides it (None: nothing)
+    hidden: bool = False
+    when_hidden: str | None = None
 
 
 class MappingResult(BaseModel):

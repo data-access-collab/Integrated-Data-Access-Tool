@@ -1,7 +1,11 @@
 from django.db import models
 from django.db.models import BooleanField, CharField, JSONField, TextField
 
-from idat.dsa40_form_handler.form_field_types import ConstraintConfig, config_adapter
+from idat.dsa40_form_handler.form_field_types import (
+    ConstraintConfig,
+    ShowWhen,
+    config_adapter,
+)
 from idat.vlopse.models import Vlopse
 
 
@@ -69,6 +73,12 @@ class DSAQuestion(models.Model):
         default=InputType.TEXT,
     )
     config = JSONField(null=True, blank=True)
+    # asked only while other questions have given values: {"question": key,
+    # "values": [...]}, or {"all" | "any": [those]} (form_field_types.ShowWhen)
+    show_when = JSONField(null=True, blank=True)
+    # what platforms receive when show_when hid the question (e.g. "No collaborations
+    # are planned"); a platform mapping can override it. Empty: nothing.
+    when_hidden = TextField(blank=True, default="")
     category = CharField(
         max_length=32,
         choices=QuestionCategory,
@@ -80,6 +90,10 @@ class DSAQuestion(models.Model):
 
     def __str__(self) -> str:
         return f"Q[{self.key}]('{self.text}')"
+
+    @property
+    def parsed_show_when(self) -> ShowWhen | None:
+        return None if self.show_when is None else ShowWhen.from_json(self.show_when)
 
     @property
     def parsed_config(self) -> ConstraintConfig | None:

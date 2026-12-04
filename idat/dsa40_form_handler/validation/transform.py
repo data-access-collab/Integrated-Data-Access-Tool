@@ -81,6 +81,17 @@ class Transformation:
         return result
 
 
+def fill_hidden(answer: Answer, overrides: dict[str, str]) -> Answer:
+    """What a platform question receives for an answer its show_when rule hid: the
+    mapping's override for that question, else the question's when_hidden, else
+    nothing (the answer unchanged). Answers that were asked stay as they are, also
+    when empty."""
+    if not answer.hidden:
+        return answer
+    value = overrides.get(answer.question_id, answer.when_hidden)
+    return answer if value is None else answer.model_copy(update={"value": value})
+
+
 class AnswerTransformer:
     _mapping: dict[str, PlatformMapping]
 
@@ -155,6 +166,8 @@ class AnswerTransformer:
             else:
                 msg = f"Unknown operation {operator}"
                 raise TypeError(msg)
+            overrides = {} if isinstance(operator, str) else operator.when_hidden
+            inputs = [fill_hidden(a, overrides) for a in inputs]
             output = self.transform_safe(inputs, mapper, op)
             result.append(output)
 
