@@ -12,6 +12,10 @@
                  without it the content is plain markup
     multipart    boolean attribute: enctype="multipart/form-data", for file inputs
     open         boolean attribute: render open in place, not modal (gallery, previews)
+    alpine-data  optional x-data of the <dialog>, for state the fields and the footer share
+                 (e.g. a submit button disabled until a choice is made). An onOpen(detail)
+                 method in it runs before the dialog opens, with the open-dialog event's
+                 detail: pass presets along, $dispatch('open-dialog', { id: '…', preset: {…} })
 
   Slots:
     slot    the fields
@@ -30,7 +34,7 @@
 {% endcomment %}
 
 {% load i18n %}
-<c-vars id="" title="" description="" action="" :multipart="False" :open="False" class="" />
+<c-vars id="" title="" description="" action="" :multipart="False" :open="False" alpine-data="" class="" />
 {% define "flex flex-col gap-md" as form_div_class %}
 
 <dialog
@@ -38,8 +42,8 @@
   aria-labelledby="{{ id }}-title"
   {% if description %}aria-describedby="{{ id }}-description"{% endif %}
   {% if open %}open{% endif %}
-  x-data
-  x-on:open-dialog.window="$event.detail.id === $el.id && $el.showModal()"
+  x-data="{{ alpine_data }}"
+  x-on:open-dialog.window="$event.detail.id === $el.id && (typeof onOpen === 'function' && onOpen($event.detail), $el.showModal())"
   class="m-auto w-full max-w-140 rounded-lg bg-surface p-lg text-primary shadow-3 backdrop:bg-nav/50 {{ class }}"
   {{ attrs }}
 >

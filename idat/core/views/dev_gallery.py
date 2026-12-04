@@ -13,6 +13,7 @@ from django import forms
 from django.views.generic import TemplateView
 
 from idat.core.forms.fields import country_choices
+from idat.core.forms.widgets import TileRadioSelect
 from idat.core.icons import icons
 from idat.dsa40_wizard.steps import WizardStep
 from idat.dsa40_wizard.views import get_wizard_steps
@@ -118,6 +119,36 @@ class GalleryDemoForm(forms.Form):
         help_text="ISO 3166-1 · platforms check EU establishment",
     )
 
+    # Tile Radio Group
+    access_route = forms.ChoiceField(
+        label="How do you want to request data?",
+        choices=[
+            ("api", "Researcher API"),
+            ("export", "Data export"),
+            ("onsite", "Secure on-site access"),
+        ],
+        widget=TileRadioSelect(
+            icons={"api": "database", "export": "download", "onsite": "building"},
+            descriptions={
+                "api": "Query the platform's research API yourself.",
+                "export": "The platform sends a prepared dataset.",
+            },
+        ),
+        help_text="Platforms offer different routes; you can change this later.",
+    )
+    message_kind = forms.ChoiceField(
+        label="Which message is it?",
+        choices=[
+            ("received", "A message I <b>received</b>"),
+            ("sent", "A message I <b>sent</b>"),
+        ],
+        widget=TileRadioSelect(
+            html_labels=True, icons={"received": "inbox", "sent": "send"}
+        ),
+        required=False,
+        initial="sent",
+    )
+
     # File Upload: only the server-side error needs a field; the other states use
     # props (client_file in the view context).
     dpia = forms.FileField(label=DPIA_LABEL)
@@ -149,51 +180,6 @@ class GalleryDemoForm(forms.Form):
     submitted_youtube = forms.BooleanField(
         label="I've submitted this application — start tracking it",
         required=False,
-    )
-
-    # Dialog / Log platform reply
-    platform = forms.ChoiceField(
-        label="Platform",
-        choices=[
-            ("tiktok", "TikTok"),
-            ("instagram", "Instagram"),
-            ("youtube", "YouTube"),
-        ],
-        initial="tiktok",
-    )
-    response_type = forms.ChoiceField(
-        label="Type of response",
-        choices=[
-            ("clarification", "Clarification requested"),
-            ("approved", "Approved"),
-            ("rejected", "Rejected"),
-            ("other", "Other"),
-        ],
-        initial="clarification",
-    )
-    response_date = forms.DateField(
-        label="Date of the response", initial=datetime.date(2026, 10, 31)
-    )
-    reply = forms.CharField(
-        label="Paste the platform's reply",
-        widget=forms.Textarea,
-        initial=(
-            "Dear Dr. Doe, thank you for your application. Please describe where "
-            "the data will be stored and who has access …"
-        ),
-    )
-    # Plain upload (FileField), not the encrypted ClientFile flow.
-    reply_file = forms.FileField(
-        label="…or upload the e-mail (.eml, .msg) or a PDF",
-        required=False,
-    )
-    deadline = forms.DateField(
-        label="Reply deadline (if any)",
-        required=False,
-        initial=datetime.date(2026, 11, 10),
-    )
-    remind = forms.BooleanField(
-        label="Remind me 2 days before the deadline", required=False, initial=True
     )
 
     # Dialog / Withdraw application

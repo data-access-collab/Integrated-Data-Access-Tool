@@ -1,0 +1,83 @@
+{% comment %}
+  Timeline tab of the access case: correspondence & state events, then the expected
+  decision; the project context card on the right. Figma's "Silent for too long?" info
+  card is left out for now.
+  Context: case, project, state (the active application's state),
+  state_events (the case's CaseEvents, oldest first). Messages are titled with their
+  type (e.g. "Inquiry") and show their text; other events with their state.
+  Each title opens a dialog with the event's details (_event_dialog.html, needs
+  case_applications).
+{% endcomment %}
+
+{% load i18n case_ui %}
+<div class="flex flex-col items-start gap-lg lg:flex-row">
+  <section
+    class="flex w-full min-w-0 flex-1 flex-col gap-md rounded-lg border border-default bg-surface p-lg"
+    aria-labelledby="timeline-heading"
+  >
+    <div class="flex items-center gap-xs">
+      <h2 id="timeline-heading" class="min-w-0 flex-1 type-title-lg text-primary">
+        {% translate "Correspondence & timeline" %}
+      </h2>
+      {# TODO: missing — platform case reference, e.g. "Case ID TT-RA-2026-1187" #}
+      <p class="shrink-0 type-body-sm text-tertiary">
+        {% blocktranslate with id=case.id %}Case ID {{ id }}{% endblocktranslate %}
+      </p>
+    </div>
+
+    <ol class="flex flex-col">
+      {% for event in state_events %}
+        {# Every event shows its own marker: its state's, or its direction's for a message #}
+        {% with marker=event|event_icon application=event.access_application %}
+          <c-timeline-event
+            :icon="marker.icon"
+            :icon-label="marker.label"
+            :tone="marker.color"
+            title="{{ event|event_title }}"
+            date="{{ event.event_date|date:'j M Y' }}"
+            datetime="{{ event.event_date|date:'Y-m-d' }}"
+            dialog="event-{{ event.pk }}"
+          >
+            {% if event.is_message %}
+              {% if event.communication.message %}<p>
+                  <q>{{ event.communication.message|truncatechars:100 }}</q>
+                </p>{% endif %}
+            {% elif application and event.state == "DRAFT" %}
+              <p>
+                {% blocktranslate with version=application.version %}Application v{{ version }} is now in Draft state{% endblocktranslate %}
+              </p>
+            {% endif %}
+
+            {# Only the latest event can still need an answer #}
+            {% if forloop.last and state == "REQUIRES_RESPONSE" %}
+              <div class="flex flex-wrap gap-xs pt-xs">
+                {# Opens the log dialog on page 2, as a sent "Requested information provided" #}
+                <c-button
+                  variant="brand"
+                  label="{% translate 'Log your reply' %}"
+                  aria-haspopup="dialog"
+                  x-data
+                  x-on:click="$dispatch('open-dialog', { id: 'log-platform-reply', preset: { message_direction: 'SENT', sent_type: 'SENT_INFO_RESPONSE' } })"
+                />
+              </div>
+            {% endif %}
+          </c-timeline-event>
+        {% endwith %}
+      {% endfor %}
+
+      {% if state != "ACCEPTED" and state != "REJECTED" and state != "WITHDRAWN" %}
+        {# TODO: missing — expected decision date and community median, e.g. "expected ~ Dec 2026" · "Community median for TikTok: 9 weeks after submission (n = 23)." (only with n ≥ 10) #}
+        <c-timeline-event state="upcoming" title="{% translate 'Decision' %}" date="—" />
+      {% endif %}
+    </ol>
+
+    {# The events' details, opened from their titles #}
+    {% for event in state_events %}
+      {% include "dsa40_applications/access_case/partials/_event_dialog.html" %}
+    {% endfor %}
+  </section>
+
+  <div class="flex w-full shrink-0 flex-col gap-md lg:w-85">
+    {% include "dsa40_applications/access_case/partials/_project_context_card.html" %}
+  </div>
+</div>
