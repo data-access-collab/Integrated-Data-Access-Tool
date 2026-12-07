@@ -7,6 +7,7 @@ from idat.dsa40_form_handler.form_field_types import (
     ShowWhen,
     config_adapter,
 )
+from idat.dsa40_form_handler.validation.operator import get_operator_by_identifier
 from idat.vlopse.models import Vlopse
 
 
@@ -17,6 +18,7 @@ class InputType(models.TextChoices):
     SELECTION = "selection"
     MULTI_SELECT = "multi_select"
     ISO_3166_1 = "iso-3166-1"
+    AMOUNT = "amount"  # a money amount, optionally with a currency (amounts.py)
 
 
 class QuestionCategory(models.TextChoices):
@@ -153,6 +155,13 @@ class MappingRule(models.Model):
     # options_from "platform", e.g. accmod): this form's own type and options
     input_type = CharField(max_length=16, choices=InputType, blank=True, default="")
     options = models.JSONField(default=list, blank=True)
+    # map-options: our option -> the platform's ("*": anything else)
+    value_map = models.JSONField(default=dict, blank=True)
+    # set-value: the text this question always gets
+    value = models.TextField(blank=True, default="")
+    # the entry questions this rule takes from a list source (Google G44: the
+    # collaborators' names)
+    item_fields = models.JSONField(default=list, blank=True)
 
     def __str__(self) -> str:
         return f"{self.operation}({self.args}) -> {self.target}"
@@ -175,5 +184,26 @@ class MappingRule(models.Model):
             isinstance(o, str) for o in self.options
         ):
             errors.append('"options" must be a list of texts.')
+        if not isinstance(self.item_fields, list) or not all(
+            isinstance(f, str) for f in self.item_fields
+        ):
+            errors.append('"item_fields" must be a list of question keys.')
+        if not isinstance(self.value_map, dict) or not all(
+            isinstance(k, str) and isinstance(v, str)
+            for k, v in self.value_map.items()
+        ):
+            errors.append('"value_map" must map options to texts.')
+        else:
+            # only operations idat implements, with what they need (value_map,
+            # value): a rule that loads also runs
+            try:
+                get_operator_by_identifier(
+                    self.operation,
+                    value_map=self.value_map,
+                    value=self.value,
+                    item_fields=self.item_fields,
+                )
+            except ValueError as e:
+                errors.append(str(e))
         if errors:
             raise ValidationError(errors)
