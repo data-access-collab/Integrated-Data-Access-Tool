@@ -1,0 +1,53 @@
+Title: Facebook, Instagram: opening of proceedings + request for information – Commission decision
+Page title: 
+URL: https://ec.europa.eu/newsroom/dae/redirection/document/105265
+Retrieved: 2026-12-03
+SHA-256 (text below): ba5e35c0975cc2f174802b2cb6e609a2f921047af39a5bddf3de24c2c98989b2
+
+Summary of Meta Decision
+
+On 30 April 2024, the European Commission initiated formal proceedings to scrutinize Facebook
+and Instagram’s adherence to the Digital Services Act (DSA) focusing on deceptive advertising
+and disinformation, the visibility of political content, the non-availability of an effective third-
+party real-time election monitoring tool and the notice and action mechanisms to flag illegal
+content. The initiation of proceedings is based on Article 66(1) DSA and concerns potential
+infringements of Articles 14(1), 16(1), 16(5), 16(6), 17(1), 20(1), 20(3), 24(5), 25(1), 34(1), 34(2),
+35(1) and 40(12) of the DSA.
+
+Areas of Investigation:
+
+   1. Deceptive Advertising and Disinformation
+
+   Firstly, the Commission is examining Meta’s compliance with the risk framework obligations
+   under the DSA related to the assessment of the risk to civic discourse, electoral processes and
+   fundamental rights and consumer protection and the mitigation measures Meta has put in place
+   to address the dissemination of deceptive advertisements, disinformation campaigns and
+   coordinated inauthentic behaviour in the EU.
+
+   2. Meta’s Political Content Policy
+
+   Secondly, the Commission is examining Meta’s compliance with DSA obligations in relation
+   to policies linked to their ‘political content approach'. The investigation will focus on the
+   compatibility of the policy with transparency requirements and obligations to assess and
+   mitigate risks to civic discourse and electoral processes.
+
+   3. Election-monitoring and Data Access
+
+   Thirdly, the Commission is examining Meta’s compliance with DSA obligations related to risk
+   mitigation and data access. In particular, the Commission is examining Meta’s deprecation and
+   planned discontinuation of CrowdTangle in the absence of an adequate third-party election
+   monitoring tool replacement with its obligations to assess and mitigate risks to civic discourse
+   and electoral processes. Additionally, the Commission is also investigating Meta’s compliance
+   with its data access obligations.
+
+   4. Notice & Action mechanism and internal complaint-handling system
+
+   Fourthly, the Commission is examining Meta’s compliance with DSA obligations in relation
+   to Meta’s notice and action mechanism that should allow for users to notify the presence of
+   illegal content on a platform's services. The Commission suspects that the requirement that
+   such mechanisms should be easy to access and user friendly are not met. The Commission also
+   investigates Meta’s internal complaint-handling system.
+Should these concerns be substantiated, Meta could be found in violation of Articles 14(1), 16(1),
+16(5), 16(6), 17(1), 20(1), 20(3), 24(5), 25(1), 34(1), 34(2), 35(1) and 40(12) of the DSA. The
+Commission will now prioritize an in-depth investigation. The initiation of formal proceedings
+does not imply a conclusion but indicates the seriousness with which the case is being treated.

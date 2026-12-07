@@ -58,6 +58,18 @@ function prefillBadge(m) {
    "values": ["Other"]} on org-role-other. idat keeps the question at its own place (group, page, order) and asks it only
    while the conditions hold, requires it then and clears it otherwise; it adds condition questions no platform asks. */
 const isChoice = (m) => ["selection", "multi_select"].includes(m.input_type);
+// A MAIN question whose options come from each platform's form ("options_from": "platform", with platform-specific
+// answers), e.g. accmod: Meta offers its MCL tools, AliExpress DataWorks or the API. idat asks it once per selected
+// platform with that platform question's type and options. Art. 40(12) forms only: the portal asks it as free text.
+const optsFromPlatform = (m) => !!m && m.options_from === "platform";
+const optionSources = (m) => platforms12().flatMap((p) => p.questions.filter((q) => q.resolution === "mapped" && q.src.includes(m.key)).map((q) => ({ p, q })));
+// the options a condition on m can test: its own, or those of all its platform questions
+function mainOptions(m) {
+  if (!m) return [];
+  if (!optsFromPlatform(m)) return m.options || [];
+  return [...new Set(optionSources(m).flatMap(({ q }) => q.options || []))];
+}
+const optionOwners = (m, v) => optionSources(m).filter(({ q }) => (q.options || []).includes(v)).map(({ p }) => p.name);
 const isOtherLike = (opt) => /^other\b/i.test(String(opt || "").trim());
 function condsOf(m) {
   const r = m && m.show_when;
@@ -99,7 +111,7 @@ function showWhenProblems(m) {
     const q = mainByKey(c.question);
     if (!q || q === m) { out.push(`depends on “${c.question}”, which is no other MAIN question`); continue; }
     if (!(c.values || []).length) out.push(`${c.question}: no value chosen`);
-    const missing = (c.values || []).filter((v) => !(q.options || []).includes(v));
+    const missing = (c.values || []).filter((v) => !mainOptions(q).includes(v));
     if (missing.length) out.push(`${missing.map((v) => `“${v}”`).join(", ")} ${missing.length > 1 ? "are" : "is"} not an option of ${c.question}`);
   }
   if (showLoops(m)) out.push("loops: it depends on itself");
@@ -143,19 +155,30 @@ function whenHiddenRows(p, q, ref) {
   });
   return rows.join("");
 }
+// options_from "platform": what each Art. 40(12) form asks, read-only (edit them on the platform question)
+function platformOptionsHtml(m) {
+  const rows = optionSources(m);
+  const body = rows.map(({ p, q }) => `<tr><td>${esc(p.name)}</td><td><a href="#/platform/${p.slug}?q=${encodeURIComponent(q.key)}">${esc(q.key)}</a></td>
+      <td>${esc(q.input_type)}</td><td>${q.options.length ? esc(q.options.join(" · ")) : `<span class="warn-text">${isChoice(q) ? "no options" : "not a choice: asked as " + esc(q.input_type)}</span>`}</td></tr>`).join("");
+  return `<div class="field"><span>Options per platform <span class="small muted">idat asks ${esc(m.key)} once for each selected platform, with that platform question's type and options.
+      Edit them on the platform question.</span></span>
+    ${rows.length ? `<table class="small"><thead><tr><th>Platform</th><th>Question</th><th>Type</th><th>Options</th></tr></thead><tbody>${body}</tbody></table>`
+      : `<span class="small warn-text">No Art. 40(12) platform question is mapped to ${esc(m.key)} yet.</span>`}
+    ${(m.options || []).length ? `<span class="small muted">Its own options (${esc(m.options.join(" · "))}) are kept but not used.</span>` : ""}</div>`;
+}
 function defaultValues(m, q) {
-  const opts = q.options || [];
+  const opts = mainOptions(q);
   return [opts.find(isOtherLike) && m.input_type === "text" ? opts.find(isOtherLike) : opts.includes("Yes") ? "Yes" : opts[0]].filter(Boolean);
 }
 function showWhenFieldHtml(m, o) {
   const conds = condsOf(m); const tree = dependentTree(m.key);
-  const choices = mains().filter((x) => x !== m && (x.options || []).length && !tree.includes(x));
+  const choices = mains().filter((x) => x !== m && mainOptions(x).length && !tree.includes(x));
   const qSelect = (attrs, cur, first) => `<select ${attrs}>${first}${[...new Set([...(cur ? [cur] : []), ...choices.map((x) => x.key)])].map((k) =>
     `<option value="${esc(k)}" ${k === cur ? "selected" : ""}>${esc(k)}${mainByKey(k) ? ` — ${esc(mainByKey(k).text.slice(0, 50))}` : " (missing)"}</option>`).join("")}</select>`;
   const rows = conds.map((c, i) => { const q = mainByKey(c.question); return `<div class="edit-row">
       <span class="small muted" style="min-width:2.5em">${i === 0 ? "when" : matchOf(m) === "any" ? "or" : "and"}</span>
       ${qSelect(`data-a-input="sw-question" data-o="${o}" data-i="${i}" aria-label="Condition ${i + 1}: question"`, c.question, "")}
-      ${q ? `<span>is</span>${[...new Set([...(q.options || []), ...(c.values || [])])].map((v) => `<label class="small"><input type="checkbox" data-a-input="sw-value" data-o="${o}" data-i="${i}" value="${esc(v)}" ${(c.values || []).includes(v) ? "checked" : ""}> ${esc(v)}</label>`).join("")}
+      ${q ? `<span>is</span>${[...new Set([...mainOptions(q), ...(c.values || [])])].map((v) => `<label class="small"><input type="checkbox" data-a-input="sw-value" data-o="${o}" data-i="${i}" value="${esc(v)}" ${(c.values || []).includes(v) ? "checked" : ""}> ${esc(v)}${optsFromPlatform(q) && optionOwners(q, v).length ? ` <span class="muted">(${esc(optionOwners(q, v).join(", "))})</span>` : ""}</label>`).join("")}
         <a class="small" href="#/main/${encodeURIComponent(c.question)}">open</a>` : ""}
       <button type="button" class="btn btn-small btn-ghost" data-a="sw-del" data-o="${o}" data-i="${i}" aria-label="Remove condition ${i + 1}">×</button></div>`; }).join("");
   const probs = showWhenProblems(m); const gaps = fillGaps(m); const deps = usersOf(m.key);
@@ -297,6 +320,101 @@ function syncList(q) {
   if (q.list && !q.src.includes(q.list.key)) delete q.list;
   if (!q.list && lk && q.src.length === 1) q.list = { key: lk, items: null, mode: "joined" };
 }
+/* ---------- display conditions of a platform question ("Shown if", all must hold) ---------- */
+// {question_id, operator, value}: value is a string, a list for in/not_in and "" for answered/empty.
+// Keep in step with tools/gt.py (CONDITION_OPS) and idat's dsa40_form_handler/schema.py (Operator).
+const COND_OPS = { eq: "==", neq: "!=", in: "is one of", not_in: "is none of", contains: "includes",
+  not_contains: "doesn't include", answered: "is answered", empty: "is empty" };
+const condList = (op) => op === "in" || op === "not_in";
+const condNoValue = (op) => op === "answered" || op === "empty";
+// the value in the shape an operator needs, keeping what fits ("a" ↔ ["a"])
+function condValueFor(op, v) {
+  if (condNoValue(op)) return "";
+  if (condList(op)) return Array.isArray(v) ? v : String(v ?? "").split(";").map((x) => x.trim()).filter(Boolean);
+  return Array.isArray(v) ? (v[0] ?? "") : (v ?? "");
+}
+const condValueText = (c) => (condNoValue(c.operator) ? "" : condList(c.operator) ? (c.value || []).join(" | ") : c.value);
+const pcondText = (c) => `${c.question_id} ${COND_OPS[c.operator] || c.operator}${condNoValue(c.operator) ? "" : ` ${condValueText(c)}`}`;
+// one part of a workbook condition ("G23 includes 'Government agencies'", "TU7==University; NGO", "B13==Yes")
+function parseCondPart(part) {
+  const unq = (x) => x.trim().replace(/^['"]|['"]$/g, "").trim();
+  let m = part.match(/^\(?\s*([\w-]+)\s+(does not include|doesn't include|not includes|includes|contains)\s+(.+?)\)?\s*$/i);
+  if (m) return { question_id: m[1], operator: /not|n't/i.test(m[2]) ? "not_contains" : "contains", value: unq(m[3]) };
+  m = part.match(/^\(?\s*([\w-]+)\s+is\s+(not\s+)?(answered|empty)\)?\s*$/i);
+  if (m) return { question_id: m[1], operator: (m[3].toLowerCase() === "answered") !== !!m[2] ? "answered" : "empty", value: "" };
+  m = part.match(/^\(?\s*([\w-]+)\s*(==|!=)\s*(.+?)\)?\s*$/);
+  if (!m) return null;
+  const vals = m[3].split(";").map(unq).filter(Boolean);
+  if (vals.length > 1) return { question_id: m[1], operator: m[2] === "!=" ? "not_in" : "in", value: vals };
+  return { question_id: m[1], operator: m[2] === "!=" ? "neq" : "eq", value: unq(m[3]) };
+}
+const condParts = (raw) => (raw || "").replace(/^\s*if\s+/i, "").split(/\s*(?:&&|\bAND\b)\s*/).filter((x) => x.trim());
+// one condition in the "Shown if" row: question, operator, value (options as a select or toggles when the question has them)
+function condHtml(p, q, c, i, ref) {
+  const a = `data-a-input="cond" data-o="${reg(c)}" data-q="${reg(q)}" data-p="${reg(p)}"`;
+  const target = p.questions.find((x) => x.key === c.question_id);
+  const opts = (target && target.options) || [];
+  const qSel = `<select ${a} data-cf="question_id" aria-label="Question">${p.questions.map((x) => `<option ${x.key === c.question_id ? "selected" : ""}>${esc(x.key)}</option>`).join("")}${target ? "" : `<option selected>${esc(c.question_id)}</option>`}</select>`;
+  const opSel = `<select ${a} data-cf="operator" aria-label="Operator">${Object.entries(COND_OPS).map(([k, l]) => `<option value="${k}" ${c.operator === k ? "selected" : ""}>${esc(l)}</option>`).join("")}${c.operator in COND_OPS ? "" : `<option selected>${esc(c.operator)}</option>`}</select>`;
+  let val = "";
+  if (condNoValue(c.operator)) val = "";
+  else if (condList(c.operator)) {
+    const cur = Array.isArray(c.value) ? c.value : [];
+    val = opts.length
+      ? `<span class="chips">${[...opts, ...cur.filter((v) => !opts.includes(v))].map((v) => `<button type="button" class="btn btn-small toggle" aria-pressed="${cur.includes(v)}" data-a="cond-val" data-v="${esc(v)}" data-o="${reg(c)}" data-q="${reg(q)}" data-p="${reg(p)}">${esc(v)}</button>`).join("")}</span>`
+      : `<input ${a} data-cf="value" value="${esc(cur.join("; "))}" placeholder="a; b; c" aria-label="Values, separated by ;" size="24">`;
+  } else {
+    const v = Array.isArray(c.value) ? c.value.join("; ") : c.value ?? "";
+    val = opts.length
+      ? `<select ${a} data-cf="value" aria-label="Value"><option value="" ${v ? "" : "selected"}>— pick —</option>${[...opts, ...(v && !opts.includes(v) ? [v] : [])].map((x) => `<option ${x === v ? "selected" : ""}>${esc(x)}</option>`).join("")}</select>`
+      : `<input ${a} data-cf="value" value="${esc(v)}" aria-label="Value" size="16">`;
+  }
+  const multi = target && target.input_type === "multi_select";
+  const hint = target && ["contains", "not_contains"].includes(c.operator) && !multi ? `<span class="warn-text small">“includes” is for multi-select answers</span>`
+    : multi && ["eq", "neq"].includes(c.operator) ? `<span class="warn-text small">multi-select: use “includes”</span>`
+    : condList(c.operator) && !(c.value || []).length ? `<span class="warn-text small">pick at least one value</span>` : "";
+  return `<span class="cond">${qSel} ${opSel} ${val} ${hint}
+    <button type="button" class="btn btn-small btn-ghost" data-a="cond-del" data-i="${i}" ${ref} aria-label="Remove condition">×</button></span>`;
+}
+/* ---------- parts of a composite (tom-general › tom-security …) ---------- */
+// A platform question takes a composite MAIN question whole (src has tom-general) or only some of its narrower
+// questions (src has tom-security, tom-confidentiality). The Parts row rewrites q.src; nothing else is stored.
+// Entry questions of a list are not parts: the List row picks those.
+const rootOf = (key) => { const a = ancestors(mainByKey(key)); return a.length ? a[a.length - 1] : key; };
+const partsOf = (key) => [...descendants(key)].filter((k) => !listOf(k));
+const coveredBy = (q, key) => ancestors(mainByKey(key)).find((a) => q.src.includes(a)) || null;
+// the composites q.src takes from, by their top-most question
+function partGroups(q) {
+  const roots = [];
+  for (const k of q.src) {
+    const m = mainByKey(k); if (!m || isList(m) || listOf(k)) continue;
+    const r = rootOf(k);
+    if (!roots.includes(r) && !isList(mainByKey(r)) && partsOf(r).length) roots.push(r);
+  }
+  return roots;
+}
+const groupOf = (root) => new Set([root, ...descendants(root)]);
+// take the composite whole again: its parts in src give way to the root, at the first one's place
+function takeWhole(q, root) {
+  const g = groupOf(root); const at = q.src.findIndex((k) => g.has(k));
+  q.src = q.src.filter((k) => !g.has(k));
+  q.src.splice(at < 0 ? q.src.length : at, 0, root);
+}
+// tick or untick one part: unticking the last part takes the composite whole again; ticking a part
+// of a broader pick (tom-general, tom-data-storage) narrows that pick to the part
+function togglePart(q, root, key) {
+  const g = groupOf(root); const below = descendants(key);
+  if (q.src.includes(key)) {
+    const at = q.src.indexOf(key); q.src.splice(at, 1);
+    if (!q.src.some((k) => g.has(k))) q.src.splice(at, 0, root);
+    return;
+  }
+  const cover = coveredBy(q, key);
+  if (cover) q.src[q.src.indexOf(cover)] = key;
+  else { const last = q.src.reduce((i, k, j) => (g.has(k) ? j : i), -1); q.src.splice(last + 1, 0, key); }
+  q.src = q.src.filter((k) => !below.has(k)); // now covered by key
+}
+const OPEN_PARTS = new WeakMap(); // q → roots whose Parts fold the user opened
 const LIST_MODE_LABELS = { joined: "one field for all entries", "per-item": "the form repeats it per entry" };
 function fieldLabel(key, fk) { const f = itemFields(key).find((x) => x.key === fk); return f ? (f.label || f.key) : fk; }
 function fieldsSummary(q, key) {
@@ -342,11 +460,29 @@ function opUsage() {
     if (q.resolution === "mapped" && q.operation) u.set(q.operation, (u.get(q.operation) || 0) + 1);
   return u;
 }
+// What an "on the platform" question still lacks for its handover (idat explains it, the researcher answers it on
+// the platform's form): its items, and for an item that cites documents the clauses it agrees to.
+function handoverGaps(q) {
+  const items = q.consents || [];
+  if (!items.length) return ["no items"];
+  const n = items.filter((c) => (c.docs || []).length && !(c.passages || []).length).length;
+  return n ? [`${n} item${n > 1 ? "s" : ""} without clauses`] : [];
+}
+// Mapping progress counts the questions idat handles (done/total); "on the platform" questions are the handover,
+// counted apart: complete = nothing missing (handoverGaps) and reviewed.
 function progress(p) {
-  const c = { mapped: 0, "platform-specific": 0, "not-needed": 0, open: 0, "on-platform": 0, done: 0, total: p.questions.length };
-  for (const q of p.questions) { c[q.resolution]++; if (q.review === "done") c.done++; }
+  const c = { mapped: 0, "platform-specific": 0, "not-needed": 0, open: 0, "on-platform": 0, done: 0, total: 0, all: p.questions.length,
+    hand: { total: 0, ready: 0, reviewed: 0, complete: 0 } };
+  for (const q of p.questions) {
+    c[q.resolution]++;
+    if (q.resolution === "on-platform") {
+      const ready = !handoverGaps(q).length; const reviewed = q.review === "done";
+      c.hand.total++; c.hand.ready += ready; c.hand.reviewed += reviewed; c.hand.complete += ready && reviewed;
+    } else { c.total++; if (q.review === "done") c.done++; }
+  }
   return c;
 }
+const handoverTitle = (h) => `handover of ${h.total} question${h.total > 1 ? "s" : ""} answered on the platform: ${h.complete} complete (items and clauses filled in, reviewed); ${h.total - h.ready} missing items or clauses, ${h.total - h.reviewed} not reviewed`;
 function newOrda() { return { term: null, match: "none", path: "", workbook: "", proposed: "", suggested: false }; }
 
 /* ---------- legal documents and what a question asks people to agree to ---------- */
@@ -789,6 +925,7 @@ function issues() {
     multiSame: { title: "Several MAIN sources, but granularity “same level” (should be “broader (composed)”)", tone: "warning", items: [] },
     typeMismatch: { title: "Input type differs between platform question and its MAIN question (file / date / choice / text)", tone: "warning", items: [] },
     optsUncovered: { title: "Platform options that the MAIN question's options do not cover", tone: "warning", items: [] },
+    optsFrom: { title: "Options taken from each platform: a platform question without options, or answers not per platform", tone: "danger", items: [] },
     consSuggested: { title: "Suggested limits to review (parsed from details/comments)", tone: "warning", items: [] },
     helpSuggested: { title: "Suggested help texts to review", tone: "warning", items: [] },
     catMismatch: { title: "Platform question in another group than its MAIN question", tone: "info", items: [] },
@@ -835,8 +972,8 @@ function issues() {
     const stemOf = (k) => k.replace(/-(binary|other|text|date|selection|type)$/, "");
     if (q.src.length > 1 && (q.relation || "same") === "same" && new Set(q.src.map(stemOf)).size > 1) g.multiSame.items.push({ text: `${label} [${q.src.join(", ")}]`, href });
     const m = q.src.length === 1 && !q.operation ? mainByKey(q.src[0]) : null;
-    if (m && typeClass(m.input_type) !== typeClass(q.input_type)) g.typeMismatch.items.push({ text: `${label}: ${q.input_type} ← ${m.key} (${m.input_type})`, href });
-    if (m && q.options.length && (m.options || []).length) {
+    if (m && !optsFromPlatform(m) && typeClass(m.input_type) !== typeClass(q.input_type)) g.typeMismatch.items.push({ text: `${label}: ${q.input_type} ← ${m.key} (${m.input_type})`, href });
+    if (m && !optsFromPlatform(m) && q.options.length && (m.options || []).length) {
       const missing = q.options.filter((o) => !m.options.some((x) => norm(x) === norm(o)));
       if (missing.length) g.optsUncovered.items.push({ text: `${label} ← ${m.key}: ${missing.slice(0, 6).join(" · ")}${missing.length > 6 ? ` (+${missing.length - 6})` : ""}`, href });
     }
@@ -884,6 +1021,10 @@ function issues() {
     if (/CHECK/.test(m.comments || "")) g.flagged.items.push({ text: `${m.key}: ${m.comments}`, href });
     const otherOpt = isChoice(m) ? (m.options || []).find(isOtherLike) : null;
     if (otherOpt && !usersOf(m.key).some((x) => condsOf(x).some((c) => c.question === m.key && (c.values || []).includes(otherOpt)))) g.otherMissing.items.push({ text: `${m.key} — ${otherOpt}${mainByKey(`${m.key}-other`) ? ` (${m.key}-other exists)` : ""}`, href });
+    if (optsFromPlatform(m)) {
+      if (m.granularity !== "platform-specific") g.optsFrom.items.push({ text: `${m.key}: options from each platform, but one answer for all platforms`, href });
+      for (const { p, q } of optionSources(m)) if (isChoice(q) && !q.options.length) g.optsFrom.items.push({ text: `${p.name} ${q.key} ← ${m.key}: a choice without options`, href: `#/platform/${p.slug}?q=${encodeURIComponent(q.key)}` });
+    }
     if (ruleOf(m) && m.show_when_suggested) g.swSuggested.items.push({ text: `${m.key}: when ${ruleText(m)}`, href });
     for (const gap of fillGaps(m)) g.fillGap.items.push({ text: fillGapText(m, gap), href: `#/platform/${gap.p.slug}?q=${encodeURIComponent(gap.q.key)}` });
     if (m.parent_suggested && m.parent) g.suggested.items.push({ text: `${m.key}: parent ${m.parent}`, href });
@@ -1010,10 +1151,11 @@ function renderPlatform(slug, params) {
     lastRoute = routeOf(x);
     const sv = (x.services || []).map((v) => v.name).filter((n) => n !== x.name);
     return `${head}<a href="#/platform/${x.slug}" ${x === p ? 'aria-current="page"' : ""}><span>${esc(x.name)}${x.provider && x.provider !== x.name ? ` <span class="small muted">(${esc(x.provider)})</span>` : ""}${sv.length ? `<br><span class="small muted">${esc(sv.join(", "))}</span>` : ""}</span>
-      <span>${c.open ? `<span class="badge danger" title="open">${c.open}</span>` : ""} <span class="badge ${c.done === c.total ? "success" : ""}" title="reviewed / total">${c.done}/${c.total}</span></span></a>`;
+      <span class="side-badges">${c.open ? `<span class="badge danger" title="open">${c.open}</span>` : ""} <span class="badge ${c.total && c.done === c.total ? "success" : ""}" title="mapping: reviewed / questions idat handles">${c.done}/${c.total}</span>
+        ${c.hand.total ? `<span class="badge small-badge ${c.hand.complete === c.hand.total ? "success" : "warning"}" title="${esc(handoverTitle(c.hand))}">${icon("external-link", "icon-xs")}${c.hand.complete}/${c.hand.total}</span>` : ""}</span></a>`;
   }).join("");
   const c = progress(p);
-  const bar = ["mapped", "platform-specific", "on-platform", "not-needed", "open"].map((r) => `<span style="width:${(100 * c[r]) / c.total}%;background:${RES_COLORS[r]}" title="${RES_LABELS[r]}: ${c[r]}"></span>`).join("");
+  const bar = ["mapped", "platform-specific", "on-platform", "not-needed", "open"].map((r) => `<span style="width:${(100 * c[r]) / c.all}%;background:${RES_COLORS[r]}" title="${RES_LABELS[r]}: ${c[r]}"></span>`).join("");
   const po = reg(p);
   app().innerHTML = `
     <div class="split">
@@ -1033,7 +1175,8 @@ function renderPlatform(slug, params) {
           ${routeOf(p) !== "art40-12" ? (S.data.checklists || []).filter((c) => c.route === routeOf(p)).map((c) => `<p class="small">One form for all Art. 40(4) applications. Supporting documentation:
             <a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.title)} (v${esc(c.version)}) ↗</a>. Each question lists the checklist items of its MAIN question(s).</p>`).join("") : ""}
           <div class="toolbar"><div class="progress grow">${bar}</div>
-            <span class="small">${c.done}/${c.total} reviewed · ${c.mapped} mapped · ${c["platform-specific"]} platform-specific · ${c["not-needed"]} not needed${c["on-platform"] ? ` · ${c["on-platform"]} on the platform` : ""} · ${c.open} open</span></div>
+            <span class="small">${c.done}/${c.total} reviewed · ${c.mapped} mapped · ${c["platform-specific"]} platform-specific · ${c["not-needed"]} not needed · ${c.open} open${c.hand.total ? ` · ${c.hand.total} on the platform
+              (<a href="#/legal?handover=${encodeURIComponent(p.slug)}" title="${esc(handoverTitle(c.hand))}">handover: ${c.hand.complete} complete</a>${c.hand.ready < c.hand.total ? `, ${c.hand.total - c.hand.ready} missing items or clauses` : ""}${c.hand.reviewed < c.hand.total ? `, ${c.hand.total - c.hand.reviewed} not reviewed` : ""})` : ""}</span></div>
           <label class="field">Platform notes<textarea rows="1" data-o="${po}" data-f="comments">${esc(p.comments)}</textarea></label>
         </div></div>
         <div class="toolbar">
@@ -1080,13 +1223,7 @@ function qrowHtml(p, q) {
   }).join("");
   const opSel = `<select data-o="${o}" data-f="operation" data-t="nullable" data-rerender="row" aria-label="Operation">
     <option value="">— none —</option>${ops().filter((x) => opAllowed(x, p) || x.key === q.operation).map((x) => `<option value="${esc(x.key)}" ${q.operation === x.key ? "selected" : ""}>${esc(x.key)}${isImplemented(x.key) ? "" : " (not in idat)"}</option>`).join("")}</select>`;
-  const conds = q.conditions.map((c, i) => {
-    const co = reg(c);
-    return `<span class="cond"><select data-o="${co}" data-f="question_id" aria-label="Question">${p.questions.map((x) => `<option ${x.key === c.question_id ? "selected" : ""}>${esc(x.key)}</option>`).join("")}${p.questions.some((x) => x.key === c.question_id) ? "" : `<option selected>${esc(c.question_id)}</option>`}</select>
-      <select data-o="${co}" data-f="operator" aria-label="Operator"><option value="eq" ${c.operator === "eq" ? "selected" : ""}>==</option><option value="neq" ${c.operator === "neq" ? "selected" : ""}>!=</option></select>
-      <input data-o="${co}" data-f="value" value="${esc(c.value)}" aria-label="Value" size="16">
-      <button type="button" class="btn btn-small btn-ghost" data-a="cond-del" data-i="${i}" ${ref} aria-label="Remove condition">×</button></span>`;
-  }).join(`<span class="small muted">AND</span>`);
+  const conds = q.conditions.map((c, i) => condHtml(p, q, c, i, ref)).join(`<span class="small muted">AND</span>`);
   const meta = [
     `<span class="badge">${esc(q.type_raw || q.input_type)}</span>`,
     q.required === true ? `<span class="badge danger">required</span>` : q.required === false ? `<span class="badge">optional</span>` : `<span class="badge">required: n/a</span>`,
@@ -1109,8 +1246,8 @@ function qrowHtml(p, q) {
         <label class="small">Required <select data-o="${o}" data-f="required" data-t="bool" data-rerender="row"><option value="true" ${q.required === true ? "selected" : ""}>yes</option><option value="false" ${q.required === false ? "selected" : ""}>no</option></select></label>
         <label class="small grow" style="flex:1">Details <input style="width:70%" data-o="${o}" data-f="details" value="${esc(q.details || "")}" placeholder="hint text or limits from the form"></label></div>
         ${["selection", "multi_select"].includes(q.input_type) ? `<label class="field small">Options <span class="muted">(one per line)</span><textarea rows="3" data-o="${o}" data-f="options" data-t="list">${esc((q.options || []).join("\n"))}</textarea></label>` : ""}` : ""}
-      <div class="qmeta">${meta}${relBadge(q)}${q.decided_by === "suggestion" ? `<span class="badge warning">suggestion</span>` : ""}</div>
-      ${extra ? `<details><summary class="small muted">Options, details, comments</summary><div class="qdetails">${extra}</div></details>` : ""}
+      <div class="qmeta">${meta}${relBadge(q)}${q.resolution === "mapped" && routeOf(p) === "art40-12" && q.src.some((k) => optsFromPlatform(mainByKey(k))) ? `<span class="badge info" title="idat asks ${esc(q.src.filter((k) => optsFromPlatform(mainByKey(k))).join(", "))} for ${esc(p.name)} with this question's type and options">options from this form</span>` : ""}${q.decided_by === "suggestion" ? `<span class="badge warning">suggestion</span>` : ""}</div>
+      ${extra ? `<details open><summary class="small muted">Options, details, comments</summary><div class="qdetails">${extra}</div></details>` : ""}
       ${q.condition_raw ? `<div class="small ${q.conditions.length ? "muted" : "warn-text"}">Workbook condition: “${esc(q.condition_raw)}”${q.conditions.length ? "" : " — not structured yet"}</div>` : ""}
     </div>
     <div class="edit">
@@ -1126,7 +1263,8 @@ function qrowHtml(p, q) {
         ${arity ? `<span class="warn-text">${esc(arity)}</span>` : ""}
         ${offPlatform ? `<span class="warn-text">assigned to ${esc(op.platforms.map((sl) => platformBySlug(sl)?.name || sl).join(", "))} only</span>` : ""}</div>
       ${whenHiddenRows(p, q, ref)}
-      ${listRows(q, ref)}` : ""}
+      ${listRows(q, ref)}
+      ${partsRows(q, ref)}` : ""}
       ${consentRows(q, ref)}
       ${q.resolution === "mapped" ? `<div class="edit-row"><span class="lbl">Granularity</span>
         <select data-o="${o}" data-f="relation" data-rerender="row" aria-label="Granularity relative to MAIN">${S.enums.relations.map((r) => `<option value="${r}" ${(q.relation || "same") === r ? "selected" : ""}>${esc(REL_LABELS[r])}</option>`).join("")}</select>
@@ -1175,6 +1313,29 @@ function listRows(q, ref) {
       <button type="button" class="btn btn-small btn-ghost" data-a="list-none" data-k="${esc(k)}" ${ref} aria-pressed="${!!c && !c.length}"
         title="for a question that only asks whether there are entries, e.g. “Are you collaborating?”">${c && !c.length ? "needs none ✓" : "needs none"}</button>
       ${l.suggested ? `<span class="badge warning">suggested</span><button type="button" class="btn btn-small" data-a="fields-accept" ${ref}>Accept</button>` : ""}</span></div>`;
+}
+// A platform question that takes from a composite: the whole answer or only some of its parts (rewrites q.src).
+function partsRows(q, ref) {
+  const o = ref.match(/data-o="(\d+)"/)[1];
+  return partGroups(q).map((r) => {
+    const whole = q.src.includes(r);
+    const picked = q.src.filter((k) => k !== r && groupOf(r).has(k));
+    const open = whole || OPEN_PARTS.get(q)?.has(r);
+    const btn = (k) => {
+      const m = mainByKey(k); const depth = ancestors(m).indexOf(r) + 1; const on = q.src.includes(k);
+      const cov = on ? null : coveredBy(q, k);
+      return `<button type="button" class="btn btn-small toggle part ${cov ? "covered" : ""}" aria-pressed="${on}" data-a="part-toggle" data-k="${esc(r)}" data-pk="${esc(k)}" ${ref}
+        title="${esc(m.text)}${cov ? ` (included in ${esc(cov)})` : ""}">${depth > 1 ? "› " : ""}${esc(k)}</button>`;
+    };
+    return `<div class="edit-row parts-row"><span class="lbl" title="narrower questions of ${esc(r)}">Parts</span>
+      <details class="parts" data-parts-o="${o}" data-parts-root="${esc(r)}" ${open ? "open" : ""}>
+        <summary><a class="chip" href="#/main/${encodeURIComponent(r)}">${esc(r)}</a>
+          <span class="small muted">${whole ? "whole answer: pick parts to take only those" : `only ${esc(picked.join(", "))}`}</span></summary>
+        <span class="chips">
+          <button type="button" class="btn btn-small toggle" aria-pressed="${whole}" data-a="part-whole" data-k="${esc(r)}" ${ref}
+            title="take ${esc(r)} whole, composed from all its parts">whole answer</button>
+          ${partsOf(r).map(btn).join("")}</span></details></div>`;
+  }).join("");
 }
 /* ---------- providers and platforms (services) of a form ---------- */
 // A form can cover several designated platforms ("services": {key, name, option}) of one provider (Google: Maps, Play,
@@ -1334,7 +1495,7 @@ function renderMain(key) {
   const listed = [...shownPlatforms().flatMap((p) => p.questions.filter((q) => q.src.includes(m.key)).map((q) => ({ p, q }))),
     ...uses.filter((x) => x.via)];
   const sel = (f, values, labels = {}, attrs = "") => `<select data-o="${o}" data-f="${f}" ${attrs}>${values.map((v) => `<option value="${esc(v)}" ${m[f] === v ? "selected" : ""}>${esc(labels[v] || v)}</option>`).join("")}</select>`;
-  const condText = (q) => q.conditions.length ? q.conditions.map((c) => `${c.question_id} ${c.operator === "neq" ? "!=" : "=="} ${c.value}`).join(" AND ")
+  const condsText = (q) => q.conditions.length ? q.conditions.map(pcondText).join(" AND ")
     : q.condition_raw ? `“${q.condition_raw}” (not structured)` : "";
   const hasFields = itemFields(m.key).length > 0;
 
@@ -1345,13 +1506,17 @@ function renderMain(key) {
       ${listOf(m.key) ? `<div class="field">Wizard section <span class="small">asked in the block of <a href="#/main/${encodeURIComponent(listOf(m.key).key)}">${esc(listOf(m.key).key)}</a>, once per entry</span></div>` : `<label class="field">Wizard section <select data-a-input="fl-q-step" data-k="${esc(m.key)}">${(() => { const at = placeOf(m.key);
         return `<option value="" ${at ? "" : "selected"}>— not in the wizard —</option>${flowSteps().map((st) => `<option value="${esc(st.key)}" ${at && at.st === st ? "selected" : ""}>${esc(st.label || st.key)}</option>`).join("")}`; })()}</select>
         ${placeOf(m.key) ? `<span class="small muted">${esc(placeText(placeOf(m.key)))} · <a href="#/flow">order and pages</a></span>` : `<span class="small warn-text">idat does not ask it</span>`}</label>`}
-      <label class="field">Input type${sel("input_type", S.enums.input_types)}</label>
+      ${optsFromPlatform(m) ? `<div class="field">Input type <span class="small">from each platform's question (see Options)</span></div>` : `<label class="field">Input type${sel("input_type", S.enums.input_types)}</label>`}
       <label class="field">Answers per platform${sel("granularity", S.enums.granularities, GRAN_LABELS)}
         <span class="small muted">platform-specific: idat lets the researcher give a separate answer for each selected platform (Figma 03.6)</span></label>
+      <label class="field">Options <select data-a-input="opts-from" data-o="${o}">
+          <option value="" ${optsFromPlatform(m) ? "" : "selected"}>the same for every platform</option>
+          <option value="platform" ${optsFromPlatform(m) ? "selected" : ""}>taken from each platform's question</option></select>
+        <span class="small muted">from each platform: the platforms offer different choices (accmod); idat asks it per platform with that form's type and options</span></label>
       <label class="field">Status${sel("status", ["draft", "final"])}</label>
     </div>
     ${prefillFieldHtml(m, o)}
-    <label class="field">Options (one per line)<textarea rows="3" data-o="${o}" data-f="options" data-t="list">${esc((m.options || []).join("\n"))}</textarea></label>
+    ${optsFromPlatform(m) ? platformOptionsHtml(m) : `<label class="field">Options (one per line)<textarea rows="3" data-o="${o}" data-f="options" data-t="list">${esc((m.options || []).join("\n"))}</textarea></label>`}
     ${showWhenFieldHtml(m, o)}
     <label class="field">Comments<textarea rows="2" data-o="${o}" data-f="comments">${esc(m.comments)}</textarea></label>`;
 
@@ -1380,7 +1545,7 @@ function renderMain(key) {
         <td class="small">${esc(q.type_raw || q.input_type)}</td>
         <td class="small">${q.required === true ? `<span class="badge danger">required</span>` : q.required === false ? "optional" : `<span class="muted">n/a</span>`}</td>
         <td class="small"><span class="res-dot" style="background:${RES_COLORS[q.resolution]}"></span>${esc(RES_LABELS[q.resolution] || q.resolution)}</td>
-        <td class="small ${q.conditions.length ? "" : q.condition_raw ? "warn-text" : "muted"}">${esc(condText(q) || "always")}</td>
+        <td class="small ${q.conditions.length ? "" : q.condition_raw ? "warn-text" : "muted"}">${esc(condsText(q) || "always")}</td>
         <td>${q.operation ? `<span class="badge warning">${esc(q.operation)}</span> ` : ""}${q.src.length > 1 ? `<span class="small muted">${esc(q.src.join(", "))}</span>` : ""}</td>
         ${hasFields ? via ? `<td class="small muted">—</td>` : `<td class="small ${chosenFields(q, m.key) ? "" : "warn-text"}">${esc(chosenFields(q, m.key) ? chosenFields(q, m.key).map((fk) => fieldLabel(m.key, fk)).join(", ") || "none" : "not chosen")}${q.max_items ? ` · max ${q.max_items}` : ""}</td>` : ""}</tr>`).join("") + "</tbody>").join("")}
     </table></div>` : `<p class="muted">Not used. Map it from a platform question, or delete it.</p>`;
@@ -1985,7 +2150,10 @@ function rankSimilar(pool, ref) {
 function suggestions(q, typed) {
   const pool = mains().filter((m) => !q.src.includes(m.key));
   if (typed.trim()) return rankTyped(pool, typed).map((m) => ({ m }));
-  return rankSimilar(pool, { text: `${q.text} ${q.details || ""}`, category: q.category }).map((m) => ({ m, head: "Similar MAIN questions" }));
+  // the parts of the composites it takes from come first (adding one narrows the pick, see addSource)
+  const parts = partGroups(q).flatMap((r) => partsOf(r).filter((k) => !q.src.includes(k)).map((k) => ({ m: mainByKey(k), head: `Parts of ${r}` })));
+  const pk = new Set(parts.map((x) => x.m.key));
+  return [...parts, ...rankSimilar(pool.filter((m) => !pk.has(m.key)), { text: `${q.text} ${q.details || ""}`, category: q.category }).map((m) => ({ m, head: "Similar MAIN questions" }))];
 }
 // "+ attribute" on a MAIN question: its narrower questions first (e.g. funding-country for funding-sources),
 // then questions with similar wording
@@ -2072,7 +2240,13 @@ function addSource(input) {
     createMain({ key, text: q.text, category: q.category, input_type: q.input_type, options: q.options,
       comments: `created from ${p.name} ${q.key}` });
   }
-  if (!q.src.includes(key)) q.src.push(key);
+  // a part of a broader pick narrows it; a broader question replaces its parts (never both: counted twice)
+  const below = descendants(key);
+  if (q.src.includes(key)) { /* already there */ } else if (coveredBy(q, key)) togglePart(q, rootOf(key), key);
+  else if (q.src.some((k) => below.has(k))) {
+    const at = q.src.findIndex((k) => below.has(k));
+    q.src = q.src.filter((k) => !below.has(k)); q.src.splice(at, 0, key);
+  } else q.src.push(key);
   syncList(q); touch(q); markDirty(); rerenderRow(p, q);
   const again = document.querySelector(`#q-${CSS.escape(q.key)} [data-a-input="src-add"]`); if (again) again.focus();
 }
@@ -2283,12 +2457,33 @@ const actions = {
     const q = S.reg[+el.dataset.o]; const i = +el.dataset.i;
     [q.src[i - 1], q.src[i]] = [q.src[i], q.src[i - 1]]; touch(q); markDirty(); rerenderRow(S.reg[+el.dataset.p], q);
   },
+  "part-toggle"(el) {
+    const q = S.reg[+el.dataset.o]; const r = el.dataset.k;
+    if (!OPEN_PARTS.has(q)) OPEN_PARTS.set(q, new Set());
+    OPEN_PARTS.get(q).add(r);
+    togglePart(q, r, el.dataset.pk); syncList(q); touch(q); markDirty(); rerenderRow(S.reg[+el.dataset.p], q);
+  },
+  "part-whole"(el) {
+    const q = S.reg[+el.dataset.o];
+    takeWhole(q, el.dataset.k); syncList(q); touch(q); markDirty(); rerenderRow(S.reg[+el.dataset.p], q);
+  },
+  // "+ condition": the next part of the workbook condition that is not structured yet, else an empty one
   "cond-add"(el) {
     const q = S.reg[+el.dataset.o]; const p = S.reg[+el.dataset.p];
-    const guess = (q.condition_raw.match(/([\w-]+)\s*(==|!=)\s*([^;&]+?)\s*(?:$|;|&&|\bAND\b)/) || []);
-    const qid = p.questions.some((x) => x.key === guess[1]) ? guess[1] : p.questions[0].key;
-    q.conditions.push({ question_id: qid, operator: guess[2] === "!=" ? "neq" : "eq", value: guess[3] || "" }); touch(q);
+    const known = (c) => c && p.questions.some((x) => x.key === c.question_id);
+    const have = new Set(q.conditions.map((c) => c.question_id));
+    const guess = condParts(q.condition_raw).map(parseCondPart).find((c) => known(c) && !have.has(c.question_id));
+    q.conditions.push(guess || { question_id: p.questions[0].key, operator: "eq", value: "" }); touch(q);
     markDirty(); rerenderRow(p, q);
+  },
+  // a value of an "is one of" / "is none of" condition, kept in the order of the question's options
+  "cond-val"(el) {
+    const c = S.reg[+el.dataset.o]; const q = S.reg[+el.dataset.q]; const p = S.reg[+el.dataset.p];
+    const opts = p.questions.find((x) => x.key === c.question_id)?.options || [];
+    const cur = new Set(Array.isArray(c.value) ? c.value : []);
+    cur.has(el.dataset.v) ? cur.delete(el.dataset.v) : cur.add(el.dataset.v);
+    c.value = [...opts.filter((v) => cur.has(v)), ...[...cur].filter((v) => !opts.includes(v))];
+    touch(q); markDirty(); rerenderRow(p, q);
   },
   "cond-del"(el) { const q = S.reg[+el.dataset.o]; q.conditions.splice(+el.dataset.i, 1); touch(q); markDirty(); rerenderRow(S.reg[+el.dataset.p], q); },
   review(el) { const q = S.reg[+el.dataset.o]; q.review = el.checked ? "done" : "todo"; touch(q); markDirty(); rerenderRow(S.reg[+el.dataset.p], q); },
@@ -2531,12 +2726,25 @@ function bind() {
       markDirty();
       if (el.dataset.p) rerenderRow(S.reg[+el.dataset.p], owner); else route();
     }
+    else if (el.dataset.aInput === "cond") {
+      const c = S.reg[+el.dataset.o]; const q = S.reg[+el.dataset.q]; const f = el.dataset.cf;
+      if (f === "operator") { c.value = condValueFor(el.value, c.value); c.operator = el.value; }
+      else if (f === "question_id") c.question_id = el.value;
+      else c.value = condList(c.operator) ? condValueFor(c.operator, el.value) : el.value;
+      touch(q); markDirty();
+      if (f !== "value" || el.tagName === "SELECT") rerenderRow(S.reg[+el.dataset.p], q);
+    }
     else if (el.dataset.aInput === "wh") {
       const q = S.reg[+el.dataset.o]; const v = el.value.trim();
       const wh = { ...(q.when_hidden || {}) }; if (v) wh[el.dataset.k] = v; else delete wh[el.dataset.k];
       if (Object.keys(wh).length) q.when_hidden = wh; else delete q.when_hidden;
       touch(q); markDirty();
       if (el.dataset.p) rerenderRow(S.reg[+el.dataset.p], q); else route();
+    }
+    else if (el.dataset.aInput === "opts-from") {
+      const m = S.reg[+el.dataset.o];
+      if (el.value === "platform") { m.options_from = "platform"; m.granularity = "platform-specific"; } else delete m.options_from;
+      m.edited = true; markDirty(); route();
     }
     else if (["sw-question", "sw-add", "sw-value", "sw-match"].includes(el.dataset.aInput)) {
       const m = S.reg[+el.dataset.o]; const kind = el.dataset.aInput; const i = +el.dataset.i;
@@ -2549,7 +2757,7 @@ function bind() {
       } else if (kind === "sw-value") {
         const q = mainByKey(conds[i].question); const values = new Set(conds[i].values);
         if (el.checked) values.add(el.value); else values.delete(el.value);
-        conds[i].values = [...(q ? (q.options || []).filter((x) => values.has(x)) : []), ...[...values].filter((x) => !q || !(q.options || []).includes(x))];
+        conds[i].values = [...(q ? mainOptions(q).filter((x) => values.has(x)) : []), ...[...values].filter((x) => !q || !mainOptions(q).includes(x))];
       } else match = el.value;
       setRule(m, match, conds); delete m.show_when_suggested; m.edited = true;
       markDirty(); route();
@@ -2653,6 +2861,13 @@ function bind() {
   });
   // collapsible MAIN sections: remember which are closed (toggle does not bubble: capture)
   root.addEventListener("toggle", (ev) => {
+    const po = ev.target.dataset?.partsO;
+    if (po) {
+      const q = S.reg[+po]; const r = ev.target.dataset.partsRoot; if (!q) return;
+      if (!OPEN_PARTS.has(q)) OPEN_PARTS.set(q, new Set());
+      ev.target.open ? OPEN_PARTS.get(q).add(r) : OPEN_PARTS.get(q).delete(r);
+      return;
+    }
     const gid = ev.target.dataset?.openSection;
     if (gid) { ev.target.open ? S.opened.add(gid) : S.opened.delete(gid); store.set("localStorage", "mapper.opened", [...S.opened]); return; }
     const id = ev.target.dataset?.section; if (!id) return;

@@ -235,12 +235,60 @@ def validate_services(data: dict, errors: list[str]) -> None:
                 errors.append(f"{p.get('name')} {q.get('key')}: asked for unknown services {sorted(set(q['services']) - own)}")
 
 
+# Display conditions of a platform question ("conditions", all must hold): {"question_id", "operator", "value"}.
+# The value is a string, a list of strings for in/not_in and "" for answered/empty. contains/not_contains test one
+# option of a multi-select answer. Keep in step with the editor (COND_OPS) and idat's schema.py (Operator).
+CONDITION_OPS = ("eq", "neq", "in", "not_in", "contains", "not_contains", "answered", "empty")
+CONDITION_LIST_OPS = ("in", "not_in")
+CONDITION_NO_VALUE_OPS = ("answered", "empty")
+
 CONDITION_RE = re.compile(r"^\(?\s*([A-Za-z]+\d+[a-z]?)\s*(==|!=)\s*(.+?)\s*\)?$")
+CONDITION_INCLUDES_RE = re.compile(
+    r"^\(?\s*([A-Za-z]+\d+[a-z]?)\s+(does not include|doesn't include|includes|contains)\s+(.+?)\s*\)?$", re.IGNORECASE)
+CONDITION_ANSWERED_RE = re.compile(r"^\(?\s*([A-Za-z]+\d+[a-z]?)\s+is\s+(not\s+)?(answered|empty)\s*\)?$", re.IGNORECASE)
+
+
+def _unquote(value: str) -> str:
+    return value.strip().strip("'\"").strip()
+
+
+def parse_condition_part(part: str) -> dict | None:
+    """One part of a form's condition: "<key> ==|!= <value>" (eq/neq; values separated by ";" give in/not_in),
+    "<key> includes <value>" (contains/not_contains) or "<key> is [not] answered|empty"; None if it is none."""
+    part = part.strip()
+    if m := CONDITION_INCLUDES_RE.match(part):
+        negated = "not" in m.group(2).lower() or "n't" in m.group(2).lower()
+        return {"question_id": m.group(1), "operator": "not_contains" if negated else "contains", "value": _unquote(m.group(3))}
+    if m := CONDITION_ANSWERED_RE.match(part):
+        answered = (m.group(3).lower() == "answered") != bool(m.group(2))
+        return {"question_id": m.group(1), "operator": "answered" if answered else "empty", "value": ""}
+    if m := CONDITION_RE.match(part):
+        values = [v for v in (_unquote(x) for x in m.group(3).split(";")) if v]
+        if len(values) > 1:
+            return {"question_id": m.group(1), "operator": "in" if m.group(2) == "==" else "not_in", "value": values}
+        return {"question_id": m.group(1), "operator": "eq" if m.group(2) == "==" else "neq", "value": _unquote(m.group(3))}
+    return None
+
+
+def condition_problem(c: dict) -> str | None:
+    """Why a structured condition is malformed, or None."""
+    op, value = c.get("operator"), c.get("value")
+    if op not in CONDITION_OPS:
+        return f"condition operator must be one of {', '.join(CONDITION_OPS)}, not {op!r}"
+    if op in CONDITION_LIST_OPS:
+        if not isinstance(value, list) or not value or not all(isinstance(v, str) and v for v in value):
+            return f"condition {op} needs a non-empty list of values"
+    elif op in CONDITION_NO_VALUE_OPS:
+        if value not in ("", None):
+            return f"condition {op} takes no value"
+    elif not isinstance(value, str):
+        return f"condition {op} needs one value"
+    return None
 
 
 def parse_condition(raw: str, service_q: str | None) -> tuple[list[dict], bool]:
-    """Structured conditions (AND) without the parts on the service question; ok=False if a part is not
-    "<key> ==|!= <value>"."""
+    """Structured conditions (AND) without the parts on the service question; ok=False if a part is not one
+    parse_condition_part understands (or an OR)."""
     text = re.sub(r"^\s*if\s+", "", raw or "", flags=re.IGNORECASE).strip()
     if not text:
         return [], True
@@ -248,12 +296,11 @@ def parse_condition(raw: str, service_q: str | None) -> tuple[list[dict], bool]:
     for part in re.split(r"\s+AND\s+", text):
         if service_q and re.search(rf"\b{re.escape(service_q)}\b", part):
             continue  # decided by the platform the application is for
-        m = CONDITION_RE.match(part.strip())
-        if not m or " OR " in part:
+        c = None if " OR " in part else parse_condition_part(part)
+        if c is None:
             ok = False
             continue
-        value = m.group(3).strip().strip("'\"")
-        out.append({"question_id": m.group(1), "operator": "eq" if m.group(2) == "==" else "neq", "value": value})
+        out.append(c)
     return out, ok
 
 
@@ -557,6 +604,28 @@ def dump(data: dict, path: Path = GROUND_TRUTH) -> None:
     Path(path).write_text(text, encoding="utf-8")
 
 
+# "options_from": "platform" on a MAIN question: the platforms offer different choices (accmod). idat asks it once per
+# selected platform (granularity platform-specific) with the type and options of that platform's question.
+OPTIONS_FROM = ("platform",)
+
+
+def option_sources(data: dict, key: str) -> list[tuple[dict, dict]]:
+    """(platform, question) of the Art. 40(12) forms mapped to MAIN `key`."""
+    return [(p, q) for p in data.get("platforms", []) if p.get("route", "art40-12") == "art40-12"
+            for q in p.get("questions", []) if q.get("resolution") == "mapped" and key in q.get("src", [])]
+
+
+def main_options(data: dict, m: dict) -> list[str]:
+    """The options a condition on MAIN question m can test: its own, or with options_from "platform" those of
+    its platform questions."""
+    if m.get("options_from") != "platform":
+        return list(m.get("options", []))
+    out: list[str] = []
+    for _, q in option_sources(data, m.get("key")):
+        out += [o for o in q.get("options", []) if o not in out]
+    return out
+
+
 def show_conditions(rule) -> list[dict] | None:
     """The conditions of a show_when rule, {"question", "values"} each: one condition, or
     {"all": [...]} (AND) / {"any": [...]} (OR). None if the rule is malformed."""
@@ -727,6 +796,11 @@ def validate(data: dict) -> list[str]:
         validate_constraints(f"MAIN {key!r} validation", m.get("validation"), errors)
         if m.get("input_type") not in INPUT_TYPES:
             errors.append(f"MAIN {key!r}: unknown input type {m.get('input_type')!r}")
+        if "options_from" in m:
+            if m["options_from"] not in OPTIONS_FROM:
+                errors.append(f"MAIN {key!r}: options_from must be one of {', '.join(OPTIONS_FROM)}")
+            elif m.get("granularity") != "platform-specific":
+                errors.append(f"MAIN {key!r}: options_from \"platform\" needs platform-specific answers")
     mains = {m.get("key"): m for m in data.get("main_questions", [])}
     for m in data.get("main_questions", []):
         key, rule = m.get("key"), m.get("show_when")
@@ -744,7 +818,7 @@ def validate(data: dict) -> list[str]:
             if ctrl is None or ctrl is m:
                 errors.append(f"MAIN {key!r}: show_when refers to {c['question']!r}, which is no other MAIN question")
                 continue
-            missing = [v for v in c["values"] if v not in ctrl.get("options", [])]
+            missing = [v for v in c["values"] if v not in main_options(data, ctrl)]
             if missing:
                 errors.append(f"MAIN {key!r}: show_when values {missing} are not options of {c['question']!r}")
         if show_loops(key, mains):
@@ -827,10 +901,8 @@ def validate(data: dict) -> list[str]:
                         f"{p.get('name')} {q.get('key')}: condition references "
                         f"unknown question {c.get('question_id')!r}"
                     )
-                if c.get("operator") not in ("eq", "neq"):
-                    errors.append(
-                        f"{p.get('name')} {q.get('key')}: condition operator must be eq or neq"
-                    )
+                if problem := condition_problem(c):
+                    errors.append(f"{p.get('name')} {q.get('key')}: {problem}")
     validate_services(data, errors)
     validate_platform_meta(data, errors)
     validate_items(data, errors)

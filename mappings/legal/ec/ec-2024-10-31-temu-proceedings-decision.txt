@@ -1,0 +1,537 @@
+Title: Temu: opening of proceedings – Commission decision
+Page title: 
+URL: https://ec.europa.eu/newsroom/dae/redirection/document/110873
+Retrieved: 2026-12-03
+SHA-256 (text below): 411058e05d05363cc635a0c394bca04d3ffcf884403d48e6409bdc96f468c0ed
+
+EUROPEAN COMMISSION
+
+
+
+
+                                                                     Brussels, 31.10.2024
+                                                                     C(2024) 7785 final
+
+
+
+
+                                                                     Whaleco Technology Limited
+                                                                     First Floor
+                                                                     25 St Stephen’s Green
+                                                                     Dublin 2
+                                                                     Ireland
+
+                                                                     PDD Holdings Inc.
+                                                                     28/F, No. 533 Loushanguan Road,
+                                                                     Changning District
+                                                                     Shanghai, 200051
+                                                                     People’s Republic of China
+
+                                                                     [Name of the Head of the DSA
+                                                                     Compliance Function], via email:
+                                                                     [email address]
+
+                                                                     Point of contact, via email:
+                                                                     legal@eur.temu.com
+
+
+Subject:       DSA.100137 – TEMU – INVESTIGATION INTO COMPLIANCE WITH
+               ARTICLES 34(1) and (2) and 35(1) of Regulation (EU) 2022/2065 (1)
+               DSA.100138 – TEMU – INVESTIGATION INTO COMPLIANCE WITH
+               ARTICLES 34(1) and (2) and 35(1) of Regulation (EU) 2022/2065 (2)
+               DSA.100139 – TEMU – INVESTIGATION INTO COMPLIANCE WITH
+               ARTICLES 27(1), (2) and (3) and 38 of Regulation (EU) 2022/2065
+               DSA.100140 – TEMU – INVESTIGATION INTO COMPLIANCE WITH
+               ARTICLE 40(12) of Regulation (EU) 2022/2065
+
+               (Please quote these references in all correspondence)
+               Commission decision initiating proceedings pursuant to Article 66(1) of
+               Regulation (EU) 2022/2065 (1)
+
+
+
+
+( 1)   Regulation (EU) 2022/2065 of the European Parliament and of the Council of 19 October 2022 on a
+       Single Market for Digital Services and amending Directive 2000/31/EC (hereinafter, “Regulation
+       (EU) 2022/2065”), OJ L 277, 27.10.2022, p. 1.
+Commission européenne/Europese Commissie, 1049 Bruxelles/Brussel, BELGIQUE/BELGIË – Tel. +32 22991111
+Dear Sir,
+
+
+(1)    By decision of 31 May 2024 (2), the Commission designated Temu as a very large
+       online platform (“VLOP”) pursuant to Article 33(4) of Regulation (EU) 2022/2065
+       (the “Designation Decision”). On the same day, the Designation Decision was
+       notified to Whaleco Technology Limited (Ireland) as the main establishment of the
+       provider of Temu in the Union (hereinafter referred to as “Whaleco”). A copy of the
+       Designation Decision was also sent to PDD Holdings Inc., the company controlling
+       the group of legal entities to which Whaleco belongs. Pursuant to Articles 33(6) and
+       92 of Regulation (EU) 2022/2065, the obligations set out in Section 5 of that
+       Regulation started to apply to Temu as of four months after the notification of the
+       Designation Decision, i.e. from 3 October 2024. Pursuant to Article 93(2)
+       Regulation (EU) 2022/2065 all the obligations under that Regulation started to apply
+       to Temu since 17 February 2024, with the exception of the obligations set out in
+       Section 5 of the Regulation which, in accordance with Articles 33(6) and 92 of the
+       Regulation started to apply to Temu as of four months after the notification of the
+       Designation Decision, i.e. from 3 October 2024.
+
+(2)    On 28 June 2024, Whaleco communicated to the Commission the designated point
+       of contact for Temu pursuant to Article 11 of Regulation (EU) 2022/2065 (3) and
+       published it on Temu’s online interface (4).
+
+(3)    Based on the information available to the Commission, the Commission considers
+       that the provider of Temu consists of both Whaleco, as the main establishment of
+       the provider in the Union within the meaning of Article 56(1) of Regulation (EU)
+       2022/2065, and PDD Holdings Inc, as the legal entity controlling the group of
+       legal entities to which Whaleco belong (hereafter collectively referred to as
+       “the provider of Temu”).
+
+(4)    By letter of 28 June 2024 (5), the Commission sent, pursuant to Article 67(2) of that
+       Regulation a request for information to Whaleco and PDD Holdings Inc. regarding
+       Temu’s compliance with Article 16(4), (5) and (6), Article 25(1), Article 27(1), (2),
+       and (3), Article 28(1), Article 30(1), (2), (3) and (7), and Article 31(1), (2) and (3)
+       of Regulation (EU) 2022/2065, . By letter of 2 August 2024 (6), Whaleco responded
+       to the Commission’s request for information of 28 June 2024. By that letter, Whaleco
+       also communicated to the Commission the name and the contact details of the head
+       of the compliance function, pursuant to Article 41(4) of Regulation (EU) 2022/2065.
+
+(5)    Pursuant to Article 34 of Regulation (EU) 2022/2065, the provider of Temu was
+       required, as of four months after the notification of the Designation Decision, to
+       diligently identify, analyse and assess any systemic risks in the Union stemming
+       from: (i) the design or functioning of Temu and its related systems, including
+       algorithmic systems, or (ii) the use made of its services. Pursuant to Article 42(4) of
+       Regulation (EU) 2022/2065, the provider of Temu was also required to transmit to
+       the Commission, within four months from the notification of the Designation
+       Decision, a report setting out the results of that assessment without undue delay upon
+
+( 2)   C(2024) 3757 final.
+( 3)   Ares(2024)4799589.
+( 4)   Regulated information available at https:/www.temu.com/terms-of-use.html.
+( 5)   Ares(2024)4667994.
+( 6)   Ares(2024)5650924.
+                                                   2
+       completion. On 30 September 2024, Whaleco submitted Temu’s risk assessment
+       report to the Commission (the “Risk Assessment Report”).
+
+(6)    By letter of 11 October 2024 (7), the Commission sent, pursuant to Articles 67(2)
+       and 34(3) of that Regulation (EU) 2022/2065 a request for information to the provider
+       of Temu regarding Temu’s compliance with Articles 27(1), (2) and (3), Article 34,
+       Article 35(1), Article 38, and Article 40(12) of Regulation (EU) 2022/2065 (“Request
+       for information of 11 October 2024”). By letter of 25 October 2024, Whaleco
+       responded to the Commission’s request for information of 11 October 2024 (8).
+
+(7)    Given that the information provided by Whaleco in its replies to the requests for
+       information failed to dispel the Commission’s suspicions set out in those requests,
+       it is necessary to open proceedings to further investigate Temu’s potential non-
+       compliance with several provisions of Regulation (EU) 2022/2065.
+
+(8)    Pursuant to Article 66(1) of Regulation (EU) 2022/2065, the Commission may
+       initiate proceedings in view of the possible adoption of decisions pursuant to Articles
+       73 and 74 of that Regulation in respect of the relevant conduct by the provider of the
+       VLOP that the Commission suspects of having infringed any of the provisions of
+       that Regulation.
+
+(9)    With the present decision, the Commission initiates proceedings to investigate the
+       following suspected infringements by the provider of Temu of Regulation (EU)
+       2022/2065 in relation to the provision of Temu in the Union.
+
+1)     Compliance with Articles 34(1) and (2) and 35(1) of Regulation (EU) 2022/2065
+
+(10) The Commission suspects that the provider of Temu has failed to comply with
+     Articles 34(1), 34(2) and 35(1) of Regulation (EU) 2022/2065 by failing to diligently
+     identify, analyse and assess certain systemic risks in the Union stemming from
+     the design and functioning of Temu and its related systems or from the use made of
+     its services, within the meaning of Article 34 of that Regulation. The Commission
+     further suspects that the provider of Temu has failed to put in place reasonable,
+     proportionate and effective mitigation measures which are tailored to the specific
+     systemic risks identified pursuant the aforementioned assessment.
+
+(11) In the first place, the Commission suspects that the provider of Temu has failed to
+     diligently identify, analyse and assess the systemic risks of dissemination of illegal
+     content and the factors influencing such dissemination, including the risk of illegal
+     content previously removed from Temu being listed again shortly after such removal
+     by the same or by various other traders and the risk of previously suspended traders
+     or repeat infringers (with the use of different identities or not) reappearing and/or
+     continuing their activities on Temu, and actual or foreseeable negative effects thereof
+     for a high level of consumer protection.
+
+(12) First, while the Risk Assessment Report acknowledges that “damage arising from
+     the purchase of [legally prohibited products] could result in significant physical,
+     emotional or financial harm, or a significant interference with fundamental
+     rights” (9), the provider of Temu does not appear to have diligently identified,
+
+( 7)   Ares(2024)7229637.
+( 8)   Ares(2024)7637067.
+( 9)   Risk Assessment Report, page 42.
+                                               3
+       analysed and assessed in its Risk Assessment Report whether and how the design
+       or the functioning of Temu, including features such as its recommender systems
+       and “Temu Affiliate & Influencer Programme” (10), might contribute to the
+       materialisation of such risks.
+
+(13) For instance, the Risk Assessment Report assesses the risks present on online
+     marketplaces in general and their impact on consumer protection, rather than
+     assessing the specific risks of Temu’s service for the recipients of the service in the
+     Union. In particular, the Risk Assessment Report indicates that the “lack of publicly
+     available research into the volume of banned products that are available on online
+     marketplace platforms (…) suggests that [the risk of traders listing legally prohibited
+     products for sale] may not be a significant issue and therefore that the likelihood is
+     moderate” (11). The Risk Assessment Report also indicates that “the lack of publicly
+     available research into the volume of products that are available on online
+     marketplace platforms without the requisite licence (…) suggests that it may not be
+     a significant issue and therefore that the likelihood is moderate” (12).
+
+(14) Second, in the Risk Assessment Report, the provider of Temu considers the
+     likelihood of the risk of traders selling products that do not comply with product
+     regulatory requirements as moderate, basing itself on a study dated March 2021
+     conducted by Civic Consulting for the Commission to support the preparation of an
+     evaluation of the General Product Safety Directive (13) (14). The Commission
+     suspects that a mere reference to this study does not amount to adequate
+     identification, analysis and assessment of the systemic risk of disseminating illegal
+     products, especially in light of the fact that Temu has only been available in the
+     Union since August 2023 (15), namely after the period covered by the referenced
+     study. In addition, the Commission suspects that the provider of Temu has failed to
+     determine the number of users potentially exposed to the risk of presence of legally
+     prohibited products on its online interface. In its Risk Assessment Report, the
+     provider of Temu considers that only a “moderate” (16) amount of users could be
+     affected by the presence of illegal products on its interface, based on a generic
+     qualification according to which traders selling such products would only represent
+     “a subset of the wider seller group, who are much more likely to use online platforms
+     to sell compliant products”.
+
+(15) Third, the provider of Temu indicated in the Risk Assessment Report that the total
+     residual risk (17) scores are “low-moderate” for the risk category “Product
+
+
+(10)   https://www.temu.com/affiliate_recruit.html (in the EU, the “Temu Affiliate & Influencer Programme”
+       is currently only available in Belgium).
+(11)   Risk Assessment Report, page 42.
+(12)   Risk Assessment Report, page 43.
+(13)   Directive 2001/95/EC of the European Parliament and of the Council of 3 December 2001 on general
+       product safety, OJ L 11, 15.1.2002, p. 4–17.
+(14)   Risk Assessment Report, page 41.
+(15)   Commission Decision of 31 May 2024 designating Temu as a very large online platform in
+       accordance with Article 33(4) of Regulation (EU) 2022/2065 of the European Parliament and of the
+       Council, C(2024) 3757 final
+(16)   Risk Assessment Report, pages 43 and 44.
+(17)   Risk Assessment Report, page 4: “Step 5: residual risk: [Whaleco] then assessed the individual
+       residual risk of each identified risk in the context of Temu after existing mitigations are taken
+       into account. In carrying out each risk assessment, [Whaleco] considered the specific systemic risks
+       outlined in Article 34(1) DSA (and related recitals) and carefully identified if and how these risks
+       might materialise on Temu”.
+                                                    4
+       compliance” (18) and “low” for the risk category “Intellectual property” (19), despite
+       multiple publicly available reports indicating that illegal products are widely
+       available on and disseminated through Temu’s online interface (20).
+
+
+
+
+(18)   Risk Assessment Report, pages 9, 56 and 57. The individual residual risk rating for each identified
+       risk is the following: “moderate” for the risk “Prohibited products: traders listing legally prohibited
+       products for sale”, “low” for the risk “Prohibited products: traders listing hazardous prohibited
+       products for sale” and “low” for the risk “Non-compliant products: traders selling products that do
+       not comply with product regulatory requirements”.
+(19)   Risk Assessment Report, pages 9, 85 and 86. The individual residual risk rating for each identified
+       risk is the following: “moderate” for the risk “IP infringing products” and “low’ for the risk “IP
+       infringing product listings”.
+(20)   See for example:
+       ‒ Forbrugerrådet Tænk (Danish Consumer Council), “Skadelige ftalater i hvert femte legetøj”, 25
+           October 2024. Laboratory tests demonstrated that, in a sample of 16 toys bought on Temu by
+           Forbrugerrådet Tænk, around 20% of them have a higher content of harmful phthalates than is
+           allowed in toys in the EU.
+       ‒ Toy Industries of Europe (TIE), “80% of toys bought from third-party traders on online
+           marketplaces fail EU safety standards and could be a danger to children”, “Data insights” and
+           “List of unsafe toys”, 17 October 2024. TIE conducted a mystery shopping exercise notably on
+           Temu in the second half of 2024. Independent laboratory tests show that, out of the 25 toys bought
+           on Temu by TIE, 19 toys posed serious health risks for children, including choking hazards,
+           strangulation, intestinal blockage/perforation, toxic chemicals and burning risk.
+       ‒ Kaupan liitto (Finnish Commerce Federation), “Test purchases from the Temu.com marketplace
+           did not meet European requirements” and its attachment “Competitive advantage of Asian e-
+           commerce Test purchases from the Temu.com marketplace”, 17 September 2024. According to
+           Kaupan liitto, “none of the 14 products ordered [on Temu during test purchases conducted in May 2024]
+           would have met the requirements for a European seller”. Laboratory tests and expert assessments
+           show issues related notably to product quality and safety (e.g. excess of hazardous substance
+           limits), packaging and product labelling, inadequate care instructions and instructions for use.
+       ‒ Forbrugerrådet Tænk (Danish Consumer Council), “PFAS fundet i 9 ud af 10 typer engangsservice
+           fra Temu” (English version: “PFAS found in disposable tableware from Temu”), 10 September 2024.
+           Forbrugerrådet Tænk purchased 16 types of paper and cardboard packaging from Temu and sent
+           them to analysis of total organic fluorine. An accredited laboratory confirmed that 9 products
+           contained harmful PFAS (also known as “forever chemicals”), which are prohibited in Denmark
+           in paper and cardboard that come into direct contact with food.
+       ‒ Forbrugerrådet Tænk (Danish Consumer Council), “30 ud af 38 produkter fra Temu dumper ny
+           undersøgelse” and its attachement “Undersøgelse: 30 ud af 38 varer fra Temu fejler”, 19 August 2024.
+           Forbrugerrådet Tænk purchased from Temu 38 products, ranging from children’s products to
+           cosmetics and care products, electronics, and cleaning products. According to laboratory test
+           results and expert assessments, 30 of the products examined, including toys, sunscreens and
+           chargers, do not comply with safety and/or labelling rules.
+       ‒ Members of the network of the Bureau Européen des Unions de Consommateurs (BEUC),
+           “Surging online marketplace Temu flouting new EU law meant to keep consumers safe”, “Taming
+           Temu: Why the fast- growing online marketplace fails to comply with the EU Digital Services
+           Act” and its Annex, 16 May 2024. On that date, members of BEUC lodged a complaint against
+           Temu alleging an infringement of Regulation (EU) 2022/2065 with the Digital Services
+           Coordinators of the Member States where they are established, according to Article 53 of that
+           Regulation. The Digital Services Coordinator of Denmark assessed the complaint and, on 7 June
+           2024, transmitted it to the Digital Services Coordinator of Ireland and to the European
+           Commission (see here). Following the designation of Temu as VLOP under Regulation (EU)
+           2022/2065, on 7 June 2024, BEUC submitted the same complaint to the European Commission.
+           According to members of BEUC, “there is ample evidence that Temu enables the distribution in
+           Europe of dangerous products infringing EU product safety requirements”, based notably on
+           testing results conducted by Altroconsumo (news item of 16 May 2024), Toy Industries of Europe
+           (news item of 20 February 2024), UK Which? (news item of 17 November 2023 and news item
+           of 14 May 2024) and French investigative journalists (documentary of 14 March 2024).
+                                                       5
+(16) Fourth, in the Risk Assessment Report, the provider of Temu indicated that the risk
+     arising from information provided by traders being inaccurate or incomplete (21)
+     “can be significantly amplified by intentional manipulation of Temu’s service by
+     rogue traders” (22) only in relation to the risk category “Consumer Protection”,
+     without providing any further analysis or assessment. Moreover, and in any event
+     the element of intentional manipulation of Temu’s service, including by inauthentic
+     use or automated exploitation of the service, has not been assessed by the provider
+     of Temu in the Risk Assessment Report for the risk categories “Product
+     compliance” (23) and “Intellectual property” (24), or more generally, horizontally for
+     all types of risks.
+
+(17) Fifth, the Commission suspects that the provider of Temu did not sufficiently
+     take into account in its Risk Assessment Report the role of certain features of
+     Temu’s interface, such as its recommender systems and the “Temu Affiliate &
+     Influencer Programme”, in assessing the systemic risks of dissemination of illegal
+     content and actual or foreseeable negative effects for the exercise of the fundamental
+     right to a high level of consumer protection (25).
+
+(18) The Risks Assessment Report indicates that the “Enforcement of terms” (26), a
+     “comprehensive trader onboarding and education process” (27), “product listing
+     controls” (28) and “proactive automated screening and manual review
+     processes” (29) are among the main measures to mitigate the potential negative
+     impact of the dissemination of illegal products, including products previously
+     removed from Temu listed again shortly after such removal by the same or various
+     other traders and of previously suspended traders or repeat infringers reappearing
+     and/or continuing their activities on Temu, However, the Commission suspects that
+     these measures are not reasonable, proportionate and effective and that they are not
+     tailored to the risks identified pursuant to the aforementioned Risk Assessment
+     Report. This is notably the case given the absence of well-defined and objectively
+     verifiable performance metrics concerning Temu’s content moderation processes
+     and systems, and the possibly insufficient resources dedicated to mitigation
+     measures. The Commission therefore suspects that the provider of Temu failed to:
+     (i) adapt its content moderation processes, including the resources dedicated to the
+     content moderation team (30); (ii) test and adapt its algorithmic systems, including
+     the recommender systems to address these risks; and (iii) adapt its terms and
+     conditions and their enforcement (31). The Commission also suspects that some
+
+(21)   Whaleco’s reply of 25 October 2024 to the European Commission’s request for information of 11
+       October 2024, page 16, Paragraph (54).
+(22)   Risk Assessment Report, page 31.
+(23)   Risk Assessment Report, page 54.
+(24)   Risk Assessment Report, pages 83 and 85.
+(25)   Risk Assessment Report, page 161: the only reference to “influencers” is provided in Annex F related
+       to “Civic discourse and related matters”.
+(26)   Risk Assessment Report, pages 27, 28, 31 and 32. The Risk Assessment Report indicates that “For
+       traders with serious, repeated, or malicious violations that cause consumer losses, Whaleco imposes
+       penalties, such as terminating the business relationship and sales rights of such traders and removing
+       all products suspected of violations in accordance with the above contractual documentation.”.
+(27)   Risk Assessment Report, pages 27 and 45.
+(28)   Risk Assessment Report, page 46.
+(29)   Risk Assessment Report, pages 37, 47-48, 51-54, 56, 76-79.
+(30)   Whaleco’s reply of 25 October 2024 to the European Commission’s request for information of 11
+       October 2024, page 10, Paragraph (38).
+(31)   Whaleco’s reply of 25 October 2024 to the European Commission’s request for information of 11
+       October 2024, page 20, Paragraph (78).
+                                                     6
+       mitigation measures described in the Risk Assessment Report (e.g. those related to
+       “transparency in the recommender system and relevant algorithm” (32)) are not
+       sufficiently tailored to specific systemic risks identified pursuant to the Risk
+       Assessment, as in reality they merely describe compliance solutions to the provider
+       of Temu’s obligations under other sections of Regulation (EU) 2022/2065.
+
+(19) In the second place, the Commission suspects that the provider of Temu has failed to
+     diligently identify, analyse and assess the risks of actual or foreseeable negative effects
+     for the exercise of the fundamental right to a high level of consumer protection and
+     serious negative consequences to a person’s physical and mental well-being.
+
+(20) First, while the Risk Assessment Report acknowledges that “significant physical,
+     mental/emotional or financial harm, or significant interference with fundamental
+     rights [may arise from the fact that] consumers are not fully aware that they have
+     been influenced by defaults or the method of presentation of information to them on
+     the platform and may be influenced to make purchases that are contrary to their best
+     interests or spend longer on the platform than they otherwise would have” (33), the
+     Commission suspects that the provider of Temu failed to diligently analyse and
+     assess whether and how the design or functioning of its service, including features
+     such as its recommender system, product and price information display, countdown
+     timers, gamified rewards programmes (34), infinite scrolling, and notifications, might
+     contribute to the materialisation of such risks, including by stimulating behavioural
+     addictions of the recipients of the service and this in particular in light of the apparent
+     absence of adequate and verifiable metrics.
+
+(21) Second, the Commission suspects that the provider of Temu has failed to put in place
+     reasonable, proportionate and effective measures to mitigate the aforementioned
+     risks of interference with the exercise of the fundamental right to a high level of
+     consumer protection, including those linked to financial harms, and of negative
+     effects to a person’s physical or mental wellbeing stemming from the design or
+     functioning of its service. In particular, the Commission suspects that the measures
+     presented in the Risk Assessment Report regarding pricing, promotional and product
+     information display and transparency (35) and regarding the functioning and
+     transparency of Temu’s recommender system and relevant algorithms (36) are not
+     reasonable, proportionate and effective and that they are not tailored to the specific
+     systemic risks identified in that report, as they do not appear to reduce the systematic
+     exposure of consumers to steering, misleading, deceptive or potentially addictive
+     design practices (37). Furthermore, the Commission suspects that the provider of
+     Temu has not put in place reasonable, proportionate and effective mitigation
+     measures concerning the specific systemic risks identified in the Risk Assessment
+     Report, since the described measures linked to the “traders’ responsibility for
+
+
+(32)   Risk Assessment Report, page 26.
+(33)   Risk Assessment Report, page 18.
+(34)   See, for example, the programmes presented in the Annex, pages 18 to 26, of Whaleco’s reply of 25
+       October 2024 to the European Commission’s request for information of 11 October 2024.
+(35)   Risk Assessment Report, pages 25 and 26: these measures are referenced as “traders’ responsibility
+       for prices”, “restrictions on display of pricing information”, “countdown timers and stock level
+       information”, “Trader Terms and Conditions”, and “clear and transparent consumer interface”.
+(36)   Risk Assessment Report, page 25 and 26: these measures are referenced as “prominence of certain
+       choices over others” and “transparency in the recommender system and relevant algorithm”.
+(37)   Handelsverband Österreich Austrian Retail Association, “Complaints for violations of the Federal
+       Act against Unfair Competition (UWG) by Temu's online marketplace”, published 30 August 2024.
+                                                    7
+       prices” (38) merely describe in a generic way the manner in which traders usually
+       operate on online marketplaces. In addition, as indicated, the Commission suspects
+       that some of the mitigation measures described in the Risk Assessment Report as
+       relating to “transparency in the recommender system and relevant algorithm” (39)
+       are not sufficiently tailored to specific systemic risks identified pursuant to the Risk
+       Assessment, as they merely describe compliance solutions to the provider of Temu’s
+       obligations under other sections of Regulation (EU) 2022/2065.
+
+(22) If the aforementioned suspicions are confirmed, each of them would constitute an
+     infringement by the provider of Temu of Articles 34(1), 34(2) and 35(1) of
+     Regulation (EU) 2022/2065 on its own.
+
+2)     Compliance with Articles 27(1), (2) and (3) and 38 of Regulation (EU) 2022/2065
+
+(23) The Commission further suspects that the provider of Temu has failed to comply
+     with the obligations regarding recommender systems laid down in Articles 27(1), (2)
+     and (3) and 38 of Regulation (EU) 2022/2065.
+
+(24) First, the Commission suspects that the provider of Temu has failed to provide in
+     Temu’s terms and conditions, in plain and intelligible language, the main parameters
+     used in its recommender systems, the reasons for their relative importance, and any
+     options for the recipients of the service to modify or influence those main
+     parameters (40). While the provider of Temu appears to make certain descriptions
+     available to recipients of the service on Temu’s online interface (41), these
+     descriptions seem to refer in abstract terms to all recommendations on Temu without
+     including specific information about each of the recommender systems. Based on an
+     examination of Temu’s online interface and submissions, (42) the Commission
+     suspects that these descriptions do not adequately explain the features of all the
+     different recommender systems which dynamically influence how information is
+     prioritised and presented to recipients across multiple sections of Temu’s online
+     interface, including where information is prioritised based on the profiling of users
+     and their online behaviour. Such information may include but is not limited to the
+     selection of recommended products, reviews, badges applied to products and sellers,
+     recommendation categories, and promotions such as lightning deals and seasonal
+     collections. If confirmed, that failure would constitute an infringement by the
+     provider of Temu of Article 27(1) and (2) of Regulation (EU) 2022/2065.
+
+(25) Second, the Commission suspects that the provider of Temu has failed to make
+     directly and easily accessible options for its recommender systems from the specific
+     sections of Temu’s online interface where the information is being prioritised.
+     This seems to include the failure to provide at least one distinct option for each of
+     Temu’s recommender systems which is not based on profiling as defined in Article 4,
+
+
+(38)   Risk Assessment Report, page 25.
+(39)   Risk Assessment Report, page 26.
+(40)   Members of the network of the Bureau Européen des Unions de Consommateurs (BEUC), “Surging
+       online marketplace Temu flouting new EU law meant to keep consumers safe”, “Taming Temu: Why
+       the fast- growing online marketplace fails to comply with the EU Digital Services Act” and its Annex,
+       16 May 2024.
+(41)   Whaleco’s reply of 25 October 2024 to the European Commission’s request for information of 11
+       October 2024, page 6, Paragraph (22).
+(42)   Whaleco’s reply of 25 October 2024 to the European Commission’s request for information of 11
+       October 2024, pages 4 and 5, Paragraph (17).
+                                                     8
+       point (4) of Regulation (EU) 2016/679. It appears that the switch button available on
+       Temu’s online interface which allows recipients of the service to activate and
+       deactivate profiling is only available for all of Temu’s recommender systems jointly
+       rather than for each of Temu’s recommender systems separately. In addition,
+       this option does not appear to be directly and easily accessible from the online
+       interface where information is being prioritised, as the “Personalised recommendation”
+       section (where the switch is presented) does not appear to be linked from the specific
+       section where information is being prioritised (43). If confirmed, that failure would
+       constitute an infringement by the provider of Temu of Articles 27(3) and 38 of
+       Regulation (EU) 2022/2065.
+
+3)     Compliance with Article 40(12) of Regulation (EU) 2022/2065
+
+(26) Finally, the Commission suspects that the provider of Temu has failed to give
+     qualified researchers access to the data that are publicly accessible in Temu’s
+     online interface, as required by Article 40(12) of Regulation (EU) 2022/2065.
+
+(27) First, Temu’s terms of service seem to prohibit qualified researchers from collecting
+     data that are publicly accessible on Temu’s interface (44).
+
+(28) Second, in the ‘Temu data access portal’ (45) made available by the provider of
+     Temu for researchers to request access to data that are publicly accessible in
+     Temu’s online interface pursuant to Article 40(12) of Regulation (EU) 2022/2065,
+     the provider of Temu appears to have failed to provide information on the variables
+     and data points that the researchers can request, as well as on the technical conditions
+     of access for this data, such as dedicated infrastructures.
+
+(29) Third, the restrictive data management requirements imposed by the provider of
+     Temu on users of the ‘Temu data access portal’, notably its Virtual Desktop
+     Infrastructure (VDI), appear to result in a hindrance of performing research
+     that contributes to the detection, identification and understanding of systemic risks
+     in the Union within the meaning of Article 34(1) of Regulation (EU) 2022/2065 (46).
+
+(30) If the aforementioned suspicions are confirmed, each of them would constitute
+     infringements by the provider of Temu of Article 40(12) of Regulation (EU)
+     2022/2065.
+
+                                           ******************
+
+(31) In light of the foregoing, and considering that the response to the RFI of 11 October
+     2024 received from Whaleco on 25 October 2024 failed to dispel the Commission’s
+     suspicions regarding potential infringements by the provider of Temu of Regulation
+     (EU) 2022/2065, the Commission has decided to initiate proceedings, in view of
+     the possible adoption of decisions pursuant to Articles 73 and 74 of that Regulation,
+     in respect of the compliance by the provider of Temu with Article 27(1), (2),
+
+(43)   Whaleco’s reply of 25 October 2024 to the European Commission’s request for information of 11
+       October 2024, page 8, Paragraphs (31) and (32).
+(44)   In particular sub-paragraphs (11) and (12) of Section 3.5 of Temu’s Terms of Service (last access on
+       29 October 2024).
+(45)   Available via: https://partner-eu.temu.com/researcher-instruction
+(46)   Whaleco’s reply of 25 October 2024 to the European Commission’s request for information of 11
+       October 2024, page 29, Paragraph (114).
+                                                     9
+      and (3), Article 34(1) and (2), Article 35(1), Article 38 and Article 40(12) of
+      that Regulation in relation to Temu.
+
+(32) The initiation of proceedings does not prejudge the outcome of the Commission’s
+     investigation into the suspected infringements of Regulation (EU) 2022/2065.
+
+(33) Pursuant to Article 66(2), third subparagraph of Regulation (EU) 2022/2065,
+     the Digital Services Coordinators, or any other competent authority as the case
+     may be, are hereby relieved of their powers to supervise and enforce that Regulation
+     in relation to the suspected infringements of Articles 27(1), (2) and (3), as described
+     above.
+
+(34) This decision is addressed to Whaleco, as the main establishment of the provider of
+     Temu in the Union within the meaning of Article 56(1) of Regulation (EU)
+     2022/2065, and to PDD Holdings Inc., as the legal entity controlling the group of
+     legal entities of which Whaleco is a part. This decision is notified to the provider’s
+     single point of contact function within the meaning of Article 11 of Regulation (EU)
+     2022/2065 and to the provider’s head of compliance function within the meaning of
+     Article 41 of that Regulation.
+
+
+Done at Brussels,
+
+                                                      For the Commission
+
+
+
+
+                                                      Margrethe VESTAGER
+                                                      Executive Vice-President
+
+
+
+
+                                             10

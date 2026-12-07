@@ -341,3 +341,10 @@ summary[draggable="true"] { cursor: grab; }
 .entry-remove { color: var(--danger); text-align: right; margin-top: var(--sp-2xs); }
 .entry-foot { display: flex; align-items: center; gap: var(--sp-sm); margin-top: var(--sp-2xs); }
 .entry-add { padding: 4px var(--sp-sm); border-radius: var(--r-sm); background: var(--bg-accent); color: var(--text-on-accent); font-weight: 600; font-size: 13px; }
+/* Parts row: a composite taken whole or only some of its narrower questions */
+.parts > summary { cursor: pointer; display: inline-flex; gap: var(--sp-xs); align-items: center; }
+.parts[open] > summary { margin-bottom: var(--sp-2xs); }
+.btn.toggle.part.covered { border-style: dashed; color: var(--text-tertiary); }
+/* sidebar: mapping badge, then the handover badge of "on the platform" questions */
+.side-badges { display: inline-flex; gap: var(--sp-2xs); align-items: center; white-space: nowrap; }
+.badge .icon-xs { width: 12px; height: 12px; vertical-align: -2px; margin-right: 2px; }

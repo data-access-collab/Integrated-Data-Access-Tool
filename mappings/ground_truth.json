@@ -477,6 +477,78 @@
       "inputs": [],
       "platforms": [],
       "implemented": false
+    },
+    {
+      "key": "APPLE-confirm-purposelimit",
+      "description": "",
+      "inputs": [],
+      "platforms": [
+        "apple"
+      ],
+      "implemented": false
+    },
+    {
+      "key": "APPLE-extract-funding-commercial",
+      "description": "",
+      "inputs": [],
+      "platforms": [
+        "apple"
+      ],
+      "implemented": false
+    },
+    {
+      "key": "GOOGLE-gov-funding",
+      "description": "",
+      "inputs": [],
+      "platforms": [
+        "google"
+      ],
+      "implemented": false
+    },
+    {
+      "key": "GOOGLE-priv-funding",
+      "description": "",
+      "inputs": [],
+      "platforms": [
+        "google"
+      ],
+      "implemented": false
+    },
+    {
+      "key": "GOOGLE-other-funding",
+      "description": "",
+      "inputs": [],
+      "platforms": [
+        "google"
+      ],
+      "implemented": false
+    },
+    {
+      "key": "GOOGLE-extract-same-org-collab-binary",
+      "description": "",
+      "inputs": [],
+      "platforms": [
+        "google"
+      ],
+      "implemented": false
+    },
+    {
+      "key": "GOOGLE-extract-same-org-collab",
+      "description": "",
+      "inputs": [],
+      "platforms": [
+        "google"
+      ],
+      "implemented": false
+    },
+    {
+      "key": "TIKTOK-map-org-type",
+      "description": "",
+      "inputs": [],
+      "platforms": [
+        "tiktok"
+      ],
+      "implemented": false
     }
   ],
   "main_questions": [
@@ -665,6 +737,69 @@
         "format": "email"
       },
       "edited": true
+    },
+    {
+      "key": "email-inst-google-binary",
+      "text": "Is the additional researcher's institutional email address linked to the Google Account that will be used for data access?",
+      "category": "contact_details",
+      "input_type": "selection",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "granularity": "general",
+      "help": "",
+      "comments": "created from Google G46",
+      "orda": {
+        "term": null,
+        "match": "none",
+        "path": "",
+        "workbook": "",
+        "proposed": "",
+        "suggested": false
+      },
+      "parent": "",
+      "checklist": [],
+      "tips": [],
+      "cards": [],
+      "origin": "new",
+      "status": "draft",
+      "edited": true
+    },
+    {
+      "key": "email-inst-google",
+      "text": "Institutional email address linked to a Google Account",
+      "category": "contact_details",
+      "input_type": "text",
+      "options": [],
+      "granularity": "general",
+      "help": "",
+      "comments": "",
+      "orda": {
+        "term": null,
+        "match": "none",
+        "path": "",
+        "workbook": "",
+        "proposed": "",
+        "suggested": false
+      },
+      "parent": "",
+      "checklist": [],
+      "tips": [],
+      "cards": [
+        {
+          "tone": "pitfall",
+          "platform": "google",
+          "body": "If you are applying to access data from **Google Maps**, the account from which you fill out the application form should be the same one that holds your Google Cloud Platform (GCP) project. To any GCP use outside this project, then-current fees under the [GCP Terms of Service](https://cloud.google.com/terms) will apply.",
+          "footer": ""
+        }
+      ],
+      "origin": "new",
+      "status": "draft",
+      "edited": true,
+      "validation": {
+        "format": "email"
+      }
     },
     {
       "key": "phone",
@@ -1063,16 +1198,7 @@
       "checklist": [],
       "edited": true,
       "tips": [],
-      "cards": [
-        {
-          "tone": "pitfall",
-          "platform": "google",
-          "body": "If you are applying to access data from **Google Maps**, the account from which you fill out the application form should be the same one that holds your Google Cloud Platform (GCP) project. To any GCP use outside this project, then-current fees under the [GCP Terms of Service](https://cloud.google.com/terms) will apply.",
-          "footer": "Source: Google's application form.",
-          "eyebrow": "Double Check",
-          "url": "https://requestrecords.google.com/researcher/form"
-        }
-      ]
+      "cards": []
     },
     {
       "key": "org-affil-binary",
@@ -2362,6 +2488,36 @@
       }
     },
     {
+      "key": "research-role",
+      "text": "Which role do you hold in the research project?",
+      "category": "research_project",
+      "input_type": "text",
+      "options": [
+        "PI",
+        "Co-I",
+        "Student",
+        "Other"
+      ],
+      "granularity": "general",
+      "help": "",
+      "comments": "CHECK: has options (PI, Co-I, Student, Other) but input type text; AliExpress AE27 asks it as a selection: make it a selection?",
+      "orda": {
+        "term": null,
+        "match": "none",
+        "path": "",
+        "workbook": "",
+        "proposed": "",
+        "suggested": false
+      },
+      "parent": "",
+      "checklist": [],
+      "origin": "new",
+      "status": "draft",
+      "edited": true,
+      "tips": [],
+      "cards": []
+    },
+    {
       "key": "research-title",
       "text": "Title",
       "category": "research_project",
@@ -2383,18 +2539,13 @@
       "parent": "research-summary",
       "checklist": [],
       "tips": [],
-      "cards": [
-        {
-          "tone": "tip",
-          "platform": "meta",
-          "eyebrow": "",
-          "body": "Meta accepts at most 60 characters here.",
-          "footer": "Source: Meta application form (M19)",
-          "url": "",
-          "suggested": true,
-          "from_limits": "meta:M19"
-        }
-      ]
+      "cards": [],
+      "limit_cards_rejected": [
+        "meta:M20"
+      ],
+      "validation": {
+        "max_chars": 60
+      }
     },
     {
       "key": "research-keywords",
@@ -2402,7 +2553,7 @@
       "category": "research_project",
       "input_type": "multi_select",
       "options": [],
-      "granularity": "general",
+      "granularity": "platform-specific",
       "help": "",
       "comments": "",
       "orda": {
@@ -2418,7 +2569,9 @@
       "parent": "",
       "checklist": [],
       "tips": [],
-      "cards": []
+      "cards": [],
+      "edited": true,
+      "options_from": "platform"
     },
     {
       "key": "research-summary",
@@ -2435,7 +2588,7 @@
         "path": "",
         "workbook": "",
         "proposed": "project abstract (cerif:Project has no description in the ORDA subset)",
-        "suggested": true
+        "suggested": false
       },
       "origin": "workbook",
       "status": "draft",
@@ -2447,76 +2600,29 @@
       "checklist_suggested": true,
       "edited": true,
       "tips": [],
-      "cards": [
-        {
-          "tone": "tip",
-          "platform": "",
-          "body": "Most platforms ask for the research problem, the data you need, the timeline, milestones and expected outcomes in this one text.",
-          "footer": "Source: LinkedIn L19, YouTube Y15 application forms",
-          "url": "",
-          "suggested": true
-        },
-        {
-          "tone": "tip",
-          "platform": "google",
-          "eyebrow": "",
-          "body": "Google asks for this together with Data Requested in one field: at most 5,000 characters for all of it.",
-          "footer": "Source: Google application form (G18)",
-          "url": "",
-          "suggested": true,
-          "from_limits": "google:G18"
-        },
-        {
-          "tone": "tip",
-          "platform": "google",
-          "eyebrow": "",
-          "body": "Google accepts at most 19 MB here.",
-          "footer": "Source: Google application form (G19)",
-          "url": "",
-          "suggested": true,
-          "from_limits": "google:G19"
-        },
-        {
-          "tone": "tip",
-          "platform": "meta",
-          "eyebrow": "",
-          "body": "Meta accepts at least 2,000 characters, at most 4,000 characters, at least 10 words here.",
-          "footer": "Source: Meta application form (M20)",
-          "url": "",
-          "suggested": true,
-          "from_limits": "meta:M20"
-        },
-        {
-          "tone": "tip",
-          "platform": "tiktok",
-          "eyebrow": "",
-          "body": "TikTok asks for this together with Systemic Risk in one field: at most 1,000 characters for all of it.",
-          "footer": "Source: TikTok application form (T31)",
-          "url": "",
-          "suggested": true,
-          "from_limits": "tiktok:T31"
-        },
-        {
-          "tone": "tip",
-          "platform": "youtube",
-          "eyebrow": "",
-          "body": "YouTube asks for this together with Data Requested in one field: at most 1,500 characters for all of it.",
-          "footer": "Source: YouTube application form (Y15)",
-          "url": "",
-          "suggested": true,
-          "from_limits": "youtube:Y15"
-        }
-      ]
+      "cards": [],
+      "limit_cards_rejected": [
+        "google:G18",
+        "google:G19",
+        "meta:M21",
+        "tiktok:T31",
+        "youtube:Y15"
+      ],
+      "validation": {
+        "max_chars": 4000,
+        "min_words": 10,
+        "min_chars": 2000
+      }
     },
     {
-      "key": "research-summary-litreview",
-      "text": "Literature Review",
+      "key": "research-abstract",
+      "text": "Short abstract of the project: research problem, data, timeline and outcomes",
       "category": "research_project",
       "input_type": "text",
       "options": [],
-      "granularity": "platform-specific",
-      "help": "",
-      "comments": "",
+      "granularity": "general",
+      "help": "At most 250 characters. Some platforms only allow a short abstract.",
+      "comments": "SUGGESTED: LinkedIn L19 allows 250 characters for what other platforms ask in research-summary + data-requested (Meta M20/M21: at least 2,000 characters each). One answer cannot serve both.",
       "orda": {
         "term": null,
         "match": "none",
@@ -2525,17 +2631,35 @@
         "proposed": "",
         "suggested": false
       },
-      "origin": "workbook",
+      "origin": "new",
       "status": "draft",
-      "parent": "research-summary",
-      "checklist": [
-        "1.B"
-      ],
-      "parent_suggested": true,
-      "checklist_suggested": true,
-      "edited": true,
+      "parent": "",
+      "checklist": [],
       "tips": [],
-      "cards": []
+      "cards": [
+        {
+          "tone": "tip",
+          "platform": "",
+          "body": "Keep to the essentials: the risk you study, the data, and what you will find out. Some platforms allow only 250 characters.",
+          "footer": "Source: LinkedIn L19 application form",
+          "url": "",
+          "suggested": true
+        },
+        {
+          "tone": "tip",
+          "platform": "linkedin",
+          "eyebrow": "",
+          "body": "LinkedIn accepts at most 250 characters here.",
+          "footer": "Source: LinkedIn application form (L19)",
+          "url": "",
+          "suggested": true,
+          "from_limits": "linkedin:L19"
+        }
+      ],
+      "validation": {
+        "max_chars": 250
+      },
+      "edited": true
     },
     {
       "key": "research-question",
@@ -2559,6 +2683,35 @@
       "parent": "research-summary",
       "checklist": [
         "1.D"
+      ],
+      "parent_suggested": true,
+      "checklist_suggested": true,
+      "edited": true,
+      "tips": [],
+      "cards": []
+    },
+    {
+      "key": "research-summary-litreview",
+      "text": "Literature Review",
+      "category": "research_project",
+      "input_type": "text",
+      "options": [],
+      "granularity": "platform-specific",
+      "help": "",
+      "comments": "",
+      "orda": {
+        "term": null,
+        "match": "none",
+        "path": "",
+        "workbook": "",
+        "proposed": "",
+        "suggested": false
+      },
+      "origin": "workbook",
+      "status": "draft",
+      "parent": "research-summary",
+      "checklist": [
+        "1.B"
       ],
       "parent_suggested": true,
       "checklist_suggested": true,
@@ -2609,96 +2762,35 @@
       ]
     },
     {
-      "key": "research-sysrisk",
-      "text": "Systemic Risk",
+      "key": "research-purpose-selection",
+      "text": "Please describe what is the purpose of your research (e.g., importance, potential findings).",
       "category": "research_project",
-      "input_type": "text",
-      "options": [],
+      "input_type": "multi_select",
+      "options": [
+        "Academic Publication",
+        "Policy Advocacy",
+        "Commercial Product Development",
+        "Regulatory Compliance Assessment",
+        "Other"
+      ],
       "granularity": "general",
-      "help": "Make sure that your descriptions directly reference the risk categories in Art. 34(1) DSA.",
-      "comments": "",
+      "help": "",
+      "comments": "created from AliExpress AE16",
       "orda": {
         "term": null,
-        "match": "exact",
-        "path": "orda:belongsToCase/orda:concernsProject/orda:addressesSystemicRiskCategory",
+        "match": "none",
+        "path": "",
         "workbook": "",
         "proposed": "",
-        "suggested": true
+        "suggested": false
       },
-      "origin": "workbook",
-      "status": "draft",
       "parent": "",
-      "checklist": [
-        "1.D"
-      ],
-      "checklist_suggested": true,
-      "tips": [
-        {
-          "id": "sysrisk-how-specific",
-          "title": "How specific must the link to systemic risks be?",
-          "body": "The research must contribute to detecting, identifying or understanding systemic risks in the EU. It may study how the service is used, not only its design, and may include wider geographic contexts where that strengthens the understanding of risks in the EU.",
-          "source": "Tech Policy Press: What the X fine reveals about Art. 40 (2026)",
-          "url": "https://www.techpolicy.press/what-the-x-fine-reveals-about-data-access-under-article-40-of-the-digital-services-act/",
-          "suggested": true
-        }
-      ],
-      "cards": [
-        {
-          "tone": "requirement",
-          "platform": "",
-          "body": "Data from Art. 40(12) access may be used solely for research that contributes to the detection, identification and understanding of systemic risks in the EU (Art. 34(1)).",
-          "footer": "Source: Art. 40(12) DSA",
-          "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj",
-          "suggested": true,
-          "passage": "dsa#art-40-12"
-        },
-        {
-          "tone": "tip",
-          "platform": "",
-          "body": "Name the Art. 34(1) category: illegal content; fundamental rights; civic discourse, electoral processes and public security; or gender-based violence, public health, minors and well-being.",
-          "footer": "Source: Art. 34(1) DSA",
-          "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj",
-          "suggested": true
-        },
-        {
-          "tone": "tip",
-          "platform": "",
-          "body": "Link your question to a factor the platform controls, such as recommender systems, content moderation, terms and conditions, advertising or data practices.",
-          "footer": "Source: Art. 34(2) DSA",
-          "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj",
-          "suggested": true
-        },
-        {
-          "tone": "tip",
-          "platform": "google",
-          "eyebrow": "",
-          "body": "Google accepts at most 3,000 characters here.",
-          "footer": "Source: Google application form (G22)",
-          "url": "",
-          "suggested": true,
-          "from_limits": "google:G22"
-        },
-        {
-          "tone": "tip",
-          "platform": "linkedin",
-          "eyebrow": "",
-          "body": "LinkedIn accepts at most 250 characters here.",
-          "footer": "Source: LinkedIn application form (L20)",
-          "url": "",
-          "suggested": true,
-          "from_limits": "linkedin:L20"
-        },
-        {
-          "tone": "tip",
-          "platform": "tiktok",
-          "eyebrow": "",
-          "body": "TikTok asks for this together with Summary in one field: at most 1,000 characters for all of it.",
-          "footer": "Source: TikTok application form (T31)",
-          "url": "",
-          "suggested": true,
-          "from_limits": "tiktok:T31"
-        }
-      ]
+      "checklist": [],
+      "origin": "new",
+      "status": "draft",
+      "tips": [],
+      "cards": [],
+      "edited": true
     },
     {
       "key": "research-outcomes",
@@ -2745,11 +2837,95 @@
       },
       "origin": "workbook",
       "status": "draft",
-      "parent": "",
+      "parent": "research-summary",
       "checklist": [],
       "edited": true,
       "tips": [],
-      "cards": []
+      "cards": [],
+      "parent_suggested": false
+    },
+    {
+      "key": "research-ethics",
+      "text": "Evidence of ethics approval",
+      "category": "research_project",
+      "input_type": "file_upload",
+      "options": [],
+      "granularity": "platform-specific",
+      "help": "Upload your institutional review board or ethics review board approval or exemption document",
+      "comments": "",
+      "orda": {
+        "term": null,
+        "match": "none",
+        "path": "",
+        "workbook": "",
+        "proposed": "link from the application or project to orda:EthicalReview",
+        "suggested": true
+      },
+      "origin": "workbook",
+      "status": "draft",
+      "parent": "",
+      "checklist": [
+        "4.E",
+        "4.F"
+      ],
+      "checklist_suggested": true,
+      "edited": true,
+      "tips": [],
+      "cards": [
+        {
+          "tone": "tip",
+          "platform": "",
+          "body": "The DSA does not require ethics approval. If a review board approved the project, its decision shows how risks to users are handled.",
+          "footer": "Source: Art. 40(8), 40(12) DSA",
+          "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj",
+          "suggested": true
+        },
+        {
+          "tone": "tip",
+          "platform": "tiktok",
+          "eyebrow": "",
+          "body": "TikTok accepts jpeg, jpg, mov, mp4, pdf, png, txt, at most 5 MB, at most 5 files here.",
+          "footer": "Source: TikTok application form (T11)",
+          "url": "",
+          "suggested": true,
+          "from_limits": "tiktok:T11"
+        },
+        {
+          "tone": "tip",
+          "platform": "tiktok",
+          "eyebrow": "",
+          "body": "TikTok accepts jpeg, jpg, mov, mp4, pdf, png, txt, at most 5 MB, at most 5 files here.",
+          "footer": "Source: TikTok application form (T13)",
+          "url": "",
+          "suggested": true,
+          "from_limits": "tiktok:T13"
+        }
+      ]
+    },
+    {
+      "key": "research-summary-file",
+      "text": "Your research summary (file)",
+      "category": "research_project",
+      "input_type": "file_upload",
+      "options": [],
+      "granularity": "general",
+      "help": "",
+      "comments": "",
+      "orda": {
+        "term": null,
+        "match": "none",
+        "path": "",
+        "workbook": "",
+        "proposed": "",
+        "suggested": false
+      },
+      "parent": "",
+      "checklist": [],
+      "tips": [],
+      "cards": [],
+      "origin": "new",
+      "status": "draft",
+      "edited": true
     },
     {
       "key": "research-start",
@@ -2829,6 +3005,43 @@
       "cards": []
     },
     {
+      "key": "research-publication-binary",
+      "text": "Do you plan to publish your research?",
+      "category": "research_project",
+      "input_type": "selection",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "granularity": "general",
+      "help": "",
+      "comments": "created from Booking.com B17",
+      "orda": {
+        "term": null,
+        "match": "none",
+        "path": "",
+        "workbook": "",
+        "proposed": "",
+        "suggested": false
+      },
+      "parent": "",
+      "checklist": [],
+      "origin": "new",
+      "status": "draft",
+      "tips": [],
+      "cards": [
+        {
+          "tone": "tip",
+          "platform": "",
+          "body": "Art. 40(12) does not require you to publish your results, unlike Art. 40(4) (Art. 40(8)(g)). Platforms often ask anyway how results will be shared.",
+          "footer": "Source: Art. 40(8)(g), 40(12) DSA",
+          "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj",
+          "suggested": true
+        }
+      ],
+      "edited": true
+    },
+    {
       "key": "research-publication",
       "text": "How do you plan to publish your research?",
       "category": "research_project",
@@ -2857,72 +3070,14 @@
       "cards": []
     },
     {
-      "key": "research-ethics",
-      "text": "Evidence of ethics approval",
+      "key": "research-publication-date",
+      "text": "Expected Publication Date",
       "category": "research_project",
-      "input_type": "file_upload",
+      "input_type": "date_select",
       "options": [],
-      "granularity": "platform-specific",
-      "help": "Upload your institutional review board or ethics review board approval or exemption document",
-      "comments": "",
-      "orda": {
-        "term": null,
-        "match": "none",
-        "path": "",
-        "workbook": "",
-        "proposed": "link from the application or project to orda:EthicalReview",
-        "suggested": true
-      },
-      "origin": "workbook",
-      "status": "draft",
-      "parent": "",
-      "checklist": [
-        "4.E",
-        "4.F"
-      ],
-      "checklist_suggested": true,
-      "edited": true,
-      "tips": [],
-      "cards": [
-        {
-          "tone": "tip",
-          "platform": "",
-          "body": "The DSA does not require ethics approval. If a review board approved the project, its decision shows how risks to users are handled.",
-          "footer": "Source: Art. 40(8), 40(12) DSA",
-          "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj",
-          "suggested": true
-        },
-        {
-          "tone": "tip",
-          "platform": "tiktok",
-          "eyebrow": "",
-          "body": "TikTok accepts jpeg, jpg, mov, mp4, pdf, png, txt, at most 5 MB, at most 5 files here.",
-          "footer": "Source: TikTok application form (T11)",
-          "url": "",
-          "suggested": true,
-          "from_limits": "tiktok:T11"
-        },
-        {
-          "tone": "tip",
-          "platform": "tiktok",
-          "eyebrow": "",
-          "body": "TikTok accepts jpeg, jpg, mov, mp4, pdf, png, txt, at most 5 MB, at most 5 files here.",
-          "footer": "Source: TikTok application form (T13)",
-          "url": "",
-          "suggested": true,
-          "from_limits": "tiktok:T13"
-        }
-      ]
-    },
-    {
-      "key": "tech-client-ip",
-      "text": "Static IP for scraping",
-      "category": "technical",
-      "input_type": "text",
-      "options": [],
-      "granularity": "platform-specific",
+      "granularity": "general",
       "help": "",
-      "comments": "",
+      "comments": "created from Google G15",
       "orda": {
         "term": null,
         "match": "none",
@@ -2931,45 +3086,13 @@
         "proposed": "",
         "suggested": false
       },
-      "origin": "workbook",
-      "status": "draft",
       "parent": "",
       "checklist": [],
-      "tips": [],
-      "cards": [
-        {
-          "tone": "tip",
-          "platform": "",
-          "body": "A whitelisted IP address lets the platform recognise your scraper, so it is less likely to be blocked.",
-          "footer": "Source: Tech Policy Press: What the X fine reveals about Art. 40 (2026)",
-          "url": "https://www.techpolicy.press/what-the-x-fine-reveals-about-data-access-under-article-40-of-the-digital-services-act/",
-          "suggested": true
-        }
-      ]
-    },
-    {
-      "key": "tech-client-token",
-      "text": "Product Token",
-      "category": "technical",
-      "input_type": "text",
-      "options": [],
-      "granularity": "platform-specific",
-      "help": "",
-      "comments": "",
-      "orda": {
-        "term": null,
-        "match": "none",
-        "path": "",
-        "workbook": "",
-        "proposed": "",
-        "suggested": false
-      },
-      "origin": "workbook",
+      "origin": "new",
       "status": "draft",
-      "parent": "",
-      "checklist": [],
       "tips": [],
-      "cards": []
+      "cards": [],
+      "edited": true
     },
     {
       "key": "data-requested",
@@ -3006,56 +3129,41 @@
           "body": "Describe the format and scope of the data and, where possible, the specific attributes, metadata and documentation you need.",
           "footer": "Source: Delegated Act on data access, Art. 8(c) (Art. 40(4)); platforms ask the same",
           "url": "",
-          "suggested": true
+          "suggested": false
         },
         {
           "tone": "pitfall",
-          "platform": "",
-          "body": "Data catalogues may be incomplete: request what your research needs even if the platform's documentation doesn't list it.",
-          "footer": "Source: Weizenbaum Policy Paper 14 (2025)",
-          "url": "https://dsa40collaboratory.eu/publications/",
-          "suggested": true
-        },
-        {
-          "tone": "tip",
           "platform": "google",
           "eyebrow": "",
           "body": "Google asks for this together with Summary in one field: at most 5,000 characters for all of it.",
           "footer": "Source: Google application form (G18)",
           "url": "",
-          "suggested": true,
+          "suggested": false,
           "from_limits": "google:G18"
         },
         {
-          "tone": "tip",
-          "platform": "google",
-          "eyebrow": "",
-          "body": "Google asks for this together with Why are the data and time frames requested are necessary for, and proportionate to, the purposes of the research? in one field: at most 3,000 characters for all of it.",
-          "footer": "Source: Google application form (G20)",
-          "url": "",
-          "suggested": true,
-          "from_limits": "google:G20"
-        },
-        {
-          "tone": "tip",
+          "tone": "pitfall",
           "platform": "meta",
           "eyebrow": "",
           "body": "Meta accepts at least 2,000 characters, at most 4,000 characters, at least 10 words here.",
-          "footer": "Source: Meta application form (M21)",
+          "footer": "Source: Meta application form (M22)",
           "url": "",
-          "suggested": true,
-          "from_limits": "meta:M21"
+          "suggested": false,
+          "from_limits": "meta:M22"
         },
         {
-          "tone": "tip",
+          "tone": "pitfall",
           "platform": "youtube",
           "eyebrow": "",
           "body": "YouTube asks for this together with Summary in one field: at most 1,500 characters for all of it.",
           "footer": "Source: YouTube application form (Y15)",
           "url": "",
-          "suggested": true,
+          "suggested": false,
           "from_limits": "youtube:Y15"
         }
+      ],
+      "limit_cards_rejected": [
+        "google:G20"
       ]
     },
     {
@@ -3080,12 +3188,40 @@
       },
       "origin": "workbook",
       "status": "draft",
-      "parent": "data-requested",
+      "parent": "",
       "checklist": [],
-      "parent_suggested": true,
+      "parent_suggested": false,
       "edited": true,
       "tips": [],
       "cards": []
+    },
+    {
+      "key": "accmod-api",
+      "text": "Do you want access to an API",
+      "category": "technical",
+      "input_type": "selection",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "granularity": "general",
+      "help": "",
+      "comments": "",
+      "orda": {
+        "term": null,
+        "match": "none",
+        "path": "",
+        "workbook": "",
+        "proposed": "",
+        "suggested": false
+      },
+      "parent": "",
+      "checklist": [],
+      "tips": [],
+      "cards": [],
+      "origin": "new",
+      "status": "draft",
+      "edited": true
     },
     {
       "key": "accmod",
@@ -3094,6 +3230,7 @@
       "input_type": "multi_select",
       "options": [],
       "granularity": "platform-specific",
+      "options_from": "platform",
       "help": "",
       "comments": "",
       "orda": {
@@ -3113,16 +3250,130 @@
       "checklist_suggested": true,
       "edited": true,
       "tips": [],
-      "cards": [
-        {
-          "tone": "tip",
-          "platform": "",
-          "body": "Access modalities range from graphical interfaces and APIs to secure processing environments, dedicated datasets and permissioned scraping. Ask for the one your analysis needs.",
-          "footer": "Source: Weizenbaum Policy Paper 14 (2025)",
-          "url": "https://dsa40collaboratory.eu/publications/",
-          "suggested": true
-        }
-      ]
+      "cards": []
+    },
+    {
+      "key": "accmod-compute-platform",
+      "text": "Which secure computing platform do you want to use?",
+      "category": "technical",
+      "input_type": "selection",
+      "options": [
+        "Meta Secure Research Environment",
+        "SOMAR Virtual Data Enclave"
+      ],
+      "granularity": "general",
+      "help": "",
+      "comments": "created from Meta M25",
+      "orda": {
+        "term": null,
+        "match": "none",
+        "path": "",
+        "workbook": "",
+        "proposed": "",
+        "suggested": false
+      },
+      "parent": "",
+      "checklist": [],
+      "tips": [],
+      "cards": [],
+      "origin": "new",
+      "status": "draft",
+      "edited": true,
+      "show_when": {
+        "question": "accmod",
+        "values": [
+          "MCL API (via secure computing platform)"
+        ]
+      }
+    },
+    {
+      "key": "accmod-scraping-type",
+      "text": "How do you plan to scrape?",
+      "category": "technical",
+      "input_type": "selection",
+      "options": [
+        "Client-Side Scraping",
+        "Third-Party (3P) Tools",
+        "Browser Plug-Ins",
+        "Other"
+      ],
+      "granularity": "general",
+      "help": "",
+      "comments": "created from Google G40",
+      "orda": {
+        "term": null,
+        "match": "none",
+        "path": "",
+        "workbook": "",
+        "proposed": "",
+        "suggested": false
+      },
+      "parent": "",
+      "checklist": [],
+      "origin": "new",
+      "status": "draft",
+      "edited": true,
+      "tips": [],
+      "cards": []
+    },
+    {
+      "key": "accmod-scraping-type-other",
+      "text": "How do you plan to scrape [SERVICE]?",
+      "category": "technical",
+      "input_type": "text",
+      "options": [],
+      "granularity": "general",
+      "help": "",
+      "comments": "created from Google G40",
+      "orda": {
+        "term": null,
+        "match": "none",
+        "path": "",
+        "workbook": "",
+        "proposed": "",
+        "suggested": false
+      },
+      "parent": "",
+      "checklist": [],
+      "origin": "new",
+      "status": "draft",
+      "edited": true,
+      "tips": [],
+      "cards": [],
+      "show_when": {
+        "question": "accmod-scraping-type",
+        "values": [
+          "Other"
+        ]
+      }
+    },
+    {
+      "key": "accmod-scraping-prev",
+      "text": "Have you scraped [SERVICE] before?",
+      "category": "technical",
+      "input_type": "selection",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "granularity": "general",
+      "help": "",
+      "comments": "created from Google G39",
+      "orda": {
+        "term": null,
+        "match": "none",
+        "path": "",
+        "workbook": "",
+        "proposed": "",
+        "suggested": false
+      },
+      "parent": "",
+      "checklist": [],
+      "origin": "new",
+      "status": "draft",
+      "edited": true,
+      "tips": [],
+      "cards": []
     },
     {
       "key": "data-acc-start",
@@ -3219,11 +3470,11 @@
       },
       "origin": "workbook",
       "status": "draft",
-      "parent": "data-requested",
+      "parent": "",
       "checklist": [
         "2.B"
       ],
-      "parent_suggested": true,
+      "parent_suggested": false,
       "checklist_suggested": true,
       "edited": true,
       "tips": [],
@@ -3248,82 +3499,43 @@
       },
       "origin": "workbook",
       "status": "draft",
-      "parent": "data-requested",
+      "parent": "",
       "checklist": [
         "2.B"
       ],
-      "parent_suggested": true,
+      "parent_suggested": false,
       "checklist_suggested": true,
       "edited": true,
       "tips": [],
       "cards": []
     },
     {
-      "key": "data-necprop",
-      "text": "Why are the data and time frames requested are necessary for, and proportionate to, the purposes of the research?",
-      "category": "requested_data",
-      "input_type": "text",
-      "options": [],
+      "key": "data-commercialised",
+      "text": "Do you plan to commercialise the data received?",
+      "category": "technical",
+      "input_type": "selection",
+      "options": [
+        "Yes",
+        "No"
+      ],
       "granularity": "general",
       "help": "",
-      "comments": "",
+      "comments": "created from YouTube Y23",
       "orda": {
         "term": null,
-        "match": "close",
-        "path": "orda:belongsToCase/orda:concernsRequest/orda:hasAccessJustification",
+        "match": "none",
+        "path": "",
         "workbook": "",
         "proposed": "",
-        "suggested": true
+        "suggested": false
       },
-      "origin": "workbook",
-      "status": "draft",
       "parent": "",
-      "checklist": [
-        "2.M",
-        "4.L",
-        "8"
-      ],
-      "checklist_suggested": true,
+      "checklist": [],
+      "origin": "new",
+      "status": "draft",
       "edited": true,
       "tips": [],
-      "cards": [
-        {
-          "tone": "requirement",
-          "platform": "",
-          "body": "Show that the data and the time frames you request are necessary for, and proportionate to, the purpose of your research. Art. 40(12) applies this condition of Art. 40(8)(e).",
-          "footer": "Source: Art. 40(8)(e), 40(12) DSA",
-          "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj",
-          "suggested": true
-        },
-        {
-          "tone": "pitfall",
-          "platform": "",
-          "body": "Requesting long periods or all available fields without saying why. Tie each data type and the time frame to a step of your research.",
-          "footer": "Source: Art. 40(8)(e) DSA",
-          "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj",
-          "suggested": true
-        },
-        {
-          "tone": "tip",
-          "platform": "google",
-          "eyebrow": "",
-          "body": "Google asks for this together with Data Requested in one field: at most 3,000 characters for all of it.",
-          "footer": "Source: Google application form (G20)",
-          "url": "",
-          "suggested": true,
-          "from_limits": "google:G20"
-        },
-        {
-          "tone": "tip",
-          "platform": "tiktok",
-          "eyebrow": "",
-          "body": "TikTok accepts at most 1,000 characters here.",
-          "footer": "Source: TikTok application form (T35)",
-          "url": "",
-          "suggested": true,
-          "from_limits": "tiktok:T35"
-        }
-      ]
+      "cards": []
     },
     {
       "key": "data-refresh",
@@ -3476,7 +3688,7 @@
     },
     {
       "key": "tom-purposelimit",
-      "text": "Evidence of ensuring purpose limitation",
+      "text": "How you will ensure the requested data is only used for the research described in this application?",
       "category": "data_security",
       "input_type": "text",
       "options": [],
@@ -4206,6 +4418,66 @@
       "cards": []
     },
     {
+      "key": "data-combination-binary",
+      "text": "Do you foresee that the data requested will be combined with other datasets?",
+      "category": "requested_data",
+      "input_type": "selection",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "granularity": "general",
+      "help": "",
+      "comments": "created from DSA_Access Portal AP45",
+      "orda": {
+        "term": null,
+        "match": "none",
+        "path": "",
+        "workbook": "",
+        "proposed": "",
+        "suggested": false
+      },
+      "parent": "",
+      "checklist": [],
+      "origin": "new",
+      "status": "draft",
+      "tips": [],
+      "cards": [],
+      "edited": true
+    },
+    {
+      "key": "data-combination",
+      "text": "Do you foresee that the data requested will be combined with other datasets?",
+      "category": "requested_data",
+      "input_type": "multi_select",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "granularity": "platform-specific",
+      "help": "",
+      "comments": "",
+      "orda": {
+        "term": null,
+        "match": "none",
+        "path": "",
+        "workbook": "",
+        "proposed": "",
+        "suggested": false
+      },
+      "parent": "",
+      "checklist": [
+        "2.O"
+      ],
+      "origin": "workbook",
+      "status": "draft",
+      "parent_suggested": false,
+      "checklist_suggested": true,
+      "edited": true,
+      "tips": [],
+      "cards": []
+    },
+    {
       "key": "data-personal",
       "text": "Does your research require you to have access to personal data?",
       "category": "requested_data",
@@ -4225,13 +4497,13 @@
         "proposed": "",
         "suggested": false
       },
-      "parent": "data-requested",
+      "parent": "",
       "checklist": [
         "2.1"
       ],
       "origin": "workbook",
       "status": "draft",
-      "parent_suggested": true,
+      "parent_suggested": false,
       "checklist_suggested": true,
       "edited": true,
       "tips": [],
@@ -4254,29 +4526,102 @@
         "proposed": "",
         "suggested": false
       },
-      "parent": "data-personal",
+      "parent": "",
       "checklist": [
         "2.1",
         "7-dp"
       ],
       "origin": "workbook",
       "status": "draft",
-      "parent_suggested": true,
+      "parent_suggested": false,
       "checklist_suggested": true,
       "edited": true,
       "tips": [],
-      "cards": []
+      "cards": [],
+      "show_when": {
+        "question": "data-personal",
+        "values": [
+          "Yes"
+        ]
+      }
     },
     {
-      "key": "data-combination",
-      "text": "Do you foresee that the data requested will be combined with other datasets?",
+      "key": "data-necprop",
+      "text": "Why are the data and time frames requested are necessary for, and proportionate to, the purposes of the research?",
       "category": "requested_data",
-      "input_type": "multi_select",
+      "input_type": "text",
+      "options": [],
+      "granularity": "general",
+      "help": "",
+      "comments": "",
+      "orda": {
+        "term": null,
+        "match": "close",
+        "path": "orda:belongsToCase/orda:concernsRequest/orda:hasAccessJustification",
+        "workbook": "",
+        "proposed": "",
+        "suggested": true
+      },
+      "origin": "workbook",
+      "status": "draft",
+      "parent": "",
+      "checklist": [
+        "2.M",
+        "4.L",
+        "8"
+      ],
+      "checklist_suggested": true,
+      "edited": true,
+      "tips": [],
+      "cards": [
+        {
+          "tone": "requirement",
+          "platform": "",
+          "body": "Show that the data and the time frames you request are necessary for, and proportionate to, the purpose of your research. Art. 40(12) applies this condition of Art. 40(8)(e).",
+          "footer": "Source: Art. 40(8)(e), 40(12) DSA",
+          "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj",
+          "suggested": true
+        },
+        {
+          "tone": "pitfall",
+          "platform": "",
+          "body": "Requesting long periods or all available fields without saying why. Tie each data type and the time frame to a step of your research.",
+          "footer": "Source: Art. 40(8)(e) DSA",
+          "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj",
+          "suggested": true
+        },
+        {
+          "tone": "tip",
+          "platform": "google",
+          "eyebrow": "",
+          "body": "Google asks for this together with Data Requested in one field: at most 3,000 characters for all of it.",
+          "footer": "Source: Google application form (G20)",
+          "url": "",
+          "suggested": true,
+          "from_limits": "google:G20"
+        },
+        {
+          "tone": "tip",
+          "platform": "tiktok",
+          "eyebrow": "",
+          "body": "TikTok accepts at most 1,000 characters here.",
+          "footer": "Source: TikTok application form (T35)",
+          "url": "",
+          "suggested": true,
+          "from_limits": "tiktok:T35"
+        }
+      ]
+    },
+    {
+      "key": "data-purposelimit",
+      "text": "I confirm that there is no other intended use of the data outside of this research project.",
+      "category": "requested_data",
+      "input_type": "selection",
       "options": [
         "Yes",
         "No"
       ],
-      "granularity": "platform-specific",
+      "granularity": "general",
       "help": "",
       "comments": "",
       "orda": {
@@ -4287,17 +4632,20 @@
         "proposed": "",
         "suggested": false
       },
-      "parent": "data-requested",
-      "checklist": [
-        "2.O"
-      ],
-      "origin": "workbook",
-      "status": "draft",
-      "parent_suggested": true,
-      "checklist_suggested": true,
-      "edited": true,
+      "parent": "",
+      "checklist": [],
       "tips": [],
-      "cards": []
+      "cards": [
+        {
+          "tone": "pitfall",
+          "platform": "apple",
+          "body": "Apple requires you to provide confirmation that there is no other intended use of the data outside of this research",
+          "footer": ""
+        }
+      ],
+      "origin": "new",
+      "status": "draft",
+      "edited": true
     },
     {
       "key": "tom-measures-selection",
@@ -4313,7 +4661,7 @@
         "Secure backup of data accessed / downloaded",
         "Wipeout policy for deleting data periodically and/or at the end of the research",
         "Periodic training on data security",
-        "Other [free form]"
+        "Other"
       ],
       "granularity": "platform-specific",
       "help": "",
@@ -4334,6 +4682,37 @@
       "edited": true,
       "tips": [],
       "cards": []
+    },
+    {
+      "key": "tom-measures-selection-other",
+      "text": "Information and documents to demonstrate that you are capable of fulfilling the specific data security and confidentiality requirements corresponding to each request and which are necessary to protect personal data. (Other [free form])",
+      "category": "data_security",
+      "input_type": "text",
+      "options": [],
+      "granularity": "platform-specific",
+      "help": "",
+      "comments": "free text for “Other [free form]” in tom-measures-selection",
+      "orda": {
+        "term": null,
+        "match": "none",
+        "path": "",
+        "workbook": "",
+        "proposed": "",
+        "suggested": false
+      },
+      "parent": "",
+      "checklist": [],
+      "tips": [],
+      "cards": [],
+      "origin": "new",
+      "status": "draft",
+      "edited": true,
+      "show_when": {
+        "question": "tom-measures-selection",
+        "values": [
+          "Other"
+        ]
+      }
     },
     {
       "key": "email-eu",
@@ -4493,48 +4872,10 @@
       "status": "draft",
       "edited": true,
       "tips": [],
-      "cards": [
-        {
-          "tone": "tip",
-          "platform": "tiktok",
-          "eyebrow": "",
-          "body": "TikTok accepts pdf, at most 5 MB, at most 1 file here.",
-          "footer": "Source: TikTok application form (T9)",
-          "url": "",
-          "suggested": true,
-          "from_limits": "tiktok:T9"
-        }
+      "cards": [],
+      "limit_cards_rejected": [
+        "tiktok:T9"
       ]
-    },
-    {
-      "key": "research-role",
-      "text": "Which role do you hold in the research project?",
-      "category": "research_project",
-      "input_type": "text",
-      "options": [
-        "PI",
-        "Co-I",
-        "Student",
-        "Other"
-      ],
-      "granularity": "general",
-      "help": "",
-      "comments": "CHECK: has options (PI, Co-I, Student, Other) but input type text; AliExpress AE27 asks it as a selection: make it a selection?",
-      "orda": {
-        "term": null,
-        "match": "none",
-        "path": "",
-        "workbook": "",
-        "proposed": "",
-        "suggested": false
-      },
-      "parent": "",
-      "checklist": [],
-      "origin": "new",
-      "status": "draft",
-      "edited": true,
-      "tips": [],
-      "cards": []
     },
     {
       "key": "funding-evidence",
@@ -4637,7 +4978,7 @@
         "Annual report for your organization confirming independent status",
         "Bylaws of your organization confirming independent status",
         "Reports of third-party certification or external audits proving independence",
-        "Other [free form]"
+        "Other"
       ],
       "granularity": "general",
       "help": "",
@@ -4657,6 +4998,37 @@
       "edited": true,
       "tips": [],
       "cards": []
+    },
+    {
+      "key": "commercial-purpose-evidence-type-other",
+      "text": "What is the type of evidence for your independence of commercial interests? (Other)",
+      "category": "funding_commercial_interests",
+      "input_type": "text",
+      "options": [],
+      "granularity": "general",
+      "help": "",
+      "comments": "free text for “Other” in commercial-purpose-evidence-type",
+      "orda": {
+        "term": null,
+        "match": "none",
+        "path": "",
+        "workbook": "",
+        "proposed": "",
+        "suggested": false
+      },
+      "parent": "",
+      "checklist": [],
+      "tips": [],
+      "cards": [],
+      "origin": "new",
+      "status": "draft",
+      "edited": true,
+      "show_when": {
+        "question": "commercial-purpose-evidence-type",
+        "values": [
+          "Other"
+        ]
+      }
     },
     {
       "key": "commercial-interests-binary",
@@ -4842,8 +5214,46 @@
       "cards": []
     },
     {
-      "key": "data-combination-binary",
-      "text": "Do you foresee that the data requested will be combined with other datasets?",
+      "key": "confirmation-4012",
+      "text": "I plan to conduct my research under Article 40(12) of the Digital Services Act",
+      "category": "general",
+      "input_type": "selection",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "granularity": "general",
+      "help": "",
+      "comments": "created from Booking.com B3",
+      "orda": {
+        "term": null,
+        "match": "none",
+        "path": "",
+        "workbook": "",
+        "proposed": "",
+        "suggested": false
+      },
+      "parent": "",
+      "checklist": [],
+      "origin": "new",
+      "status": "draft",
+      "edited": true,
+      "tips": [],
+      "cards": [
+        {
+          "tone": "requirement",
+          "platform": "",
+          "body": "Data from Art. 40(12) access may be used solely for research that contributes to the detection, identification and understanding of systemic risks in the EU (Art. 34(1)).",
+          "footer": "Source: Art. 40(12) DSA",
+          "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj",
+          "suggested": true,
+          "passage": "dsa#art-40-12"
+        }
+      ]
+    },
+    {
+      "key": "research-sysrisk-binary",
+      "text": "Will your research contribute to the detection, identification and understanding of systemic risks in the European Union?",
       "category": "research_project",
       "input_type": "selection",
       "options": [
@@ -4852,7 +5262,7 @@
       ],
       "granularity": "general",
       "help": "",
-      "comments": "created from DSA_Access Portal AP45",
+      "comments": "created from Meta M22",
       "orda": {
         "term": null,
         "match": "none",
@@ -4931,34 +5341,43 @@
       "origin": "new",
       "status": "draft",
       "tips": [],
-      "cards": []
+      "cards": [],
+      "edited": true
     },
     {
-      "key": "confirmation-4012",
-      "text": "I plan to conduct my research under Article 40(12) of the Digital Services Act",
-      "category": "general",
-      "input_type": "selection",
-      "options": [
-        "Yes",
-        "No"
-      ],
+      "key": "research-sysrisk",
+      "text": "Systemic Risk",
+      "category": "research_project",
+      "input_type": "text",
+      "options": [],
       "granularity": "general",
-      "help": "",
-      "comments": "created from Booking.com B3",
+      "help": "Make sure that your descriptions directly reference the risk categories in Art. 34(1) DSA.",
+      "comments": "",
       "orda": {
         "term": null,
-        "match": "none",
-        "path": "",
+        "match": "exact",
+        "path": "orda:belongsToCase/orda:concernsProject/orda:addressesSystemicRiskCategory",
         "workbook": "",
         "proposed": "",
-        "suggested": false
+        "suggested": true
       },
-      "parent": "",
-      "checklist": [],
-      "origin": "new",
+      "origin": "workbook",
       "status": "draft",
-      "edited": true,
-      "tips": [],
+      "parent": "",
+      "checklist": [
+        "1.D"
+      ],
+      "checklist_suggested": true,
+      "tips": [
+        {
+          "id": "sysrisk-how-specific",
+          "title": "How specific must the link to systemic risks be?",
+          "body": "The research must contribute to detecting, identifying or understanding systemic risks in the EU. It may study how the service is used, not only its design, and may include wider geographic contexts where that strengthens the understanding of risks in the EU.",
+          "source": "Tech Policy Press: What the X fine reveals about Art. 40 (2026)",
+          "url": "https://www.techpolicy.press/what-the-x-fine-reveals-about-data-access-under-article-40-of-the-digital-services-act/",
+          "suggested": true
+        }
+      ],
       "cards": [
         {
           "tone": "requirement",
@@ -4968,21 +5387,65 @@
           "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj",
           "suggested": true,
           "passage": "dsa#art-40-12"
+        },
+        {
+          "tone": "tip",
+          "platform": "",
+          "body": "Name the Art. 34(1) category: illegal content; fundamental rights; civic discourse, electoral processes and public security; or gender-based violence, public health, minors and well-being.",
+          "footer": "Source: Art. 34(1) DSA",
+          "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj",
+          "suggested": true
+        },
+        {
+          "tone": "tip",
+          "platform": "",
+          "body": "Link your question to a factor the platform controls, such as recommender systems, content moderation, terms and conditions, advertising or data practices.",
+          "footer": "Source: Art. 34(2) DSA",
+          "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj",
+          "suggested": true
+        },
+        {
+          "tone": "tip",
+          "platform": "google",
+          "eyebrow": "",
+          "body": "Google accepts at most 3,000 characters here.",
+          "footer": "Source: Google application form (G22)",
+          "url": "",
+          "suggested": true,
+          "from_limits": "google:G22"
+        },
+        {
+          "tone": "tip",
+          "platform": "linkedin",
+          "eyebrow": "",
+          "body": "LinkedIn accepts at most 250 characters here.",
+          "footer": "Source: LinkedIn application form (L20)",
+          "url": "",
+          "suggested": true,
+          "from_limits": "linkedin:L20"
+        },
+        {
+          "tone": "tip",
+          "platform": "tiktok",
+          "eyebrow": "",
+          "body": "TikTok asks for this together with Summary in one field: at most 1,000 characters for all of it.",
+          "footer": "Source: TikTok application form (T31)",
+          "url": "",
+          "suggested": true,
+          "from_limits": "tiktok:T31"
         }
-      ]
+      ],
+      "edited": true
     },
     {
-      "key": "research-sysrisk-binary",
-      "text": "Will your research contribute to the detection, identification and understanding of systemic risks in the European Union?",
+      "key": "research-website",
+      "text": "Website related to your specific area of research",
       "category": "research_project",
-      "input_type": "selection",
-      "options": [
-        "Yes",
-        "No"
-      ],
+      "input_type": "text",
+      "options": [],
       "granularity": "general",
       "help": "",
-      "comments": "created from Meta M22",
+      "comments": "created from TikTok T22",
       "orda": {
         "term": null,
         "match": "none",
@@ -4993,100 +5456,18 @@
       },
       "parent": "",
       "checklist": [],
-      "origin": "new",
-      "status": "draft",
-      "tips": [],
-      "cards": []
-    },
-    {
-      "key": "research-purpose-selection",
-      "text": "Please describe what is the purpose of your research (e.g., importance, potential findings).",
-      "category": "research_project",
-      "input_type": "multi_select",
-      "options": [
-        "Academic Publication",
-        "Policy Advocacy",
-        "Commercial Product Development",
-        "Regulatory Compliance Assessment",
-        "Other"
-      ],
-      "granularity": "general",
-      "help": "",
-      "comments": "created from AliExpress AE16",
-      "orda": {
-        "term": null,
-        "match": "none",
-        "path": "",
-        "workbook": "",
-        "proposed": "",
-        "suggested": false
-      },
-      "parent": "",
-      "checklist": [],
-      "origin": "new",
-      "status": "draft",
-      "tips": [],
-      "cards": []
-    },
-    {
-      "key": "research-publication-binary",
-      "text": "Do you plan to publish your research?",
-      "category": "research_project",
-      "input_type": "selection",
-      "options": [
-        "Yes",
-        "No"
-      ],
-      "granularity": "general",
-      "help": "",
-      "comments": "created from Booking.com B17",
-      "orda": {
-        "term": null,
-        "match": "none",
-        "path": "",
-        "workbook": "",
-        "proposed": "",
-        "suggested": false
-      },
-      "parent": "",
-      "checklist": [],
-      "origin": "new",
-      "status": "draft",
       "tips": [],
       "cards": [
         {
           "tone": "tip",
           "platform": "",
-          "body": "Art. 40(12) does not require you to publish your results, unlike Art. 40(4) (Art. 40(8)(g)). Platforms often ask anyway how results will be shared.",
-          "footer": "Source: Art. 40(8)(g), 40(12) DSA",
-          "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj",
-          "suggested": true
+          "body": "This could be a link to the project or department website.",
+          "footer": ""
         }
-      ]
-    },
-    {
-      "key": "research-publication-date",
-      "text": "Expected Publication Date",
-      "category": "research_project",
-      "input_type": "date_select",
-      "options": [],
-      "granularity": "general",
-      "help": "",
-      "comments": "created from Google G15",
-      "orda": {
-        "term": null,
-        "match": "none",
-        "path": "",
-        "workbook": "",
-        "proposed": "",
-        "suggested": false
-      },
-      "parent": "",
-      "checklist": [],
+      ],
       "origin": "new",
       "status": "draft",
-      "tips": [],
-      "cards": []
+      "edited": true
     },
     {
       "key": "past-publications",
@@ -5143,44 +5524,14 @@
       "cards": []
     },
     {
-      "key": "accmod-scraping-type",
-      "text": "How do you plan to scrape?",
-      "category": "technical",
-      "input_type": "selection",
-      "options": [
-        "Client-Side Scraping",
-        "Third-Party (3P) Tools",
-        "Browser Plug-Ins",
-        "Other"
-      ],
-      "granularity": "general",
-      "help": "",
-      "comments": "created from Google G40",
-      "orda": {
-        "term": null,
-        "match": "none",
-        "path": "",
-        "workbook": "",
-        "proposed": "",
-        "suggested": false
-      },
-      "parent": "",
-      "checklist": [],
-      "origin": "new",
-      "status": "draft",
-      "edited": true,
-      "tips": [],
-      "cards": []
-    },
-    {
-      "key": "accmod-scraping-type-other",
-      "text": "How do you plan to scrape [SERVICE]?",
+      "key": "tech-client-ip",
+      "text": "Static IP for scraping",
       "category": "technical",
       "input_type": "text",
       "options": [],
-      "granularity": "general",
+      "granularity": "platform-specific",
       "help": "",
-      "comments": "created from Google G40",
+      "comments": "",
       "orda": {
         "term": null,
         "match": "none",
@@ -5189,19 +5540,47 @@
         "proposed": "",
         "suggested": false
       },
+      "origin": "workbook",
+      "status": "draft",
       "parent": "",
       "checklist": [],
-      "origin": "new",
+      "tips": [],
+      "cards": [
+        {
+          "tone": "tip",
+          "platform": "",
+          "body": "A whitelisted IP address lets the platform recognise your scraper, so it is less likely to be blocked.",
+          "footer": "Source: Tech Policy Press: What the X fine reveals about Art. 40 (2026)",
+          "url": "https://www.techpolicy.press/what-the-x-fine-reveals-about-data-access-under-article-40-of-the-digital-services-act/",
+          "suggested": true
+        }
+      ],
+      "edited": true
+    },
+    {
+      "key": "tech-client-token",
+      "text": "Product Token",
+      "category": "technical",
+      "input_type": "text",
+      "options": [],
+      "granularity": "platform-specific",
+      "help": "",
+      "comments": "",
+      "orda": {
+        "term": null,
+        "match": "none",
+        "path": "",
+        "workbook": "",
+        "proposed": "",
+        "suggested": false
+      },
+      "origin": "workbook",
       "status": "draft",
-      "edited": true,
+      "parent": "",
+      "checklist": [],
       "tips": [],
       "cards": [],
-      "show_when": {
-        "question": "accmod-scraping-type",
-        "values": [
-          "Other"
-        ]
-      }
+      "edited": true
     },
     {
       "key": "tech-client-project-ids",
@@ -5306,34 +5685,6 @@
       "checklist": [],
       "origin": "new",
       "status": "draft",
-      "tips": [],
-      "cards": []
-    },
-    {
-      "key": "data-commercialised",
-      "text": "Do you plan to commercialise the data received?",
-      "category": "technical",
-      "input_type": "selection",
-      "options": [
-        "Yes",
-        "No"
-      ],
-      "granularity": "general",
-      "help": "",
-      "comments": "created from YouTube Y23",
-      "orda": {
-        "term": null,
-        "match": "none",
-        "path": "",
-        "workbook": "",
-        "proposed": "",
-        "suggested": false
-      },
-      "parent": "",
-      "checklist": [],
-      "origin": "new",
-      "status": "draft",
-      "edited": true,
       "tips": [],
       "cards": []
     },
@@ -5564,34 +5915,6 @@
       "show_when_suggested": true
     },
     {
-      "key": "accmod-scraping-prev",
-      "text": "Have you scraped [SERVICE] before?",
-      "category": "technical",
-      "input_type": "selection",
-      "options": [
-        "Yes",
-        "No"
-      ],
-      "granularity": "general",
-      "help": "",
-      "comments": "created from Google G39",
-      "orda": {
-        "term": null,
-        "match": "none",
-        "path": "",
-        "workbook": "",
-        "proposed": "",
-        "suggested": false
-      },
-      "parent": "",
-      "checklist": [],
-      "origin": "new",
-      "status": "draft",
-      "edited": true,
-      "tips": [],
-      "cards": []
-    },
-    {
       "key": "credentials-cv",
       "text": "Please provide your CV.",
       "category": "previous_experience",
@@ -5767,56 +6090,10 @@
       "cards": []
     },
     {
-      "key": "research-abstract",
-      "text": "Short abstract of the project: research problem, data, timeline and outcomes",
+      "key": "research-keywords-other",
+      "text": "Keywords (Other)",
       "category": "research_project",
       "input_type": "text",
-      "options": [],
-      "granularity": "general",
-      "help": "At most 250 characters. Some platforms only allow a short abstract.",
-      "comments": "SUGGESTED: LinkedIn L19 allows 250 characters for what other platforms ask in research-summary + data-requested (Meta M20/M21: at least 2,000 characters each). One answer cannot serve both.",
-      "orda": {
-        "term": null,
-        "match": "none",
-        "path": "",
-        "workbook": "",
-        "proposed": "",
-        "suggested": false
-      },
-      "origin": "new",
-      "status": "draft",
-      "parent": "",
-      "checklist": [],
-      "tips": [],
-      "cards": [
-        {
-          "tone": "tip",
-          "platform": "",
-          "body": "Keep to the essentials: the risk you study, the data, and what you will find out. Some platforms allow only 250 characters.",
-          "footer": "Source: LinkedIn L19 application form",
-          "url": "",
-          "suggested": true
-        },
-        {
-          "tone": "tip",
-          "platform": "linkedin",
-          "eyebrow": "",
-          "body": "LinkedIn accepts at most 250 characters here.",
-          "footer": "Source: LinkedIn application form (L19)",
-          "url": "",
-          "suggested": true,
-          "from_limits": "linkedin:L19"
-        }
-      ],
-      "validation": {
-        "max_chars": 250
-      }
-    },
-    {
-      "key": "research-summary-file",
-      "text": "Your research summary (file)",
-      "category": "research_project",
-      "input_type": "file_upload",
       "options": [],
       "granularity": "general",
       "help": "",
@@ -5835,7 +6112,41 @@
       "cards": [],
       "origin": "new",
       "status": "draft",
-      "edited": true
+      "edited": true,
+      "show_when": {
+        "question": "research-keywords",
+        "values": [
+          "Other",
+          "Other (please specify)"
+        ]
+      }
+    },
+    {
+      "key": "research-field",
+      "text": "Field of Research",
+      "category": "research_project",
+      "input_type": "selection",
+      "options": [
+        "Astronomical Sciences, Atmospheric & Geospace Sciences, Behavioural & Cognitive Sciences, Biological Infrastructure, Chemistry, Computer & Information Sciences, Earth Sciences, Economic Sciences, Engineering, Environmental Biology, Genomics, Life Sciences, Medical &amp",
+        "Health Sciences, Materials Research, Mathematical Sciences, Molecular Celluar Biosciences, Ocean Sciences, Other, Physics, Social Sciences, Statistics"
+      ],
+      "granularity": "general",
+      "help": "",
+      "comments": "created from YouTube Y16",
+      "orda": {
+        "term": null,
+        "match": "none",
+        "path": "",
+        "workbook": "",
+        "proposed": "",
+        "suggested": false
+      },
+      "parent": "",
+      "checklist": [],
+      "tips": [],
+      "cards": [],
+      "origin": "new",
+      "status": "draft"
     }
   ],
   "platforms": [
@@ -7011,7 +7322,7 @@
           ],
           "operation": "join-space",
           "relation": "coarser",
-          "review": "todo",
+          "review": "done",
           "note": "",
           "decided_by": "editor"
         },
@@ -7035,7 +7346,7 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
           "decided_by": "editor"
         },
@@ -7059,7 +7370,7 @@
           ],
           "operation": "APPLE-collab-to-text",
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
           "decided_by": "editor"
         },
@@ -7083,8 +7394,8 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
-          "note": "CHECK: 'information requested below for each researcher': A5 onwards read as the applicant's own details; which of them per team member?",
+          "review": "done",
+          "note": "",
           "decided_by": "editor",
           "list": {
             "key": "collab-list",
@@ -7119,7 +7430,7 @@
           ],
           "operation": null,
           "relation": "coarser",
-          "review": "todo",
+          "review": "done",
           "note": "",
           "decided_by": "editor"
         },
@@ -7143,9 +7454,9 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "A7",
@@ -7167,9 +7478,9 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "A8",
@@ -7192,9 +7503,9 @@
           ],
           "operation": "make-duration",
           "relation": "coarser",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "A9",
@@ -7217,7 +7528,7 @@
           ],
           "operation": "make-report",
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
           "decided_by": "editor"
         },
@@ -7241,9 +7552,9 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "A11",
@@ -7265,9 +7576,9 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "A12",
@@ -7289,9 +7600,9 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "A13",
@@ -7314,8 +7625,8 @@
           ],
           "operation": "make-report",
           "relation": "coarser",
-          "review": "todo",
-          "note": "SUGGESTED: remapped from tom-general to the finer tom-privacy-others",
+          "review": "done",
+          "note": "",
           "decided_by": "editor"
         },
         {
@@ -7334,13 +7645,13 @@
           "conditions": [],
           "resolution": "mapped",
           "src": [
-            "tom-purposelimit"
+            "data-purposelimit"
           ],
-          "operation": null,
+          "operation": "APPLE-confirm-purposelimit",
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "A15",
@@ -7362,7 +7673,7 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
           "decided_by": "editor"
         },
@@ -7382,13 +7693,21 @@
           "conditions": [],
           "resolution": "mapped",
           "src": [
-            "commercial-interests-text"
+            "funding-sources"
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "editor"
+          "decided_by": "editor",
+          "list": {
+            "key": "funding-sources",
+            "items": [
+              "funding-type",
+              "funding-source-name"
+            ],
+            "mode": "joined"
+          }
         },
         {
           "key": "A17",
@@ -7410,7 +7729,7 @@
           ],
           "operation": null,
           "relation": "coarser",
-          "review": "todo",
+          "review": "done",
           "note": "",
           "decided_by": "editor",
           "list": {
@@ -7443,14 +7762,21 @@
           "conditions": [],
           "resolution": "mapped",
           "src": [
-            "funding-source-name",
-            "funding-amount"
+            "funding-sources"
           ],
           "operation": "APPLE-funding-calc",
           "relation": "coarser",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "editor"
+          "decided_by": "editor",
+          "list": {
+            "key": "funding-sources",
+            "items": [
+              "funding-source-name",
+              "funding-amount"
+            ],
+            "mode": "joined"
+          }
         },
         {
           "key": "A19",
@@ -7470,15 +7796,15 @@
           "src": [
             "tom-security",
             "tom-confidentiality",
-            "data-combination-binary",
+            "tom-data-privacy",
             "data-combination",
             "collab-list"
           ],
           "operation": "make-report",
           "relation": "coarser",
-          "review": "todo",
-          "note": "CHECK: the older note says it was remapped to tom-security, but the sources still start with tom-general: keep one. | SUGGESTED: granularity broader (composed): it combines several different MAIN answers (was relation=same) | SUGGESTED: remapped from tom-general to the finer tom-security",
-          "decided_by": "suggestion",
+          "review": "done",
+          "note": "",
+          "decided_by": "editor",
           "list": {
             "key": "collab-list",
             "items": [
@@ -7510,7 +7836,7 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
           "decided_by": "editor"
         },
@@ -7535,9 +7861,9 @@
           ],
           "operation": "make-duration",
           "relation": "coarser",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "A22",
@@ -7559,9 +7885,9 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         }
       ],
       "route": "art40-12",
@@ -7985,13 +8311,13 @@
           "conditions": [],
           "resolution": "mapped",
           "src": [
-            "accmod"
+            "accmod-api"
           ],
           "operation": null,
           "relation": "same",
           "review": "todo",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "B17",
@@ -9677,10 +10003,16 @@
           "comments": "",
           "linked_docs": "",
           "relation": "same",
-          "review": "todo",
-          "note": "G24 is one inline field per ticked funding type (not one field conditioned on Self-funded)",
+          "review": "done",
+          "note": "",
           "decided_by": "editor",
-          "conditions": [],
+          "conditions": [
+            {
+              "question_id": "G23",
+              "operator": "contains",
+              "value": "Government agencies"
+            }
+          ],
           "text": "Enter organization name(s):",
           "type_raw": "free form",
           "input_type": "text",
@@ -9690,14 +10022,22 @@
           "condition_raw": "if G23 includes 'Government agencies'",
           "resolution": "mapped",
           "src": [
-            "funding-source-name"
+            "funding-sources"
           ],
-          "operation": "join-semicolon",
+          "operation": "GOOGLE-gov-funding",
           "constraints": {
             "max_chars": 200,
             "note": "max 200 chars"
           },
-          "constraints_suggested": false
+          "constraints_suggested": false,
+          "list": {
+            "key": "funding-sources",
+            "items": [
+              "funding-type",
+              "funding-source-name"
+            ],
+            "mode": "joined"
+          }
         },
         {
           "key": "G24b",
@@ -9706,10 +10046,16 @@
           "comments": "",
           "linked_docs": "",
           "relation": "same",
-          "review": "todo",
-          "note": "G24 is one inline field per ticked funding type (not one field conditioned on Self-funded)",
+          "review": "done",
+          "note": "",
           "decided_by": "editor",
-          "conditions": [],
+          "conditions": [
+            {
+              "question_id": "G23",
+              "operator": "contains",
+              "value": "Private sector organizations"
+            }
+          ],
           "text": "Enter organization name(s):",
           "type_raw": "free form",
           "input_type": "text",
@@ -9719,14 +10065,22 @@
           "condition_raw": "if G23 includes 'Private sector organizations'",
           "resolution": "mapped",
           "src": [
-            "funding-source-name"
+            "funding-sources"
           ],
-          "operation": "join-comma",
+          "operation": "GOOGLE-priv-funding",
           "constraints": {
             "max_chars": 200,
             "note": "max 200 chars"
           },
-          "constraints_suggested": false
+          "constraints_suggested": false,
+          "list": {
+            "key": "funding-sources",
+            "items": [
+              "funding-type",
+              "funding-source-name"
+            ],
+            "mode": "joined"
+          }
         },
         {
           "key": "G24c",
@@ -9735,10 +10089,16 @@
           "comments": "",
           "linked_docs": "",
           "relation": "same",
-          "review": "todo",
-          "note": "G24 is one inline field per ticked funding type (not one field conditioned on Self-funded)",
+          "review": "done",
+          "note": "",
           "decided_by": "editor",
-          "conditions": [],
+          "conditions": [
+            {
+              "question_id": "G23",
+              "operator": "contains",
+              "value": "Other third parties (besides your own organization)"
+            }
+          ],
           "text": "Enter organization name(s):",
           "type_raw": "free form",
           "input_type": "text",
@@ -9748,14 +10108,22 @@
           "condition_raw": "if G23 includes 'Other third parties (besides your own organization)'",
           "resolution": "mapped",
           "src": [
-            "funding-source-name"
+            "funding-sources"
           ],
           "operation": "join-comma",
           "constraints": {
             "max_chars": 200,
             "note": "max 200 chars"
           },
-          "constraints_suggested": false
+          "constraints_suggested": false,
+          "list": {
+            "key": "funding-sources",
+            "items": [
+              "funding-type",
+              "funding-source-name"
+            ],
+            "mode": "joined"
+          }
         },
         {
           "key": "G25",
@@ -9788,9 +10156,41 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
-          "note": "other [free form] has no target field",
+          "review": "done",
+          "note": "",
           "decided_by": "editor"
+        },
+        {
+          "key": "G25a",
+          "section": "",
+          "text": "Please provide evidence that you / your organization is independent from commercial interests. (Other)",
+          "input_type": "text",
+          "type_raw": "",
+          "category": "funding_commercial_interests",
+          "required": false,
+          "options": [],
+          "details": "",
+          "comments": "",
+          "linked_docs": "",
+          "condition_raw": "",
+          "conditions": [
+            {
+              "question_id": "G25",
+              "operator": "eq",
+              "value": "Other [free form]"
+            }
+          ],
+          "resolution": "mapped",
+          "src": [
+            "commercial-purpose-evidence-type-other"
+          ],
+          "operation": null,
+          "relation": "same",
+          "review": "done",
+          "note": "",
+          "decided_by": "editor",
+          "origin": "editor",
+          "edited": true
         },
         {
           "key": "G26",
@@ -9981,9 +10381,41 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
-          "note": "other [free form] has no target field",
+          "review": "done",
+          "note": "",
           "decided_by": "editor"
+        },
+        {
+          "key": "G31a",
+          "section": "",
+          "text": "How do you plan to keep the data collected from VLOPs / VLOSEs safe and secure? (Other)",
+          "input_type": "text",
+          "type_raw": "",
+          "category": "data_security",
+          "required": true,
+          "options": [],
+          "details": "",
+          "comments": "",
+          "linked_docs": "",
+          "condition_raw": "",
+          "conditions": [
+            {
+              "question_id": "G31",
+              "operator": "eq",
+              "value": "Other [free form]"
+            }
+          ],
+          "resolution": "mapped",
+          "src": [
+            "tom-measures-selection-other"
+          ],
+          "operation": null,
+          "relation": "same",
+          "review": "done",
+          "note": "",
+          "decided_by": "editor",
+          "origin": "editor",
+          "edited": true
         },
         {
           "key": "G32",
@@ -10108,16 +10540,23 @@
           ],
           "resolution": "mapped",
           "src": [
-            "collab-binary"
+            "collab-list"
           ],
-          "operation": null,
+          "operation": "GOOGLE-extract-same-org-collab-binary",
           "relation": "same",
-          "review": "todo",
-          "note": "specific to researchers from same organisation",
+          "review": "done",
+          "note": "",
           "decided_by": "editor",
           "services": [
             "google-search"
-          ]
+          ],
+          "list": {
+            "key": "collab-list",
+            "items": [
+              "collab-organisation"
+            ],
+            "mode": "joined"
+          }
         },
         {
           "key": "G44",
@@ -10126,14 +10565,19 @@
           "comments": "",
           "linked_docs": "",
           "relation": "same",
-          "review": "todo",
-          "note": "specific to researchers from same organisation",
+          "review": "done",
+          "note": "",
           "decided_by": "editor",
           "conditions": [
             {
               "question_id": "G35",
               "operator": "eq",
               "value": "Yes"
+            },
+            {
+              "question_id": "G1",
+              "operator": "eq",
+              "value": "Search"
             }
           ],
           "text": "Full Legal Name of Additional Researcher N",
@@ -10150,7 +10594,7 @@
           "src": [
             "collab-list"
           ],
-          "operation": null,
+          "operation": "GOOGLE-extract-same-org-collab",
           "constraints": {
             "max_chars": 200,
             "note": "max 200 chars"
@@ -10173,8 +10617,8 @@
           "comments": "",
           "linked_docs": "",
           "relation": "same",
-          "review": "todo",
-          "note": "CHECK: asks for the e-mail only, but also picks collab-organisation; specific to researchers from same organisation",
+          "review": "done",
+          "note": "",
           "decided_by": "editor",
           "conditions": [
             {
@@ -10202,7 +10646,7 @@
           "src": [
             "collab-list"
           ],
-          "operation": null,
+          "operation": "GOOGLE-extract-same-org-collab",
           "constraints": {
             "max_chars": 200,
             "note": "max 200 chars"
@@ -10224,7 +10668,7 @@
           "comments": "",
           "linked_docs": "",
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "needs a MAIN question",
           "decided_by": "editor",
           "conditions": [
@@ -10232,6 +10676,11 @@
               "question_id": "G35",
               "operator": "eq",
               "value": "Yes"
+            },
+            {
+              "question_id": "G1",
+              "operator": "eq",
+              "value": "Search"
             }
           ],
           "text": "Is the additional researcher's institutional email address linked to the Google Account that will be used for data access?",
@@ -10247,8 +10696,10 @@
             "google-search"
           ],
           "condition_raw": "if G1 == Search AND G35 == Yes",
-          "resolution": "platform-specific",
-          "src": [],
+          "resolution": "mapped",
+          "src": [
+            "email-inst-google-binary"
+          ],
           "operation": null
         },
         {
@@ -10258,8 +10709,8 @@
           "comments": "",
           "linked_docs": "",
           "relation": "same",
-          "review": "todo",
-          "note": "needs a MAIN question",
+          "review": "done",
+          "note": "",
           "decided_by": "editor",
           "conditions": [
             {
@@ -10283,8 +10734,10 @@
             "google-search"
           ],
           "condition_raw": "if G1 == Search AND G35 == Yes AND G46 == No",
-          "resolution": "platform-specific",
-          "src": [],
+          "resolution": "mapped",
+          "src": [
+            "email-inst-google"
+          ],
           "operation": null,
           "constraints": {
             "max_chars": 200,
@@ -10400,14 +10853,20 @@
           "comments": "",
           "linked_docs": "",
           "condition_raw": "if G1 == Maps",
-          "conditions": [],
+          "conditions": [
+            {
+              "question_id": "G1",
+              "operator": "eq",
+              "value": "Maps"
+            }
+          ],
           "resolution": "mapped",
           "src": [
-            "profile-platform"
+            "email-inst-google"
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
           "decided_by": "editor",
           "consents": [
@@ -11237,12 +11696,12 @@
           "relation": "same",
           "review": "todo",
           "note": "SUGGESTED: 250 characters cannot hold research-summary + data-requested (Meta asks at least 2,000 characters for each): a short abstract (was src=['research-summary', 'data-requested'], operation=make-report, relation=coarser, fields={'research-summary': ['research-title', 'research-question', 'research-outcomes']})",
-          "decided_by": "suggestion",
+          "decided_by": "editor",
           "constraints": {
             "max_chars": 250,
             "note": "250 characters maximum"
           },
-          "constraints_suggested": true
+          "constraints_suggested": false
         },
         {
           "key": "L20",
@@ -11321,13 +11780,13 @@
           "conditions": [],
           "resolution": "mapped",
           "src": [
-            "accmod"
+            "accmod-api"
           ],
           "operation": null,
           "relation": "same",
           "review": "todo",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "L23",
@@ -11585,9 +12044,9 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "M2",
@@ -11609,9 +12068,9 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "M3",
@@ -11633,9 +12092,9 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "M4",
@@ -11659,9 +12118,9 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "M5",
@@ -11683,9 +12142,9 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "M6",
@@ -11707,9 +12166,9 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "M7",
@@ -11731,9 +12190,9 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "M8",
@@ -11770,17 +12229,48 @@
           "conditions": [],
           "resolution": "mapped",
           "src": [
-            "discipline",
-            "discipline-other"
+            "discipline"
           ],
           "operation": "set-discipline",
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
           "decided_by": "editor"
         },
         {
           "key": "M9",
+          "section": "",
+          "text": "Your discipline or area of expertise (other)",
+          "input_type": "text",
+          "type_raw": "",
+          "category": "previous_experience",
+          "required": false,
+          "options": [],
+          "details": "",
+          "comments": "",
+          "linked_docs": "",
+          "condition_raw": "",
+          "conditions": [
+            {
+              "question_id": "M8",
+              "operator": "eq",
+              "value": "Other"
+            }
+          ],
+          "resolution": "mapped",
+          "src": [
+            "discipline-other"
+          ],
+          "operation": null,
+          "relation": "same",
+          "review": "done",
+          "note": "",
+          "decided_by": "editor",
+          "origin": "editor",
+          "edited": true
+        },
+        {
+          "key": "M10",
           "section": "",
           "text": "ORCID iD",
           "input_type": "text",
@@ -11799,12 +12289,13 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor",
+          "workbook_key": "M9"
         },
         {
-          "key": "M10",
+          "key": "M11",
           "section": "",
           "text": "Your resume or CV",
           "input_type": "file_upload",
@@ -11823,12 +12314,13 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor",
+          "workbook_key": "M10"
         },
         {
-          "key": "M11",
+          "key": "M12",
           "section": "",
           "text": "Organization name",
           "input_type": "text",
@@ -11847,12 +12339,13 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor",
+          "workbook_key": "M11"
         },
         {
-          "key": "M12",
+          "key": "M13",
           "section": "",
           "text": "Organization country",
           "input_type": "selection",
@@ -11871,12 +12364,13 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor",
+          "workbook_key": "M12"
         },
         {
-          "key": "M13",
+          "key": "M14",
           "section": "",
           "text": "Organization type",
           "input_type": "selection",
@@ -11902,12 +12396,13 @@
           ],
           "operation": "META-make-org-tyoe",
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "editor"
+          "decided_by": "editor",
+          "workbook_key": "M13"
         },
         {
-          "key": "M14",
+          "key": "M15",
           "section": "",
           "text": "Organization website",
           "input_type": "text",
@@ -11926,12 +12421,13 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor",
+          "workbook_key": "M14"
         },
         {
-          "key": "M15",
+          "key": "M16",
           "section": "",
           "text": "Department name",
           "input_type": "text",
@@ -11950,12 +12446,13 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor",
+          "workbook_key": "M15"
         },
         {
-          "key": "M16",
+          "key": "M17",
           "section": "",
           "text": "Your role at organization",
           "input_type": "selection",
@@ -11985,12 +12482,13 @@
           ],
           "operation": "META-map-org-role",
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "editor"
+          "decided_by": "editor",
+          "workbook_key": "M16"
         },
         {
-          "key": "M17",
+          "key": "M18",
           "section": "",
           "text": "Your role at organization (other)",
           "input_type": "text",
@@ -12004,7 +12502,7 @@
           "condition_raw": "M16 == Other",
           "conditions": [
             {
-              "question_id": "M16",
+              "question_id": "M17",
               "operator": "eq",
               "value": "Other"
             }
@@ -12015,12 +12513,13 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "editor"
+          "decided_by": "editor",
+          "workbook_key": "M17"
         },
         {
-          "key": "M18",
+          "key": "M19",
           "section": "",
           "text": "Link to your profile or page on your organization's website",
           "input_type": "text",
@@ -12039,12 +12538,17 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor",
+          "workbook_key": "M18",
+          "constraints": {
+            "format": "url"
+          },
+          "constraints_suggested": false
         },
         {
-          "key": "M19",
+          "key": "M20",
           "section": "",
           "text": "Research program title",
           "input_type": "text",
@@ -12063,17 +12567,18 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook",
+          "decided_by": "editor",
           "constraints": {
             "max_chars": 60,
             "note": "max. 60 characters"
           },
-          "constraints_suggested": true
+          "constraints_suggested": false,
+          "workbook_key": "M19"
         },
         {
-          "key": "M20",
+          "key": "M21",
           "section": "",
           "text": "Research program description",
           "input_type": "text",
@@ -12088,23 +12593,26 @@
           "conditions": [],
           "resolution": "mapped",
           "src": [
-            "research-summary"
+            "research-question",
+            "research-method",
+            "research-outcomes"
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook",
+          "decided_by": "editor",
           "constraints": {
             "max_chars": 4000,
             "min_chars": 2000,
             "min_words": 10,
             "note": "max. 4000 characters; mind. 2000 characters; mind. 10 words"
           },
-          "constraints_suggested": true
+          "constraints_suggested": false,
+          "workbook_key": "M20"
         },
         {
-          "key": "M21",
+          "key": "M22",
           "section": "",
           "text": "Relevant data for your research",
           "input_type": "text",
@@ -12123,19 +12631,20 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook",
+          "decided_by": "editor",
           "constraints": {
             "max_chars": 4000,
             "min_chars": 2000,
             "min_words": 10,
             "note": "max. 4000 characters; mind. 2000 characters; mind. 10 words"
           },
-          "constraints_suggested": true
+          "constraints_suggested": false,
+          "workbook_key": "M21"
         },
         {
-          "key": "M22",
+          "key": "M23",
           "section": "",
           "text": "Will your research contribute to the detection, identification and understanding of systemic risks in the European Union?",
           "input_type": "selection",
@@ -12157,12 +12666,13 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "editor"
+          "decided_by": "editor",
+          "workbook_key": "M22"
         },
         {
-          "key": "M23",
+          "key": "M24",
           "section": "",
           "text": "Select research tools",
           "input_type": "selection",
@@ -12184,12 +12694,13 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor",
+          "workbook_key": "M23"
         },
         {
-          "key": "M24",
+          "key": "M25",
           "section": "",
           "text": "Select a secure computing platform",
           "input_type": "selection",
@@ -12204,19 +12715,26 @@
           "comments": "",
           "linked_docs": "https://developers.facebook.com/docs/content-library-and-api/get-access/computing-platform-comparison/",
           "condition_raw": "",
-          "conditions": [],
+          "conditions": [
+            {
+              "question_id": "M24",
+              "operator": "eq",
+              "value": "MCL API (via secure computing platform)"
+            }
+          ],
           "resolution": "mapped",
           "src": [
-            "accmod"
+            "accmod-compute-platform"
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor",
+          "workbook_key": "M24"
         },
         {
-          "key": "M25",
+          "key": "M26",
           "section": "",
           "text": "I confirm that I have read the product documentation for Meta Content Library and/or that I understand the various fields, data types, and API endpoints (if applicable) surfaced through MCL.",
           "input_type": "selection",
@@ -12247,10 +12765,11 @@
               ]
             }
           ],
-          "consent_migration": "2026-12-03"
+          "consent_migration": "2026-12-03",
+          "workbook_key": "M25"
         },
         {
-          "key": "M26",
+          "key": "M27",
           "section": "",
           "text": "I confirm that the research I propose to conduct with Meta Content Library either contributes to advancing knowledge within a scientific discipline or furthers social good in the public interest.",
           "input_type": "selection",
@@ -12279,10 +12798,11 @@
               "docs": []
             }
           ],
-          "consent_migration": "2026-12-03"
+          "consent_migration": "2026-12-03",
+          "workbook_key": "M26"
         },
         {
-          "key": "M27",
+          "key": "M28",
           "section": "",
           "text": "Collaborator Emails",
           "input_type": "text",
@@ -12299,22 +12819,22 @@
           "src": [
             "collab-list"
           ],
-          "operation": null,
+          "operation": "join-comma",
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook",
+          "decided_by": "editor",
           "list": {
             "key": "collab-list",
             "items": [
               "collab-email"
             ],
-            "mode": "joined",
-            "suggested": true
-          }
+            "mode": "joined"
+          },
+          "workbook_key": "M27"
         },
         {
-          "key": "M28",
+          "key": "M29",
           "section": "",
           "text": "By proceeding, I confirm the information provided in the application is my information, the Facebook profile provided is my own personal profile and not a profile shared with anyone else, and that I have read and understand the Terms and Conditions including the Data Processing Agreement and Terms of Service. I consent to and understand that my application information will be used by Meta and Meta’s service providers for the purpose of reviewing my eligibility to access the Research Tools. I also understand my application information may be used to provide partner support and improve the Research Tools in accordance with our Privacy Policy.",
           "input_type": "selection",
@@ -12366,10 +12886,11 @@
               ]
             }
           ],
-          "consent_migration": "2026-12-03"
+          "consent_migration": "2026-12-03",
+          "workbook_key": "M28"
         },
         {
-          "key": "M29",
+          "key": "M30",
           "section": "",
           "text": "I consent to receive marketing messages (e.g. email, social) from Meta, including news, events and updates related to our business, products and services. You may withdraw your consent and unsubscribe from these at any time, for example by clicking the unsubscribe link in our messages. For more information about how Meta handles your data please read our Privacy Policy.",
           "input_type": "selection",
@@ -12401,7 +12922,8 @@
               "optional": true
             }
           ],
-          "consent_migration": "2026-12-03"
+          "consent_migration": "2026-12-03",
+          "workbook_key": "M29"
         }
       ],
       "route": "art40-12",
@@ -13617,12 +14139,11 @@
           "resolution": "mapped",
           "src": [
             "first-name",
-            "middle-name",
             "last-name"
           ],
           "operation": "join-space",
           "relation": "coarser",
-          "review": "todo",
+          "review": "done",
           "note": "",
           "decided_by": "editor",
           "constraints": {
@@ -13652,11 +14173,11 @@
           "src": [
             "org-type"
           ],
-          "operation": null,
+          "operation": "TIKTOK-map-org-type",
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "SUGGESTED: asks which kind of organisation the applicant belongs to (academic institution / not-for-profit body), not independence from commercial interests: org-type fits (was src=['commercial-purpose-binary'])",
-          "decided_by": "suggestion"
+          "decided_by": "editor"
         },
         {
           "key": "T3",
@@ -13687,9 +14208,9 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "T4",
@@ -13724,15 +14245,15 @@
               "value": "US"
             }
           ],
-          "resolution": "mapped",
+          "resolution": "not-needed",
           "src": [
             "org-addr-country"
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "T5",
@@ -13798,9 +14319,9 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "T6",
@@ -13859,9 +14380,9 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "T7",
@@ -13892,9 +14413,9 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "T8",
@@ -13921,7 +14442,7 @@
           ],
           "operation": "TIKTOK-map-org-role",
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
           "decided_by": "editor"
         },
@@ -13951,7 +14472,7 @@
           ],
           "operation": null,
           "relation": "coarser",
-          "review": "todo",
+          "review": "done",
           "note": "",
           "decided_by": "editor",
           "constraints": {
@@ -13962,7 +14483,7 @@
             ],
             "note": "5MB; Maximum 1 files; Accepted formats: pdf, Max"
           },
-          "constraints_suggested": true
+          "constraints_suggested": false
         },
         {
           "key": "T10",
@@ -13990,7 +14511,7 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
           "decided_by": "editor"
         },
@@ -14019,7 +14540,7 @@
               "value": "US"
             }
           ],
-          "resolution": "mapped",
+          "resolution": "not-needed",
           "src": [
             "research-ethics"
           ],
@@ -14027,7 +14548,7 @@
           "relation": "same",
           "review": "todo",
           "note": "",
-          "decided_by": "workbook",
+          "decided_by": "editor",
           "constraints": {
             "max_mb": 5,
             "max_files": 5,
@@ -14073,9 +14594,9 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "T13",
@@ -14100,11 +14621,6 @@
               "question_id": "T3",
               "operator": "eq",
               "value": "EEA"
-            },
-            {
-              "question_id": "T7",
-              "operator": "eq",
-              "value": "No"
             }
           ],
           "resolution": "mapped",
@@ -14113,9 +14629,9 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook",
+          "decided_by": "editor",
           "constraints": {
             "max_mb": 5,
             "max_files": 5,
@@ -14158,9 +14674,9 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "T15",
@@ -14185,7 +14701,7 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
           "decided_by": "editor"
         },
@@ -14215,12 +14731,14 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
-          "note": "CHECK: which funding details does this question need? (was “none”, never decided)",
+          "review": "done",
+          "note": "",
           "decided_by": "editor",
           "list": {
             "key": "funding-sources",
-            "items": null,
+            "items": [
+              "funding-source-name"
+            ],
             "mode": "joined"
           }
         },
@@ -14244,7 +14762,7 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
           "decided_by": "editor",
           "constraints": {
@@ -14274,15 +14792,15 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook",
+          "decided_by": "editor",
           "constraints": {
             "max_chars": 100,
             "format": "https",
             "note": "max 100 characters; https check"
           },
-          "constraints_suggested": true
+          "constraints_suggested": false
         },
         {
           "key": "T19",
@@ -14304,14 +14822,14 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook",
+          "decided_by": "editor",
           "constraints": {
             "max_chars": 100,
             "note": "max 100 characters"
           },
-          "constraints_suggested": true
+          "constraints_suggested": false
         },
         {
           "key": "T20",
@@ -14335,16 +14853,16 @@
             "org-addr-state",
             "org-addr-country"
           ],
-          "operation": "join-comma",
+          "operation": "make-address",
           "relation": "coarser",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook",
+          "decided_by": "editor",
           "constraints": {
             "max_chars": 100,
             "note": "max 100 characters"
           },
-          "constraints_suggested": true
+          "constraints_suggested": false
         },
         {
           "key": "T21",
@@ -14366,15 +14884,15 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook",
+          "decided_by": "editor",
           "constraints": {
             "max_chars": 100,
             "format": "https",
             "note": "max 100 characters; https check"
           },
-          "constraints_suggested": true
+          "constraints_suggested": false
         },
         {
           "key": "T22",
@@ -14392,19 +14910,19 @@
           "conditions": [],
           "resolution": "mapped",
           "src": [
-            "org-website"
+            "research-website"
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook",
+          "decided_by": "editor",
           "constraints": {
             "max_chars": 100,
             "format": "https",
             "note": "max 100 characters; https check"
           },
-          "constraints_suggested": true
+          "constraints_suggested": false
         },
         {
           "key": "T23",
@@ -14426,9 +14944,9 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "T24",
@@ -14451,7 +14969,7 @@
           ],
           "operation": "set-discipline",
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
           "decided_by": "editor",
           "constraints": {
@@ -14480,7 +14998,7 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
           "decided_by": "editor",
           "constraints": {
@@ -14512,9 +15030,9 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "T27",
@@ -14542,7 +15060,7 @@
           ],
           "operation": null,
           "relation": "coarser",
-          "review": "todo",
+          "review": "done",
           "note": "",
           "decided_by": "editor",
           "list": {
@@ -14577,14 +15095,14 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
           "decided_by": "editor",
           "constraints": {
             "max_chars": 1000,
             "note": "max 1000 characters"
           },
-          "constraints_suggested": true
+          "constraints_suggested": false
         },
         {
           "key": "T29",
@@ -14618,9 +15136,9 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "T30",
@@ -14644,13 +15162,13 @@
           ],
           "resolution": "mapped",
           "src": [
-            "research-keywords"
+            "research-keywords-other"
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
-          "note": "CHECK: free text 'Other' for keywords, mapped to the multi-select research-keywords: a research-keywords-other text question would fit.",
-          "decided_by": "workbook"
+          "review": "done",
+          "note": "",
+          "decided_by": "editor"
         },
         {
           "key": "T31",
@@ -14668,19 +15186,18 @@
           "conditions": [],
           "resolution": "mapped",
           "src": [
-            "research-summary",
-            "research-sysrisk"
+            "research-abstract"
           ],
           "operation": "make-report",
           "relation": "coarser",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook",
+          "decided_by": "editor",
           "constraints": {
             "max_chars": 1000,
             "note": "max 1000 characters"
           },
-          "constraints_suggested": true
+          "constraints_suggested": false
         },
         {
           "key": "T32",
@@ -14702,14 +15219,14 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook",
+          "decided_by": "editor",
           "constraints": {
             "max_chars": 1000,
             "note": "max 1000 characters"
           },
-          "constraints_suggested": true
+          "constraints_suggested": false
         },
         {
           "key": "T33",
@@ -14731,9 +15248,9 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "T34",
@@ -14755,9 +15272,9 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "T35",
@@ -14779,14 +15296,14 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook",
+          "decided_by": "editor",
           "constraints": {
             "max_chars": 1000,
             "note": "max 1000 characters"
           },
-          "constraints_suggested": true
+          "constraints_suggested": false
         },
         {
           "key": "T36",
@@ -14811,9 +15328,9 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "T37",
@@ -14835,9 +15352,9 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "T38",
@@ -14855,12 +15372,11 @@
           "conditions": [],
           "resolution": "mapped",
           "src": [
-            "tom-evidence",
             "collab-share-datause"
           ],
           "operation": null,
           "relation": "coarser",
-          "review": "todo",
+          "review": "done",
           "note": "",
           "decided_by": "editor",
           "constraints": {
@@ -14900,14 +15416,14 @@
           ],
           "operation": "make-report",
           "relation": "coarser",
-          "review": "todo",
+          "review": "done",
           "note": "",
           "decided_by": "editor",
           "constraints": {
             "max_chars": 1000,
             "note": "max 1000 characters"
           },
-          "constraints_suggested": true
+          "constraints_suggested": false
         },
         {
           "key": "T40",
@@ -14929,9 +15445,9 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "T41",
@@ -14954,9 +15470,9 @@
           ],
           "operation": "make-report",
           "relation": "coarser",
-          "review": "todo",
+          "review": "done",
           "note": "SUGGESTED: granularity broader (composed): it combines several different MAIN answers (was relation=same)",
-          "decided_by": "suggestion"
+          "decided_by": "editor"
         },
         {
           "key": "T42",
@@ -14978,9 +15494,9 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "T43",
@@ -15002,9 +15518,9 @@
           ],
           "operation": null,
           "relation": "same",
-          "review": "todo",
+          "review": "done",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "T44",
@@ -16817,7 +17333,7 @@
             "max_chars": 1500,
             "note": "max 1500 chars"
           },
-          "constraints_suggested": true
+          "constraints_suggested": false
         },
         {
           "key": "Y16",
@@ -16838,13 +17354,13 @@
           "conditions": [],
           "resolution": "mapped",
           "src": [
-            "research-keywords"
+            "research-field"
           ],
           "operation": null,
           "relation": "same",
           "review": "todo",
           "note": "",
-          "decided_by": "workbook"
+          "decided_by": "editor"
         },
         {
           "key": "Y17",
@@ -21368,6 +21884,12 @@
             },
             {
               "key": "discipline-other"
+            },
+            {
+              "key": "email-inst-google"
+            },
+            {
+              "key": "email-inst-google-binary"
             }
           ]
         }
@@ -21585,6 +22107,9 @@
               "key": "commercial-purpose-evidence-type"
             },
             {
+              "key": "commercial-purpose-evidence-type-other"
+            },
+            {
               "key": "commercial-interests-binary"
             },
             {
@@ -21705,6 +22230,12 @@
             },
             {
               "key": "research-summary-file"
+            },
+            {
+              "key": "research-website"
+            },
+            {
+              "key": "research-keywords-other"
             }
           ]
         }
@@ -21792,6 +22323,9 @@
             },
             {
               "key": "accmod-scraping-prev"
+            },
+            {
+              "key": "accmod-api"
             }
           ]
         }
@@ -21856,6 +22390,9 @@
             },
             {
               "key": "data-combination"
+            },
+            {
+              "key": "data-purposelimit"
             }
           ]
         }
@@ -21957,6 +22494,9 @@
             },
             {
               "key": "tom-measures-selection"
+            },
+            {
+              "key": "tom-measures-selection-other"
             },
             {
               "key": "tom-binary"

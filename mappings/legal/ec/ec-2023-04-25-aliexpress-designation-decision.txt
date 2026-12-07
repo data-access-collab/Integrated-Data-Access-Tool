@@ -1,0 +1,181 @@
+Title: AliExpress: designation – Commission decision
+Page title: 
+URL: https://ec.europa.eu/newsroom/dae/redirection/document/101001
+Retrieved: 2026-12-03
+SHA-256 (text below): 7e889c420b54f0dba654e7de22cc89dcf9855fcbdf6c438e244d1b0745eab970
+
+EUROPEAN
+                                     COMMISSION
+
+
+
+
+                                                                  Brussels, 25.4.2023
+                                                                  C(2023) 2736 final
+
+                                                                  SENSITIVE*
+
+                                           COMMISSION DECISION
+
+                                                     of 25.4.2023
+
+         designating AliExpress as a very large online platform in accordance with Article 33(4)
+              of Regulation (EU) 2022/2065 of the European Parliament and of the Council
+
+
+
+
+                                        Only the English text is authentic
+
+
+
+
+     *
+               Distribution only on a ‘Need to know’ basis - Do not read or carry openly in public places. Must be
+               stored securely and encrypted in storage and transmission. Destroy copies by shredding or secure
+               deletion. Full handling instructions https://europa.eu/!db43PX
+
+
+
+EN                                                                                                                   EN
+                                            COMMISSION DECISION
+
+                                                   of 25.4.2023
+
+         designating AliExpress as a very large online platform in accordance with Article 33(4)
+              of Regulation (EU) 2022/2065 of the European Parliament and of the Council
+
+
+                                         Only the English text is authentic
+
+
+     THE EUROPEAN COMMISSION,
+     Having regard to the Treaty on the Functioning of the European Union,
+     Having regard to Regulation (EU) 2022/2065 of the European Parliament and of the Council
+     of 19 October 2022 on a Single Market for Digital Services and amending Directive
+     2000/31/EC (Digital Services Act)1, and in particular Article 33(4) thereof,
+     Having given the provider an opportunity to make known its views on the preliminary finding
+     that AliExpress meets all requirements for designation as a very large online platform
+     pursuant to Article 33(4) of Regulation (EU) 2022/2065,
+     Having consulted the Kingdom of the Netherlands, which according to the provider, is the
+     Member State of establishment within the meaning of Article 33(4) DSA of Regulation (EU)
+     2022/2065,
+     Whereas:
+     (1)       AliExpress is a hosting service within the meaning of Article 3, point (g)(iii), of
+               Regulation (EU) 2022/2065 that stores and disseminates information to the public at
+               the request of recipients of its service. It is therefore an online platform within the
+               meaning of Article 3, point (i), of Regulation (EU) 2022/2065.
+     (2)       On 17 February 2023, a declaration was published, on a publicly available section of
+               AliExpress’s online interface, that the average monthly active recipients of that service
+               in the Union exceeded the threshold of 45 million laid down in Article 33(1) of
+               Regulation (EU) 2022/2065 in the period preceding that publication:
+               https://www.aliexpress.com/gcp/300000414/regulatedinformation?wh weex=true
+               (downloaded on 6 March 2023 at 14:56 CET)
+     (3)       On 22 February 2023, the Commission communicated its preliminary findings to
+               Alibaba Group Holding Limited (“Alibaba Group”) and Alibaba.com Singapore e-
+               Commerce Private Limited (“Alibaba Singapore”) that AliExpress meets all
+               requirements for designation pursuant to Article 33(4) of Regulation (EU) 2022/2065
+               and that it intended to designate AliExpress as a very large online platform pursuant to
+               that provision.2 The Commission observed that its preliminary findings on the
+               designation of AliExpress as a very large online platform was without prejudice to
+               whether Alibaba had properly complied with its obligation pursuant to Article 24(2) of
+               Regulation (EU) 2022/2065 to publish information on the average monthly active
+
+     1
+               OJ L 277, 27.10.2022, p. 1–102.
+     2
+               Preliminary findings, recital 9.
+
+
+
+EN                                                       1                                                 EN
+           recipients of AliExpress in the Union.3 Finally, the Commission indicated its intention
+           to address the decision designating AliExpress as a very large online platform to
+           Alibaba Group and Alibaba Singapore.4
+     (4)   On 16 March 2023, Alibaba Singapore provided its observations on the preliminary
+           findings. In its observations, Alibaba Singapore did not contest the proposed
+           designation of AliExpress as a very large online platform within the meaning of
+           Regulation (EU) 2022/2065, but it raised the following three issues. First, Alibaba
+           Singapore explained that it was the entity that operated AliExpress’ online interface in
+           the Union, but it referred to the existence of an establishment of the Alibaba Group in
+           the Netherlands, Alibaba (Netherlands) B.V. (“Alibaba Netherlands”).5 Second,
+           Alibaba Singapore argued that Alibaba Group should not be one of the addressees of
+           the decision to designate AliExpress as a very large online platform. 6 Third, Alibaba
+           Singapore provided its understanding of the obligation laid down in Article 24(2) of
+           Regulation (EU) 2022/2065 for providers to publish information on their average
+           monthly active recipients in the Union.7
+     (5)   As regards the first issue, on 3 April 2023, the Commission informed the Netherlands
+           of its intention to designate AliExpress as a very large online platform pursuant to
+           Article 33(4) of Regulation (EU) 2022/2065. On 17 April 2023, the Netherlands
+           informed the Commission that it had no objections to the proposed designation. The
+           Netherlands further noted that, based on the information available to it, it could not
+           conclude whether Alibaba is established in the Union, nor whether Alibaba
+           Netherlands is Alibaba’s legal representative in the Union.
+     (6)   As regards the second and third issues, the Commission observes that the purpose of
+           the present Decision is solely to designate AliExpress as a very large online platform
+           pursuant to Article 33(4) of the Regulation (EU) 2022/2065. While the Commission
+           cannot exclude that the provider of AliExpress online platform in the Union within the
+           meaning of Regulation (EU) 2022/2065 may also include Alibaba Group, the
+           Commission lacks the investigative powers prior to designation to obtain the necessary
+           information to identify all legal entities forming the economic unit providing the
+           service to be designated. In any event, and without prejudice to any position that the
+           Commission may take regarding this issue in the future, as well as any position in the
+           future regarding that provider’s obligation to publish information on the average
+           monthly active recipients in the Union, the Commission considers that it is
+           unnecessary to resolve those issues at this stage.
+     (7)   In light of the foregoing considerations, the Commission concludes that AliExpress
+           should be designated as a very large online platform within the meaning of Article
+           33(1) of Regulation (EU) 2022/2065.
+     (8)   Based on the information provided by Alibaba Singapore and the Netherlands, it is
+           unclear whether Alibaba Netherlands in any way operates AliExpress in the Union. It
+           is therefore unclear whether Alibaba Netherlands can be considered to constitute the
+           main establishment of the provider of that service in the Union within the meaning of
+
+
+     3
+           Preliminary findings, recital 7.
+     4
+           Preliminary findings, recital 10.
+     5
+           Alibaba Singapore’s observations on the preliminary findings, section II, para 14.
+     6
+           Alibaba Singapore’s observations on the preliminary findings, section III.
+     7
+           Alibaba Singapore’s observations on the preliminary findings, section I.
+
+
+
+EN                                                        2                                           EN
+            Article 56(1) of Regulation (EU) 2022/2065, read in the light of the explanations given
+            in recital 123 of that regulation.
+     (9)    This Decision is therefore addressed to Alibaba Netherlands, which according to the
+            information available to the Commission is a Dutch subsidiary of the group of legal
+            entities controlled by Alibaba Group, as well as to Alibaba Singapore, which
+            according to the information provided by that legal entity operates AliExpress in the
+            Union. A copy of this Decision is sent to Alibaba Group,
+     HAS ADOPTED THIS DECISION:
+
+
+
+                                               Article 1
+     AliExpress is designated as a very large online platform within the meaning of Regulation (EU)
+     2022/2065.
+
+                                               Article 2
+     This Decision is addressed to:
+     (1)      Alibaba (Netherlands) B.V., Herengracht 448, 1017 CA Amsterdam, the Kingdom of
+              the Netherlands; and
+     (2)      Alibaba.com Singapore E-commerce Private Limited, 51 Bras Basah Road #04-08
+              Lazada One, Singapore 189554.
+     Done at Brussels, 25.4.2023
+
+
+
+                                                 For the Commission
+                                                 Thierry BRETON
+                                                 Member of the Commission
+
+
+
+
+EN                                                 3                                                  EN

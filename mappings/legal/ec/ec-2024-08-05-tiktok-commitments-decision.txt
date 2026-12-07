@@ -1,0 +1,1036 @@
+Title: TikTok: decision accepting binding commitments – Commission decision
+Page title: 
+URL: https://ec.europa.eu/newsroom/dae/redirection/document/108453
+Retrieved: 2026-12-03
+SHA-256 (text below): cb34049dad327f1914e56c84249a87e2ee78cd2039741061cfbd13ba6c0cf480
+
+EUROPEAN
+                     COMMISSION
+
+
+
+
+                                                 Brussels, 5.8.2024
+                                                 C(2024) 5654 final
+
+
+
+
+                          COMMISSION DECISION
+
+                                   of 5.8.2024
+
+     relating to a proceeding under Article 71 of Regulation (EU) 2022/2065
+
+             Case DSA.100121 - TikTok Lite Rewards programme
+
+
+
+
+                       (Only the English text is authentic)
+
+
+
+
+EN                                                                            EN
+                                       COMMISSION DECISION
+
+                                                 of 5.8.2024
+
+                relating to a proceeding under Article 71 of Regulation (EU) 2022/2065
+
+                        Case DSA.100121 - TikTok Lite Rewards programme
+
+
+                                    (Only the English text is authentic)
+
+
+
+
+     THE EUROPEAN COMMISSION,
+     Having regard to the Treaty on the Functioning of the European Union,
+     Having regard to the Agreement on the European Economic Area,
+     Having regard to Regulation (EU) 2022/2065 of the European Parliament and of the Council
+     of 19 October 2022 on a Single Market for Digital Services and amending Directive
+     2000/31/EC (Digital Services Act), and in particular Article 71 thereof,1
+     Having regard to Commission Implementing Regulation (EU) 2023/1201 on detailed
+     arrangements for the conduct of certain proceedings by the Commission pursuant to
+     Regulation (EU) 2022/2065 of the European Parliament and of the Council (‘Digital Services
+     Act’),2
+     Having regard to the Commission decision of 22 April 2024 to initiate proceedings in case
+     DSA.100121,3
+     Whereas:
+
+     1.      INTRODUCTION
+     (1)    In accordance with Article 71 of Regulation (EU) 2022/2065, the Commission hereby
+            makes binding the commitments offered by TikTok Technology Limited (“TTTL”) in
+            case DSA.100121 and declares that there are no further grounds for action in that case.
+
+     2.      PROCEDURE
+     (2)    By decision of 25 April 2023, the Commission designated TikTok as a very large
+            online platform (“VLOP”) pursuant to Article 33(4) of Regulation (EU) 2022/2065
+            (the “Designation Decision”).4 On the following day, the Designation Decision was
+            notified to TTTL as the main establishment of the provider of TikTok in the Union
+
+     1
+            OJ L 277, 27.10.2022, page 1.
+     2
+            OJ L 159, 22.06.2023, page 51.
+     3
+            Commission Decision C(2024) 2808 final.
+     4
+            Commission Decision C(2023) 2720 final.
+
+
+
+
+EN                                                    1                                               EN
+           within the meaning of Article 56(1) of Regulation (EU) 2022/2065.5 A copy of the
+           Designation Decision was sent to ByteDance Limited (“ByteDance”), the company
+           controlling the group of legal entities to which TTTL belongs. For the reasons set out
+           in Section 3 below, the Commission considers TTTL and ByteDance, together with all
+           the legal entities directly or indirectly controlled by ByteDance, as the provider of
+           TikTok within the meaning of Regulation (EU) 2022/2065.
+     (3)   Pursuant to Articles 33(6) and 92 of Regulation (EU) 2022/2065, the provider of
+           TikTok was required to comply with that Regulation in relation to TikTok as of four
+           months after the notification of the Designation Decision, namely as of 28 August
+           2023.
+     (4)   By electronic communication of 29 March 2024, the provider of TikTok informed the
+           Commission that it “will shortly begin limited testing of a new app called ‘TikTok Lite’
+           in a select few European markets (Spain and France). TikTok Lite aims to provide
+           users with an alternative video viewing experience that uses less data, and subject to
+           eligibility, the opportunity to participate in new reward programs. This is another
+           entry point into the same TikTok content, and users will log in using their same
+           credentials and, where applicable, content will sync across the platform. This will be
+           subject to the same [Digital Services Act] compliance safeguards as applicable to the
+           main app”.
+     (5)   On 15 April 2024, the Commission held a teleconference with representatives of the
+           provider of TikTok to discuss TikTok Lite and its rewards programme after it was
+           launched in Spain and in France.
+     (6)   By letter of 17 April 2024, the Commission sent a request for information pursuant to
+           Articles 34(3) and 67(1) of Regulation (EU) 2022/2065 to the provider of TikTok
+           requesting certain documents and information regarding its compliance with Articles
+           34 and 35 of Regulation (EU) 2022/2065 in relation to TikTok Lite and its rewards
+           programme. More specifically, the Commission requested the provider of TikTok to
+           produce, within 24 hours, the report setting out the results of the ad hoc risk
+           assessment that that provider was obliged to conduct pursuant to Article 34 of
+           Regulation (EU) 2022/2065 and to transmit to the Commission pursuant to Article
+           42(4) of that Regulation. The Commission set a deadline of 26 April 2024 for the
+           remainder of the information requested to enable it to assess that ad hoc risk
+           assessment and whether the mitigation measures the provider of TikTok had put in
+           place in relation to the systemic risks to which TikTok Lite gives rise in the Union
+           were reasonable, proportionate, effective, and tailored to the specific systemic risks
+           identified pursuant to Article 34 of Regulation (EU) 2022/2065.
+     (7)   By electronic communication of 18 April 2024, TTTL responded to the Commission’s
+           request for information by requesting an extension, until 3 May 2024, to produce the
+           ad hoc risk assessment report, the underlying documents, and the information
+           requested.
+     (8)   Having not received the ad hoc risk assessment report pursuant to its request for
+           information within the requested deadline, the Commission adopted, on 22 April 2024,
+           a request for information by decision (the “TikTok Lite RFI Decision”) requiring the
+           provider of TikTok to supply that report within 24 hours.6 That decision also required
+
+     5
+           The Commission received an acknowledgement of receipt on 27 April 2023.
+     6
+           Commission Decision C(2024) 2809 final.
+
+
+
+
+EN                                                    2                                               EN
+            the provider of TikTok to provide, before 3 May 2024, the other information requested
+            in relation to the risk assessment and the mitigation measures put in place.
+     (9)    On 22 April 2024, the Commission also adopted a decision initiating proceedings (the
+            “Initiation of Proceedings Decision”) to investigate three suspected infringements of
+            Regulation (EU) 2022/2065 in relation to the deployment of TikTok Lite in the Union.
+             –      First, the Commission suspected that the provider of TikTok had failed to
+                    diligently identify, analyse, and assess systemic risks in the Union stemming
+                    from the rewards programme of TikTok Lite before deploying that
+                    functionality in the Union, as required by Article 34 of Regulation (EU)
+                    2022/2065. Second, the Commission suspected that the provider of TikTok had
+                    failed to put in place reasonable, proportionate, and effective mitigation
+                    measures that are tailored to the specific systemic risks to which the rewards
+                    programme of TikTok Lite gives rise in the Union, as required by Article 35 of
+                    Regulation (EU) 2022/2065.
+             –      Third, the Commission suspected that the provider of TikTok had failed to
+                    transmit the report setting out the results of the ad hoc risk assessment in
+                    relation to the deployment of the rewards programme of TikTok Lite in the
+                    Union, as required by Article 42(4) of Regulation (EU) 2022/2065.
+     (10)   The Commission also informed the provider of TikTok of its intention to adopt a
+            decision, pursuant to Article 70(1) of Regulation (EU) 2022/2065, ordering that
+            provider to suspend, for 60 days, the launch of the rewards programme of TikTok Lite
+            in the Union and to withdraw that functionality in those Member States where it has
+            already been launched.
+     (11)   By electronic communication of 23 April 2024, TTTL transmitted a document dated
+            31 March 2024 and entitled “Digital Services Act – Critical Impact Risk Assessment
+            (Article 34) (20233-2024 – No.2)” which, according to TTTL, set out the results of the
+            preliminary assessment conducted prior to making TikTok Lite available in the trial
+            markets of Spain and France7 (hereafter the “Preliminary Risk Report”).
+     (12)   By letter of 24 April 2024, TTTL informed the Commission that it would voluntarily
+            suspend the TikTok Lite Rewards programme for an initial period of 60 days. TTTL
+            explained that that rewards programme would be suspended in Spain and in France,
+            such that users would not be able to engage in tasks to accumulate points under that
+            programme during that 60-day period and would no longer be able to redeem rewards
+            (after a limited period of time). TTTL further explained that, during such period, it
+            would not deploy the rewards programme elsewhere in the Union (i.e., outside of
+            Spain or France). By electronic communication of 28 May 2024, TTTL extended the
+            voluntary suspension period until 31 August 2024.
+     (13)   By letter of 3 May 2024, TTTL provided to the Commission the other information
+            requested by the Commission in its reply to the TikTok Lite RFI Decision (hereafter
+            the “Reply to the TikTok Lite RFI Decision”).
+     (14)   By electronic communication of 11 June 2024, TTTL informed the Commission of its
+            willingness to explore the possibility of offering commitments pursuant to Article 71
+
+
+
+     7
+            The provider of TikTok later provided this document as Reply to the TikTok Lite RFI Decision, Annex
+            A.
+
+
+
+
+EN                                                      3                                                         EN
+            of Regulation (EU) 2022/2065 to ensure compliance with the provisions of that
+            regulation invoked in the Initiation of Proceedings Decision.
+     (15)   On 2 July 2024, the Commission held a meeting with representatives of the provider
+            of TikTok to discuss the Commission’s investigation into the rewards programme of
+            TikTok Lite and the procedure for offering commitments pursuant to Article 71 of
+            Regulation (EU) 2022/2065.
+     (16)   On 12 July 2024, a meeting was held between the Commission and the representatives
+            of the provider of TikTok (“the Meeting of 12 July 2024”) during which the
+            Commission’s suspicions in relation to the deployment of the rewards programme of
+            TikTok Lite in the Union were reiterated, so as to allow that provider to express its
+            views on those suspicions and take them into consideration for the purposes of
+            formally offering commitments pursuant to Article 71 of Regulation (EU) 2022/2065
+            that would adequately address those suspicions.8 The minutes of that meeting were
+            approved by the representatives of TTTL and the Commission.
+     (17)   By letter of 22 July 2024, TTTL, without acknowledging any infringement to
+            Regulation (EU) 2022/2065, offered two commitments pursuant to Article 71 of that
+            regulation to ensure compliance with the provisions of that regulation invoked by the
+            Commission in the Initiation of Proceedings Decision.
+
+     3.      THE PROVIDER OF TIKTOK
+     (18)   The Commission considers that the notion of provider under Regulation (EU)
+            2022/2065 is a functional one and encompasses every entity engaged in an economic
+            activity, such as the provision of intermediary services, regardless of its legal status
+            and the way in which it is financed.9 Union law recognises that different companies
+            belonging to the same group may form an economic unit and therefore may constitute
+            a provider within the meaning of Regulation (EU) 2022/2065, if the companies
+            concerned do not determine independently their own conduct in the market.10
+     (19)   In other areas of Union law, it has been confirmed that the conduct of a subsidiary can
+            also be imputed to its parent where the parent exercises a decisive influence over it,
+            namely where that subsidiary does not decide upon its own conduct on the market
+            independently, but carries out, in all material respects, the instructions given to it by its
+            parent company.11
+
+
+     8
+            By letters of 23 April 2024, 24 April 2024, and 3 May 2024, TTTL made its views known on the
+            suspected non-compliance identified by the Commission in the Decision Initiating the Proceedings.
+     9
+            See, by analogy Judgment of 19 February 2002, Wouters and Others, C-309/99, EU:C:2002:98,
+            paragraph 46.
+     10
+            See, by analogy Judgments of 14 July 1972, Imperial Chemical Industries v Commission, C-48/69,
+            EU:C:1972:70, paragraphs 132-133; of 12 July 1984, Hydrotherm Gerätebau, C-170/83,
+            EU:C:1984:271, paragraph 11; of 14 November 1984, Intermills v Commission, 323/82,
+            EU:C:1984:345, paragraph 11; and of 16 December 2010, AceaElectrabel Produzione v Commission,
+            C‑480/09 P, EU:C:2010:787, paragraph 64.
+     11
+            See, by analogy judgments of 10 September 2009, Akzo Nobel and others v Commission, C-97/08 P,
+            EU:C:2009:536, paragraph 61; of 1 October 2013, Elf Aquitaine v Commission, C-521/09 P,
+            EU:C:2011:620, paragraphs 57 and 63; of 19 July 2012, Alliance One International and Standard
+            Commercial Tobacco v Commission and Commission v Alliance One International and Others, joined
+            cases C-628/10 P and C-14/11 P, EU:C:2012:479, paragraphs 43 and 46; of 8 May 2013, ENI v
+            Commission, C-508/11 P, EU:C:2013:289, paragraph 47; of 16 November 2000, Sotra Kopparbergs
+            Bergslags v Commission, C-286/98 P, EU:C:2000:630, paragraph 29; of 23 January 2014, Evonik
+
+
+
+
+EN                                                     4                                                        EN
+     (20)   Based on the available information, it appears that ByteDance holds a 100% equity
+            interest in TikTok Information Technologies UK Limited,12 the parent company of a
+            group of legal entities to which TTTL belongs.13 In fact, TikTok Information
+            Technologies UK Limited is the sole shareholder of TTTL,14 which is described as the
+            “operator of TikTok for users in the European Economic Area”.15
+     (21)   These functional, economic, and organic links demonstrate that ByteDance exerts
+            decisive influence over the provision of the service TikTok in the Union, so that it
+            should be considered the controlling entity of a group of legal entities which together
+            form a single economic unit constituting the provider of the TikTok service in the
+            Union.16
+     (22)   Since only TTTL offered commitments pursuant to Article 71 of Regulation (EU)
+            2022/2065 to address the Commission’s suspicions that the provider of TikTok had
+            failed to comply with its obligations under Articles 34 and 35 of Regulation (EU)
+            2022/2065 in relation to the deployment of the rewards programme of TikTok Lite in
+            the Union, this Decision is only addressed to that legal entity, as the main
+            establishment of that provider in the Union within the meaning of Article 56(1) of
+            Regulation (EU) 2022/2065. However, the Commission maintains its position that the
+            provider of TikTok in the Union consists of both TTTL and ByteDance, the legal
+            entity ultimately controlling the group of companies to which TTTL belongs, and
+            therefore also sends a copy of this Decision to ByteDance.
+
+     4.      DESCRIPTION OF THE TIKTOK LITE REWARDS PROGRAMME
+     (23)   In April 2024, the provider of TikTok launched a new software application (“app”) in
+            the Union called “TikTok Lite”.17 TikTok Lite is a standalone app which is designed
+
+
+            Degussa et AlzChem v Commission, T-391/09, EU:T:2014:22, paragraph 77; of 11 July 2013,
+            Commission v Stichting Administratiekantoor Portielje, C-440/11 P, EU:C:2013/514, paragraph 41.
+     12
+            See ByteDance, Corporate Structure, https://www.bytedance.com/en/, accessed on 12 July 2024.
+     13
+            TikTok Information Technologies UK Limited, Annual Report and Financial Statements for the year
+            ended        31       December          2022,     page      35,        https://find-and-update.company-
+            information.service.gov.uk/company/10165711/filing-
+            history/MzM5MjQ3NTYxMWFkaXF6a2N4/document?format=pdf&download=0, accessed on 15 July
+            2024.
+     14
+            Companies Registration Office, TikTok Technology Limited – Form B1C – Annual Return General –
+            Effective from 30 September 2023, page 3, https://core.cro.ie/e-commerce/company/668251, accessed
+            on 16 July 2024.
+     15
+            TikTok Information Technologies UK Limited, Annual Report and Financial Statements for the year
+            ended        31       December          2022,     page      35,        https://find-and-update.company-
+            information.service.gov.uk/company/10165711/filing-
+            history/MzM5MjQ3NTYxMWFkaXF6a2N4/document?format=pdf&download=0 , accessed on 15 July
+            2024. TikTok Information Technologies UK Limited, Annual Report and Financial Statements for
+            the    year     ended     31     December     2022,    page    35,     https://find-and-update.company-
+            information.service.gov.uk/company/10165711/filing-
+            history/MzM5MjQ3NTYxMWFkaXF6a2N4/document?format=pdf&download=0, accessed on 15 July
+            2024.
+     16
+            See, by analogy, judgments of 10 September 2009, Akzo Nobel and others v Commission, C-97/08 P,
+            EU:C:2009:536, paragraphs 60 to 63 and of 27 January 2021, Goldman Sachs v Commission, Case C-
+            595/18 P, EU:C:2021:73, paragraph 32.
+     17
+            The TikTok Lite app was made available in Spain and in France via Google Play and the App Store on
+            2 April 2024. The rewards features were made available on 8 April 2024 on Google Play (with the
+            exception of the “refer a friend” feature which was made available to users in France and in Spain on 17
+            April 2024) and on 17 April on the App Store. See Reply to the TikTok Lite RFI Decision, Question 5.
+
+
+
+
+EN                                                        5                                                            EN
+            for users of TikTok who access that service either with their mobile phones that are
+            equipped with less data storage or mobile phones that operate on mobile networks
+            with the use of 2G or 3G technologies. The TikTok Lite app promises less data usage
+            than the main TikTok app. According to the provider of TikTok, TikTok Lite’s target
+            audience is 18+ users.18 The provider of TikTok confirmed that TikTok Lite is part of
+            the TikTok service that was designated as a VLOP in the Designation Decision.19
+     (24)   While TikTok Lite shares much – but not all20 – of the same functionalities as the
+            main TikTok app, TikTok Lite also introduced a new type of rewards programme.21
+            On TikTok Lite, users aged 18 and above are eligible to participate in a so-called
+            “TikTok Lite Rewards programme” which “incentivises users to engage with content
+            by rewarding them with points which can be redeemed [for] creator gifts/ third party
+            gift cards”.22
+     (25)   Under the TikTok Lite Rewards programme, users can accumulate virtual points
+            (“Points”) by participating in five different tasks (“Tasks”): watching content (“Watch
+            Task”), liking content (“Like Task”), following creators (“Follow Task”),
+            recommending the TikTok Lite app to friends (“Referral Task”), and checking-in on
+            the app daily (“Check-in Task”). As part of the Check-in Task, users can set calendar
+            reminders to log into the TikTok Lite app through the default calendar app of their
+            phone. The Tasks are displayed in the “Reward Center”, where users can find a list of
+            such Tasks with the Points they can earn (e.g., “like 3 videos and obtain 100 points”,
+            or “discover videos to obtain up to 33 465 points”). Users also receive a one-time
+            “new user bonus” which awards them Points without having to perform any Task.
+     (26)   Users of TikTok Lite can redeem Points for certain rewards (“Rewards”) in the
+            Reward Center. The more Points a user accumulates, the greater the value of the
+            Rewards. Users can redeem their Points for two types of Rewards:
+     •       Gift cards from third party partners (such as Amazon and PayPal). For this type of
+             Reward, a minimum amount of 10 000 Points is necessary to redeem Rewards, and
+             the conversion rate between Points and EUR is 1000 Points = EUR 0,1; and
+     •       Virtual coins (“Coins”) that can be used to send gifts23 to creators on TikTok. For
+             this type of Reward, there is no minimum redemption amount, and the conversion
+             rate between Points and Coins is approximately 112 Points = 1 Coin.24
+     (27)   Users of TikTok Lite log in to the app using the same credentials25 that they use on the
+            main TikTok app or when accessing TikTok through a web-browser.26 The basic
+
+     18
+            Reply to the TikTok Lite RFI Decision, Annex A, page 1.
+     19
+            Reply to the TikTok Lite RFI Decision, Question 4.
+     20
+            The LIVE functionality and the ads have not been included in the TikTok Lite for launch. See Reply to
+            the TikTok Lite RFI Decision, Annex I, page 3.
+     21
+            Reply to the TikTok Lite RFI Decision, Annex A, page 1.
+     22
+            Reply to the TikTok Lite RFI Decision, Annex E, page 3.
+     23
+            The Product Requirement Document explains that “[t]o redeem virtual gifts with points, users must
+            first exchange their points for TikTok Coins. Once they have Coins available, when watching a
+            creator's video, users can redeem and activate virtual gifts to send to that creator. The most affordable
+            virtual gift available is valued at 5 TikTok Coins, which approximately equates to 560 points (in 2024).
+            Upon successfully confirming your age, users can redeem a virtual gift provided they have accumulated
+            at least 560 points”. See Reply to the TikTok Lite RFI Decision, Annex I, page 18.
+     24
+            Reply to the TikTok Lite RFI Decision, Annex I, page 17.
+     25
+            When a user logs in on TikTok Lite for the first time with an existing TikTok account on which they are
+            at least 18 years old, they will not have to go through the initial age gate and will see the entry points
+
+
+
+
+EN                                                         6                                                             EN
+            settings and information, including the screen time reminders,27 are shared between
+            TikTok Lite and the main TikTok app when using the same user account.28
+     (28)   When accessing the Rewards Center for the first time, users are presented with a pop-
+            up informing them that by clicking “Continue” they agree to the terms and conditions
+            of the TikTok Lite Rewards programme and they declare to be 18 years old or older.
+            To access the Watch Task and redeem Rewards, all users must confirm that they are
+            18 years old or older through the age confirmation process.29 Users who have not
+            confirmed their age are asked through regular pop-ups to confirm their age through the
+            age confirmation process . Such pop-ups will be triggered when a user accumulates
+            10 000 Points and re-enters the Rewards Center. If users dismiss the pop-up, new pop-
+            ups will appear every 7 days or after every 50 000 Points a user accumulates. There is
+            no limit to the number of times that a user can dismiss these pop-ups.
+
+     5.      THE COMMISSION’S SUSPICIONS
+     (29)   As explained in recital (9) above, the Decision Initiating the Proceedings sets out, in a
+            preliminary manner, three suspected infringements of Regulation (EU) 2022/2065 that
+            the Commission considered that the provider of TikTok had committed in relation to
+            the deployment of the TikTok Lite Rewards programme in the Union. Following the
+            transmission of the Preliminary Risk Report by the provider of TikTok on 23 April
+            2024, the Commission continued to investigate whether that provider had complied
+            with Articles 34 and 35 of that Regulation in relation to the deployment of TikTok
+            Lite Rewards Programme in the Union.
+     5.1.    Suspicions regarding compliance with Article 34 of Regulation (EU) 2022/2065
+     (30)   Pursuant to Article 34(1) of Regulation (EU) 2022/2065, “[p]roviders of very large
+            online platforms and of very large online search engines shall diligently identify,
+            analyse and assess any systemic risks in the Union stemming from the design or
+            functioning of their service and its related systems, including algorithmic systems, or
+            from the use made of their services. They shall carry out the risk assessments by the
+            date of application referred to in Article 33(6), second subparagraph, and at least once
+            every year thereafter, and in any event prior to deploying functionalities that are likely
+            to have a critical impact on the risks identified pursuant to this Article […]”.30
+
+
+            into the Reward Center. When they enter the Reward Center for the first time, they will be asked to
+            agree to the applicable terms and conditions. A pop-up will be displayed stating that users must be at
+            least 18 years old to continue. See Reply to the TikTok Lite RFI Decision, Annex I, page 10. When a
+            user logs in on TikTok Lite for the first time with an account for which they have signed up as being
+            13-17 years old (“Younger Users”), they will be shown a one-time pop-up that “nudges” them to use
+            the main app. See Reply to the TikTok Lite RFI Decision, Annex I, page 8.
+     26
+            New users to the TikTok ecosystem or users who do not want to use the same credentials as they use for
+            the “main app” are shown the first “age gate” when they sign up to TikTok Lite. See Reply to the
+            TikTok Lite RFI Decision, Annex I, page 7.
+     27
+            As explained in the Product Requirements Document, “If a user has set any screen time reminders,
+            activity on either the main TikTok or TikTok Lite platforms will be synchronised. Time spent on the
+            main TikTok platform will also contribute to the screen time on TikTok Lite, and vice versa. The screen
+            time reminder pop-up will be triggered once the combined time spent on TikTok main and Lite reaches
+            the daily screen time limit set by the user.” See Reply to the TikTok Lite RFI, Annex I, page 8.
+     28
+            Reply to the TikTok Lite RFI Decision, Annex I, page 8.
+     29
+            Users have three options to confirm their age: (i) a selfie with government-issued ID, (ii) credit card
+            authorisation, and (iii) facial age estimation.
+     30
+            Emphasis added by the Commission.
+
+
+
+
+EN                                                        7                                                           EN
+     (31)   In the Initiation of Proceedings Decision, the Commission suspected that the provider
+            of TikTok had failed to diligently identify, analyse, and assess systemic risks in the
+            Union stemming from the TikTok Lite Rewards programme before deploying that
+            functionality in the Union, as required by Article 34(1) of Regulation (EU) 2022/2065.
+            More specifically, the Commission raised concerns that the various incentives
+            (including financial) that the TikTok Lite Rewards programme offers to users to spend
+            time and perform certain Tasks on TikTok Lite, such as watching and liking content,
+            following creators and checking-in on the app daily, were liable to have actual or
+            foreseeable serious negative consequences for a person’s physical and mental well-
+            being and negative effects for the exercise of the rights of the child, as well as in
+            relation to the protection of minors, which the provider of TikTok had not diligently
+            identified, analysed and assessed prior to the deployment of TikTok Lite in the Union.
+     (32)   An analysis of the Preliminary Risk Report and the Reply to the TikTok Lite RFI
+            Decision further confirms this suspicion. The Preliminary Risk Report does not
+            constitute an ad hoc risk assessment of the TikTok Lite Rewards programme within
+            the meaning of Article 34(1) of Regulation (EU) 2022/2065, but only a preliminary
+            analysis to determine whether such an ad hoc risk assessment was necessary. The
+            Reply to the TikTok Lite RFI Decision reveals that the provider of TikTok did not
+            consider itself legally required to perform such an ad hoc risk assessment prior to
+            deploying the TikTok Lite Rewards programme in the Union, since it concluded, after
+            a preliminary analysis, that that programme was “[n]ot likely to have a critical impact
+            on a systemic risk, but requires close monitoring before further deployment”.31
+     (33)   The Commission does not agree with that conclusion. The TikTok Lite Rewards
+            programme makes use of multiple problematic design patterns to retain users on the
+            service,32 in particular by directly rewarding them for habitual use and extended
+            engagement with TikTok Lite. More specifically, the TikTok Lite Rewards
+            programme uses many “attention capture damaging patterns”, which the academic
+            literature defines as “patterns that manipulate users into spending their time and
+            attention in ways that go against their interests”,33 such as the use of repetitive and
+            time-consuming tasks (“grinding”),34 the use of Points (“intermediate currency”), and
+            the forced use of the app at scheduled times (“playing by appointment”).35
+     (34)   The Commission suspects that the combination of these different attention capture
+            damaging patterns on TikTok Lite creates a risk of developing problematic social
+            media use36 and behavioural addiction in recipients of that service,37 in particular by
+
+     31
+            Reply to the TikTok Lite RFI Decision, Annex A, page 7.
+     32
+            Social media platforms typically employ persuasive dark patterns, which include “attention capture
+            damaging patterns” (ACDP) (cf. Monge Roffarello et al. 2023), in order to increase users’ time spent
+            using the service regardless of the users’ best interests, with the ultimate goal of increasing business
+            revenue. In the case of ACDP, the harm is “attentional”, i.e., it consists in manipulating users’ attention
+            and time. See Alberto Monge Roffarello, Kai Lukoff and Luigi De Russis, ‘Defining and Identifying
+            Attention Capture Deceptive Designs in Digital Interfaces’, Proceedings of the 2023 CHI Conference
+            on Human Factors in Computing Systems (Association for Computing Machinery 2023)
+            <https://dl.acm.org/doi/10.1145/3544548.3580729> accessed 14 March 2024.
+     33
+            Monge Roffarello, Lukoff and De Russis (n 31).
+     34
+            ibid; José P Zagal, Staffan Björk and Chris Lewis, ‘Dark Patterns in the Design of Games’ (2013)
+            <https://urn.kb.se/resolve?urn=urn:nbn:se:ri:diva-24252> accessed 19 April 2024.
+     35
+            Monge Roffarello, Lukoff and De Russis (n 31).
+     36
+            Problematic Social Media Use is a commonly used concept in the scientific literature, which aims to
+            capture the emerging and growing knowledge on the negative consequences associated with the
+            excessive use of social media. According to a recent study, problematic social media use broadly refers
+
+
+
+
+EN                                                          8                                                             EN
+            reinforcing frequent and extended engagement with tangible rewards (i.e., in
+            quantifiable forms like virtual or real currencies). In this regard, the Commission
+            observes that certain forms of rewards offered on TikTok Lite, including variable,
+            random (i.e., unpredictable), and frequent rewards, have been found by the academic
+            literature to be particularly efficient in triggering dopamine releases in users in a way
+            that can lead to behavioural addictions.38 Those types of rewards, and the way in
+            which users interact with them on TikTok Lite, may lead to habitual use and self-
+            control issues, which, according to the academic literature, are central forces in the
+            development of problematic social media use and behavioural addiction.39 Beyond
+            those rewards, the Commission considers the online interface of TikTok Lite to
+            present many attention capture design patterns, such as countdowns for the collection
+            of Points, progress bars, and the automatic creation of calendar reminders, which
+            contribute to forming habits and increase the risk of problematic social media use and
+            addictive behaviour in recipients of the service.
+     (35)   The Commission therefore suspects that the deployment of the TikTok Lite Rewards
+            programme in the Union was likely to have a critical impact on the risks associated
+            with the development of problematic social media use and behavioural addiction,
+            having actual or foreseeable serious negative consequences for a person’s physical or
+            mental well-being, actual or foreseeable negative effects in relation to the protection of
+            minors, and actual or foreseeable serious negative effects for the exercise of the rights
+            of the child.40 While the provider of TikTok acknowledged the existence of a risk that
+            the TikTok Lite Rewards programme may lead to a habitual increase in the amount of
+
+            to an excessive and incontrollable use of social media platforms with detrimental consequences on the
+            user’s personal, professional, or social functioning (Calanthe Hendrikse and Maria Limniou, ‘The Use
+            of Instagram and TikTok in Relation to Problematic Use and Well-Being’ [2024] Journal of
+            Technology in Behavioral Science <https://doi.org/10.1007/s41347-024-00399-6> accessed 18 March
+     37
+            Behavioural addiction to social media, or social media addiction, is a growing concern in the
+            community of mental health practitioners and researchers. Even though social media addiction is not a
+            disorder currently recognized in the International Classification of Diseases, some researchers have
+            claimed that it is an emerging type of behavioural addiction, characterised as a severe form of
+            maladaptive behaviour (i.e. a severe form of problematic social media use) (Ofir Turel and Alexander
+            Serenko, ‘The Benefits and Dangers of Enjoyment with Social Networking Websites’ [2012] European
+            Journal of Information Systems <https://www.tandfonline.com/doi/abs/10.1057/ejis.2012.1> accessed
+            26 July 2024)
+     38
+            Luke Clark and Martin Zack, ‘Engineered Highs: Reward Variability and Frequency as Potential
+            Prerequisites of Behavioural Addiction’ (2023) 140 Addictive Behaviors 107626; CB Ferster and BF
+            Skinner,         Schedules        of        Reinforcement       (Appleton-Century-Crofts         1957)
+            <https://pubmed.ncbi.nlm.nih.gov/36701907/> accessed 12 July 2024.
+     39
+            Clark and Zack (n 37); Hunt Allcott, Matthew Gentzkow and Lena Song, ‘Digital Addiction’ (2022)
+            112 American Economic Review 2424. <https://www.aeaweb.org/articles?id=10.1257/aer.20210867>
+            accessed 22 July 2024.
+     40
+            The Commission observes that problematic social media use and behavioural addiction lead to a vast
+            array of serious consequences for both adults and adolescents. See, amongst others, Mark Griffiths and
+            others, ‘Excessive and Problematic Use of Social Media in Adolescence: A Brief Overview’ (Written
+            evidence submitted by International Gaming Research Unit, Nottingham Trent University (SMH0091)
+            2018) < https://researchmgt.monash.edu/ws/portalfiles/portal/258448924/258448864_oa.pdf> accessed
+            12 July 2024; Cecilie Schou Andreassen and others, ‘The Relationship between Addictive Use of Social
+            Media and Video Games and Symptoms of Psychiatric Disorders: A Large-Scale Cross-Sectional
+            Study’ (2016) 30 Psychology of Addictive Behaviors 252 < https://pubmed.ncbi.nlm.nih.gov/26999354/
+            > accessed 12 July 2024. The Commission further notes that adolescents are of particular vulnerability.
+            See, amongst other, Adriana Galván, ‘The Teenage Brain: Sensitivity to Rewards’ (2013) 22 Current
+            Directions                 in                   Psychological               Science                 88
+            <https://journals.sagepub.com/doi/full/10.1177/0963721413480859> accessed 12 July 2024.
+
+
+
+
+EN                                                        9                                                           EN
+            time spend on TikTok, leading to impacts on wellbeing and mental health,41 it does not
+            appear to have diligently identified, analysed, or assessed the risks associated with the
+            TikTok Lite Rewards programme prior to launching that functionality in the Union, as
+            required by Article 34(1) of Regulation (EU) 2022/2065.
+     (36)   Consequently, the Commission suspects that the provider of TikTok infringed Article
+            34(1) of Regulation (EU) 2022/2065 by failing to perform an ad hoc risk assessment
+            prior to deploying the TikTok Lite Rewards programme in the Union, as required by
+            that provision.
+     5.2.    Suspicions regarding compliance with Article 35 of Regulation (EU) 2022/2065
+     (37)   Pursuant to Article 35 of Regulation (EU) 2022/2065, “[p]roviders of very large online
+            platforms and of very large online search engines shall put in place reasonable,
+            proportionate and effective mitigation measures, tailored to the specific systemic risks
+            identified pursuant to Article 34, with particular consideration to the impacts of such
+            measures on fundamental rights”.
+     (38)   As explained in the Decision Initiating the Proceedings, the Commission suspected
+            that the provider of TikTok had failed to comply with that provision, since it had not
+            put in place reasonable, proportionate and effective mitigation measures that are
+            tailored to the systemic risks to which the TikTok Lite Rewards programme gives rise
+            in the Union.
+     (39)   An analysis of the Reply to the TikTok Lite RFI Decision confirms this suspicion. In
+            that Reply, the provider of TikTok primarily considered that, since it had concluded
+            that the likely critical impact threshold for an ad hoc risk assessment pursuant to
+            Article 34 of Regulation (EU) 2022/2065 was not met,42 the requirement to put
+            mitigation measures in place pursuant to Article 35 of Regulation (EU) 2022/2065 was
+            not triggered in relation to the deployment of the TikTok Lite Rewards programme.43
+            As already explained Section 5.1 above, the Commission does not agree with the
+            conclusion that the likely critical impact threshold for an ad hoc risk assessment
+            pursuant to Article 34(1) of Regulation (EU) 2022/2065 was not met in relation to the
+            deployment of the TikTok Lite Rewards programme in the Union.
+     (40)   The underlying logic of the risk management framework created under Regulation
+            (EU) 2022/2065 is that, as required by Article 34 thereof, providers of VLOPs and
+            very large search engines (“VLOSEs”) must, first, diligently identify, analyse and
+            assess any systemic risks stemming from the design, functioning, or (mis)use of their
+            service. Performing such a diligent risk assessment offers providers of VLOPs and
+            VLOSEs the possibility to obtain the information necessary to put in place reasonable,
+            proportionate, and effective mitigation measures, tailored to the specific systemic risks
+            identified during the risk assessment. This does not mean, however, that the legal
+            requirement to put in place reasonable, proportionate, and effective mitigation
+            measures is only applicable if the providers of VLOPs and VLOSEs have carried out a
+            diligent risk assessment. Indeed, Article 35 of Regulation (EU) 2022/2065 creates self-
+
+     41
+            The provider of TikTok formally identified in its Preliminary Risk Report four systemic risks in relation
+            to the TikTok Lite Rewards programme. Throughout the four risks that the provider of TikTok
+            identified, the provider of TikTok acknowledges that TikTok Lite may lead to a habitual increase in the
+            amount of time spend on TikTok, leading to impacts on wellbeing and mental health. See Reply to the
+            TikTok Lite RFI Decision, Annex A, pages 4-5.
+     42
+            See Section 5.1 above.
+     43
+            Reply to the TikTok Lite RFI Decision, Question 1.
+
+
+
+
+EN                                                        10                                                            EN
+            standing obligations for providers of VLOPs and VLOSEs to mitigate any systemic
+            risks stemming from the design, functioning or (mis)use of their service which should
+            have been identified in accordance with Article 34 of the same regulation. Whether or
+            not a provider of VLOP or VLOSE carried out the required risk-assessment
+            beforehand is irrelevant. In any event, Article 34 and Article 35 of Regulation (EU)
+            2022/2065 create two separate, yet interconnected, obligations. The fact that a
+            provider of VLOP or VLOSE failed to carry out a risk assessment pursuant to Article
+            34 of Regulation (EU) 2022/2065 does not relieve it of its obligation to put in place
+            reasonable, proportionate, and effective mitigation measures, tailored to the specific
+            systemic risks which should have been identified pursuant to Article 34 of Regulation
+            (EU) 2022/2065.
+     (41)   Consequently, the Commission continues to suspect that the provider of TikTok failed
+            to put in place reasonable, proportionate and effective mitigation measures that are
+            tailored to the specific systemic risks it should have identified pursuant to Article
+            34(1) of Regulation (EU) 2022/2065, as required by Article 35 of that Regulation.
+     (42)   In the alternative, the provider of TikTok takes the position that, even though it
+            believed that it was not legally required to put in place mitigation measures pursuant to
+            Article 35 of Regulation (EU) 2022/2065, “it nonetheless appropriately assessed, and
+            ensured the mitigation of, risks in connection with making available TikTok Lite in
+            France and Spain”.44 In its Reply to the TikTok Lite RFI Decision, the provider of
+            TikTok identified several measures that it had put in place allegedly to mitigate the
+            systemic risks related to the deployment of the TikTok Lite Rewards programme in
+            the Union.
+     (43)   The Commission suspects that none of the measures identified by the provider of
+            TikTok appear to constitute reasonable, proportionate and effective measures within
+            the meaning of Regulation (EU) 2022/2065 to mitigate the systemic risks to which
+            TikTok Lite gives rise in the Union or, at the very least, they do not appear to be
+            tailored to the specific risks which should have been identified pursuant Article 34 of
+            Regulation (EU) 2022/2065.
+     (44)   As regards the systemic risk of actual or foreseeable serious negative consequences for
+            a person’s physical or mental well-being, the provider of TikTok identified several
+            measures that it claimed to have put in place to mitigate against the risk that the
+            TikTok Lite Rewards programme might impact the physical and mental well-being of
+            recipients of the service.
+     (45)   As a preliminary matter, the Commission observes that the measures identified by the
+            provider TikTok aim at mitigating the risk of extended engagement with TikTok Lite,
+            but none of those measures aim at addressing the risk that the TikTok Lite Rewards
+            programme might lead to habitual, repetitive use of TikTok due to the design features
+            encouraging users to engage with TikTok Lite daily. As explained in recital (34)
+            above, habitual use is one of the central forces in the development of problematic
+            social media use and behavioural addiction. The Commission therefore suspects that
+            there is a significant gap in the mitigation of the systemic risks associated with the
+            deployment of the TikTok Lite Rewards programme in the Union.
+
+
+
+
+     44
+            Reply to the TikTok Lite RFI Decision, Question 1.
+
+
+
+
+EN                                                      11                                              EN
+     (46)   The Commission further observes that the provider of TikTok has identified as
+            mitigation measures the fact that certain Tasks,45 Rewards,46 or features47 have not
+            been made available in the version of TikTok Lite deployed in the Union. The
+            Commission considers that the fact that the TikTok Lite Rewards programme could
+            have been even more likely to stimulate addictive behaviour or problematic social
+            media use with the availability of additional (or different) Tasks, Rewards or features,
+            cannot be seen as mitigating the risks that the TikTok Lite Rewards programme – as it
+            was deployed in Spain and in France – already gives rise.
+     (47)   As regards the remaining mitigation measures identified by the provider of TikTok,
+            the Commission suspects that they do not adequately mitigate against the systemic
+            risks associated with the development of problematic social media use or behavioural
+            addiction.
+     (48)   First, regarding the time limit of the Watch Task,48 the Commission suspects that this
+            measure does not effectively mitigate the systemic risk of developing problematic
+            social media use or behavioural addiction, that should have been identified pursuant to
+            Article 34 of Regulation 2022/2065. Despite this limitation on accumulating Points,
+            users can continue consuming content on TikTok Lite without any meaningful friction,
+            implying that there is no clear limit to the potentially problematic or addictive activity
+            in which users engage on that service. The fact that users can earn Points for watching
+            content for 60 or 85 minutes per day may also contribute to the creation of a habitual
+            use of TikTok, in a manner detrimental to the user’s physical and mental well-being.
+            Specifically, it may create a cycle of repeated, intermittent use, which may in turn
+            increase the risk of problematic social media use or addictive behaviour.
+     (49)   Second, regarding the allegedly low monetary value of the Points,49 the Commission
+            notes that the conversion rate between Points and Euro is not clearly stated to users
+            upfront and that users can nevertheless accumulate a high absolute number of Points.
+            The Commission therefore suspects that users are likely to focus on the number of
+            Points that they can accumulate or have accumulated by completing Tasks, rather than
+            on the monetary value of these Points.50 Moreover, the fact that users can collect a
+            high number of Points for various in-app activities also means that users are frequently
+
+     45
+            Certain Tasks available on TikTok Lite in Japan and South Korea, in particular the “Search Task”, the
+            “Sharing Task”, the “Big Share Task” and the “Time Rewards Task” were not made available on the
+            version of TikTok Lite eventually launched in France and Spain. The Commission notes that the Follow
+            Task, which is available in the EU, is not available in Japan and South Korea. See Reply to the TikTok
+            Lite RFI Decision, Annex I page 3.
+     46
+            Users in France and in Spain are only able to redeem Points for Amazon gift cards, PayPal vouchers
+            and TikTok Coins, and not for cash.
+     47
+            The features available on TikTok Lite are more limited as compared to the main TikTok platform, as
+            TikTok Lite does not currently include LIVE and Ads.
+     48
+            On TikTok Lite, users can accumulate Points for watching videos for 85 minutes per day during the
+            first 10 days and for 60 minutes per day after the initial 10 days.
+     49
+            Points in TikTok Lite in France and Spain have been set at a relatively low monetary value. Users can
+            redeem Points for Rewards at a conversion rate of 10.000 points to EUR 1 in gift card value.
+            Additionally, the provider of TikTok states that if a user completes all the Tasks available on TikTok
+            Lite daily, the collective value of the Points earned will amount to less than EUR 1. See Reply to the
+            TikTok Lite RFI Decision, Question 11.
+     50
+            This is known as the “intermediate currency” dark patterns, cf. Gray and others (n 65), which exploits
+            one of people’s cognitive biases called “money illusion” (Behailu Shiferaw Benti, Georg Stadtmann
+            and Dominik Haß, ‘Cognitive Biases in Free-to-Play Games’ (2022) 2022 Marketing Review St Gallen
+            34 <https://www.econstor.eu/bitstream/10419/276197/1/MRSG_2022_4_34-42.pdf> accessed 12 July
+            2024.).
+
+
+
+
+EN                                                       12                                                          EN
+            rewarded. The Commission recalls that such frequent rewards are a key factor in
+            creating addictive behaviour.51 The Commission further notes that the perceived
+            monetary value of the Points is subjective and may be considered symbolically
+            substantial and appealing by some users,52 including minors who may attach a
+            symbolic value to money earned “on their own”.
+     (50)   Third, regarding the screen time management tools,53 which are available on both the
+            main TikTok app and on the TikTok Lite app, the Commission suspects that these
+            tools, which are largely based on voluntary adoption54, are light interventions in the
+            user’s experience, easy to disregard, and not effective in helping users remain in
+            control of their app use.55
+     (51)   Fourth, regarding monitoring the overlap between users of TikTok Lite and users of
+            the main app, as well as the time users spend on both apps, the Commission suspects
+            that this measure does not, by itself, effectively mitigate the risk that the TikTok Lite
+            Rewards programme stimulates problematic social media use and addictive behaviour
+            in recipients of that service. In addition, the Commission notes that the provider of
+            TikTok has not explained how it will monitor the overlap and the time users spend on
+            both apps, nor has it identified under which conditions and at which thresholds the
+            results of the monitoring will give rise to any further measures or actions to limit
+            overall user of both services.
+     (52)   For these reasons, the Commission continues to suspect that the provider of TikTok
+            has failed to comply with Article 35 of Regulation (EU) 2022/2065, since the
+            aforementioned mitigation measures, on their own or taken together, do not effectively
+            mitigate against the systemic risks associated with the development of problematic
+            social media use and behavioural addiction, having actual or foreseeable serious
+            negative consequences for a person’s physical or mental well-being, to which the
+            TikTok Lite Rewards programme gives rise in the Union.
+     (53)   As regards the systemic risk of actual or foreseeable negative effects in relation to the
+            protection of minors and actual or foreseeable serious negative effects for the exercise
+
+     51
+            Clark and Zack (n 37).
+     52
+            Money has both an instrumental (for economic transactions) and a symbolic nature, as reflected in
+            psychological theories e.g. Stephen EG Lea and Paul Webley, ‘Money as Tool, Money as Drug: The
+            Biological Psychology of a Strong Incentive’ (2006) 29 Behavioral and Brain Sciences 161; RW Belk
+            and M Wallendorf, ‘The Sacred Meanings of Money’ (1990) 11 Journal of Economic Psychology 35.
+     53
+            The same options for individual screen time control settings are available on TikTok Lite and on
+            TikTok main app. If a user sets a screen time limit, time spent on both TikTok Lite and the main app
+            will be cumulated. The screen time management tools available on TikTok are the following: (i) daily
+            screen time (a setting that allows users to manage their usage on TikTok, including by setting a screen
+            time limit so that they get notified when they reach that time on TikTok); (ii) screen time breaks (a
+            setting that allows users to schedule breaks from using TikTok after a period of uninterrupted screen
+            time), (iii) sleep reminders (when users have sleep reminders turned on, TikTok will mute push
+            notifications after the sleep time begins), (iv) weekly screen time updates, and (v) a screen time
+            dashboard.
+     54
+            At least for users with a self-declared age of 18 years old or older.
+     55
+            Voluntary limit-setting is largely ineffective if users can simply override pop-up messages and carry on,
+            as highlighted by recent papers that review all relevant studies made on this topic. See Mark D Griffiths
+            and Michael Auer, ‘Limit-Setting in Gambling: Some Further Thoughts and Observations on Delfabbro
+            and      King      (2021)’       (2022)     22      International     Gambling      Studies    337      <
+            https://www.tandfonline.com/doi/full/10.1080/14459795.2021.2009003> accessed 12 July 2024; Paul H
+            Delfabbro and Daniel L King, ‘The Value of Voluntary vs. Mandatory Responsible Gambling Limit-
+            Setting Systems: A Review of the Evidence’ (2021) 21 International Gambling Studies 255
+            <https://www.tandfonline.com/doi/abs/10.1080/14459795.2020.1853196> accessed 12 July 2024.
+
+
+
+
+EN                                                        13                                                            EN
+            of the rights of the child, the provider of TikTok claims to have put in place five
+            measures to mitigate against the risk that minors aged between 13- and 17-years old
+            access the TikTok Lite Rewards programme.
+     (54)   First, the provider of TikTok requires users to state their age before accessing TikTok
+            Lite and it restricts access to the TikTok Lite Rewards programme to users that state
+            that they are below the age of 18. While the Commission recognises that such an “age
+            gate” mechanism may contribute to ensuring that minors are not exposed to age-
+            inappropriate content on social media, such a measure does not, by itself, prevent
+            minors from gaining access to such content. In particular, minors can simply misstate
+            their age when required to provide their date of birth and there is ample evidence
+            indicating that minors routinely do so when presented with an age gate mechanism on
+            social media, including on TikTok.56
+     (55)   Second, the provider of TikTok requires users to confirm their age before they can
+            participate in the Watch Task or redeem Rewards. However, minors that misstate their
+            age to gain access to the TikTok Lite Rewards programme may still access most of
+            that programme without having to confirm their age. Such minors can therefore
+            accumulate Points and develop compulsive habits even before they are eventually
+            required to confirm their age to participate in the Watch Task or redeem Rewards. The
+            Commission observes that, although the TikTok Lite app prompts users to confirm
+            their age after they have accumulated 10 000 Points, and if they dismiss that, for every
+            additional 50 000 Points accumulated or every seven days, users are not prevented
+            from dismissing these prompts and continuing with the accumulation of Points.57
+     (56)   Third, the provider of TikTok points to measures that monitor the number of users that
+            successfully complete the age confirmation process. However, because this measure
+            does not consider the accuracy of the age confirmation process and the data monitored
+            only relate to the number of users that have initiated the age confirmation process,
+            while it may be the case that minors that have misstated their age never even start this
+            process in the first place, the Commission suspects that this measure does not
+            effectively prevent minors from accessing the TikTok Lite Rewards programme.
+     (57)   Fourth, the provider of TikTok points to the fact that minors with a self-declared age
+            between 13 and 17 years old, that sign up for the first time on TikTok Lite, are
+            presented with the single display of a dismissible pop-up nudging them to the main
+            TikTok app. Since such users have no access to the TikTok Lite Rewards programme
+
+     56
+            Research performed by Ofcom suggests that 34% of 13–15-year-olds and 46% of 16–17-year-olds had
+            a user age of at least 18 on their social media profile. See Ofcom, Children’s Online User Ages
+            Quantitative                 Research                 Study,                pages                 15-16,
+            https://www.ofcom.org.uk/siteassets/resources/documents/research-and-data/online-research/keeping-
+            children-safe-online/childrens-online-user-ages/children-user-ages-chart-pack.pdf, accessed on 15 July
+            2024. For TikTok specifically, 15% of users aged 13-15 years and 19% of users aged 16-17 years were
+            reported to have a user age of at least 18. Ofcom, Children’s Online User Ages 2023 Quantitative
+            Research Study, pages 26 and 29, https://www.ofcom.org.uk/siteassets/resources/documents/research-
+            and-data/online-research/keeping-children-safe-online/childrens-online-user-ages/online-nations-
+            2023/childrens-user-age-2023---chart-pack, accessed on 15 July 2024. Ofcom’s findings are supported
+            by a study conducted by the Advertising Standards Authority (ASA), which suggests that a quarter of
+            11–17-year-olds use a different date of birth when setting up their social media account. Out of the 11-
+            17-year-olds who registered with an incorrect date of birth, 47% indicated that they used a date
+            suggesting they were 18 years or older. See Advertising Standards Authority, The 100 Children Report:
+            Children’s exposure to age-restricted ads online, page 32, https://www.asa.org.uk/static/afd01271-2865-
+            41b7-ab2dbe3c92d46200/The-100-Children-Report.pdf accessed on 15 July 2024.
+     57
+            Reply to the TikTok Lite RFI Decision, Question 15.
+
+
+
+
+EN                                                       14                                                            EN
+            in the first place, this measure does not appear tailored to the specific risk to prevent
+            minors misrepresenting themselves as adults from accessing the TikTok Lite Rewards
+            programme.
+     (58)   Fifth, the provider of TikTok points to detection and reporting measures that it has put
+            in place to address the risk that users younger than 13 years old access TikTok Lite.58
+            However, those measures do not appear to be tailored to the specific systemic risk
+            identified by the provider of TikTok that minors older than 13 years old may misstate
+            their age as 18 years or older to access the TikTok Lite Rewards programme.
+     (59)   For these reasons, the Commission continues to suspect that the provider of TikTok
+            failed to comply with Article 35 of Regulation (EU) 2022/2065, since the
+            aforementioned mitigation measures, on their own or taken together, do not effectively
+            mitigate against the systemic risk of actual or foreseeable negative effects in relation to
+            the protection of minors and actual or foreseeable serious negative effects for the
+            exercise of the rights of the child to which TikTok Lite gives rise.
+
+     6.      THE PROPOSED COMMITMENTS
+     (60)   On 22 July 2024, TTTL, as the main establishment of the provider of TikTok in the
+            Union, offered the following commitments to ensure compliance with Articles 34 and
+            35 of Regulation (EU) 2022/2065:
+     (1)     “Withdrawal Commitment: TTTL undertakes to withdraw from the European
+             Union the currently suspended TikTok Lite Rewards programme that was launched
+             in France and Spain in April 2024 and gave rise to the opening of proceedings in
+             Case DSA.100121 (paragraph 10 of the Commission’s Decision of 22 April 2024)”.
+             (“Commitment 1”).
+     (2)     “Anti-circumvention Commitment: To ensure that the Withdrawal Commitment is
+             effective and cannot be circumvented, TTTL undertakes not to (re)launch in the
+             European Union a programme whose object or effect is, directly or indirectly, to
+             circumvent the Withdrawal Commitment, with a view to avoiding compliance with
+             that commitment” (“Commitment 2”).
+
+     7.      APPROPRIATENESS AND PROPORTIONALITY OF THE COMMITMENTS
+     (61)   To make commitments binding pursuant to Article 71 of Regulation (EU) 2022/2065,
+            the Commission must assure itself that the commitments proposed address its
+            suspicions that a given provider of a VLOP or VLOSE has failed to comply with the
+            relevant provisions of Regulation 2022/2065. The principle of proportionality requires
+            that the commitments proposed address, in an adequate manner, the suspicions that the
+            Commission expressed to the provider in question and that the provider in question
+            has not offered less onerous commitments that also adequately address those
+
+
+
+
+     58
+            The provider of TikTok identified the following three measures: (i) deploying automated and human
+            review systems to detect users’ accounts where certain information indicates that the user may be
+            younger than 13 years old, (ii) integrating reporting mechanisms within TikTok main app that enable
+            users and non-users to report an account for users suspected to be younger than 13, and (iii) removing
+            user accounts where TikTok’s trained moderators determine that a user is younger than 13. See Reply to
+            TikTok Lite RFI Decision, Question 15.
+
+
+
+
+EN                                                       15                                                          EN
+            suspicions.59 The Commission enjoys discretion when assessing whether to accept the
+            proposed commitments and make them binding.60
+     (62)   In the present case, the Commission considers that the commitments offered by the
+            provider of TikTok are adequate to address the suspicions, as set out in Section 5
+            above, that that provider did not comply with Articles 34 and 35 of Regulation (EU)
+            2022/2065 in relation to the deployment of the TikTok Lite Rewards programme in
+            the Union.
+     (63)   In relation to the first commitment (“the Withdrawal Commitment”), the Commission
+            considers that, by committing to permanently withdraw from the Union the TikTok
+            Lite Rewards programme that was launched in Spain and in France in April 2024, the
+            provider of TikTok has addressed the Commission’s suspicions concerning its possible
+            non-compliance with Articles 34 and 35 of Regulation (EU) 2022/2065. The
+            withdrawal of the TikTok Lite Rewards programme effectively removes the reward
+            and incentive features of that programme, including the combined use of the Tasks and
+            the multiple attention capture damaging patterns, which directly reward habitual use
+            of, and extended engagement with, TikTok Lite. These rewards and incentive features
+            create, by design, a risk of problematic social media use and behavioural addiction,
+            having actual or foreseeable serious negative consequences for a person’s physical or
+            mental well-being, actual or foreseeable negative effects in relation to the protection of
+            minors, and actual or foreseeable negative effects for the exercise of the rights of the
+            child. Being concerned that the TikTok Lite Rewards programme contributes, by
+            design, to this risk of developing problematic social media use and behavioural
+            addiction, the Commission considers this risk cannot be effectively addressed by
+            putting in place additional mitigation measures.
+     (64)   In relation to the second commitment (“the Anti-Circumvention Commitment”), the
+            Commission considers that, by preventing the provider of TikTok to (re)launch in the
+            Union a programme whose object or effect is, directly or indirectly, to circumvent the
+            Withdrawal Commitment, the provider of TikTok ensures the effectiveness of the first
+            commitment which, as stated above, adequately addresses the Commission’s
+            suspicions in the Case DSA.100121.
+     (65)   The Commission also considers that the nature of these commitments and the
+            suspected non-compliance by the provider of TikTok with its obligations that they
+            seek to address ensure that those commitments are easy to monitor. Pursuant to
+            Articles 34(1) and 42(4) of Regulation (EU) 2022/2065, the provider of TikTok is
+            required to perform an ad hoc risk assessment prior to deploying any new
+            functionality that is likely to have a critical impact on the systemic risks identified
+            pursuant to Article 34 of that regulation and it is obliged to transmit a report setting
+            out the results of that ad hoc risk assessment to the Commission and the Digital
+            Services Coordinator of establishment without delay upon completion. As explained in
+            recitals (33) and (34) above, the Commission considers a functionality directly
+            rewarding habitual use of, or extended engagement with, TikTok to be likely to have a
+            critical impact on the systemic risks identified pursuant to Article 34(1) of Regulation
+
+     59
+            See, by way of analogy, judgments of 29 June 2010, Commission v Alrosa, C-441/07 P,
+            EU:C:2010:377, paragraphs 41 and 61; of 15 September 2016, Morningstar v Commission, T-76/14,
+            EU:T:2016:481, paragraphs 45 and 86; and of 9 December 2020, Canal+ v Commission, C–132/19 P,
+            EU:C:2020:1007, paragraph 105.
+     60
+            See, by way of analogy, Morningstar v Commission, T-76/14, EU:T:2016:481, paragraph 40, and
+            Commission v Alrosa, C-441/07 P, EU:C:2010:377, paragraph 94.
+
+
+
+
+EN                                                   16                                                     EN
+            (EU) 2022/2065. Consequently, the Commission must be informed prior to the
+            deployment in the Union of any such functionality and would therefore be able to
+            effectively monitor compliance with the Commitments.
+     (66)   Finally, the Commission considers that the commitments offered comply with the
+            principle of proportionality. Those commitments address, in an adequate manner, the
+            suspicions that the Commission presented to the provider of TikTok in the Decision
+            Initiating the Proceedings and which it reiterated and discussed with the provider
+            during the Meeting of 12 July 2024. Other than the commitment to withdraw the
+            TikTok Lite Rewards programme from the Union and the commitment not to
+            (re)launch a programme whose object or effect is, directly or indirectly, to circumvent
+            the withdrawal commitment, the provider of TikTok has not proposed any less
+            onerous commitments that would address the Commission’s suspicions set out in
+            Section 5 above in a similarly adequate manner.
+     (67)   For these reasons, the Commission considers the Withdrawal Commitment and the
+            Anti-Circumvention Commitment necessary and proportionate to address the
+            Commission’s suspicions in an adequate manner.
+
+     8.      CONCLUSION
+     (68)   In light of the above, the Commission hereby makes binding the Commitments offered
+            by TTTL, as the main establishment of the provider of TikTok in the Union, to address
+            the Commission’s suspicions set out in the Initiation of Proceedings Decision and
+            reiterated and discussed during the Meeting of 12 July 2024. The Commitments are set
+            out in the Annex of this Decision, which constitutes an integral part thereof.
+     (69)   Given that the Commission considers that the Commitments adequately address its
+            suspicions of an infringement by the provider of TikTok of Articles 34 and 35 of
+            Regulation (EU) 2022/2065 in relation to the deployment of the TikTok Lite Rewards
+            programme in the Union, the proceedings in case DSA.100121 should be brought to
+            an end.
+     (70)   Pursuant to Article 71(2) of Regulation (EU) 2022/2065, the Commission may, upon
+            request or on its own initiative, reopen those proceedings, notably where the provider
+            of TikTok acts contrary to the Commitments.
+     (71)   This Decision is without prejudice to the Commission’s investigations in Cases
+            DSA.100104, DSA.100105, DSA.100106, DSA.100107, DSA.100107, DSA.100108
+            and DSA.100109.
+     (72)   The Commission retains full discretion to investigate and open proceedings under
+            Article 66(1) of Regulation (EU) 2022/2065 as regards practices that are not the
+            subject matter of this Decision,
+     HAS ADOPTED THIS DECISION:
+
+                                               Article 1
+     The commitments, as listed in the Annex to this Decision, shall be binding on TikTok
+     Technology Limited, as the main establishment of the provider of TikTok in the Union within
+     the meaning of Article 56(1) of Regulation (EU) 2022/2065, for an indefinite period of time.
+
+
+
+
+EN                                                17                                                  EN
+                                              Article 2
+     There are no longer grounds for action in case DSA.100121.
+
+                                              Article 3
+     This Decision is addressed to:
+     TikTok Technology Limited, 10 Earlsfort Terrace, Dublin, Ireland, D02 T380.
+
+
+     Done at Brussels, 5.8.2024
+
+
+
+                                               For the Commission
+                                               Thierry BRETON
+                                               Member of the Commission
+
+
+
+
+EN                                               18                                EN

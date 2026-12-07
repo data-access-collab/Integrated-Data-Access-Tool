@@ -1,0 +1,171 @@
+Title: Snapchat: designation – Commission decision
+Page title: 
+URL: https://ec.europa.eu/newsroom/dae/redirection/document/101013
+Retrieved: 2026-12-03
+SHA-256 (text below): fa55c5ef06b53234edb722c7eb89e0eae1180553e7feda89bb1a0023d3a6dce7
+
+EUROPEAN
+                                 COMMISSION
+
+
+
+
+                                                              Brussels, 25.4.2023
+                                                              C(2023) 2730 final
+
+                                                              SENSITIVE*
+
+                                       COMMISSION DECISION
+
+                                                 of 25.4.2023
+
+     designating Snapchat as a very large online platform in accordance with Article 33(4) of
+           Regulation (EU) 2022/2065 of the European Parliament and of the Council
+
+
+
+
+                                    Only the English text is authentic
+
+
+
+
+     *
+           Distribution only on a ‘Need to know’ basis - Do not read or carry openly in public places. Must be
+           stored securely and encrypted in storage and transmission. Destroy copies by shredding or secure
+           deletion. Full handling instructions https://europa.eu/!db43PX
+
+
+
+EN                                                                                                               EN
+                                           COMMISSION DECISION
+
+                                                  of 25.4.2023
+
+     designating Snapchat as a very large online platform in accordance with Article 33(4) of
+           Regulation (EU) 2022/2065 of the European Parliament and of the Council
+
+
+                                        Only the English text is authentic
+
+
+
+
+     THE EUROPEAN COMMISSION,
+     Having regard to the Treaty on the Functioning of the European Union,
+     Having regard to Regulation (EU) 2022/2065 of the European Parliament and of the Council
+     of 19 October 2022 on a Single Market for Digital Services and amending Directive
+     2000/31/EC (‘Digital Services Act’)1, and in particular Article 33(4) thereof,
+     Having given the provider the opportunity to make known its views on the preliminary
+     finding that Snapchat meets all requirements for designation as a very large online platform
+     pursuant to Article 33(4) of Regulation 2022/2065,
+     Whereas:
+     (1)     Snapchat is a hosting service within the meaning of Article 3, point (g)(iii), of
+             Regulation (EU) 2022/2065 that stores and disseminates information to the public at
+             the request of recipients of its service. It is therefore an online platform within the
+             meaning of Article 3, point (i), of Regulation (EU) 2022/2065.
+     (2)     On 17 February 2023, information was published, on a publicly available section of
+             Snapchat’s online interface, on the number of average monthly active recipients of
+             Snapchat in the Union: https://values.snap.com/privacy/transparency/european-union.
+             (downloaded on 20 February 2023 at 17:42 CET). According to that information, the
+             number of average monthly active recipients of Snapchat in the Union in the period
+             preceding its publication exceeded the threshold laid down in Article 33(1) of
+             Regulation (EU) 2022/2065.
+     (3)     On 22 February 2023, the Commission communicated to Snap Inc. its preliminary
+             finding that Snapchat meets all requirements for designation as a very large online
+             platform pursuant to Article 33(4) of Regulation 2022/2065 and that it intended to
+             designate Snapchat as a very large online platform pursuant to that provision.2 The
+             Commission also indicated its intention to address the decision designating Snapchat
+             as a very large online platform to Snap Inc.3
+
+
+
+     1
+              OJ L 277, 27.10.2022, p. 1–102.
+     2
+       Preliminary findings, recital (8).
+     3
+              Preliminary findings, Article 2.
+
+
+
+EN                                                      1                                              EN
+     (4)   On 16 March 2023, Snap Group Limited (‘Snap UK’), which according to the
+           information available to the Commission is a U.K.-based subsidiary belonging to the
+           group of legal entities controlled by Snap Inc., provided its observations on behalf of
+           Snap Inc. to the Commission’s preliminary findings. In its observations, Snap UK did
+           not object to Snapchat’s designation as a very large online platform, but it raised the
+           following two points. First, Snap UK suggested that it should be considered as the
+           provider of Snapchat in the Union, not Snap Inc. Second, Snap UK asked for a
+           clarification on the extent to which the private messaging services provided through
+           Snapchat fall within the scope of application of Regulation (EU) 2022/2065.
+     (5)   As regards the first issue, the Commission observes that the purpose of the present
+           Decision is solely to designate Snapchat as a very large online platform pursuant to
+           Article 33(4) of the Regulation (EU) 2022/2065. While the Commission cannot
+           exclude that the provider of Snapchat online platform in the Union within the meaning
+           of Regulation (EU) 2022/2065 may also include Snap Inc., the Commission lacks the
+           investigative powers prior to designation to obtain the necessary information to
+           identify all legal entities forming the economic unit providing the service to be
+           designated. In any event, and without prejudice to any position that the Commission
+           may take regarding that issue in future, the Commission considers that it is not
+           necessary to resolve those issues for the purpose of this Decision.
+     (6)   As regards the second issue, the Commission refers to recital 14 of Regulation (EU)
+           2022/2065, which explains that interpersonal communication services, as defined in
+           Directive (EU) 2018/1972 of the European Parliament and of the Council,4 such as
+           private messaging services, fall outside the scope of the definition of online platform
+           laid down in Article 3, point (i), of Regulation (EU) 2022/2065, since they are used for
+           interpersonal communication between a finite number of persons determined by the
+           sender of the communication. Consequently, the designation of Snapchat as a very
+           large online platform does not include services that are provided together with
+           Snapchat, such as a private messaging service, and that, based on their technical
+           functionalities, do not in themselves meet the definition of online platform laid down
+           in Article 3, point (i), of Regulation (EU) 2022/2065.
+     (7)   In light of the foregoing considerations, the Commission concludes that Snapchat
+           should be designated as a very large online platform within the meaning of
+           Article 33 (1) of Regulation (EU) 2022/2065.
+     (8)   According to the information provided by Snap Inc. and Snap UK in response to the
+           preliminary findings, neither that legal entity nor Snap Inc. has an establishment in the
+           Union within the meaning of Article 56(1) of Regulation (EU) 2022/2065.5 However,
+           it follows from the information referred to in recital (2) that a significant number of
+           recipients of Snapchat are located in the Union, so that Snapchat constitutes a service
+           offered in the Union within the meaning of Article 2(1) and Article 3, points (d) and
+           (e), of Regulation (EU) 2022/2065. In the absence of an establishment in the Union, as
+           well as of a legal representative within the meaning of Article 13 of Regulation (EU)
+           2022/2065, this Decision is addressed to Snap Inc. and Snap UK,
+
+
+
+     4
+           Directive (EU) 2018/1972 of the European Parliament and of the Council of 11 December 2018
+           establishing the European Electronic Communications Code (OJ L 321, 17.12.2018, p. 36).
+     5
+           Information provided by Snap UK in additional written submissions, dated 31 March 2023, in which
+           Snap UK also confirmed that they are in the process of appointing, but do not yet have a legal
+           representative in the Union for the purposes of the Digital Services Act.
+
+
+
+EN                                                    2                                                       EN
+     HAS ADOPTED THIS DECISION:
+
+                                              Article 1
+     Snapchat is designated as a very large online platform within the meaning of Regulation (EU)
+     2022/2065.
+
+                                              Article 2
+     This Decision is addressed to:
+     (1)      Snap Inc., 3000 31st Street, Santa Monica, CA 90405, California, United States of
+              America; and
+     (2)      Snap Group Limited, 7-11 Lexington Street, London W1F 9AF, United Kingdom.
+     Done at Brussels, 25.4.2023
+
+
+
+                                                For the Commission
+                                                Thierry BRETON
+                                                Member of the Commission
+
+
+
+
+EN                                                3                                                 EN

@@ -1,0 +1,517 @@
+Facebook
+
+1 of 9
+
+https://www.facebook.com/legal/terms/Privacy
+
+11
+
+Globaler Datenschutzzusatz
+Letzte Aktualisierung: 20. März 2026
+Allgemeine Nutzungsbedingungen
+Dieser Globale Datenschutzzusatz (bestehend aus diesen allgemeinen Nutzungsbedingungen und
+den rechtsordnungsspezifischen Nutzungsbedingungen) (Data Protection Addendum, „DPA“)
+ergänzt die Vereinbarung zwischen dem Unternehmen und Meta (jeweils eine „Partei“ und
+zusammenfassend die „Parteien“), gilt zusätzlich zu dieser und wird hiermit durch Verweis in diese
+aufgenommen. Dieser DPA schränkt weder die Verpflichtungen des Unternehmens noch die
+Rechte von Meta gemäß der Vereinbarung ein.
+1. Geltungsbereich
+1.1 Allgemeine Nutzungsbedingungen. Die Leistung des Unternehmens im Rahmen der
+Vereinbarung und die Verarbeitung personenbezogener Daten durch das Unternehmen im
+Rahmen der Vereinbarung erfolgt in Übereinstimmung mit diesen allgemeinen
+Nutzungsbedingungen und allen Datenschutzanforderungen, die für eine solche Leistung oder
+Verarbeitung gelten.
+1.2 Rechtsordnungsspezifische Nutzungsbedingungen. Ohne das Vorstehende
+einzuschränken, muss das Unternehmen auch die folgenden rechtsordnungsspezifischen
+Nutzungsbedingungen einhalten, soweit diese anwendbar sind (jeweils eine
+„rechtsordnungsspezifische Nutzungsbedingung“ und zusammen die
+„rechtsordnungsspezifischen Nutzungsbedingungen)“:
+a. Wenn die europäischen Datenschutzanforderungen auf die vom Unternehmen
+verarbeiteten Daten von Meta-Plattformen oder die vom Unternehmen im Rahmen der
+Vereinbarung mit Meta geteilten personenbezogenen Daten (je nachdem, was zutrifft)
+Anwendung finden, dann gelten die Nutzungsbedingungen, die unter https://
+www.facebook.com/legal/terms/Privacy/Europe/ (die „Nutzungsbedingungen für die
+Region Europa“) (durch Verweis in diesen DPA aufgenommen) verfügbar sind, für diese
+Daten.
+b. Wenn die Datenschutzanforderungen der USA auf die vom Unternehmen verarbeiteten
+Daten von Meta-Plattformen oder die vom Unternehmen im Rahmen der Vereinbarung mit
+Meta geteilten personenbezogenen Daten (je nachdem, was zutrifft) Anwendung finden,
+dann gelten die Nutzungsbedingungen, die unter https://www.facebook.com/legal/
+terms/Privacy/USA/ (die „Nutzungsbedingungen für die USA“) (durch Verweis in
+diesen DPA aufgenommen) verfügbar sind, für diese Daten.
+c. Wenn die Datenschutzanforderungen für die Region LATAM und AMET und für Kanada
+auf die vom Unternehmen verarbeiteten Daten von Meta-Plattformen oder die vom
+Unternehmen im Rahmen der Vereinbarung mit Meta geteilten personenbezogenen Daten
+(je nachdem, was zutrifft) Anwendung finden, dann gelten die Nutzungsbedingungen, die
+unter https://www.facebook.com/legal/terms/Privacy/LATAM-AMET-CANADA/ (die
+„Nutzungsbedingungen für Lateinamerika („LATAM“), Afrika, den Nahen Osten, die
+Türkei („AMET“) und Kanada“) (durch Verweis in diesen DPA aufgenommen) verfügbar
+sind, für diese Daten.
+d. Wenn die APAC-Datenschutzanforderungen auf die vom Unternehmen verarbeiteten
+Daten von Meta-Plattformen oder die vom Unternehmen im Rahmen der Vereinbarung mit
+Meta geteilten personenbezogenen Daten (je nachdem, was zutrifft) Anwendung finden,
+
+03/12/2026, 00:01
+
+Facebook
+
+2 of 9
+
+https://www.facebook.com/legal/terms/Privacy
+
+dann gelten die Nutzungsbedingungen, die unter https://www.facebook.com/legal/
+
+11
+
+terms/Privacy/APAC/ (die „Nutzungsbedingungen für die Region Asien-Pazifik
+(APAC)“) (durch Verweis in diesen DPA aufgenommen) verfügbar sind, für diese Daten.
+e. Der Vertragszusatz für globale Datenübermittlungen (durch diesen Verweis in diesen DPA
+aufgenommen) gilt für bestimmte Übermittlungen von Daten von Meta-Plattformen wie
+darin festgelegt.
+1.3 Widersprüche. Ungeachtet gegenteiliger Bestimmungen in der Vereinbarung gilt im Falle
+eines Widerspruchs oder einer Unstimmigkeit zwischen der Vereinbarung, den allgemeinen
+Nutzungsbedingungen und etwaigen rechtsordnungsspezifischen Nutzungsbedingungen die
+folgende Rangfolge, um die maßgebliche(n) Bestimmung(en) festzulegen (es sei denn, diese
+Bestimmung(en) widerspricht (widersprechen) einer Anforderung nach geltendem Recht, in
+welchem Fall diese Anforderung Vorrang hat): (i) die rechtsordnungsspezifischen
+Nutzungsbedingungen; (ii) die allgemeinen Nutzungsbedingungen; und (iii) die Vereinbarung
+(außer die Vereinbarung sieht ausdrücklich vor, dass die strengsten Nutzungsbedingungen für
+Meta Platforms-Daten im Falle eines Widerspruchs gelten). Wenn Meta eine
+Geschäftspartnervereinbarung für die Verwaltung von Sozialleistungen oder andere Zwecke
+mit dem Unternehmen abgeschlossen hat, dann gilt diese Geschäftspartnervereinbarung und
+nicht dieser DPA für die Verarbeitung geschützter Gesundheitsdaten, für die die in der jeweils
+gültigen Fassung des „Health Insurance Portability and Accountability Act“ von 1996
+(gemeinsam „HIPAA“) enthaltende Definition gilt, und dieser DPA gilt ansonsten weiterhin für
+die Leistung des Unternehmens gemäß der Vereinbarung und die Verarbeitung aller anderen
+personenbezogenen Daten, bei denen es sich nicht um geschützte Gesundheitsdaten gemäß
+der Vereinbarung handelt, durch das Unternehmen.
+1.4 Status des Unternehmens Das Unternehmen gilt als „Dienstleister“ und
+„Auftragsverarbeiter“ im Sinne dieses DPA, es sei denn, das Unternehmen wird in der
+Vereinbarung nur als „Dritter“ oder „Verantwortlicher“ bezeichnet.
+2. Datenschutzbedingungen
+2.1. Allgemeine Sicherheitsvorkehrungen.
+a. Meta kann Unterlagen und Informationen zur Verarbeitung gemäß der Vereinbarung
+aufbewahren oder offenlegen, wie Meta es für die Einhaltung oder den Nachweis der
+Einhaltung geltenden Rechts angemessenerweise für erforderlich hält.
+b. Das Unternehmen kooperiert in angemessener Weise mit Meta, wenn Meta in
+regelmäßigen Abständen Informationen zu den Datenschutz- und Sicherheitspraktiken
+des Unternehmens und die Einhaltung dieses DPA anfordert, einschließlich Informationen,
+die Meta für die Einhaltung oder den Nachweis der Einhaltung geltenden Rechts
+angemessenerweise für erforderlich hält.
+2.2. Dienstleister. Soweit das Unternehmen ein „Dienstleister“ oder „Auftragsverarbeiter“ ist
+(wie gemäß Abschnitt 1.4 festgelegt):
+a. Wenn Meta nach eigenem Ermessen feststellt, dass das Unternehmen gegen diesen DPA
+verstoßen hat, kann Meta Durchsetzungsmaßnahmen gegen das Unternehmen ergreifen,
+indem es den Zugang des Unternehmens zu den Daten von Meta-Plattformen
+einschränkt, aussetzt oder beendet oder andere Maßnahmen ergreift, die
+vernünftigerweise erforderlich sind, um den Schutz oder die Sicherheit der Daten von
+Meta-Plattformen zu schützen. Eine solche Maßnahme schränkt keine anderen Rechte
+oder Rechtsmittel von Meta nach dem Gesetz oder dem Billigkeitsrecht ein.
+b. Das Unternehmen hat Daten von Meta-Plattformen ausschließlich für und auf Weisung
+von Meta für die in der Vereinbarung (einschließlich dieses DPA) genannten Zwecke und
+
+03/12/2026, 00:01
+
+Facebook
+
+3 of 9
+
+https://www.facebook.com/legal/terms/Privacy
+
+für keine andere natürliche oder juristische Person und zu keinem anderen Zweck zu
+11
+verarbeiten, es sei denn, dies ist nach den rechtsordnungsspezifischen
+
+Nutzungsbedingungen zulässig oder zur Einhaltung des geltenden Rechts erforderlich
+(auf Anfrage von Meta stellt das Unternehmen Meta Informationen zu einer solchen
+Verarbeitung zur Verfügung, soweit dies nach geltendem Recht zulässig ist).
+c. Das Unternehmen darf Daten von Meta-Plattformen nur für und auf Weisung von Meta für
+die in der Vereinbarung (einschließlich dieses DPA) genannten Zwecke und für keinen
+anderen Zweck offenlegen, es sei denn, dies ist nach den rechtsordnungsspezifischen
+Nutzungsbedingungen zulässig oder zur Einhaltung des geltenden Rechts erforderlich
+(auf Anfrage von Meta stellt das Unternehmen Meta Informationen zu einer solchen
+Offenlegung zur Verfügung, soweit dies nach geltendem Recht zulässig ist).
+d. Das Unternehmen ist verpflichtet, sicherzustellen, dass alle Personen, die autorisiert sind,
+die Daten von Meta-Plattformen im Auftrag des Unternehmens gemäß der Vereinbarung
+(einschließlich dieses DPA) zu verarbeiten, sich schriftlich zur Geheimhaltung verpflichtet
+haben oder einer angemessenen gesetzlichen Verpflichtung zur Vertraulichkeit in Bezug
+auf diese Daten von Meta-Plattformen unterliegen.
+e. Unter Berücksichtigung der Art der Verarbeitung unterstützt das Unternehmen Meta nach
+Möglichkeit durch die Implementierung und Aufrechterhaltung geeigneter technischer,
+physischer und organisatorischer Maßnahmen in Bezug auf Daten von Meta-Plattformen
+dabei, seiner Pflicht zur Beantwortung von Anträgen auf Ausübung der Datenschutzrechte
+nachzukommen.
+f. Wenn und soweit es dem Unternehmen im Rahmen der Vereinbarung gestattet ist, einen
+Unterauftragsverarbeiter einzusetzen, stellt das Unternehmen sicher, dass jede
+Verarbeitung (einschließlich der Offenlegung) von Daten von Meta-Plattformen durch den
+Unterauftragsverarbeiter mit der Vereinbarung (einschließlich dieses DPA) im Einklang
+steht. Das Unternehmen erkennt an und erklärt sich damit einverstanden, dass das
+Unternehmen gegenüber Meta für Handlungen oder Unterlassungen seiner
+Unterauftragsverarbeiter uneingeschränkt haftbar bleibt.
+g. Sofern nicht durch geltendes Recht vorgeschrieben, darf das Unternehmen ohne die
+vorherige schriftliche Genehmigung von Meta gegenüber Dritten (einschließlich Medien,
+relevanten Regulierungs- und Aufsichtsbehörden und Einzelpersonen) keine Erklärung
+abgeben oder sie benachrichtigen (bzw. ihnen Dokumente bereitstellen) in Bezug auf
+Angelegenheiten im Zusammenhang mit der Verarbeitung von Daten von MetaPlattformen (einschließlich Datenvorfällen). Wenn das Unternehmen durch geltendes
+Recht dazu verpflichtet ist, eine Erklärung gegenüber Dritten abzugeben oder diese zu
+benachrichtigen (bzw. ihnen Dokumente bereitzustellen), ohne dass eine Genehmigung
+von Meta vorliegt, stellt das Unternehmen Meta unverzüglich eine Kopie dieser
+Benachrichtigungen, Erklärungen bzw. Dokumente zur Verfügung, es sei denn, dies ist
+nach geltendem Recht verboten. Keine Bestimmung in diesem Abschnitt 2.2(g) darf das
+Unternehmen daran hindern, sich in Bezug auf seine Einhaltung des geltenden Rechts
+von Dritten rechtlich beraten zu lassen, vorausgesetzt, das Unternehmen hält seine
+gegenüber Meta bestehenden Geheimhaltungsverpflichtungen ein.
+h. Sofern durch geltendes Recht nichts anderes vorgesehen ist, löscht das Unternehmen
+nach Wahl von Meta unverzüglich alle Daten von Meta-Plattformen oder gibt diese
+unverzüglich an Meta zurück (und sorgt dafür, dass seine Unterauftragsverarbeiter sie
+unverzüglich löschen oder an Meta zurückgeben), sobald die Dienstleistungen (falls
+zutreffend) abgeschlossen sind oder die Vereinbarung beendet ist, je nachdem, was
+früher eintritt oder auf Verlangen von Meta Das Unternehmen muss zur angemessenen
+
+03/12/2026, 00:01
+
+Facebook
+
+4 of 9
+
+https://www.facebook.com/legal/terms/Privacy
+früher eintritt, oder auf Verlangen von Meta. Das Unternehmen muss zur angemessenen
+11
+
+Zufriedenheit von Meta nachweisen, dass es diese Maßnahmen ergriffen hat. Wenn das
+geltende Recht das Unternehmen daran hindert, alle oder einen Teil der Daten von MetaPlattformen zurückzugeben oder zu löschen, wahrt das Unternehmen jederzeit die
+Vertraulichkeit der von ihm aufbewahrten Daten von Meta-Plattformen und verarbeitet
+diese Daten von Meta-Plattformen nach diesem Zeitpunkt nur aktiv, um das geltende
+Recht, dem es unterliegt, einzuhalten.
+2.3. Dritte. Soweit das Unternehmen ein „Dritter“ oder „Verantwortlicher“ ist (wie gemäß
+Abschnitt 1.4 festgelegt) und Daten von Meta-Plattformen erhält oder verarbeitet:
+a. Wenn Meta nach eigenem Ermessen feststellt, dass das Unternehmen gegen die MetaNutzungsbedingungen verstoßen hat, kann Meta Durchsetzungsmaßnahmen gegen das
+Unternehmen ergreifen, indem es den Zugang des Unternehmens zu den Daten von
+Meta-Plattformen einschränkt, aussetzt oder beendet oder andere Maßnahmen ergreift,
+die vernünftigerweise erforderlich sind, um den Schutz oder die Sicherheit der Daten von
+Meta-Plattformen zu schützen. Eine solche Maßnahme schränkt keine anderen Rechte
+oder Rechtsmittel von Meta nach dem Gesetz oder dem Billigkeitsrecht ein.
+b. Auf Verlangen von Meta (nicht mehr als einmal pro Jahr im Rahmen des normalen
+Geschäftsbetriebs) bestätigt das Unternehmen gegenüber Meta seine(n) Zweck(e) oder
+Verwendung(en) für Daten von Meta-Plattformen, dass jeder dieser Zwecke bzw. jede
+dieser Verwendungen mit den Meta-Nutzungsbedingungen übereinstimmt und dass es
+ansonsten die Meta-Nutzungsbedingungen einhält.
+c. Meta kann eine regelmäßige Kontrolle der Einhaltung der Meta-Nutzungsbedingungen
+und der Verarbeitung von Daten von Meta-Plattformen durch das Unternehmen
+durchführen, wobei das Unternehmen unverzüglich zu kooperieren hat.
+d. Erhält eine der Parteien Korrespondenz, Anfragen oder Beschwerden von irgendeiner
+Einzelperson (u. a. zur Ausübung von etwaigen Datenschutzrechten in Bezug auf Daten
+von Meta-Plattformen), Aufsichtsbehörde, anderen relevanten Regulierungsbehörde oder
+einem anderen Dritten im Zusammenhang mit Daten von Meta-Plattformen, die vom
+Unternehmen verarbeitet werden (zusammenfassend als „Korrespondenz“ bezeichnet),
+so arbeiten die Parteien nach Treu und Glauben zusammen, soweit dies erforderlich ist,
+damit die betreffende Partei auf diese Korrespondenz reagieren und ihre jeweiligen
+Verpflichtungen im Rahmen der Datenschutzanforderungen erfüllen kann.
+3. Sicherheitsbedingungen in Bezug auf Daten von Meta-Plattformen
+3.1 Informationssicherheit. Soweit das Unternehmen Daten von Meta-Plattformen erhält oder
+verarbeitet:
+a. Zusätzlich zu allen anderen Datenschutzbedingungen, die in der Vereinbarung aufgeführt
+sind, gehört zu den Schutzvorkehrungen des Unternehmens für Daten von MetaPlattformen, dass das Unternehmen ein Programm für Informationssicherheit und
+Datenschutz unterhält, das (i) darauf ausgelegt ist, die Sicherheit von Daten von MetaPlattformen zu schützen und sie vor unbefugter oder unrechtmäßiger Verarbeitung zu
+bewahren; (ii) den geltenden Standards der Branchenpraxis entspricht, die für die
+Aktivitäten des Unternehmens und den Umfang und die Sensibilität von Daten von MetaPlattformen relevant sind, einschließlich der geeigneten physischen, technischen und
+organisatorischen Maßnahmen, die vor unbefugter oder unrechtmäßiger Verarbeitung von
+Daten von Meta-Plattformen schützen; (iii) ein geeignetes Netzwerksicherheitsprogramm
+umfasst; und (iv) die Datenschutzanforderungen erfüllt, die für Daten von MetaPlattformen oder deren Verarbeitung gelten.
+
+03/12/2026, 00:01
+
+Facebook
+
+5 of 9
+
+https://www.facebook.com/legal/terms/Privacy
+
+b. Auf angemessenes Verlangen von Meta nimmt das Unternehmen an anfänglichen 11
+und
+regelmäßigen Bewertungen durch Dritte teil, um Datenschutz- und
+
+Sicherheitsanforderungen in Bezug auf die Verarbeitung von Daten von Meta-Plattformen
+durch das Unternehmen im Rahmen der Vereinbarung zu erfüllen.
+c. Das Unternehmen darf im Namen von Meta keine Nutzerpasswörter für Anwendungen,
+Websites oder andere Dienste anfordern, die nicht von Meta kontrolliert werden.
+d. Das Unternehmen darf nicht versuchen, Daten von Meta-Plattformen, zu decodieren, zu
+umgehen, erneut zu identifizieren, zu de-anonymisieren, zu separieren, zu entschlüsseln,
+Reverse Hashing oder Reverse Engineering daran zu betreiben.
+e. Wenn Daten von Meta-Plattformen Nutzerpasswörter enthalten, die das Unternehmen im
+Namen von Meta verarbeitet, muss das Unternehmen diese Nutzerpasswörter während
+der Speicherung und Übermittlung verschlüsseln.
+f. Wenn Daten von Meta-Plattformen In-Scope-Sicherheits-Telefonnummern enthalten, darf
+das Unternehmen diese In-Scope-Sicherheits-Telefonnummern nicht zum Zweck der
+Bereitstellung von Werbeanzeigen verarbeiten.
+3.2 Datenvorfälle. Soweit das Unternehmen Daten von Meta-Plattformen erhält oder
+verarbeitet:
+a. Wenn das Unternehmen einen Datenvorfall erleidet, muss das Unternehmen nach seiner
+Aufdeckung des Vorfalls Meta unverzüglich unter vendor-incident@meta.com
+benachrichtigen.
+b. Im Falle eines solchen Datenvorfalls beginnt das Unternehmen unverzüglich mit der
+Behebung des Datenvorfalls und arbeitet in angemessener Weise mit Meta zusammen,
+u. a. indem es Meta in angemessener Weise über die Auswirkungen des Datenvorfalls auf
+Daten von Meta-Plattformen und die ergriffenen Abhilfemaßnahmen informiert und Meta
+über die Einhaltung der für die Verarbeitung von Daten von Meta-Plattformen geltenden
+Melde- oder sonstigen Datenschutzanforderungen durch das Unternehmen auf dem
+Laufenden hält.
+c. Soweit die Vereinbarung das Unternehmen als „Dienstleister“ oder „Auftragsverarbeiter“
+bezeichnet, hat das Unternehmen außerdem Folgendes zu tun:
+i. Meta die Mitteilung gemäß Abschnitt 3.2(a) unverzüglich und in jedem Fall entweder
+innerhalb von achtundvierzig (48) Stunden oder gemäß den für Daten von MetaPlattformen geltenden Datenschutzanforderungen (je nachdem, welcher Zeitraum der
+frühere ist) zu übermitteln; und
+ii. Meta Folgendes bereitzustellen: (A) alle angemessenen Informationen, die sich im
+Besitz oder unter der Kontrolle des Unternehmens befinden und sich auf einen
+Datenvorfall beziehen; (B) die Unterstützung zukommen zu lassen, die Meta nach
+vernünftigem Ermessen benötigt, um einen solchen Datenvorfall zu untersuchen und
+seinen Verpflichtungen im Rahmen der Datenschutzanforderungen, die für Daten von
+Meta-Plattformen oder deren Verarbeitung gelten, nachzukommen (einschließlich
+aller Informationen, die nach vernünftigem Ermessen für die Benachrichtigung von
+Aufsichtsbehörden oder anderen relevanten Regulierungsbehörden, Einzelpersonen
+und/oder anderen Dritten erforderlich sind); und (C) alle anderen Ressourcen und
+Unterstützung zukommen zu lassen, die Meta nach vernünftigem Ermessen im
+Zusammenhang mit einer solchen Benachrichtigung bzw. solchen
+Benachrichtigungen benötigt (je nachdem, was zutrifft).
+
+03/12/2026, 00:01
+
+Facebook
+
+6 of 9
+
+https://www.facebook.com/legal/terms/Privacy
+
+4. Allgemeines
+
+11
+
+4.1 Weiterbestehen. Ungeachtet gegenteiliger Bestimmungen in der Vereinbarung überdauern
+die Verpflichtungen des Unternehmens in Bezug auf Daten von Meta-Plattformen oder
+personenbezogene Daten jede Kündigung oder jedes Auslaufen der Vereinbarung, soweit das
+Unternehmen Daten von Meta-Plattformen oder personenbezogen Daten weiterhin speichert
+oder anderweitig verarbeitet (soweit eine solche Speicherung oder anderweitige Verarbeitung
+nach der Vereinbarung oder geltendem Recht zulässig ist).
+4.2 Salvatorische Klausel und Rechtsverzicht. Sollte sich ein Teil dieses DPA als nicht
+durchsetzbar erweisen, wird dieser Teil auf das Mindestmaß beschränkt, das erforderlich ist,
+um durchsetzbar zu bleiben, oder ggf. abgetrennt, und die verbleibenden Teile bleiben in
+vollem Umfang in Kraft und wirksam. Eine Verzögerung oder ein Versäumnis von Meta, eines
+seiner ihm im Rahmen dieses DPA zustehenden Rechte durchzusetzen, gilt nicht als Verzicht.
+4.3 Änderungen. Möglicherweise muss Meta diesen DPA von Zeit zu Zeit aktualisieren, u. a.,
+um geltendes Recht korrekt wiederzugeben oder einzuhalten. Eine solche Aktualisierung wird
+am Datum der letzten Aktualisierung wirksam. Meta unternimmt wirtschaftlich vertretbare
+Anstrengungen, um das Unternehmen mindestens dreißig (30) Tage im Voraus über alle
+wesentlichen Aktualisierungen dieses DPA zu informieren. Durch die Verarbeitung
+personenbezogener Daten im Rahmen der Vereinbarung erklärt sich das Unternehmen bereit,
+die neueste Version dieses DPA zu prüfen und einzuhalten, und das Unternehmen verzichtet
+auf jegliche Einwände gegen die Mittel und die Art und Weise der Annahme dieses DPA durch
+das Unternehmen, die in der Vereinbarung festgelegt oder aufgrund dieser erforderlich sind.
+5. Begriffsbestimmungen
+5.1 Begriffsbestimmungen. Im Sinne dieses DPA haben die folgenden Begriffe die
+nachstehend angegebene Bedeutung:
+„Verbundenes Unternehmen“ bezeichnet in Bezug auf eine Partei eine Rechtseinheit, die
+mittel- bzw. unmittelbar eine Partei besitzt oder kontrolliert, sich in ihrem Eigentum oder unter
+ihrer Kontrolle befindet oder sich im gemeinsamen Eigentum bzw. unter gemeinsamer
+Kontrolle mit ihr befindet. Mit „Kontrolle“ ist in diesen Nutzungsbedingungen die Befugnis
+gemeint, die Geschäftsleitung oder die Angelegenheiten einer Rechtseinheit zu steuern.
+„Eigentum“ bezeichnet das wirtschaftliche Eigentum von fünfzig Prozent (50 %) (oder, wenn
+die zuständige Gerichtsbarkeit keinen Mehrheitsbesitz gestattet, den maximal gemäß einem
+solchen Recht zulässigen Betrag) oder mehr der Stimmrechtsanteile oder gleichwertigen
+Stimmrechte der Rechtseinheit.
+„Vereinbarung“ bezeichnet jede Vereinbarung, jeden Vertrag oder jedes schriftliche
+Instrument (einschließlich eines Rahmenvertrags für Abonnements, eines Vertrags für
+professionelle Dienstleistungen, eines Beratungsvertrags, eines Rahmenvertrags für das
+Sponsoring von Veranstaltungen, eines Rahmenvertrags für Dienstleistungen, eines
+Auftragsschreibens, einer Leistungsbeschreibung, eines Bestellformulars, einer Anlage, eines
+Veranstaltungsanhangs, einer Änderung, eines Nachtrags/Zusatzes oder eines anderen
+Anhangs), das/den/die das Unternehmen mit Meta schließt und das/der/die durch
+Bezugnahme diesen DPA einbezieht. Dabei sind alle anderen in ein solches Dokument
+aufgenommenen Nutzungsbedingungen (einschließlich aller Datenschutzzusätze)
+eingeschlossen.
+„APAC-Datenschutzanforderungen“ bezeichnet alle anwendbaren Gesetze in Bezug auf
+Datenschutz, Datensicherheit, Marketing, Privatsphäre oder die Verarbeitung
+personenbezogener Daten in den Ländern Asiens (mit Ausnahme der Länder des Nahen
+Ostens) und den Ländern, die auf der asiatischen Seite an den Pazifischen Ozean grenzen
+
+03/12/2026, 00:01
+
+Facebook
+
+7 of 9
+
+https://www.facebook.com/legal/terms/Privacy
+
+(einschließlich Australien, Hongkong, Indien, Indonesien, Japan, Malaysia, Neuseeland,
+11
+Philippinen, Singapur, Südkorea, Taiwan, Thailand und Vietnam).
+
+„Geltendes Recht“ bezeichnet alle anwendbaren Gesetze, Verordnungen, Richtlinien oder
+sonstigen verbindlichen Vorschriften (jeweils in ihrer geltenden Fassung, die geändert,
+erweitert, ersetzt oder wieder in Kraft gesetzt werden kann), einschließlich unter anderem –
+um Zweifel auszuschließen – der Datenschutzanforderungen.
+„Unternehmen“ bezeichnet die Rechtseinheit, die die Vereinbarung mit Meta geschlossen
+hat, sowie die verbundenen Unternehmen dieser Rechtseinheit, soweit sie Daten von MetaPlattformen im Rahmen der Vereinbarung verarbeiten.
+„Verantwortlicher“ und „Dritter“ (oder ähnliche Begriffe) tragen die gemäß den
+Datenschutzanforderungen festgelegten Bedeutungen.
+„Datenvorfall“ bezeichnet (i) den Verlust oder die Löschung oder die unrechtmäßige,
+versehentliche oder unbefugte Verarbeitung von Daten von Meta-Plattformen; (ii) jede
+Verletzung oder Beeinträchtigung der Sicherheit, Vertraulichkeit, Privatsphäre, Verfügbarkeit
+oder Integrität von Daten von Meta-Plattformen oder von Informationssystemen, die Daten von
+Meta-Plattformen speichern oder anderweitig verarbeiten; oder (iii) jeden anderen Vorfall im
+Zusammenhang mit Daten von Meta-Plattformen, der eine Verletzung des Schutzes
+personenbezogener Daten, einen Sicherheitsvorfall oder einen ähnlichen Begriff gemäß den
+Datenschutzanforderungen darstellen kann.
+„Datenschutzanforderungen“ bezeichnet gegebenenfalls (i) die APACDatenschutzanforderungen; (ii) die europäischen Datenschutzanforderungen; (iii) die
+Datenschutzanforderungen für LATAM, AMET und Kanada; (iv) die Datenschutzanforderungen
+für die USA; (v) verbindliche Branchenvorschriften und ‑standards, einschließlich, soweit
+anwendbar, des Payment Card Industry Data Security Standards („PCI-DSS“); und (vi) alle
+anderen anwendbaren Gesetze in Bezug auf Datenschutz, Datensicherheit, Marketing,
+Privatsphäre oder die Verarbeitung personenbezogener Daten.
+„Europäische Datenschutzanforderungen“ bezeichnet alle anwendbaren Gesetze in Bezug
+auf Datenschutz, Datensicherheit, Marketing, Privatsphäre oder die Verarbeitung
+personenbezogener Daten in der Europäischen Union („EU“), im Europäischen
+Wirtschaftsraum („EWR“), in der Schweiz oder im Vereinigten Königreich („UK“),
+einschließlich, soweit anwendbar, der Verordnung (EU) 2016/679 („DSGVO“), Richtlinie
+2002/58/EG, Richtlinie 2009/136/EG und der Datenschutz-Grundverordnung des Vereinigten
+Königreichs (UK-DSGVO), sowie alle lokalen, ändernden oder ersetzenden Rechtsvorschriften
+in einem EU-Mitgliedstaat oder im Vereinigten Königreich. In Sinne dieses DPA bezeichnet
+„UK-DSGVO“ die DSGVO in der geänderten Fassung, die durch den UK European Union
+(Withdrawal) Act 2018 in das Recht des Vereinigten Königreichs übernommen wurde.
+„Allgemeine Nutzungsbedingungen“ bezeichnet diese Nutzungsbedingungen unter
+Ausschluss aller rechtsordnungsspezifischen Nutzungsbedingungen. Die allgemeinen
+Nutzungsbedingungen sind unter https://www.facebook.com/legal/terms/Privacy verfügbar.
+„Vertragszusatz für globale Datenübermittlungen“ bezeichnet die unter https://
+facebook.com/legal/terms/Privacy/GDTA verfügbaren Bedingungen.
+„In-Scope-Sicherheits-Telefonnummern“ bezeichnet alle Telefonnummern, die von Meta als
+In-Scope-Kontosicherheits-Telefonnummern im Sinne der FTC-Verfügung festgelegt wurden.
+„Datenschutzanforderungen für die Region LATAM und AMET und für Kanada“
+bezeichnet alle geltenden Gesetze in Bezug auf Datenschutz, Datensicherheit, Marketing,
+Privatsphäre oder die Verarbeitung personenbezogener Daten in den Ländern Südamerikas,
+
+03/12/2026, 00:01
+
+Facebook
+
+8 of 9
+
+https://www.facebook.com/legal/terms/Privacy
+
+Mittelamerikas, Afrikas, des Nahen Ostens, in Mexiko, in der Türkei oder in Kanada,
+
+11
+
+einschließlich des brasilianischen allgemeinen Datenschutzgesetzes (Brazil General Data
+
+Protection Law).
+„Meta“ bezeichnet, je nach Fall, Meta Platforms, Inc. (ehemals Facebook, Inc.), Meta
+Platforms Ireland Limited (ehemals Facebook Ireland Limited) oder jedes andere verbundene
+Unternehmen von Meta Platforms, Inc., wie u. a. WhatsApp LLC und WhatsApp Ireland
+Limited, in dem Umfang, in dem dieses verbundene Unternehmen personenbezogene Daten
+im Rahmen der Vereinbarung verarbeitet.
+„Daten von Meta-Plattformen“ bezeichnet alle personenbezogenen Daten, die das
+Unternehmen von oder im Auftrag von Meta in Verbindung mit der Vereinbarung verarbeitet,
+einschließlich Informationen, die von diesen personenbezogenen Daten abgeleitet oder mit
+ihnen kombiniert werden, sowie die personenbezogenen Daten von Meta-Mitarbeitern,
+‑Auftragnehmern, ‑Personal und Meta-Nutzern.
+„Nutzungsbedingungen von Meta“ bezeichnet Bestimmungen, Richtlinien und Verfahren,
+die durch Verweis in die Vereinbarung aufgenommen wurden (einschließlich dieses DPA) und
+für das Unternehmen gelten, soweit das Unternehmen ein „Dritter“ oder „Verantwortlicher“ ist
+(wie gemäß Abschnitt 1.4 dieser allgemeinen Nutzungsbedingungen festgelegt), und die sich
+auf den Datenschutz, die Vertraulichkeit und die Integrität (z. B. unbefugte Zerstörung,
+Beschädigung oder Verfälschung) von Daten von Meta-Plattformen beziehen.
+„Personenbezogene Daten“ bezeichnet alle Informationen in jeglicher Form, unabhängig
+davon, ob sie wahr sind oder nicht, die eine natürliche Person identifizieren, sich auf sie
+beziehen, sie beschreiben, mit ihr in Verbindung gebracht werden können oder direkt oder
+indirekt mit ihr verknüpft werden können oder dazu benutzt werden können, sie zu
+identifizieren, zu kontaktieren oder ausfindig zu machen, einschließlich durch Bezugnahme auf
+eine Kennung wie einen Namen, eine Kennnummer, Standortdaten, eine Online-Kennung oder
+auf einen oder mehrere Faktoren, die für die physische, physiologische, genetische, mentale,
+wirtschaftliche, finanzielle, kulturelle oder soziale Identität dieser natürlichen Person spezifisch
+sind. Der Begriff „personenbezogene Daten“ umfasst „persönliche Informationen“, „persönliche
+Daten“, „personenbezogene Informationen“, „nicht-öffentliche persönliche Daten“ oder
+ähnliche Begriffe, wie sie in den Datenschutzanforderungen definiert sind, und umfasst auch
+Informationen über juristische Personen und verstorbene natürliche Personen, sofern dies in
+den Datenschutzanforderungen vorgeschrieben ist.
+„Datenschutzrechte“ bezeichnet alle Rechte, die Einzelpersonen gemäß den
+Datenschutzanforderungen in Bezug auf die Verarbeitung ihrer personenbezogenen Daten
+durch das Unternehmen oder Meta gewährt werden, einschließlich, soweit zutreffend, aller
+Rechte auf Zugang, Kenntnisnahme, Berichtigung, Einspruch, Löschung, Einschränkung,
+Vernichtung, Datenübertragbarkeit oder ähnlicher Rechte, die gemäß den
+Datenschutzanforderungen gewährt werden.
+„Verarbeitung“, „verarbeiten“ oder „verarbeitet“ bezeichnet jeden mit oder ohne Hilfe
+automatisierter Verfahren im Zusammenhang mit personenbezogenen Daten oder
+Datensätzen durchgeführten Vorgang oder jede solche Vorgangsreihe, wie u. a. der Zugriff,
+das Einholen, das Erheben, das Erfassen, die Organisation, das Ordnen, die Speicherung, die
+Anpassung, die Veränderung, das Auslesen, das Abfragen, die Verwendung, die Offenlegung,
+die Übermittlung, die Verbreitung, die Bereitstellung, der Abgleich, die Verknüpfung, die
+Einschränkung, das Löschen oder die Vernichtung.
+„Auftragsverarbeiter“ und „Dienstleister“ (oder ähnliche Begriffe) tragen die gemäß den
+Datenschutzanforderungen festgelegten Bedeutungen.
+
+03/12/2026, 00:01
+
+Facebook
+
+9 of 9
+
+https://www.facebook.com/legal/terms/Privacy
+
+11
+
+„Dienstleistungen“ bezeichnet die vom Unternehmen im Rahmen der Vereinbarung zu
+erbringende Dienstleistung (falls zutreffend).
+
+„Unterauftragsverarbeiter“ bezeichnet eine Rechtseinheit, die Daten von Meta-Plattformen
+im Auftrag eines Auftragsverarbeiters oder Dienstleisters verarbeitet.
+„Datenschutzanforderungen der USA“ bezeichnet alle anwendbaren Gesetze in Bezug auf
+Datenschutz, Datensicherheit, Marketing, Privatsphäre oder die Verarbeitung
+personenbezogener Daten in den USA, einschließlich, falls zutreffend, der durch den
+California Privacy Rights Act geänderten Fassung des California Consumer Privacy Act
+(„CCPA“); des Colorado Privacy Act („CPA“); des Connecticut Act Concerning Personal Data
+Privacy and Online Monitoring („CTDPA“); des Delaware Personal Data Privacy Act
+(„DPDPA“); der Florida Digital Bill of Rights („FDBR“); des Iowa Act Relating to Consumer
+Data Protection („ICDPA“); des Montana Consumer Data Protection Act („MCDPA“); des
+Nebraska Data Privacy Act („NEDPA“), des New Jersey Data Privacy Act („NJDPA“); des New
+Hampshire Data Privacy Act („NHDPA“); des Oregon Consumer Privacy Act („OCPA“); des
+Texas Data Privacy and Security Act („TDPSA“); des Utah Consumer Privacy Act („UCPA“);
+des Virginia Consumer Data Protection Act („VCDPA“) (zusammen die „bundesstaatlichen
+Gesetze der USA“); des Telephone Consumer Protection Act („TCPA“); des Controlling the
+Assault of Non-Solicited Pornography And Marketing Act („CAN-SPAM“); des Children’s Online
+Privacy Protection Act („COPPA“); des Fair Credit Reporting Act („FCRA“); des Electronic
+Communications Privacy Act; des Massachusetts Gen. Law Ch. 93H; des Federal Trade
+Commission Act; verbindlicher Anforderungen, die von der Federal Trade Commission („FTC“)
+veröffentlicht wurden, einschließlich in Verbindung mit Meta der FTC Order vom 28. April 2020
+(die „FTC Order“); des Illinois Biometric Information Privacy Act („BIPA“); alle anderen in den
+Vereinigten Staaten geltenden Gesetze in Bezug auf biometrische Informationen; und des
+Gramm-Leach-Bliley Act (zusammen mit allen Vorschriften und Regeln für die Umsetzung des
+„GLBA“).
+5.2 Auslegung. Wichtige, wiederkehrende Begriffe, die in diesem DPA verwendet werden, aber
+hier nicht definiert sind, haben die gleiche Bedeutung wie an anderer Stelle in der
+Vereinbarung angegeben. Die Begriffe „einschließlich“, „unter anderem“ o. ä. gelten jeweils als
+gefolgt von den Worten „ohne Einschränkung“, und der Begriff „oder“ gilt als nicht
+ausschließend.
+
+Deutsch
+
+English (US)
+
+Türkçe
+
+Polski
+
+Italiano
+
+Română
+
+Français (France)
+
+Русский ‫ العربية‬Español Português
+
+(Brasil)
+
+Privatsphäre · Transparenz des Rankings · Impressum/Nutzungsbedingungen · Werbung ·
+Werbepräferenzen
+
+· Cookies · Mehr
+
+03/12/2026, 00:01

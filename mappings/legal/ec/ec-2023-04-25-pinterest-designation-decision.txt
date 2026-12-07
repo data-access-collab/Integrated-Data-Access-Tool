@@ -1,0 +1,157 @@
+Title: Pinterest: designation – Commission decision
+Page title: 
+URL: https://ec.europa.eu/newsroom/dae/redirection/document/101017
+Retrieved: 2026-12-03
+SHA-256 (text below): fcaf2ad0e068f47bd4d37478a3835b8bd255003b8d770c85fb84cbe14d07d90b
+
+EUROPEAN
+                                 COMMISSION
+
+
+
+
+                                                              Brussels, 25.4.2023
+                                                              C(2023) 2729 final
+
+                                                              SENSITIVE*
+
+                                       COMMISSION DECISION
+
+                                                 of 25.4.2023
+
+     designating Pinterest as a very large online platform in accordance with Article 33(4) of
+           Regulation (EU) 2022/2065 of the European Parliament and of the Council
+
+
+
+
+                                    Only the English text is authentic
+
+
+
+
+     *
+           Distribution only on a ‘Need to know’ basis - Do not read or carry openly in public places. Must be
+           stored securely and encrypted in storage and transmission. Destroy copies by shredding or secure
+           deletion. Full handling instructions https://europa.eu/!db43PX
+
+
+
+EN                                                                                                               EN
+                                          COMMISSION DECISION
+
+                                                of 25.4.2023
+
+     designating Pinterest as a very large online platform in accordance with Article 33(4) of
+           Regulation (EU) 2022/2065 of the European Parliament and of the Council
+
+
+                                      Only the English text is authentic
+
+
+
+     THE EUROPEAN COMMISSION,
+     Having regard to the Treaty on the Functioning of the European Union,
+     Having regard to Regulation (EU) 2022/2065 of the European Parliament and of the Council
+     of 19 October 2022 on a Single Market for Digital Services and amending Directive
+     2000/31/EC (Digital Services Act)1, and in particular Article 33(4) thereof,
+     Having given the provider an opportunity to make known its views on the preliminary finding
+     that Pinterest meets all requirements for designation as a very large online platform pursuant
+     to Article 33(4) of Regulation (EU) 2022/2065,
+     Having consulted Ireland as Member State of establishment within the meaning of Article
+     33(4) of Regulation (EU) 2022/2065,
+     Whereas:
+     (1)    Pinterest is a hosting service within the meaning of Article 3, point (g)(iii), of
+            Regulation (EU) 2022/2065 that stores and disseminates information to the public at
+            the request of recipients of its service. It is therefore an online platform within the
+            meaning of Article 3, point (i), of Regulation (EU) 2022/2065.
+     (2)    On 17 February 2023, a declaration was published, on a publicly available section of
+            Pinterest’s online interface, that the average monthly active recipients of that service in
+            the Union exceeded the threshold of 45 million laid down in Article 33(1) of
+            Regulation (EU) 2022/2065 in the period preceding its publication:
+            https://help.pinterest.com/en/article/digital-services-act (downloaded on 17 February
+            2023 at 19:13 CET).
+     (3)    On 22 February 2023, the Commission informed Ireland of its intention to designate
+            Pinterest as a very large online platform pursuant to Article 33(4) of Regulation
+            2022/2065. On 1 March 2023, Ireland informed the Commission that it had no
+            objections to the proposed designation.
+     (4)    On 22 February 2023, the Commission communicated to Pinterest, Inc. and Pinterest
+            Europe Ltd (‘Pinterest Europe’) its preliminary finding that Pinterest meets all
+            requirements for designation as a very large online platform pursuant to Article 33(4)
+            of Regulation (EU) 2022/2065 and that it intended to designate Pinterest as a very
+
+
+
+     1
+            OJ L 277, 27.10.2022, p. 1.
+
+
+
+EN                                                    1                                                   EN
+            large online platform pursuant to that provision.2 The Commission also indicated its
+            intention to address the decision designating Pinterest as a very large online platform
+            to Pinterest, Inc. and Pinterest Europe.3
+     (5)    On 15 March 2023, Pinterest Europe provided its observations to the preliminary
+            findings. In its observations, Pinterest Europe did not contest the proposed designation
+            of Pinterest as a very large online platform, but it raised the following two issues.
+            First, Pinterest Europe noted that, while it is wholly-owned by Pinterest Inc., Pinterest
+            is provided by Pinterest Europe in the Union.4 Second, Pinterest Europe provided its
+            understanding of the obligation laid down in Article 24(2) of Regulation (EU)
+            2022/2065 for providers to publish information on their average monthly active
+            recipients in the Union.5
+     (6)    As regards those two issues, the Commission observes that the purpose of the present
+            Decision is solely to designate Pinterest as a very large online platform pursuant to
+            Article 33(4) of the Regulation (EU) 2022/2065. While the Commission cannot
+            exclude that the provider of Pinterest online platform in the Union within the meaning
+            of Regulation (EU) 2022/2065 may also include Pinterest Inc., the Commission lacks
+            the investigative powers prior to designation to obtain the necessary information to
+            identify all legal entities forming the economic unit providing the service to be
+            designated. In any event, and without prejudice to any position that the Commission
+            may take regarding this issue in the future, as well as any position in the future
+            regarding that provider’s obligation to publish information on the average monthly
+            active recipients in the Union, the Commission considers that it is not necessary to
+            resolve those issues for the purpose of this Decision.
+     (7)    In the light of the foregoing considerations, the Commission considers that Pinterest
+            should be designated as a very large online platform within the meaning of Article
+            33(1) of Regulation (EU) 2022/2065.
+     (8)    This Decision is addressed to Pinterest Europe, which according to the information
+            available to the Commission is a subsidiary belonging to the group of legal entities
+            controlled by Pinterest Inc., as the main establishment of the provider in the Union
+            within the meaning of Article 56(1) of Regulation (EU) 2022/2065. A copy of this
+            Decision is sent to Pinterest Inc.,
+     HAS ADOPTED THIS DECISION
+
+                                                       Article 1
+     Pinterest is designated as a very large online platform within the meaning of Regulation (EU)
+     2022/2065.
+
+
+
+
+     2
+            Preliminary findings, recital 9.
+     3
+            Preliminary findings, recital 10.
+     4
+            Pinterest’s observations on the preliminary findings, para 4.
+     5
+            Pinterest’s observations on the preliminary findings, para 5.
+
+
+
+EN                                                         2                                            EN
+                                            Article 2
+     This Decision is addressed to Pinterest Europe Ltd., 2nd Floor Palmerston House, Fenian
+     Street, Dublin 2 D02WD37, the Republic of Ireland.
+     Done at Brussels, 25.4.2023
+
+
+
+                                             For the Commission
+                                             Thierry BRETON
+                                             Member of the Commission
+
+
+
+
+EN                                             3                                               EN

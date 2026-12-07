@@ -1,0 +1,477 @@
+Title: Pornhub: opening of proceedings – Commission decision
+Page title: 
+URL: https://ec.europa.eu/newsroom/dae/redirection/document/118169
+Retrieved: 2026-12-03
+SHA-256 (text below): 2cae6a50e66d7dd9105e9943075b3c3f9205034e45834b51928eb3eebb28d3b2
+
+EUROPEAN COMMISSION
+
+
+
+
+                                                CASE DSA.100059 - Pornhub
+
+
+
+                                                             (Only the English text is authentic)
+
+
+
+
+                                                                Digital Services Act
+     Regulation (EU) 2022/2065 of the European Parliament
+                                        and of the Council
+
+
+                           Article 66(1) of Regulation (EU) 2022/2065
+                                                                   Date: 27 May 2025
+
+
+
+
+This text is made available for information purposes only.
+                            EUROPEAN COMMISSION
+
+
+
+
+                                                             Brussels, 27.5.2025
+                                                             C(2025) 3574 final
+
+
+
+                                                             Aylo Freesites Ltd
+                                                             195-197 Old Nicosia-Limassol Road
+                                                             Dali Industrial Zone
+                                                             2540 Nicosia
+                                                             Cyprus
+
+
+Subject:     DSA.100059 – Pornhub – INVESTIGATION INTO COMPLIANCE WITH
+             ARTICLES 28(1), 34(1), 34(2) AND 35(1) OF REGULATION (EU) 2022/2065 (1)
+             (Please quote these references in all correspondence)
+             Commission decision initiating proceedings pursuant to Article 66(1) of
+             Regulation (EU) 2022/2065 ( 1)
+
+
+
+Dear Sir/Madam,
+
+
+(1)   By decision of 20 December 2023, the Commission designated Pornhub as a very large
+      online platform (“VLOP”) pursuant to Article 33(4) of Regulation (EU) 2022/2065 (the
+      “Designation Decision”) ( 2). On the same day, the Designation Decision was notified to
+      Aylo Freesites Ltd. (“Aylo”) as the main establishment of the provider of Pornhub in the
+      Union. Pursuant to Articles 33(6) and 92 of Regulation (EU) 2022/2065, the obligations
+      set out in Section 5 of Chapter III of that Regulation started to apply to the provider of
+      Pornhub as of four months after the notification of the Designation Decision, i.e., from
+      22 April 2024.
+
+(2)   Based on publicly available information, the Commission considers at this stage that the
+      provider of Pornhub within the meaning of Regulation (EU) 2022/2065 consists of
+      Aylo, as the main establishment of the provider in the Union within the meaning of
+      Article 56(1) of that Regulation, together with all the legal entities directly or indirectly
+      controlled by it, and Ethical Capital Partners, the entity controlling the group of legal
+      entities to which Aylo belongs (hereafter collectively referred to as “the provider of
+      Pornhub”).
+
+(1) Regulation (EU) 2022/2065 of the European Parliament and of the Council of 19 October 2022 on a Single
+    Market for Digital Services and amending Directive 2000/31/EC (hereinafter, “Regulation (EU) 2022/2065”),
+    OJ L 277, 27.10.2022, page 1.
+(2) Commission Decision (2023) 8842 final.
+
+                                                      2
+(3)   Pursuant to Article 34 of Regulation (EU) 2022/2065, the provider of Pornhub was
+      required, as of four months after the notification of the Designation Decision and at least
+      once every year, to diligently identify, analyse and assess any systemic risks in the Union
+      stemming from (i) the design or functioning of Pornhub and its related systems, including
+      algorithmic systems, or (ii) the use made of Pornhub. Pursuant to Article 42(4) of that
+      Regulation, the provider of Pornhub was required to transmit to the Commission, without
+      undue delay upon completion, the report setting out the results of the risk assessment
+      pursuant to Article 34 of Regulation (EU) 2022/2065.
+
+(4)   On 20 April 2024, the provider of Pornhub submitted to the Commission, pursuant to
+      Article 42(4) of Regulation (EU) 2022/2065, its first report setting out the results of the
+      risk assessment for Pornhub (the “First Risk Assessment Report”).
+
+(5)   By letter of 13 June 2024, following an analysis of the First Risk Assessment Report, the
+      Commission sent, pursuant to Articles 34(3) and 67(1) of Regulation (EU) 2022/2065, a
+      simple request for information to the provider of Pornhub regarding Pornhub’s
+      compliance with Articles 34(1) and 34(2), 35(1), and 41 of that Regulation (“RFI 1”).
+      The provider of Pornhub responded to RFI 1 on 4 July 2024 (“Reply to RFI 1”).
+
+(6)   On 20 April 2025, the provider of Pornhub submitted to the Commission, pursuant to
+      Article 42(4) Regulation (EU) 2022/2065, its second report setting out the results of the
+      risk assessment for Pornhub (the “Second Risk Assessment Report”). On the same day,
+      the provider of Pornhub submitted to the Commission, pursuant to Article 37 of that
+      Regulation, the report relating to the first independent audit to which it was subject (the
+      “First Audit Report”).
+
+(7)   Pursuant to Article 66(1) of Regulation (EU) 2022/2065, the Commission may initiate
+      proceedings in view of the possible adoption of decisions pursuant to Articles 73 and 74
+      of that Regulation in respect of the relevant conduct by the provider of VLOP that the
+      Commission suspects of having infringed any of the provisions of that Regulation.
+
+(8)   Based on the information contained in the First and Second Risk Assessments Reports,
+      the reply to RFI 1, and the First Audit Report, as well as information gathered by the
+      Commission to investigate the provider’s compliance with Regulation (EU) 2022/2065,
+      the Commission suspects that the provider of Pornhub has infringed Article 28(1), 34(1)
+      and 34(2), and 35(1) of Regulation (EU) 2022/2065.
+
+(9)   The Commission therefore considers it necessary to initiate proceedings, pursuant to
+      Article 66(1) of Regulation (EU) 2022/2065, to further investigate the provider of
+      Pornhub’s compliance with those provisions. The Commission’s suspicions are outlined
+      in the following two sections.
+
+ I. Suspicions concerning compliance with Articles 34(1), 34(2) and 35(1) of Regulation
+    (EU) 2022/2065
+
+(10) The Commission suspects that the provider of Pornhub failed to comply with Articles
+     34(1) and 34(2) and 35(1) of Regulation (EU) 2022/2065 by failing to diligently identify,
+     analyse, and assess and effectively mitigate the systemic risks to the protection of minors
+     stemming from minors accessing Pornhub and therefore being exposed to pornographic
+     content.
+
+(11) In the first place, the Commission considers that the provider of Pornhub failed to
+     diligently identify, analyse, and assess the actual or foreseeable negative effects (i) for
+                                                3
+      the exercise of the fundamental right to respect the rights of the child; (ii) in relation to
+      the protection of minors; and (iii) in relation to serious negative consequences to a minor’s
+      physical and mental well-being stemming from the design and functioning of Pornhub
+      and its related systems, or from the use made of that service, as required by Article
+      34(1)(b) and (d) of Regulation (EU) 2022/2065 (hereinafter referred to as “systemic risks
+      to the protection of minors”).
+
+(12) More specifically, the Commission suspects that the provider of Pornhub failed to identify
+     the risk of minors being exposed to pornographic content with the potential negative
+     effects resulting in the systemic risks to the protection of minors.
+
+(13) In the First and Second Risk Assessment Reports, the provider of Pornhub notes potential
+     benefits to minors accessing pornographic websites, such as sex education, meeting
+     developmental needs, and improving understanding of sexuality among the LGBTIQ
+     youth ( 3). However, these Risk Assessments Reports exclusively reference studies that
+     emphasise such benefits, without citing or engaging with the extensive body of research
+     that indicates the existence of potential negative effects for minors associated with early
+     exposure to pornographic content ( 4).
+
+(14) The Commission suspects that by failing to diligently identify such risks, the provider of
+     Pornhub has failed to diligently identify, analyse, and assess the systemic risks to the
+     protection of minors. In particular, a biased and selective choice of research in the First
+
+
+(3) First Risk Assessment Report, pages 40-46.; Second Risk Assessment Report, pages 56-57.
+(4) See e.g., Adarsh, H., & Sahoo, S. (2023). Pornography and its impact on adolescent/teenage sexuality. Journal
+    of Psychosexual Health. 5(1):35-39 https://doi.org/10.1177/26318318231153984 ; Ahorsu, D. K., Adjorlolo,
+    S., Nurmala, I., Boateng, R., Ahorlu, C. S. K., & Lin, C.-Y. (2023). Problematic porn use and cross-cultural
+    differences: A brief review. Current Addiction Reports, 10, 572–580 https://doi.org/10.1007/s40429-023-
+    00505-3; Andrie, E. K., Sakou, I. I., Tzavela, E. C., Richardson, C., & Tsitsika, A. K. (2021). Adolescents’
+    online pornography exposure and its relationship to sociodemographic and psychopathological correlates: A
+    cross-sectional       study      in       six     European        countries.   Children,       8(10),       925.
+    https://doi.org/10.3390/children8100925; Ballester-Arnal, R., García-Barba, M., Castro-Calvo, J., Gil-Llario,
+    M. D., & Giménez-García, C. (2023). Pornography consumption in people of different age groups: An
+    analysis based on gender, contents, and consequences. Sexuality Research and Social Policy, 20, 766–779.
+    https://doi.org/10.1007/s13178-022-00720-z; Benakovic, R., Wilson, M. J., & Seidler, Z. (2024). Pleasure
+    and peril: Young men’s mental health in the world of porn. In Z. Seidler (Ed.), Masculinities and mental
+    health in young men (pp. 263-312), Palgrave Macmillan. https://doi.org/10.1007/978-3-031-64053-7_8;
+    Harsey, S. J., Noll, L. K., Miller, M. J., & Shallcross, R. A. (2021). Women’s age of first exposure to internet
+    pornography predicts sexual victimization. Dignity: A Journal of Analysis of Exploitation and Violence, 6(5),
+    Article 1. https://doi.org/10.23860/dignity.2021.06.05.01; Massey, K., Burns, J., & Franz, A. (2021). Young
+    people, sexuality and the age of pornography. Sexuality & Culture, 25, 318–336.
+    https://doi.org/10.1007/s12119-020-09771-z; Paulus, F. W., Nouri, F., Ohmann, S., Möhler, E., & Popow, C.
+    (2024). The impact of internet pornography on children and adolescents: A systematic review. L'Encéphale,
+    50(6), 649–662. https://doi.org/10.1016/j.encep.2023.12.004; Sejbalová, P., & Martincová, J. (2021). Survey
+    on the topic: Children at risk from pornography and online sexual aggressors. Psychiatry Practice, 22(e3),
+    e34–e46. https://www.solen.cz/pdfs/psy/2021/03/14.pdf; Stanley, N., Barter, C., Wood, M., Aghtaie, N.,
+    Larkins, C., Lanau, A., & Överlien, C. (2016). Pornography, sexual coercion and abuse and sexting in young
+    people’s intimate relationships: A European study. Journal of Interpersonal Violence, 33(19), 2919–2944.
+    https://doi.org/10.1177/0886260516633204; Taylor, E. (2018). Pornography as a public health issue:
+    Promoting violence and exploitation of children, youth, and adults. Dignity: A Journal of Analysis of
+    Exploitation and Violence, 3(2), Article 8. https://doi.org/10.23860/dignity.2018.03.02.08; UK Children’s
+    Commissioner. (2023). ‘A lot of it is actually just abuse’: Young people and pornography.
+    https://assets.childrenscommissioner.gov.uk/wpuploads/2023/02/cc-a-lot-of-it-is-actually-just-abuse-young-
+    people-and-pornography-updated.pdf; Wright, P. J., Herbenick, D., & Tokunaga, R. S. (2021). Pornography
+    consumption and sexual choking: An evaluation of theoretical mechanisms. Health Communication, 38(6),
+    1099–1110. https://doi.org/10.1080/10410236.2021.1991641.
+
+                                                         4
+       and Second Risk Assessment Reports raises concerns regarding the completeness,
+       objectivity, and reliability of the methodology underlying those assessments.
+
+(15) In the second place, the Commission suspects that while the provider of Pornhub
+     acknowledged the general presence of minors on online platforms disseminating
+     pornographic content in its First and Second Risk Assessments Reports ( 5), the provider
+     of Pornhub failed to diligently identify, analyse and assess the systemic risks to the
+     protection of minors in a manner specific to this service, taking into consideration
+     severity and probability of those systemic risks. In its First and Second Risk Assessments
+     Reports, the provider of Pornhub maintains that the severity of the systemic risks to the
+     protection of minors is ‘slight – marginal’ and the probability of these risks is
+     ‘improbable – remote’, resulting in an overall risk score of ‘low to medium’ ( 6). Based
+     on the information available to the Commission, the Commission suspects that the
+     assessment of the risk of minors accessing Pornhub carried by the provider of Pornhub is
+     not based on verifiable performance metrics, nor does it adequately reflect the inherent
+     risk level of probability and severity of those risks. Third-party research shows that a
+     large proportion of minors regularly access pornographic content on online platforms,
+     including on Pornhub ( 7).
+
+(16) In addition, research on the effects of exposure to pornography on minors suggests that
+     early exposure to such content can negatively affect young people’s development,
+     contributing to issues such as early sexual activity, distorted gender norms and sexual
+     objectification, acceptance of sexual harassment, increased likelihood of becoming
+     potential victims of online aggressors, and unrealistic and potentially harmful
+     expectations about sex ( 8). The Commission observes in this regard that the provider of
+     Pornhub claims, in its First and Second Risk Assessments Report, that the risk of
+
+
+(5) “According to the general findings with regard to all adult websites (not specific to Pornhub), the number of
+    pre-adolescent children visiting pornographic websites is very low. In addition and most importantly any
+    such visit would not be Pornhub specific meaning that the overall amount of visits to just any site with
+    pornographic content would not change or alter – irrespective of the availability of Pornhub. (…) the visit of
+    pornographic sites will rise as a considerable part of older adolescents will proactively seek out pornographic
+    content on the internet. Any such visit would, however, not be Pornhub specific meaning that the overall
+    amount of visits to just any site with pornographic content would not change or alter – irrespective of the
+    availability of Pornhub.” First Risk Assessment Report, as submitted to the Commission on 20 April 2024,
+    page. 43; Second Risk Assessment Report, as submitted to the Commission on 20 April 2025, page. 59
+(6) First Risk Assessment Report, page 4; Second Risk Assessment Report, page 4.
+(7) Multiple studies evidence that children regularly access pornography and pornographic content across the EU
+    before the age of 18. For example: Andrie, E. K., Sakou, I. I., Tzavela, E. C., Richardson, C., & Tsitsika, A.
+    K. (2021). Adolescents’ Online Pornography Exposure and Its Relationship to Sociodemographic and
+    Psychopathological Correlates: A Cross-Sectional Study in Six European Countries. Children, 8(10), 925.
+    https://doi.org/10.3390/children8100925 (accessed on 21 May 2025).; Arcom, Fréquentation des sites adultes
+    par les mineurs. https://www.arcom.fr/se-documenter/etudes-et-donnees/etudes-bilans-et-rapports-de-
+    larcom/frequentation-des-sites-adultes-par-les-mineurs (accessed on 21 May 2025).; Arcom, Observatoire de
+    l'audience des plateformes en ligne, https://www.arcom.fr/se-documenter/etudes-et-donnees/etudes-bilans-
+    et-rapports-de-larcom/observatoire-de-laudience-des-plateformes-en-ligne (accessed on 21 May 2025).;
+    Bigaj, M., Ciesiołkiewicz, K., Mikulski, K., Miotk, A., Przewłocka, J., Rosa, M., Załęska, A. (2025). Internet
+    dzieci. Raport z monitoringu obecności dzieci i młodzieży w internecie. Warszawa: Fundacja „Instytut
+    Cyfrowego Obywatelstwa” oraz Państwowa Komisja do spraw przeciwdziałania wykorzystaniu seksualnemu
+    małoletnich poniżej lat 15. https://pbi.org.pl/wp-content/uploads/2025/02/RAPORT-INTERNET-DZIECI-
+    2025.pdf (accessed on 21 May 2025).
+(8) See footnote 4.
+
+                                                        5
+       “negative effects in relation to minors” ( 9) is ‘Low to Medium’ because access to
+       pornographic “would not be specific to Pornhub given the omnipresence of sites with
+       comparable content” ( 10).
+
+(17) Such a claim cannot in any way relieve the provider of Pornhub of its obligation to
+     diligently assess the systemic risks stemming from the design or functioning of its
+     service, its related systems or the use made of its service - including by taking into
+     account in that assessment whether and how the applicable terms and conditions and their
+     enforcement – may influence the materialisation of the aforementioned risk, as required
+     by Article 34(2) of Regulation (EU) 2022/2065. The Commission therefore also suspects
+     that, by failing to take into account these elements in its assessment, the provider of
+     Pornhub may be in breach of that provision.
+
+(18) In the third place, the Commission suspects that the provider of Pornhub has failed to put
+     in place reasonable, proportionate, and effective mitigation measures within the meaning
+     of Article 35(1) of Regulation (EU) 2022/2065 to mitigate the systemic risks to the
+     protection of minors.
+
+(19) More specifically, the provider of Pornhub has put in place the following mitigation
+     measures: self-declaration of the age of the user to restrict access to the service for those
+     under 18 years old; the “Restricted to Adults” (RTA) label; and the operation of a “Sexual
+     Wellness Center", i.e., a webpage available on Pornhub providing users with information
+     on topics related to love, sexuality, and health ( 11). Additionally, in the reply to RFI 1,
+     the provider of Pornhub mentioned “a clear requirement, per our Terms of Service, that
+     all users must be of age, and that minors have no place on Pornhub” as another mitigation
+     measure ( 12).
+
+(20) The Commission suspects that these mitigation measures are not reasonable,
+     proportionate and effective and that they are not tailored to the specific systemic risks to
+     the protection of minors. This is the case not least because these measures shift
+     responsibility to the users rather than implementing safeguards at service level. This is
+     further compounded by the absence of any verifiable performance metrics for the
+     mitigation measures in place.
+
+(21) First, research suggests that self-declaration can be easily circumvented by minors and
+     therefore may not effectively mitigate the systemic risks to the protection of minors ( 13).
+     The Commission observes in this regard that the provider of Pornhub produced no
+
+
+(9) First Risk Assessment Report, pages 40-46.; Second Risk Assessment Report, pages 56-62.
+(10) Ibid., pages 43-46.; Ibid., pages 59-60.
+(11) First Risk Assessment Report, pages 44-45.
+(12) Reply to RFI 1, page 32.
+(13) Eltaher, F., Gajula, R., Miralles-Pechuán, L., Thorpe, C., & McKeever, S. (2025). The digital loophole:
+     Evaluating the effectiveness of child age verification methods on social media (Conference papers 442).
+     https://arrow.tudublin.ie/scschcomcon/44.; Happ, M., Harpenau, F., & Wiewiorra, L. (2024). Economics and
+     regulation of adult online content (WIK Working Paper No. 9). WIK Wissenschaftliches Institut für
+     Infrastruktur und Kommunikationsdienste; van der Hof, S., & Ouburg, S. (2022). “We take your word for it”
+     — A review of methods of age verification and parental consent in digital services. European Data Protection
+     Law Review, 8(1), 61–72. https://doi.org/10.21552/edpl/2022/1/10; van der Hof, S., & Ouburg, S. (2022).
+     “We take your word for it” — A review of methods of age verification and parental consent in digital services.
+     European Data Protection Law Review, 8(1), 61–72. https://doi.org/10.21552/edpl/2022/1/10.
+
+                                                        6
+       evidence demonstrating that Pornhub’s age self-declaration on its landing page is used
+       by minors to effectively affirm their age.
+
+(22) Second, the Commission suspects that the RTA label is not an effective mitigation
+     measure to prevent minors from accessing Pornhub ( 14). In particular, its functioning
+     appears to be contingent upon a parent or legal guardian actively enabling and
+     configuring such controls on their devices or browsers. However, available research
+     suggests that parents face significant obstacles in using such tools due to their
+     complexity, frequent technical issues, and the ease with which children, especially teens,
+     can bypass them. Many parents also lack the required digital literacy to effectively
+     understand, configure, or adapt these tools, leading to inconsistent application, and
+     limited protective value ( 15).
+
+(23) Third, the operation of the “Sexual Wellness Centre” does not appear to prevent access
+     to pornographic content, does not include any technical safeguards, and places the burden
+     of protection on the minor rather than on the provider, since it assumes that minors
+     voluntarily use educational material instead of engaging with pornographic content.
+
+(24) Fourth, a mere prohibition in the Terms of Service of Pornhub for minors to use the
+     service does not seem effective, particularly when access to Pornhub relies on easily
+     circumvented self-declaration measures.
+
+(25) The Commission’s suspicion regarding a possible breach of Article 35(1) of Regulation
+     (EU) 2022/2065 is further supported by the First Audit Report, which – while giving an
+     overall positive opinion – provided comments regarding the provider of Pornhub’s
+     compliance with that provision, specifically indicating that “[w]hile age gating and
+     parental control filtering support and features are used as controls to reduce the risk of
+     minors accessing the platform, the first of these is not directly enforceable and the
+     second, while an effective measure if appropriately enabled by a parent or guardian on
+     a device, has unknown effectiveness as a preventative control as the Audited Provider
+     cannot determine its frequency of use” ( 16). The First Audit Report recommended the
+     provider of Pornhub to consider implementing additional controls that ensure the
+     protection and the safety of minors in the event that they bypass the age gate and access
+     the platform.
+
+(26) If the aforementioned suspicions are confirmed, they would constitute an infringement
+     by the provider of Pornhub of Articles 34(1), 34(2) and 35(1) of Regulation (EU)
+     2022/2065.
+
+
+
+
+(14) As explained in the FAQ section of www.rtalabel.org (accessed on 21 May 2025), the Restricted to Adults
+     (RTA) label is designed to function in conjunction with third-party content filtering and parental control
+     technologies. It is expressly noted that the RTA label, in isolation, does not constitute a content restriction or
+     access control mechanism. The burden of activating and properly configuring such protective technologies is
+     placed entirely on the users, typically a parent or legal guardian. In the absence of such proactive steps, the
+     RTA designation remains functionally inert, offering no practical barrier to access by minors.
+(15) Schiano, D.J., Burg, C. (2017). Parental Controls: Oxymoron and Design Opportunity, HCI International
+     2017 – Posters' Extended Abstracts. https://doi.org/10.1007/978-3-319-58753-0_91; Stoilova, M., Bulger,
+     M., & Livingstone, S. (2023). Do parental control tools fulfil family expectations for child protection? A rapid
+     evidence review of the contexts and outcomes of use. Journal of Children and Media, 18(1), 29–49.
+     https://doi.org/10.1080/17482798.2023.2265512.
+(16) First Audit Report, pages 186-187.
+
+                                                          7
+II. Suspicions concerning compliance with Article 28(1) of Regulation (EU) 2022/2065
+
+(27) The Commission suspects that the provider of Pornhub has failed to comply with its
+     obligation under Article 28(1) of Regulation (EU) 2022/2065, by failing to implement
+     appropriate and proportionate measures to ensure a high level of safety, and security of
+     minors on Pornhub.
+
+(28) Article 28(1) of Regulation (EU) 2022/2065 obliges providers of online platforms that
+     are accessible to minors to put in place appropriate and proportionate measures to ensure
+     a high level of privacy, safety, and security for such users on their service. Recital 71 of
+     that Regulation further clarifies that “[a]n online platform can be considered accessible
+     to minors when its terms and conditions permit minors to use the service, when its service
+     is directed at or predominantly used by minors, or where the provider is otherwise aware
+     that some of the recipients of its service are minors”. Thus, the obligation set out in
+     Article 28(1) of Regulation (EU) 2022/2065 remains applicable to a provider of an online
+     platform which simply declares in its terms and conditions that it should not be accessible
+     to minors and which does not put any effective measures in place to avoid that minors
+     actually access its service. The obligation laid down in Article 28(1) of Regulation (EU)
+     2022/2065 applies independently of the systemic risk assessments and mitigation
+     measures required pursuant to Articles 34 and 35 of that Regulation.
+
+(29) Moreover, third party research on the effects on minors of exposure to pornography
+     referred to in recital (13) and (16) suggests that exposure to pornographic content is likely
+     to negatively affect the high level of safety and security for minors that Article 28(1) of
+     Regulation 2022/2065 seeks to ensure: by contributing to psychological harm and
+     developmental risks as regards the former, and by increasing the likelihood of becoming
+     victims of online aggressors, or other forms of online abuse as regards the latter.
+
+(30) Based on the information available to it, the Commission considers that Pornhub appears
+     to be accessible to minors. Despite acknowledging the general presence of minors on
+     online platforms disseminating pornographic content ( 17), the provider of Pornhub
+     continues to rely primarily on mechanisms such as age self-declaration, parental control
+     tools, informational resources and a prohibition in the terms and conditions for minors.
+
+(31) However, for the reasons detailed in recitals (20), (21), (22), (23), and (24), the
+     Commission suspects that these mechanisms are neither appropriate nor proportionate to
+     ensure a high level of safety and security for minors on platforms containing
+     pornographic material, including on Pornhub ( 18). Self-declaration of age is widely
+     considered ineffective, as minors can easily provide false information to gain access.
+     Reliance on parental control tools shifts responsibility away from the platform. In
+     addition, such tools are often inconsistently used, easily circumvented, and challenging
+     for parents to configure. Informational resources do not appear to prevent access to
+     pornographic content, nor do they include any technical safeguards. Finally, given that
+
+
+
+(17) See footnote 5.
+(18) As mentioned in recitals (13) and (16) above, research indicates that early exposure to pornographic content
+     can negatively impact minors’ development, contributing to early sexual activity, distorted gender norms,
+     acceptance of sexual harassment, vulnerability to online predators, and unrealistic or harmful expectations
+     about sex. See also footnote 4.
+
+                                                       8
+       access to that service relies on easily circumvented measures, a prohibition in the terms
+       and conditions for minors does not appear to be effective.
+
+(32) The Commission’s suspicion that the provider of Pornhub infringed Article 28(1) of
+     Regulation (EU) 2022/2065 is reinforced by the findings of the First Audit Report, which
+     gave a negative opinion regarding compliance with that provision. More specifically, that
+     Report notes that “[w]hile the Audit confirmed the presence of several general and
+     proportionate safeguards, the Audited Provider does not have controls specifically
+     designed to ensure the safety of minors as the online service is an adult-only
+     environment” ( 19). Furthermore, the First Audit Report acknowledges that “there may be
+     an unaddressed risk that minors may misrepresent their age, exposing them to potentially
+     inappropriate content by accessing the platform” ( 20). The First Audit Report therefore
+     recommends the provider of Pornhub to put in place an enforceable age assurance
+     mechanism to prevent access of Pornhub to minors ( 21).
+
+(33) If the aforementioned suspicion is confirmed, it would constitute an infringement by the
+     provider of Pornhub of Article 28(1) of Regulation (EU) 2022/2065.
+
+III. Conclusion
+
+(34) In light of the foregoing, the Commission has decided to initiate proceedings, in view
+     of the possible adoption of decisions pursuant to Articles 73 and 74 of Regulation (EU)
+     2022/2065, regarding compliance by the provider of Pornhub with Articles 28(1),
+     34(1) and 34(2), and 35(1) of that Regulation in relation to the provision of the Pornhub
+     service in the Union.
+
+(35) Pursuant to Article 66(2), third subparagraph of Regulation (EU) 2022/2065, the
+     Digital Services Coordinators, or any other competent authority as the case may be,
+     are hereby relieved of their powers to supervise and enforce that Regulation in relation
+     to the suspected infringement of Article 28(1) as described above.
+
+(36) The initiation of proceedings does not prejudge in any way the outcome of the
+     Commission’s investigation into the suspected infringements of Regulation (EU)
+     2022/2065.
+
+(37) This decision is addressed to Aylo, as the main establishment of the provider of Pornhub
+     in the Union within the meaning of Article 56(1) of Regulation (EU) 2022/2065, and to
+     Ethical Capital Partners, as the entity controlling the group of legal entities to which Aylo
+     belongs.
+
+
+Done at Brussels,
+
+
+
+
+(19) First Audit Report, page 169.
+(20) Ibid.
+(21) Ibid.
+
+                                                9
+     For the Commission
+
+
+
+
+     Henna Virkkunen
+     Executive Vice-President
+
+
+
+
+10

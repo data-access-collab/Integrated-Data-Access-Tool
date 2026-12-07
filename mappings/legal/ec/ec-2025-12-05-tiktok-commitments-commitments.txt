@@ -1,0 +1,1683 @@
+Title: TikTok: Commission accepts TikTok's commitments – Commitments
+Page title: 
+URL: https://ec.europa.eu/newsroom/dae/redirection/document/126620
+Retrieved: 2026-12-03
+SHA-256 (text below): 14f0150e2d34c27ccf5b90c3079f7a6a5d089f01f518a7c0e73e69d85fe36be8
+
+EUROPEAN COMMISSION
+
+
+
+
+                                                    CASE DSA.100109 – TikTok
+
+
+
+                                                              (Only the English text is authentic)
+
+
+
+
+                                                                  Digital Services Act
+     Regulation (EU) 2022/2065 of the European Parliament
+                                        and of the Council
+
+
+                                      Article 71 Regulation (EU) 2022/2065
+                                                                       Date: 05/12/2025
+
+
+
+
+This text is made available for information purposes only.
+
+
+
+Parts of this text have been edited to ensure that confidential information is not disclosed. Those
+parts are replaced by a non-confidential summary in square brackets or are shown as […].
+                     EUROPEAN
+                     COMMISSION
+
+
+
+
+                                               Brussels, 5.12.2025
+                                               C(2025) 8538 final
+
+
+
+
+                          COMMISSION DECISION
+
+                                  of 5.12.2025
+
+     relating to a proceeding under Article 71 of Regulation (EU) 2022/2065
+
+
+
+                          Case DSA.100109 - TikTok
+
+                       (Only the English text is authentic)
+
+
+
+
+EN                                                                            EN
+                                        COMMISSION DECISION
+
+                                                of 5.12.2025
+
+                relating to a proceeding under Article 71 of Regulation (EU) 2022/2065
+
+
+
+                                        Case DSA.100109 - TikTok
+
+                                     (Only the English text is authentic)
+
+
+     THE EUROPEAN COMMISSION,
+     Having regard to the Treaty on the Functioning of the European Union,
+     Having regard to Regulation (EU) 2022/2065 of the European Parliament and of the Council
+     of 19 October 2022 on a Single Market for Digital Services and amending Directive
+     2000/31/EC (Digital Services Act)1, and in particular Article 71 thereof,
+     Having regard to Commission Implementing Regulation (EU) 2023/1201 on detailed
+     arrangements for the conduct of certain proceedings by the Commission pursuant to
+     Regulation (EU) 2022/2065 of the European Parliament and of the Council (‘Digital Services
+     Act’),2
+     Having regard to the Commission decision of 19 February 2024 to initiate proceedings in
+     Case DSA.100109 – TikTok,3
+     Having communicated its preliminary findings in Case DSA.100109 – TikTok on 15 May
+     2025,4
+     Whereas:
+
+     1.      INTRODUCTION
+     (1)    In accordance with Article 71 of Regulation (EU) 2022/2065, the Commission hereby
+            makes binding the commitments offered by TikTok Technology Limited (“TTTL”) in
+            Case DSA.100109 – TikTok and declares that there are no further grounds for action
+            in that case.
+
+     2.      PROCEDURE
+     (2)    By decision of 25 April 2023, the Commission designated TikTok as a very large
+            online platform (“VLOP”) pursuant to Article 33(4) of Regulation (EU) 2022/2065
+            (the “Designation Decision”).5 On the following day, the Designation Decision was
+
+     1
+            OJ L 277, 27.10.2022, page 1.
+     2
+            OJ L 159, 22.06.2023, page 51.
+     3
+            C(2024) 1158 final.
+     4
+            C(2025) 3185 final
+     5
+            C(2023) 2720 final.
+
+
+
+
+EN                                                    1                                           EN
+           notified to TTTL as the main establishment of the provider of TikTok in the Union
+           within the meaning of Article 56(1) of Regulation (EU) 2022/2065.6 A copy of the
+           Designation Decision was sent to ByteDance Limited (“ByteDance”), the entity
+           controlling the group of legal entities to which TTTL belongs. For the reasons set out
+           in Section 3 below, the Commission considers TTTL and ByteDance Limited as the
+           provider of TikTok within the meaning of Regulation (EU) 2022/2065. TTTL and
+           ByteDance will be collectively referred to as “the provider of TikTok”.
+     (3)   Pursuant to Articles 33(6) and 92 of Regulation (EU) 2022/2065, that Regulation
+           started to apply to TikTok as of four months after the notification of the Designation
+           Decision to TTTL, i.e., on 28 August 2023.
+     (4)   On 19 February 2024, the Commission adopted, pursuant to Article 66(1) of
+           Regulation (EU) 2022/2065, a decision initiating proceedings in view of the possible
+           adoption of a decision pursuant to Articles 73 and 74 of that Regulation, in respect of
+           the provider of TikTok’s compliance with Articles 28(1), 34(1) and (2), 35(1), 39(1)
+           and 40(12) of Regulation (EU) 2022/2065 in relation to the provision of TikTok in the
+           Union for the Cases DSA.100104, DSA.100105, DSA.100106, DSA.100107,
+           DSA.100108 and DSA.100109 - TikTok (the “Decision Initiating the Proceedings”).7
+     (5)   By letter of 2 April 2024,8 pursuant to Article 67(1) and 67(2) of Regulation (EU)
+           2022/2065, the Commission sent a request for information in Cases DSA.100104,
+           DSA.100105, DSA.100106, DSA.100107, DSA.100108 and DSA.100109 – TikTok to
+           the provider of TikTok regarding that provider’s compliance with Articles 28(1), 34(1)
+           and (2), 35(1), 39(1) and 40(12) of Regulation (EU) 2022/2065 in relation to the
+           provision of TikTok in the Union (“RFI 1”).
+     (6)   By letter of 16 May 2024,9 the provider of TikTok responded to RFI 1 in relation to
+           the requests pertaining to its compliance with Article 39(1) of Regulation (EU)
+           2022/2065.
+     (7)   By letter of 2 October 2024,10 pursuant to Article 34(3) of Regulation (EU)
+           2022/2065, the Commission requested the provider of TikTok to communicate the
+           supporting documentation of that provider’s second risk assessment (“RFI 2”).
+     (8)   By letter of 13 December 2024,11 the provider of TikTok communicated the
+           supporting documents of its second risk assessment.
+     (9)   By electronic communication of 21 October 2024,12 the Commission requested the
+           provider of TikTok to provide it with access to the Commercial Content API, the
+           application programming interface (“API”) put in place by the provider of TikTok for
+           the purposes of complying with Article 39(1) of Regulation (EU) 2022/2065.
+
+
+
+
+     6
+           The Commission received an acknowledgement of receipt on 27 April 2023.
+     7
+           C(2024) 1158 final.
+     8
+           RFI 1.
+     9
+           Reply to RFI 1.
+     10
+           RFI 2.
+     11
+           Reply to RFI 2.
+     12
+           Request of the Commission to the provider of TikTok to provide access to the Commercial Content
+           API.
+
+
+
+
+EN                                                   2                                                       EN
+     (10)   On 20 November 2024,13 the provider of TikTok responded to that request, providing
+            the Commission with log-in details for a test account and instructions on how to set up
+            such an account.
+     (11)   By letter of 21 February 2025,14 pursuant to Article 67(1) and 67(2) of Regulation
+            (EU) 2022/2065, the Commission sent a request for information in Cases DSA.100108
+            and DSA.100109 – TikTok to the provider of TikTok regarding that provider’s
+            compliance with Articles 39(1) and 40(12) in relation to the provision of TikTok in the
+            Union (“RFI 3”).
+     (12)   By letter of 31 March 2025,15 the provider of TikTok responded to RFI 3 in relation to
+            the requests pertaining to its compliance with Article 39(1) of Regulation (EU)
+            2022/2065.
+     (13)   The Commission has also gathered information in Case DSA.100109 – TikTok by
+            interviewing, pursuant to Article 68(1) of Regulation (EU) 2022/2065, researchers and
+            civil society organisations, as well as by carrying out its own testing of TikTok’s
+            relevant systems.
+     (14)   In addition, the Commission held a meeting with representatives of the provider of
+            TikTok on 24 April 2025 to discuss its suspected infringement of Article 39(1) of
+            Regulation (EU) 2022/2065 by that provider in relation to the provision of TikTok in
+            the Union.
+     (15)   On 15 May 2025, the Commission communicated to TTTL, as the main establishment
+            of the provider of TikTok in the Union, and to ByteDance, as the entity controlling the
+            group of legal entities to which TTTL belongs, pursuant to Articles 73(2) and 79(1) of
+            Regulation (EU) 2022/2065, its preliminary findings in Case DSA.100109 – TikTok,
+            in which it took the preliminary view that the provider of TikTok had failed to comply
+            with Article 39(1) of that Regulation in relation to the provision of TikTok in the
+            Union (the “Preliminary Findings”).16
+     (16)   On 20 May 2025, the provider of TikTok requested access to the Commission’s file
+            pursuant to Article 5(2) of the Commission Implementing Regulation (EU) 2023/1201
+            (the “Implementing Regulation”). On 21 May 2025, the Commission provided the
+            provider of TikTok, pursuant to Article 5(2) of the Implementing Regulation, with
+            access to the documents referred to in the Preliminary Findings subject to redactions in
+            accordance with Article 6(3) of that Implementing Regulation. Following the provider
+            of TikTok’s request to access the Commission’s file pursuant to Article 5(3) of the
+            Implementing Regulation, the Commission also granted access to all documents on its
+            file, in a first data room that took place from 3 June to 6 June 2025 and in a second
+            data room that took place on 1 August 2025, under the terms of disclosure to a limited
+            number of specified external advisors engaged by the provider of TikTok.
+     (17)   On 8 August 2025,17 the provider of TikTok submitted its response to the Preliminary
+            Findings.
+
+
+
+
+     13
+            Reply to the request of the Commission to provide access to the Commercial Content API.
+     14
+            RFI 3.
+     15
+            Reply to RFI 3.
+     16
+            C(2025) 3185 final.
+     17
+            Response to Preliminary Findings.
+
+
+
+
+EN                                                       3                                             EN
+     (18)   By electronic communication of 18 September 2025,18 the provider of TikTok
+            informed the Commission of its willingness to explore the possibility of offering
+            commitments pursuant to Article 71 of Regulation (EU) 2022/2065.
+     (19)   Consequently, by electronic communication of 3 October 2025, the provider of
+            TikTok sent a draft commitment proposal to address the Preliminary Findings in Case
+            DSA.100109 - TikTok.19
+     (20)   On 6 October 2025, the Commission held a meeting with representatives of the
+            provider of TikTok to obtain clarifications on this draft commitment proposal.
+     (21)   On 17 October 2025, the Commission held an online meeting with representatives of
+            the provider of TikTok to obtain additional clarifications on this draft commitment
+            proposal.
+     (22)   By electronic communication of 18 October 2025, the provider of TikTok sent a
+            revised draft commitment proposal to address the Preliminary Findings in Case
+            DSA.100109 - TikTok.20
+     (23)   On 20 October 2025, the Commission held an online meeting with representatives of
+            the provider of TikTok to obtain further clarifications on this revised draft
+            commitments proposal.
+     (24)   By electronic communication of 22 October 2025, the provider of TikTok sent a
+            second revised draft commitment proposal to address the Preliminary Findings in Case
+            DSA.100109 - TikTok.21
+     (25)   On 22 October 2025, the Commission held an online meeting with representatives of
+            the provider of TikTok to obtain additional clarifications on the second revised draft
+            commitment proposal.
+     (26)   On 3 November 2025, the Commission held an online meeting with representatives of
+            the provider of TikTok to obtain final clarifications on the second revised draft
+            commitment proposal.
+     (27)   By electronic communication of 5 November 2025, the provider of TikTok sent a third
+            revised draft commitment proposal to address the Preliminary Findings in Case
+            DSA.100109 - TikTok.22
+     (28)   By letter of 26 November 2025,23 TTTL, without acknowledging any infringement of
+            Regulation (EU) 2022/2065, formally offered commitments pursuant to Article 71 of
+            that Regulation to ensure compliance with Article 39(1) of that Regulation in relation
+            to the Commission’s preliminary finding concerning that provider’s non-compliance
+            with that provision as expressed in the Preliminary Findings of 15 May 2025 in Case
+            DSA.100109 – TikTok.
+
+
+
+
+     18
+            Email from a representative of the provider of TikTok to the European Commission of 18 September
+            2025.
+     19
+            Document outlining TikTok’s commitments proposals to the European Commission.
+     20
+            Revised draft commitments proposal of 18 October 2025.
+     21
+            Second revised draft commitments proposal of 22 October 2025.
+     22
+            Second revised draft commitments proposal of 5 November 2025.
+     23
+            Commitments proposal of 26 November 2025.
+
+
+
+
+EN                                                     4                                                       EN
+     3.      THE PROVIDER OF TIKTOK IN THE UNION
+     (29)   The Commission considers TTTL and ByteDance as the provider of TikTok within the
+            meaning of Regulation (EU) 2022/2065.
+     (30)   The Commission considers that the notion of provider under Regulation (EU)
+            2022/2065 is a functional one and encompasses every entity engaged in an economic
+            activity, such as the provision of intermediary services, regardless of its legal status
+            and the way in which it is financed.24 Union law recognises that different companies
+            belonging to the same group may form an economic unit and therefore may constitute
+            a provider within the meaning of Regulation (EU) 2022/2065, if the companies
+            concerned do not determine independently their own conduct in the market.25
+     (31)   In other areas of Union law, it has been confirmed that the conduct of a subsidiary can
+            also be imputed to its parent where the parent exercises a decisive influence over it,
+            namely where that subsidiary does not decide upon its own conduct on the market
+            independently, but carries out, in all material respects, the instructions given to it by its
+            parent company.26
+     (32)   Based on publicly available information, it appears that ByteDance holds a 100%
+            equity interest in TikTok Information Technologies UK Limited,27 the parent company
+            of a group of legal entities to which TTTL belongs.28 In fact, TikTok Information
+            Technologies UK Limited is the sole shareholder of TTTL,29 which is described as the
+            “operator of TikTok for users in the European Economic Area”.30
+     (33)   These functional, economic, and organic links demonstrate that ByteDance exerts
+            decisive influence over the provision of TikTok in the Union, so that it should be
+            considered the controlling entity of a group of legal entities which together form a
+            single economic unit constituting the provider of TikTok in the Union.31
+
+
+     24
+            See, by analogy Judgment of 19 February 2002, Wouters and Others, C-309/99, EU:C:2002:98,
+            paragraph 46.
+     25
+            See, by analogy Judgments of 14 July 1972, Imperial Chemical Industries v Commission, C-48/69,
+            EU:C:1972:70, paragraphs 132-133; of 12 July 1984, Hydrotherm Gerätebau, C-170/83,
+            EU:C:1984:271, paragraph 11; of 14 November 1984, Intermills v Commission, C-323/82,
+            EU:C:1984:345, paragraph 11; and of 16 December 2010, AceaElectrabel Produzione v Commission,
+            C‑480/09 P, EU:C:2010:787, paragraph 64.
+     26
+            See, by analogy, Judgments of 10 September 2009, Akzo Nobel and others v Commission, C-97/08 P,
+            EU:C:2009:536, paragraph 61; of 1 October 2013, Elf Aquitaine v Commission, C-521/09 P,
+            EU:C:2011:620, paragraphs 57 and 63; of 19 July 2012, Alliance One International and Standard
+            Commercial Tobacco v Commission and Commission v Alliance One International and Others, joined
+            cases C-628/10 P and C-14/11 P, EU:C:2012:479, paragraphs 43 and 46; of 8 May 2013, ENI v
+            Commission, C-508/11 P, EU:C:2013:289, paragraph 47; of 16 November 2000, Sotra Kopparbergs
+            Bergslags v Commission, C-286/98 P, EU:C:2000:630, paragraph 29; of 23 January 2014, Evonik
+            Degussa et AlzChem v Commission, T-391/09, EU:T:2014:22, paragraph 77; of 11 July 2013,
+            Commission v Stichting Administratiekantoor Portielje, C-440/11 P, EU:C:2013/514, paragraph 41.
+     27
+            See ByteDance, Corporate Structure, https://www.bytedance.com/en/, accessed on 1 December 2025.
+     28
+            TikTok Information Technologies UK Limited, Annual Report and Financial Statements for the year
+            ended 31 December 2024, page 2.
+     29
+            Companies Registration Office, TikTok Technology Limited – Form B1C – Annual Return General –
+            Effective from 30 September 2024, page 3.
+     30
+            TikTok Information Technologies UK Limited, Annual Report and Financial Statements for the year
+            ended 31 December 2024, page 2.
+     31
+            See, by analogy, Judgments of 10 September 2009, Akzo Nobel and others v Commission, C-97/08 P,
+            EU:C:2009:536, paragraphs 60 to 63, and of 27 January 2021, Goldman Sachs v Commission, C-
+            595/18 P, EU:C:2021:73, paragraph 32.
+
+
+
+
+EN                                                    5                                                       EN
+     (34)   The Commission notes that only TTTL offered commitments pursuant to Article 71 of
+            Regulation (EU) 2022/2065 to address the Preliminary Findings in Case DSA.100109
+            – TikTok, in relation to the compliance by the provider of TikTok with Article 39(1)
+            of Regulation (EU) 2022/2065. Thus, this Decision is only addressed to that legal
+            entity, as the main establishment of that provider in the Union within the meaning of
+            Article 56(1) of Regulation (EU) 2022/2065. However, since the Commission
+            maintains its position that the provider of TikTok in the Union consists of both TTTL
+            and ByteDance, the legal entity ultimately controlling the group of companies to
+            which TTTL belongs, a copy of this Decision should also be sent to ByteDance.
+
+     4.      THE COMMISSION’S PRELIMINARY FINDINGS REGARDING THE PROVIDER OF
+             TIKTOK’S COMPLIANCE WITH ARTICLE 39(1) OF REGULATION (EU) 2022/2065
+     4.1.    Relevant measures
+     (35)   For the purpose of its compliance with Article 39(1) of Regulation (EU) 2022/2065,
+            the provider of TikTok has compiled a repository of advertisements.
+     (36)   The provider of TikTok has made this repository of advertisements publicly available
+            through a tool on https://library.tiktok.com/ads (i.e. the “Commercial Content
+            Library”). The Commercial Content Library includes four search fields: Ad target
+            country (where users can select a specific target country or all countries); Ad type
+            (which only includes the option “All ad types”); Ad published date (where users can
+            select a date range); and Advertiser name or keyword (where users can search by
+            entering an advertiser’s name or a keyword). By default, the advertisement repository
+            displays search results from newest to oldest based on the date the advertisement was
+            last shown. Users have the option to sort the results according to a number of
+            parameters, namely last shown date, published date, and unique users seen, both in
+            descending and in ascending order.
+     (37)   The provider of TikTok has also made its advertisement repository available through
+            an API, namely the “Commercial Content API”.
+     (38)   The provider of TikTok requires potential users to apply to request access to the
+            Commercial Content API. To obtain access, those users are required to create a
+            “TikTok for Developers Account” and complete an online application form.32 As part
+            of the application process, users are also required to accept the “TikTok Terms of
+            Service” (“Developer Terms”).33
+     4.2.    Preliminary Findings regarding compliance with Article 39(1) of Regulation
+             (EU) 2022/2065
+     (39)   Pursuant to Article 39(1) of Regulation (EU) 2022/2065, “[p]roviders of very large
+            online platforms or of very large online search engines that present advertisements on
+            their online interfaces shall compile and make publicly available in a specific section
+            of their online interface, through a searchable and reliable tool that allows multicriteria
+            queries and through application programming interfaces, a repository containing the
+            information referred to in paragraph 2, for the entire period during which they present
+            an advertisement and until one year after the advertisement was presented for the last
+
+     32
+            TikTok for Developers, https://developers.tiktok.com/products/commercial-content-api, accessed on 1
+            December 2025.
+     33
+            TikTok, https://www.tiktok.com/legal/page/global/tik-tok-developer-terms-of-service/en, accessed on 1
+            December 2025.
+
+
+
+
+EN                                                       6                                                          EN
+            time on their online interfaces. They shall ensure that the repository does not contain
+            any personal data of the recipients of the service to whom the advertisement was or
+            could have been presented, and shall make reasonable efforts to ensure that the
+            information is accurate and complete”.
+     (40)   In relation to the importance of advertising transparency in general, Recital 68 of
+            Regulation (EU) 2022/2065 clarifies that “[o]nline advertising can contribute to
+            significant risks, ranging from advertisements that are themselves illegal content, to
+            contributing to financial incentives for the publication or amplification of illegal or
+            otherwise harmful content and activities online, or the discriminatory presentation of
+            advertisements with an impact on the equal treatment and opportunities of citizens”.
+            Recital 95 of Regulation (EU) 2022/2065 adds that “[a]dvertising systems used by
+            [VLOPs] and very large online search engines pose particular risks and require
+            further public and regulatory supervision on account of their scale and ability to
+            target and reach recipients of the service based on their behaviour within and outside
+            that platform’s or search engine's online interface”. As explained by the General
+            Court, Article 39 of Regulation (EU) 2022/2065 is intended to reduce systemic risks,
+            as it may, inter alia, limit the dissemination of illegal content, contribute to a high level
+            of consumer protection and avoid negative effects linked to the protection of minors.34
+     (41)   In this regard, Recital 95 clarifies that the obligation to compile and make publicly
+            available a repository of advertisements pursues a dual objective to facilitate both
+            supervision over, and research into, “emerging risks brought about by the distribution
+            of advertising online, for example in relation to illegal advertisements or manipulative
+            techniques and disinformation with a real and foreseeable negative impact on public
+            health, public security, civil discourse, political participation and equality”.35 In
+            addition, the same recital clarifies that the information referred to in paragraph 2 of
+            Article 39 of Regulation (EU) 2022/2065 which, pursuant to paragraph 1 of that
+            provision, must be included in the advertisement repository, should include
+            information on the delivery of advertisements, in particular where targeted advertising
+            is concerned, and should cover both “targeting criteria” and “delivery criteria”. This
+            is to allow supervision on and research of targeted advertising, including in
+            circumstances where advertisements are delivered to persons in vulnerable situations,
+            such as minors.
+     (42)   In the Preliminary Findings, the Commission took the preliminary view that the
+            provider of TikTok had failed to comply with Article 39(1) of Regulation (EU)
+            2022/2065 in relation to its advertisement repository as it had not:
+             •     provided a searchable tool that allows multicriteria queries;
+             •     made its repository publicly available through APIs;
+             •     made the information required available for the entire period during which it
+                   presents an advertisement;
+             •     included in this repository all the information referred to in Article 39(2) of
+                   Regulation (EU) 2022/2065, as required by Article 39(1) of that Regulation, in
+                   particular as it had not:
+
+
+     34
+            Judgement of the General Court of 19 November 2025, Amazon EU v Commission, T-367/23,
+            EU:T:2025:1038, see, inter alia, paragraphs 89 and 192.
+     35
+            Recital 95 of Regulation (EU) 2022/2065.
+
+
+
+
+EN                                                   7                                                      EN
+                                  –     provided the content of the advertisement, including the name
+                                        of the product, service or brand and the subject matter of the
+                                        advertisement;
+                                  –     provided the natural or legal person on whose behalf the
+                                        advertisement is presented and the natural or legal person
+                                        who paid for the advertisement for “Promote”
+                                        advertisements;
+                                  –     provided sufficient information on the main parameters used
+                                        for presenting the advertisement specifically to one or more
+                                        particular groups of recipients of the service, including where
+                                        applicable, the main parameters used to exclude one or more
+                                        of such particular groups;
+                                  –     provided aggregate numbers of recipients of the service
+                                        reached broken down by Member State for the group or
+                                        groups of recipients that the advertisement specifically
+                                        targeted.
+
+
+     4.2.1.    The preliminary finding that the provider of TikTok has not provided a searchable
+               tool that allows multicriteria queries
+     (43)     In the first place, the Commission preliminarily considered that the provider of
+              TikTok, through its design of the Commercial Content Library, had failed to provide a
+              “searchable […] tool that allows multicriteria queries” within the meaning of Article
+              39(1) of Regulation (EU) 2022/2065.
+     (44)     First, the Commission considered in its Preliminary Findings that the provider of
+              TikTok has failed to comply with Article 39(1) of Regulation (EU) 2022/2065 by not
+              ensuring that the tool it has put in place allows multicriteria search queries covering at
+              least all the information related to advertisements referred to in Article 39(2) of that
+              Regulation so as to serve its intended purpose of enabling supervision and research
+              into emerging risks brought about by the distribution of advertising online. In
+              particular, the Commission observed that the Commercial Content Library only
+              allowed searching for a few of the categories of information related to advertisements
+              listed in Article 39(2) of Regulation (EU) 2022/2065, while impeding the performance
+              of multicriteria queries on the information listed in the points (a), (e) and (g) of Article
+              39(2) of that Regulation.
+     (45)     Second, the Commission took the preliminary view that the provider of TikTok,
+              through the design of its keyword search mechanism, has limited the searchability of
+              the Commercial Content Library. The Commission observed that, for certain keyword-
+              based queries (so-called “fuzzy searches”), the provider of TikTok’s Commercial
+              Content Library only displays a limited selection of 1 000 advertisements matching the
+              query, including in those cases where more results would correspond to that query.
+              The Commission considered that this would prevent users of the Commercial Content
+              Library that aim to identify advertising-related risks from accessing all advertisements
+              that are relevant to their query and conducting methodologically sound research.
+
+
+
+
+EN                                                     8                                                     EN
+     4.2.2.    The preliminary finding that the provider of TikTok has not made its repository
+               publicly available through APIs
+     (46)     In the second place, the Commission took the preliminary view that the provider of
+              TikTok has not made its advertisement repository “publicly available […] through
+              application programming interfaces” as required by Article 39(1) of Regulation (EU)
+              2022/2065.
+     (47)     The Commission observed that the provider of TikTok has put in place contractual and
+              technical restrictions for accessing its Commercial Content API, including an
+              application procedure for access and required acceptance of two sets of terms and
+              conditions.
+     (48)     First, the Commission found on a preliminary basis that the provider of TikTok had
+              unjustifiably limited the public availability of the Commercial Content API by
+              requiring potential users to complete an online application procedure, obliging
+              potential users to provide detailed information about themselves and their research
+              projects. On its website, the provider of TikTok had indicated it could take up to two
+              weeks to take a decision on whether to grant access following the application.36
+     (49)     Second, the Commission observed that during the application process, the provider of
+              TikTok requires applicants to accept the Developer Terms. The Commission took the
+              preliminary view that the Developer Terms had provided for additional restrictions to
+              the access to the Commercial Content API. In particular, the Commission
+              preliminarily considered that the terms prohibiting users from acting in a manner that
+              “exceeds reasonable request volume” or “constitutes excessive or abusive usage”, and
+              “act in a manner that is likely to weaken, damage, or be detrimental to the reputation
+              or goodwill associated with TikTok” limited the public availability of that API.
+     4.2.3.    The preliminary finding that the provider of TikTok has not made the information
+               required available for the entire period during which it presents an advertisement
+     (50)     In the third place, the Commission took the preliminary view that the provider of
+              TikTok had not made the information referred to in Article 39(2) of Regulation (EU)
+              2022/2065 available “for the entire period during which they present an
+              advertisement”, as required by Article 39(1) of that Regulation.
+     (51)     The Commission considered in its Preliminary Findings that that requirement is meant
+              to ensure that users of an advertisement repository are able to “retrieve real-time or
+              near real-time data”, to facilitate scrutiny over “emerging risks”.37 The Commission
+              observed that the provider of TikTok had indicated that “[i]t may take up to 48 hours
+              for an ad to appear in Commercial Content Library from the time it receives its first
+              impression”, while “[a]ny changes or updates made to the ad or campaign will also
+              be reflected in the ad library within 48 hours”.38 The Commission preliminarily
+              considered that the provider of TikTok had provided no explanation as to why it would
+              be necessary for the advertisement repository to be updated with this delay.
+
+
+
+     36
+              TikTok for Developers, https://developers.tiktok.com/products/commercial-content-api, accessed on 1
+              December 2025.
+     37
+              Recital 95 of Regulation (EU) 2022/2065 states that the provision aims to “facilitate supervision and
+              research into emerging risks brought about by the distribution of advertising online” (emphasis added
+              by the European Commission).
+     38
+              TikTok, https://library.tiktok.com/faq, accessed on 1 December 2025.
+
+
+
+
+EN                                                         9                                                          EN
+     4.2.4.    The preliminary finding that the provider of TikTok has not included in its
+               advertisement repository all the information referred to in Article 39(2) of
+               Regulation (EU) 2022/2065, as required by Article 39(1) of that Regulation
+     (52)     In the fourth place, the Commission took the preliminary view that the provider of
+              TikTok had not included in its advertisement repository all the information referred to
+              in Article 39(2) of Regulation (EU) 2022/2065, as required by Article 39(1) of that
+              Regulation. In particular, the Commission preliminary found that the provider of
+              TikTok had not included in its advertisement repository the following information:
+               •     the content of the advertisement, including the name of the product, service or
+                     brand, and the subject matter of the advertisement, referred to in Article
+                     39(2)(a) of Regulation (EU) 2022/2065;
+               •     in case of so-called “Promote” advertisements, the natural or legal person on
+                     whose behalf the advertisement is presented and the natural or legal person
+                     who paid for the advertisement, referred to in Article 39(2), (b) and (c), of
+                     Regulation (EU) 2022/2065;
+               •     whether the advertisement was intended to be presented specifically to one or
+                     more particular groups of recipients of the service and if so, the main
+                     parameters used for that purpose including where applicable the main
+                     parameters used to exclude one or more of such particular groups, referred to in
+                     Article 39(2)(e) of Regulation (EU) 2022/2065;
+               •     aggregate numbers broken down by Member State for the group or groups of
+                     recipients that the advertisement specifically targeted, referred to in Article
+                     39(2)(g) of Regulation (EU) 2022/2065.
+     4.2.4.1. The preliminary finding that the provider of TikTok has not included in its repository
+              the content of the advertisement, including the name of the product, service or brand
+              and the subject matter of the advertisement
+     (53)     First, the Commission found on a preliminary basis that the provider of TikTok had
+              not included in its advertisement repository the information referred to in Article
+              39(2)(a) of Regulation (EU) 2022/2065, namely “the content of the advertisement,
+              including the name of the product, service or brand and the subject matter of the
+              advertisement”, as required by Article 39(1) of that Regulation.
+     (54)     The Commission considered that “the content of the advertisement” within the
+              meaning of Article 39(2)(a) of Regulation (EU) 2022/2065 includes at least the
+              information that is part of the advertisement as it is presented to recipients of the
+              service. The Commission took the preliminary view that the provider of TikTok failed
+              to include that information in its repository, as it had failed to provide any content
+              descriptions, redirecting hyperlinks and “Call-to-Action”-buttons that formed part of
+              the advertisement.
+     (55)     In addition, the Commission took the preliminary view that the provider of TikTok
+              had not included “the name of the product, service or brand and the subject matter of
+              the advertisement” in its advertisement repository.
+
+
+
+
+EN                                                  10                                                  EN
+     4.2.4.2. The preliminary finding that the provider of TikTok has not included in its repository
+              the natural or legal person on whose behalf the advertisement is presented for so-
+              called “Promote” advertisements
+     (56)   Second, the Commission took the preliminary view that, in the case of so-called
+            “Promote” advertisements,39 the provider of TikTok had not included in its repository
+            the information referred to in Article 39(2), (b) and (c), of Regulation (EU) 2022/2065,
+            namely the natural or legal person on whose behalf the advertisement is presented and
+            the natural or legal person who paid for the advertisement, as required by Article 39(1)
+            of that Regulation.
+     (57)   The Commission took the preliminary view that the provider of TikTok appeared to
+            have included in its repository, instead of the natural or legal person on whose behalf
+            the Promote advertisement is presented, the creator’s username; and, instead of the
+            natural or legal person who paid for the advertisement, a sequence of numbers.40 The
+            Commission took the preliminary view that this is particularly problematic in view of
+            the provider of TikTok’s own risk assessment in relation to the Promote feature.41
+     4.2.4.3. The preliminary finding that the provider of TikTok has not included in its repository
+              sufficient information on the main parameters used for the purpose of presenting the
+              advertisement specifically to one or more particular groups, including where
+              applicable the main parameters used to exclude one or more of such particular groups
+     (58)   Third, the Commission took the preliminary view that the provider of TikTok had not
+            included in its advertisement repository all the information referred to in Article
+            39(2)(e) of Regulation (EU) 2022/2065, namely information on “whether the
+            advertisement was intended to be presented specifically to one or more particular
+            groups of recipients of the service and if so, the main parameters used for that purpose
+            including where applicable the main parameters used to exclude one or more of such
+            particular groups”, as required by Article 39(1) of Regulation (EU) 2022/2065.
+     (59)   The Commission noted that, for some of the targeting preferences available to
+            advertisers in the provider of TikTok’s advertising manager, its advertisement
+            repository would under no circumstances provide any information, even if it would be
+            one of the main parameters used to present an advertisement to one or more particular
+            groups of recipients of the service.
+     (60)   Moreover, the Commission took the preliminary view that the information on the main
+            parameters used to present an advertisement specifically to one or more particular
+            groups of recipients of the service provided by the provider of TikTok appeared not to
+            enable the public and regulatory supervision which Article 39(1) of Regulation (EU)
+            2022/2065 seeks to ensure.42 In particular, the Commission observed that the provider
+
+     39
+            TikTok’s Promote feature allows recipients of the service that publish content to increase the
+            engagement of their content in exchange for payment. As the provider of TikTok itself states, “Promote
+            is a full-funnel, lightweight advertising tool found within the TikTok app. It allows you to quickly boost
+            content with a few taps”. See TikTok, https://ads.tiktok.com/help/article/about-promote-on-
+            tiktok?lang=en, accessed on 1 December 2025.
+     40
+            The European Commission suspected that this sequence of numbers constitutes the internal identifier
+            used for the entity paying for the advertising campaign.
+     41
+            [Confidential information. Specific, non-public information on TikTok's internal commercial analysis.].
+     42     Recital 95 of Regulation (EU) 2022/2065 states that “[a]dvertising systems used by very large online
+            platforms and very large online search engines pose particular risks and require further public and
+
+
+
+
+EN                                                         11                                                            EN
+            of TikTok appeared not to have provided under the “Interests”, “Video interactions”
+            and “Creator interactions” parameters, the specific advertising preferences that may be
+            selected. Similarly, the Commission noted that, while the provider of TikTok allowed
+            targeting based on the detailed location of the recipient,43 it only had provided
+            information on the Member State targeted.
+     (61)   Finally, the Commission took the preliminary view that the provider of TikTok had
+            not provided information on the main parameters used to exclude particular groups of
+            recipients of the service from receiving advertisements, while the provider of TikTok
+            appeared to allow advertisers to apply such exclusion.44
+
+
+     4.2.4.4. The preliminary finding that the provider of TikTok has not included in its repository
+              aggregate numbers broken down by Member State for the group or groups of
+              recipients that the advertisement specifically targeted
+     (62)   Finally, the Commission took the preliminary view that the provider of TikTok had
+            not included in its advertisement repository all the information referred to in Article
+            39(2)(g) of Regulation (EU) 2022/2065, namely the aggregate numbers broken down
+            by Member State for the group or groups of recipients that the advertisement
+            specifically targeted, as required by Article 39(1) of Regulation (EU) 2022/2065.
+     (63)   The Commission noted that information on the groups of recipients to whom
+            advertisements were actually presented may enable the detection of risks in providers’
+            advertising systems, for example in relation to the discriminatory presentation of
+            advertisements.45 The Commission took the preliminary view that, while the provider
+            of TikTok provided information on the number of unique recipients of the service to
+            whom an advertisement was shown in a certain Member State, it appeared not to
+            further break these numbers down for the group(s) of recipients that the advertisement
+            targeted.
+                                                          ***
+     (64)   For the foregoing reasons, the Commission took the preliminary view that the provider
+            of TikTok, by failing to make publicly available, through a searchable and reliable tool
+            that allows multicriteria queries and through APIs, a repository containing all the
+            information referred to in Article 39(2) of Regulation (EU) 2022/2065, for the entire
+            period during which it presents an advertisement, had failed to comply with Article
+            39(1) of that Regulation.
+
+
+
+
+            regulatory supervision on account of their scale and ability to target and reach recipients of the service
+            based on their behaviour within and outside that platform’s or search engine's online interface.”
+     43
+            See TikTok, https://ads.tiktok.com/help/article/location-targeting?lang=en, accessed on 1 December
+            2025.
+     44
+            See TikTok, https://ads.tiktok.com/help/article/ad-targeting, accessed on 1 December 2025.
+     45
+            See, for example, Muhammad Ali et al. “Ad Delivery Algorithms: The Hidden Arbiters of Political
+            Messaging.”         Association       for        Computing         Machinery        (March          2021).
+            https://doi.org/10.48550/arXiv.1912.04255, accessed on 1 December 2025; Fabio Votta et al. “The Cost
+            of Reach: Testing the Role of Ad Delivery Algorithms in Online Political Campaigns.” Political
+            Communication (December 2024) https://doi.org/10.1080/10584609.2024.2439317, accessed on 1
+            December 2025.
+
+
+
+
+EN                                                        12                                                             EN
+     5.      THE PROPOSED COMMITMENTS
+     (65)   On 26 November 2025, TTTL, as the main establishment of the provider of TikTok in
+            the Union within the meaning of Article 56(1) of Regulation (EU) 2022/2065,46
+            offered commitments pursuant to Article 71(1) of Regulation (EU) 2022/2065 to
+            ensure compliance with Article 39(1) of that Regulation in relation to the
+            Commission’s preliminary finding concerning that provider’s non-compliance with
+            Article 39(1) of Regulation (EU) 2022/2065 as expressed in the Preliminary Findings
+            in Case DSA.100109 – TikTok (“the Commitments”). The Commitments are set out in
+            the Annex to this Decision, which constitutes an integral part thereof.
+     (66)   In the first place, TTTL offered the following four commitments to address the
+            Commission’s preliminary finding that the provider of TikTok had not made its
+            advertisement repository available through “a searchable […] tool that allows
+            multicriteria queries”. TTTL commits to:
+     1.      add new filters to the search tool for Commercial Content Library advertisements to
+             enhance functionality, including: (a) an “Ad Type” filter, enabling users to select
+             between video, image, and text advertisements; (b) an “Ad Status” filter, allowing
+             users to distinguish between active and inactive campaigns; (c) a multi-country
+             selection option that allows simultaneous queries across multiple EU Member States;
+             (d) an “Ad Reach” (unique users) filter; (e) an “Age” filter, enabling users to search
+             according to age ranges targeted; and (f) a “Gender” filter, enabling users to search
+             according to gender targeted;
+     2.      expand its public guidance to explain the scope and operation of the search and
+             filtering tools;
+     3.      increase the current limit on fuzzy-search results from 1,000 to 5,000 entries per
+             query;
+     4.      describe the fuzzy search methodology in its public guidance.
+     (67)   In the second place, TTTL offered the following four commitments to address the
+            Commission’s preliminary finding that the provider of TikTok had not made its
+            advertisement repository “publicly available […] through application programming
+            interfaces”. TTTL commits to:
+     5.      modify the Commercial Content API application form to require only the following
+             mandatory fields: name, country, email address, and a link to a professional profile;47
+     6.      process all Commercial Content API applications within an average of two (2)
+             working days of receipt of a complete and accurate application form;
+     7.      amend the Developer Terms of Services to clarify the conditions for use of the
+             Commercial Content API and limit the following contractual restrictions: (a) deleting
+             references to conduct “detrimental to TikTok’s goodwill or reputation”; and (b)
+             replacing references to “excessive or abusive use” with language limiting use to that
+
+     46
+            When referring to “TTTL” in the remainder of this Decision, the Commission refers to TTTL as the
+            main establishment of the provider of TikTok in the Union within the meaning of Article 56(1) of
+            Regulation (EU) 2022/2065.
+     47
+            Pursuant to the Commitments, al other fields, such as organisation name, job title, and research project
+            description, shall be removed or made optional. Where a field is optional, the provider of TikTok shall
+            specify this. To complete the application form, the user shall then confirm that the information is
+            accurate and accept the Developer Terms of Service.
+
+
+
+
+EN                                                        13                                                           EN
+             which presents material security, stability, integrity, or other legitimate risks to the
+             Commercial Content API or TikTok’s wider systems;
+     8.      remove the current ninety (90)-day access limit.48
+     (68)   In the third place, TTTL offered two commitments to address the Commission’s
+            preliminary finding that the provider of TikTok had not made information included in
+            the repository available “for the entire period during which [it] present[s] an
+            advertisement”. TTTL commits to:
+     9.      reduce the standard timeframe for the inclusion of advertisements, and updates to
+             advertisements in the Commercial Content Library from up to forty-eight (48) hours
+             to within twenty-four (24) hours.
+     10.     update its public guidance to provide a high-level description of the Commercial
+             Content Library update process.
+     (69)   In the fourth place, TTTL offered thirteen commitments to address the Commission’s
+            preliminary finding that the provider of TikTok had not made available a repository
+            containing the information referred to in Article 39(2) of Regulation (EU) 2022/2065,
+            as required by Article 39(1) of that Regulation.
+             (a)    Regarding the preliminary finding that the provider of TikTok had not included
+                    “the content of the advertisement, including the name of the product, service or
+                    brand and the subject matter of the advertisement”, TTTL commits to:
+     11.     introduce a dedicated field for each advertisement entry that provides the URL
+             address of the external website the advertiser asked TikTok to direct users to when
+             they interact with the ad, where provided by the advertiser;49
+     12.     display the ad caption text accompanying each advertisement entry, where such text
+             is provided by advertisers;
+     13.     include a field for the subject matter in each advertisement entry;
+     14.     include call-to-action information for each advertisement entry, where this
+             information is provided by advertisers.
+             (b)    Regarding the preliminary finding that the provider of TikTok had not included
+                    “the natural or legal person on whose behalf the advertisement is presented”
+                    and, if different, “the natural or legal person who paid for the advertisement”,
+                    in case of Promote advertisements, TTTL commits to:
+     15.     request payer and beneficiary names from advertisers targeting users in the Union
+             when they next make a purchase through Promote;
+     16.     enable advertisers to update this information via their settings for subsequent
+             Promote purchases.
+             (c)    Regarding the preliminary finding that the provider of TikTok had not included
+                    “whether the advertisement was intended to be presented specifically to one or
+
+     48
+            Pursuant to the Commitments, once approved, access to the Commercial Content API shall continue,
+            subject to compliance with the Developer Terms of Service, and any material security, legal, or
+            integrity, or other legitimate risks.
+     49
+            Pursuant to the Commitments, the provider of TikTok shall not be responsible for ensuring the
+            completeness, accuracy, availability, or proper functioning of the websites, the content on the websites
+            or the links to the websites.
+
+
+
+
+EN                                                        14                                                           EN
+                    more particular groups of recipients of the service and if so, the main
+                    parameters used for that purpose including where applicable the main
+                    parameters used to exclude one or more of such particular groups”, TTTL
+                    commits to:
+     17.     include for each advertisement entry, where applicable, the language, device, and
+             operating system chosen by the advertiser;
+     18.     include for each advertisement entry, where applicable, whether high spending
+             power targeting was chosen by the advertiser;
+     19.     include for each advertisement entry, where applicable, the location (country,
+             state/province and city) targeting chosen by the advertiser;
+     20.     include for each advertisement entry, where applicable, the interest targeting
+             categories chosen by the advertiser;
+     21.     include for each advertisement entry, the advertising objective chosen by the
+             advertiser, where available;
+     22.     indicate for each advertisement entry, where applicable, whether an advertiser has
+             chosen to exclude recipients based on a custom audience list.50
+             (d)    Regarding the preliminary finding that the provider of TikTok had not included
+                    “the total number of recipients of the service reached and, where applicable,
+                    aggregate numbers broken down by Member State for the group or groups of
+                    recipients that the advertisement specifically targeted”, TTTL commits to:
+     23.     provide aggregate reach data broken down by Member State, further disaggregated
+             by age and gender, for each advertisement entry.
+     (70)   TTTL commits to implement the Commitments as soon as reasonably practicable after
+            the date on which the Commission notifies the provider of TikTok of this Decision and
+            at the latest within the following timelines (the “Implementation Periods”):
+             •      for commitments 1-4, within nine (9) months;
+             •      for commitments 5-8, within two (2) months;
+             •      for commitments 9-10, within three (3) months;
+             •      for commitment 11, within six (6) months;
+             •      for commitment 12, within nine (9) months;
+             •      for commitment 13, within twelve (12) months;
+             •      for commitment 14, within nine (9) months;
+             •      for commitments 15-16, within nine (9) months;
+             •      for commitments 17-20, within six (6) months;
+             •      for commitment 21, within nine (9) months;
+             •      for commitments 22-23, within six (6) months.
+
+
+
+     50
+            Pursuant to the Commitments, the provider of TikTok shall not disclose the contents or composition of
+            such lists.
+
+
+
+
+EN                                                      15                                                          EN
+     (71)     TTTL commits to pursue the implementation of the Commitments for a period of five
+              (5) years starting from the end of the Implementation Periods applicable to the
+              respective commitments.
+     (72)     Finally, TTTL commits not to knowingly circumvent or attempt to circumvent the
+              Commitments.
+
+     6.        APPROPRIATENESS AND PROPORTIONALITY OF THE COMMITMENTS
+     (73)     In the context of Article 71 of Regulation (EU) 2022/2065 the Commission enjoys
+              discretion when assessing whether to accept the commitments offered by the relevant
+              provider of a VLOP or very large online search engine (“VLOSE”) and make them
+              binding.51 The Commission must ensure that the proposed commitments address its
+              concerns that a given provider of a VLOP or of a VLOSE has failed to comply with
+              the relevant provisions of that Regulation. The principle of proportionality requires
+              that the commitments proposed by the relevant provider of a VLOP or VLOSE
+              address, in an adequate manner the Commission’s concerns and that that provider has
+              not offered less onerous commitments that also adequately address such concerns.52
+              When carrying out that assessment, the Commission must take into consideration the
+              interests of third parties.53
+     6.1.      Appropriateness and proportionality of the Commitments offered to address the
+               Commission’s Preliminary Findings regarding the provider of TikTok’s lack of
+               compliance with Article 39(1) of Regulation (EU) 2022/2065
+     (74)     The Commission considers that the Commitments offered by TTTL are adequate to
+              address its Preliminary Findings in Case DSA.100109 – TikTok, as set out in Section
+              4 above, concerning the provider of TikTok’s non-compliance with Article 39(1) of
+              Regulation (EU) 2022/2065 in relation to the provision of TikTok in the Union.
+     6.1.1.    Commitments offered to address the preliminary finding that the provider of TikTok
+               had not made its advertisement repository available through a searchable tool that
+               allows multicriteria queries
+     (75)     Under the commitments 1 – 4, as described in Recital (66) above, the provider of
+              TikTok undertakes to add four new filters to the Commercial Content Library and
+              refine its target country filter to allow simultaneous queries across multiple EU
+              Member States. In addition, the provider of TikTok undertakes to increase the current
+              limit on the results of ‘Fuzzy Search’-queries from 1 000 to 5 000 entries per query,
+
+     51
+              See, by way of analogy, Judgments of 15 September 2016, Morningstar v Commission, T-76/14,
+              EU:T:2016:481, paragraph 40; and of 29 June 2010, Commission v Alrosa, C-441/07 P,
+              EU:C:2010:377, paragraph 94.
+     52
+              See, by way of analogy, Judgments of 29 June 2010, Commission v Alrosa, C-441/07 P,
+              EU:C:2010:377, paragraphs 41 and 61; of 15 September 2016, Morningstar v Commission, T-76/14,
+              EU:T:2016:481, paragraphs 45 and 86; and of 9 December 2020, Canal+ v Commission, C–132/19 P,
+              EU:C:2020:1007, paragraph 105.
+     53
+              See, by way of analogy, Judgments of 9 December 2020, Canal+ v Commission, C–132/19 P,
+              EU:C:2020:1007, paragraph 106; and of 29 June 2010, Commission v Alrosa, C-441/07 P,
+              EU:C:2010:377, paragraph 41. From the perspective of the advertisers, the Commitments seek to ensure
+              the compliance, by the provider of TikTok, with obligations provided for by law, which are in
+              themselves proportionate, necessary and genuinely meet objectives of general interest recognised by the
+              European Union, namely prevention of systemic risks in order, inter alia, to contribute to a high level of
+              consumer protection. See Judgment of 19 November 2025, Amazon EU v Commission, T-367/23,
+              EU:T:2025:1038, paragraph 192.
+
+
+
+
+EN                                                          16                                                             EN
+            and expand its public guidance, including explanations on the search and filtering
+            tools and the ‘Fuzzy Search’-methodology.
+     (76)   For the following reasons, the Commission considers that those commitments 1 – 4,
+            are adequate to address its preliminary finding that the provider of TikTok had not
+            made its advertisement repository available through a searchable tool that allows
+            multicriteria queries.
+     (77)   First, the Commission considers that those commitments address the Commission’s
+            preliminary finding that, by not allowing searching for all categories of information
+            related to advertisements referred to in Article 39(2) of that Regulation, the provider of
+            TikTok had not provided a “searchable tool […] that allows multicriteria queries” as
+            required by Article 39(1) of Regulation (EU) 2022/2065. The Commission considers
+            that, by adding new filters to the Commercial Content Library, users of that repository
+            will be able to effectively perform multicriteria queries based on all the categories of
+            information related to advertisements referred to in Article 39(2) of Regulation (EU)
+            2022/2065.
+     (78)   Second, those commitments address the Commission’s preliminary finding that, by
+            limiting the searchability of its advertisement repository through the design of its
+            keyword search mechanism, the provider of TikTok had not provided a “searchable”
+            tool, as required by Article 39(1) of Regulation (EU) 2022/2065. The Commission
+            considers that by increasing the limits on the result of ‘Fuzzy Search’-queries from 1
+            000 to 5 000 entries per query, by allowing users to narrow the results further down
+            through added filters, and by further explaining the functioning of its search tool in
+            public guidance, the commitment offered by TTTL adequately addresses that
+            preliminary finding.
+     (79)   Moreover, the Commission considers that, in view of the nature of those commitments
+            and the relevant obligation under Regulation (EU) 2022/2065, those commitments are
+            easy to monitor. Pursuant to Article 39(1) of Regulation (EU) 2022/2065, the provider
+            of TikTok is required to make its advertisement repository publicly available in a
+            specific section of its interface through a tool, which the provider of TikTok has done
+            by means of the Commercial Content Library. The Commission is able to access that
+            tool and may thereby effectively monitor compliance with the commitments in relation
+            to its searchability.
+     (80)   Finally, the Commission considers that the relevant commitments comply with the
+            principle of proportionality. The provider of TikTok has not proposed any less onerous
+            commitments that would address the Commission’s preliminary findings set out in
+            Section 4.2.1.1 above in an adequate manner. Furthermore, the Commission considers
+            that those commitments may have a positive impact for potential users of the
+            advertisement repository, including consumers and consumer protection associations,
+            media, researchers and regulators, as those commitments increase the ability for such
+            entities to effectively search for advertisements presented on TikTok. This will allow
+            these entities to exercise supervision and research into emerging risks brought about
+            by the distribution of advertising online.54 Moreover, the Commission notes that those
+            commitments in themselves have only an accessory impact on the rights of advertisers,
+            as those commitments merely enhance the searchability and accessibility of
+            advertisements included in the repository, but do not result in disclosure of additional
+            information relating to those advertisements.
+     54
+            See Recital 95 of Regulation (EU) 2022/2065.
+
+
+
+
+EN                                                     17                                                EN
+     6.1.2.    Commitments offered to address the preliminary finding that the provider of TikTok
+               had not made its advertisement repository publicly available through APIs
+     (81)     Under the commitments 5 – 8 as described in Recital (67) above, the provider of
+              TikTok undertakes to modify the application form for access to the Commercial
+              Content API to require only the name, country, email address and a URL to a
+              professional profile.55 The provider of TikTok also commits to processing all
+              applications within an average of two working days of receipt of a complete and
+              accurate application form and to modifying the Developer Terms of Service, which
+              applicants are required to accept, by deleting references to conduct “detrimental to
+              TikTok’s goodwill or reputation” and replacing references to “excessive or abusive
+              use” with language limiting use to that which presents material security, stability,
+              integrity, or other legitimate risks to the Commercial Content API or TikTok’s
+              systems. In addition, the provider of TikTok undertakes to remove the ninety-day
+              access limit.56
+     (82)     For the following reasons, the Commission considers that the commitments 5 – 8 are
+              adequate to address its preliminary finding that the provider of TikTok had not made
+              its advertisement repository publicly available through APIs.
+     (83)     The Commission considers that those commitments adequately address its preliminary
+              finding that the provider of TikTok, by putting in place restrictions for access to the
+              Commercial Content API, had limited the public availability of that API. In particular,
+              the Commission considers that the commitment to reduce the information requested
+              during the application process to the minimum necessary to maintain the security and
+              functioning of that API (commitment 5, as described in Recital (67)) removes the
+              restriction for access to the Commercial Content API posed by the application process
+              to that API. The Commission considers that the public availability of the Commercial
+              Content API is further ensured by the commitments to reduce the time taken to review
+              applications, to remove the 90-day limit on access, and to remove the contractual
+              restrictions on the use of that API that contravene the express objective of Article
+              39(1) of Regulation (EU) 2022/2065.
+     (84)     Moreover, the Commission considers that, in view of the nature of those commitments
+              and the relevant obligation under Regulation (EU) 2022/2065, those commitments are
+              easy to monitor for the reasons set out in Recital (79) above.
+     (85)     Finally, the Commission considers that these commitments comply with the principle
+              of proportionality. The provider of TikTok has not proposed any less onerous
+              commitments that would address the Commission’s preliminary findings set out in
+              Section 4.2.1.2 above in an adequate manner. Moreover, the Commission considers
+              that those commitments strike an appropriate balance between, on the one hand,
+              ensuring public access to the Commercial Content API to facilitate supervision and
+              research into emerging risks brought about by the distribution of advertising online;
+              and, on the other hand, the need to maintain the security and integrity of that API,
+              including on the basis of a limited review process, as explained by the provider of
+     55
+              Pursuant to the Commitments, all other fields, such as organisation name, job title, and research project
+              description, shall be removed or made optional. Where a field is optional, the provider of TikTok shall
+              specify this. To complete the application form, the user shall then confirm that the information is
+              accurate and accept the Developer Terms of Service.
+     56
+              Pursuant to the Commitments, once approved, access to the Commercial Content API shall continue,
+              subject to compliance with the Developer Terms of Service, and any material security, legal, or
+              integrity, or other legitimate risks.
+
+
+
+
+EN                                                          18                                                            EN
+              TikTok. Finally, also in light of the fact that the commitments are without prejudice to
+              the right of TikTok to maintain security-related checks on applications to prevent
+              misuse of that API, including in relation to advertiser data, those commitments are
+              also proportionate from the perspective of the advertisers.
+     6.1.3.    Commitments offered to address the preliminary finding that the provider of TikTok
+               had not included the information in its advertisement repository for the entire period
+               during which it presents an advertisement
+     (86)     Under the commitments 9 – 10 as described in Recital (68) above, the provider of
+              TikTok undertakes to reduce the standard timeframe for the inclusion of
+              advertisements, and updates to the advertisements included in the advertisement
+              repository, from up to forty-eight (48) hours to within a maximum timeframe of
+              twenty-four (24) hours. The provider of TikTok also commits to updating its public
+              guidance to provide a high-level description of the update process.
+     (87)     For the following reasons, the Commission considers that the commitments 9 – 10 are
+              adequate to address its preliminary finding that the provider of TikTok had not
+              included the information in its advertisement repository for the entire period during
+              which it presents an advertisement.
+     (88)     The Commission considers that those commitments adequately address its preliminary
+              finding that the provider of TikTok had imposed a delay before making advertisements
+              available in its repository, preventing users of that repository from retrieving real-time
+              data and therefore hindering the fulfilment of the objective of Article 39(1) of
+              Regulation (EU) 2022/2065 to facilitate supervision and research into “emerging
+              risks” stemming from online advertising.57 The Commission considers that, without
+              prejudice to other obligations applicable to the provider of TikTok under Union law,
+              including under Regulation (EU) 2024/90058, insofar as those commitments ensure a
+              maximum updating time of twenty-four (24) hours they are adequate to address the
+              Commission’s concern relating to the non-compliance by the provider of TikTok with
+              Article 39(1) of Regulation (EU) 2022/2065.
+     (89)     Moreover, the Commission considers that, in view of the nature of those commitments
+              and the relevant obligation under Regulation (EU) 2022/2065, those commitments are
+              easy to monitor for the reasons set out in Recital (79) above. In particular, considering
+              the public availability of the advertisement repository, the Commission is able to
+              conduct checks to verify the updating time of the advertisement repository.
+     (90)     Finally, the Commission considers that those commitments comply with the principle
+              of proportionality. The provider of TikTok has not proposed any less onerous
+              commitments that would address the Commission’s preliminary findings set out in
+              Section 4.2.1.3 above in an adequate manner. Furthermore, the Commission considers
+              that those commitments positively impact potential users of the advertisement
+              repository, including consumers and consumer protection associations, media,
+              researchers and regulators, as they enable those users to exercise scrutiny over
+              advertising campaigns that are active on the platform, including campaigns that have
+              been launched for a short time or in a specific context. Finally, those commitments
+              have limited impact on the rights of advertisers, as they merely require swifter
+
+     57
+              See Recital 95 of Regulation (EU) 2022/2065.
+     58
+              Regulation (EU) 2024/900 of the European Parliament and of the Council of 13 March 2024 on the
+              transparency and targeting of political advertising, OJ L, 2024/900, 20.3.2024.
+
+
+
+
+EN                                                     19                                                      EN
+              publication of advertisements presented on TikTok in the advertisement repository for
+              the purposes of the provider of TikTok’s compliance with its obligation under Article
+              39(1) of Regulation (EU) 2022/2065, and are therefore also proportionate from the
+              perspective of the advertisers.
+     6.1.4.    Commitments offered to address the preliminary finding that the provider of TikTok
+               had not included in its repository all the information referred to in Article 39(2) of
+               Regulation (EU) 2022/2065
+     (91)     The Commission considers that the commitments 11 – 23 as described in Recital (69)
+              above, are adequate to address the preliminary finding, as set out in Section 4.2.4
+              above, that the provider of TikTok had not complied with the requirement to include
+              in its advertisement repository all the information referred to in Article 39(2) of
+              Regulation (EU) 2022/2065, as required by Article 39(1) of that Regulation, and that
+              those commitments are easy to monitor and comply with the principle of
+              proportionality.
+     6.1.4.1. Commitment offered to address the preliminary finding that the provider of TikTok
+              had not included in its repository the content of the advertisement, including the
+              name of the product, service or brand and the subject matter of the advertisement
+     (92)     Under the commitments 11 – 14 as described in Recital (69)(a) above, the provider of
+              TikTok undertakes to include in its advertisement repository for each advertisement, if
+              provided by the advertiser, the URL address of the external website the provider of
+              TikTok directs recipients to when they interact with the advertisement,59 the content
+              description (“the ad caption text”) and the call-to-action information. The provider of
+              TikTok also undertakes to include a dedicated field for the subject matter of each
+              advertisement in that repository.
+     (93)     For the following reasons, the Commission considers that the commitments 11 – 14,
+              are adequate to address its preliminary finding that the provider of TikTok had not
+              included the information referred to in Article 39(2)(a) of Regulation (EU) 2022/2065,
+              namely “the content of the advertisement, including the name of the product, service
+              or brand and the subject matter of the advertisement”, as required by Article 39(1) of
+              that Regulation.
+     (94)     The Commission considers that the inclusion of the URL address, the ad caption text,
+              the call-to-action information and a dedicated subject matter field ensures that the
+              provider of TikTok’s advertisement repository includes all the information that is part
+              of the advertisement as it is presented to recipients of the service on the online
+              interfaces of its service, and that it therefore provides the relevant information on “the
+              content of the advertisement, including the name of the product, service or brand and
+              the subject matter of the advertisement”, as required by Article 39(2)(a) of Regulation
+              (EU) 2022/2065.
+     (95)     In addition, the Commission considers that, in view of the nature of those
+              commitments and the relevant obligation under Regulation (EU) 2022/2065 those
+              commitments are easy to monitor. As explained in Recital (79) above, the provider of
+              TikTok is required to make its advertisement repository publicly available in a specific
+
+
+     59
+              Pursuant to the Commitments, the provider of TikTok shall not be responsible for ensuring the
+              completeness, accuracy, availability, or proper functioning of the websites, the content on the websites
+              or the links to the websites.
+
+
+
+
+EN                                                          20                                                           EN
+            section of its interface, allowing the Commission to effectively monitor compliance
+            with those commitments in relation to the content of the advertisement.
+     (96)   Finally, the Commission takes the view that the relevant commitments comply with
+            the principle of proportionality. The provider of TikTok has not proposed any less
+            onerous commitments that would address the Commission’s preliminary findings set
+            out in Section 4.2.4.1 above in an adequate manner. Moreover, the Commission
+            considers that those commitments benefit users of the advertisement repository, as
+            they increase the users’ ability to analyse advertisements by theme or topic and
+            thereby detect risks stemming from online advertising. In particular, those
+            commitments may enable those users to identify (groups of) advertisements linked to,
+            for example, consumer protection or public health, for which it may be necessary to
+            have access to the full content and subject matter of advertisements. On the other
+            hand, as regards the rights of advertisers, the Commission observes that the Union
+            legislature has decided to require providers of VLOPs and VLOPSEs to make
+            information provided by advertisers publicly available in light of the particular risks
+            stemming from advertising systems used by those providers. As such, those
+            commitments are therefore also proportionate from the perspective of the advertisers.60
+     6.1.4.2. Commitment offered to address the preliminary finding that the provider of TikTok
+              had not included in its repository the natural or legal person on whose behalf the
+              advertisement is presented for “Promote” advertisements
+     (97)   The Commission takes the view that the commitments offered are adequate to address
+            its preliminary finding that the provider of TikTok had not included the information
+            referred to in Article 39(2), (b) and (c), of Regulation (EU) 2022/2065, namely “the
+            natural or legal person on whose behalf the advertisement is presented” and “the
+            natural or legal person who paid for the advertisement, if that person is different from
+            the person referred to in point (b)” for Promote advertisements, as required by Article
+            39(1) of that Regulation.
+     (98)   Under the commitments 15 – 16 as described in Recital (69)(b) above, the provider of
+            TikTok undertakes to request payer and beneficiary names from advertisers targeting
+            recipients of the service in the Union when they next make a purchase through the
+            Promote feature and enable advertisers to update this information via their settings for
+            subsequent Promote purchases.
+     (99)   For the following reasons, the Commission considers that those commitments are
+            adequate to address its preliminary finding that the provider of TikTok had not
+            included the information referred to in Article 39(2), (b) and (c), of Regulation (EU)
+            2022/2065, namely “the natural or legal person on whose behalf the advertisement is
+            presented” and “the natural or legal person who paid for the advertisement, if that
+            person is different from the person referred to in point (b)” for Promote
+            advertisements, as required by Article 39(1) of that Regulation.
+     (100) The Commission considers that those commitments address its preliminary finding
+           that the provider of TikTok, by displaying in its advertisement repository the creator’s
+           username and an internal identifier used for the paying entity, had failed to include the
+           information referred to in Article 39(2), (b) and (c), of Regulation (EU) 2022/2065, as
+           required by Article 39(1) of that Regulation.
+
+     60
+            See also, in this regard, Judgment of 19 November 2025, Amazon EU v Commission, T-367/23,
+            EU:T:2025:1038, paragraphs 111 and 196.
+
+
+
+
+EN                                                 21                                                   EN
+     (101) In addition, the Commission considers that, in view of the nature of these
+           commitments and the relevant obligation under Regulation (EU) 2022/2065, those
+           commitments are easy to monitor. As explained in Recital (79) above, the provider of
+           TikTok is required to make its advertisement repository publicly available in a specific
+           section of its interface, allowing the Commission to effectively monitor compliance
+           with these commitments.
+     (102) Finally, the Commission takes the view that the relevant commitments comply with
+           the principle of proportionality. The provider of TikTok has not proposed any less
+           onerous commitments that would address the Commission’s preliminary findings set
+           out in Section 4.2.4.2 above in an adequate manner. Moreover, the Commission
+           considers that the relevant commitments benefit users of the advertisement repository
+           and recipients of the service at large, as they allow for the identification of advertisers.
+           This, in turn, ensures that those advertisers are held to account for their messaging and
+           practices, while it deters them from engaging in harmful or illegal advertising
+           practices. As regards the rights of advertisers, the Commission observes that, in light
+           of the particular risks stemming from advertising systems used by the providers of
+           VLOPs and VLOSEs, the Union legislature has decided to require those providers to
+           make available in their advertisement repositories information related to the natural or
+           legal person on whose behalf the advertisement is presented and, if different, the
+           natural or legal person who paid for the advertisement. In addition, as explained by the
+           General Court, the required disclosure of the name of the natural person on whose
+           behalf the advertisement is presented or who paid for it alone does not appear to
+           constitute an interference with that person’s right to privacy. Therefore, the
+           Commission observes that those commitments are also proportionate from the
+           perspective of the advertisers.61
+     6.1.4.3. Commitments offered to address the preliminary finding that the provider of TikTok
+              had not included in its repository sufficient information on the main parameters used
+              for the purpose of presenting the advertisement specifically to one or more particular
+              groups, including where applicable the main parameters used to exclude one or more
+              of such particular groups
+     (103) Under the commitments 17 – 22 as described in Recital (69)(c) above, the provider of
+           TikTok undertakes to add for each advertisement entry, where applicable, the
+           following parameters chosen by the advertiser: (i) language, device, and operating
+           system, (ii) whether high spending power targeting was applied, (iii) the location
+           (country, state/province and city), (iv) the interest targeting categories selected and (v)
+           whether an advertiser has chosen to exclude recipients using TikTok’s custom
+           audience tool.62
+     (104) For the following reasons, the Commission considers that the commitments 17 – 22
+           are adequate to address its preliminary finding that the provider of TikTok had not
+           included the information referred to in Article 39(2)(e) of Regulation (EU) 2022/2065,
+           namely “whether the advertisement was intended to be presented specifically to one or
+           more particular groups of recipients of the service and if so, the main parameters used
+
+
+
+     61
+            See also, in this regard, Judgment of 19 November 2025, Amazon EU v Commission, T-367/23,
+            EU:T:2025:1038, paragraphs 189, 197 and 202.
+     62
+            Pursuant to the Commitments, the provider of TikTok shall not disclose the contents or composition of
+            such lists.
+
+
+
+
+EN                                                      22                                                          EN
+            for that purpose including where applicable the main parameters used to exclude one
+            or more of such particular groups”, as required by Article 39(1) of that Regulation.
+     (105) The Commission considers that those commitments adequately address its preliminary
+           finding that the provider of TikTok had not sufficiently included the information
+           referred to in Article 39(2)(e) of Regulation (EU) 2022/2065. The Commission’s
+           preliminary view has been that certain parameters were wholly excluded from its
+           advertisement repository, that the existing information about the targeting parameters
+           would not be sufficient to enable the public and regulatory supervision which Article
+           39(1) of that Regulation seeks to ensure, and that the advertisement repository did not
+           include, where applicable, information on the main parameters used to exclude groups
+           of recipients of the service from receiving advertisements. Against that background,
+           the Commission considers that the commitments to include, where applicable,
+           additional information on four parameters (language, device, operating systems, and
+           high spending power), increase the granularity of existing parameters (both in relation
+           to location as well as interest parameters), and add information on exclusion through
+           TikTok’s custom audience tool, appropriately address the Commission’s preliminary
+           finding.
+     (106) In light of the requirement to make the advertisement repository publicly available, as
+           explained in Recital (79) above, the Commission considers that, in view of the nature
+           of these commitments and the relevant obligation under Regulation (EU) 2022/2065,
+           those commitments are easy to monitor.
+     (107) Finally, the Commission takes the view that the relevant commitments comply with
+           the principle of proportionality. The provider of TikTok has not proposed any less
+           onerous commitments that would address the Commission’s preliminary findings set
+           out in Section 4.2.4.3 above in an adequate manner. Moreover, the Commission
+           considers that the increased information on targeting parameters empowers users of
+           the advertisement repository to exercise public and regulatory supervision on account
+           of TikTok’s “scale and ability to target and reach recipients of the service based on
+           their behaviour”,63 which is one of the key objectives of Article 39(1) of Regulation
+           (EU) 2022/2065. As regards the rights of advertisers, the Commission takes the view
+           that to the extent the relevant commitments ensure compliance with that provision,
+           they balance the interest of advertisers to be protected against potential disclosure of
+           information about their advertising activities on TikTok and the societal interest to
+           enable effective supervision and research into emerging risks that may be brought
+           about by advertising
+     6.1.4.4. Commitment offered to address the preliminary finding that the provider of TikTok
+              had not included in its repository aggregate numbers broken down by Member State
+              for the group or groups of recipients that the advertisement specifically targeted
+     (108) The Commission takes the view that commitment 23, as described in Recital (69)(d)
+           above, is adequate to address its preliminary finding that the provider of TikTok had
+           not included the information referred to in Article 39(2)(g) of Regulation (EU)
+           2022/2065, namely “the total number of recipients of the service reached and, where
+           applicable, aggregate numbers broken down by Member State for the group or groups
+           of recipients that the advertisement specifically targeted”, as required by Article 39(1)
+           of that Regulation.
+
+
+     63
+            See Recital 95 of Regulation (EU) 2022/2065.
+
+
+
+
+EN                                                     23                                              EN
+     (109) Under that commitment, the provider of TikTok undertakes to provide aggregate reach
+           data broken down by Member State, further disaggregated by age and gender, for each
+           advertisement entry.
+     (110) For the following reasons, the Commission considers that commitment 23, is adequate
+           to address its preliminary finding that the provider of TikTok had not included the
+           information referred to in Article 39(2)(g) of Regulation (EU) 2022/2065, namely “the
+           total number of recipients of the service reached and, where applicable, aggregate
+           numbers broken down by Member State for the group or groups of recipients that the
+           advertisement specifically targeted”, as required by Article 39(1) of that Regulation.
+     (111) The Commission considers that that commitment addresses its concern that the
+           provider of TikTok had not included the information referred to in Article 39(2)(g) of
+           Regulation (EU) 2022/2065, as it appeared not to further break the number of unique
+           recipients of the service to whom an advertisement was shown in a certain Member
+           State down for the group or groups of recipients that the advertisement targeted. The
+           Commission considers that the provider of TikTok, by providing data disaggregated
+           by age and gender for each advertisement entry, will provide the information referred
+           to in Article 39(2)(g) of Regulation (EU) 2022/2065.
+     (112) As explained in Recital (79) above, the fact that the provider of TikTok is required to
+           make its advertisement repository publicly available in a specific section of its
+           interface allows the Commission to effectively monitor compliance with this
+           commitment.
+     (113) Finally, the Commission takes the view that the relevant commitment complies with
+           the principle of proportionality. The provider of TikTok has not proposed any less
+           onerous commitment that would address the Commission’s preliminary findings set
+           out in Section 4.2.4.4 above in an adequate manner. The Commission considers that
+           the relevant commitment benefits users of the advertisement repository, as well as the
+           public at large, as it could allow those users to detect risks in providers’ advertising
+           systems and algorithms, revealing for example the discriminatory presentation of
+           advertisements with an impact on the equal treatment and opportunities of recipients
+           of the service.64 Regarding the rights of advertisers, the Commission considers that
+           disclosure pursuant to this commitment ensures compliance with Article 39(1) of
+           Regulation (EU) 2022/2065 and is limited to delivery data based on location, gender
+           and age, and does not include more detailed information on the performance of the
+           advertisement campaign (such as information on the conversion or the click-through
+           rates) As such, that commitment is therefore also proportionate from the perspective of
+           the advertisers.
+     6.2.    Appropriateness and proportionality of the duration and monitoring
+             mechanism
+     (114) The provider of TikTok commits to implementing the Commitments as soon as
+           reasonably practicable after the Effective Date. The provider of TikTok commits to
+           implementation at the latest within the Implementation Periods as set out in Recital
+           (70) .
+
+
+
+     64
+            Recital 68 of Regulation (EU) 2022/2065 mentions “the discriminatory presentation of advertisements
+            with an impact on the equal treatment and opportunities of citizens” as one of the examples of risks
+            stemming from online advertising.
+
+
+
+
+EN                                                      24                                                         EN
+     (115) The Commitments shall apply from the end of the Implementation Period applicable to
+           the respective commitments for a period of five (5) years, and the commitments set out
+           in Sections 6.1.4.1, 6.1.4.3, and 6.1.4.4 above shall not apply retrospectively for
+           advertisements uploaded to the advertisement repository prior to the end of the
+           Implementation Period.
+     (116) The Commission considers that the proposed duration is necessary and proportionate
+           to ensure the effectiveness of the Commitments. The Commission considers that the
+           general duration of the Commitments of five (5) years is sufficiently long to ensure
+           that the level of transparency afforded by those Commitments is durably entrenched in
+           the TikTok online interface. In addition, the Commission observes that the provider of
+           TikTok has not proposed any less onerous duration that would address the Preliminary
+           Findings in an adequate way.
+     (117) The Commission will be responsible for the monitoring of the provider of TikTok’s
+           compliance with the Commitments. As explained in Section 6.1, the Commission
+           considers that, due to their nature, the Commitments are easy to monitor. The
+           Commission may rely on its enforcement powers as set out in Section 4 of Regulation
+           (EU) 2022/2065 to monitor compliance with the Commitments.
+
+     7.      CONCLUSION
+     (118) In light of the above, the Commission hereby makes binding the Commitments offered
+           by TTTL, as the main establishment of the provider of TikTok in the Union within the
+           meaning of Article 56(1) of Regulation (EU) 2022/2065, to address the Commission’s
+           preliminary findings concerning that provider’s non-compliance with Article 39(1) of
+           Regulation (EU) 2022/2065 as expressed in the Preliminary Findings in Case
+           DSA.100109 – TikTok. The Commitments are set out in the Annex of this Decision,
+           which constitutes an integral part thereof.
+     (119) Given that the Commission considers that the Commitments adequately address the
+           preliminary findings in Case DSA.100109 – TikTok in relation to the provider of
+           TikTok’s non-compliance with Article 39(1) of Regulation (EU) 2022/2065, the
+           proceedings in Case DSA.100109 – TikTok should be brought to an end.
+     (120) Pursuant to Article 71(2) of Regulation (EU) 2022/2065, the Commission may, upon
+           request or on its own initiative, reopen those proceedings, where there has been a
+           material change in any of the facts on which the decision was based, where the
+           provider of TikTok concerned acts contrary to the Commitments, or where the
+           Decision was based on incomplete, incorrect or misleading information provided by
+           the provider of TikTok or other person referred to in Article 67(1) of that Regulation.
+     (121) This Decision is without prejudice to the Commission’s investigations in Cases
+           DSA.100104, DSA.100105, DSA.100106, DSA.100107, and DSA.100108.
+     (122) The Commission retains full discretion to investigate and open proceedings under
+           Article 66(1) of Regulation (EU) 2022/2065 as regards practices that are not the
+           subject matter of this Decision.
+     HAS ADOPTED THIS DECISION:
+                                               Article 1
+     TikTok Technology Limited, as the main establishment of the provider of TikTok in the
+     Union within the meaning of Article 56(1) of Regulation (EU) 2022/2065, shall implement
+     the Commitments, as listed in the Annex to this Decision, as soon as reasonably practicable
+
+
+
+EN                                                25                                                 EN
+     and at the latest within the following timelines (the “Implementation Periods”), starting from
+     the date on which the Commission notifies TikTok Technology Limited of this Decision:
+             •     for commitments 1-4, within nine (9) months;
+             •     for commitments 5-8, within two (2) months;
+             •     for commitments 9-10, within three (3) months;
+             •     for commitment 11, within six (6) months;
+             •     for commitment 12, within nine (9) months;
+             •     for commitment 13, within twelve (12) months;
+             •     for commitment 14, within nine (9) months;
+             •     for commitments 15-16, within nine (9) months;
+             •     for commitments 17-20, within six (6) months;
+             •     for commitment 21, within nine (9) months;
+             •     for commitments 22-23, within six (6) months.
+
+                                               Article 2
+     The Commitments, as listed in the Annex to this Decision, shall be binding on TikTok
+     Technology Limited, as the main establishment of the provider of TikTok in the Union within
+     the meaning of Article 56(1) of Regulation (EU) 2022/2065 for a period starting from the date
+     on which the Commission notifies TikTok Technology Limited of this Decision until five (5)
+     years after the end of the Implementation Periods applicable to the respective commitments
+     referred to in Article 1.
+
+                                               Article 3
+     There are no longer grounds for action in Case DSA.100109 – TikTok.
+
+                                               Article 4
+     This Decision is addressed to:
+     TikTok Technology Limited, The Sorting Office, Ropemaker Place, Dublin, D02 HD23,
+     Ireland.
+
+
+     Done at Brussels, 5.12.2025
+
+
+
+                                                 For the Commission
+                                                 Henna VIRKKUNEN
+                                                 Executive Vice-President
+
+
+
+
+EN                                                26                                                  EN
+26 November 2025
+
+
+                   Case DSA.100109-TikTok Commercial Content Library
+
+       Commitments Offered by TikTok Technology Limited Pursuant to Article 71(1) of
+                               Regulation (EU) 2022/2065
+
+
+
+1.       Introduction
+
+1.1.     Pursuant to Aiticle 71(1) DSA, TikTok offers the following volunta1y commitments
+         ("Commitments") to the Co1mnission in Case DSA.100109.
+
+1.2.     TikTok offers these Commitments to address the concerns set out in the Co1mnission's
+         Prelimina1y Findings, and to facilitate the closure of these proceedings with no adverse
+         finding against TikTok.
+
+1.3.     The Commitments address the prelimina1y concerns raised by the Commission in its
+         Prelimina1y Findings. They will further strengthen the usability and transparency of
+         TikTok's Commercial Content Libraiy and its Commercial Content API while maintaining
+         the systemic integrity needed to protect users, advertisers, reseai·chers, and regulators.
+
+1.4.     The Commitments are provided without prejudice to TikTok's position. Nothing in these
+         C01mnitments should be constrned as implying that TikTok accepts that its current
+         implementation of Article 39 is non-compliant or as admission by TikTok of any
+         infringement, liability, or wrongdoing.
+1.5.     TikTok recalls the fundamental EU legal principles of equality and non-discrimination
+         pursuant to Aiticles 20 and 21 of the Chaiter of Fundamental Rights of the European Union,
+         and Recital 7 of the DSA which emphasizes the need to ensure "a level playingfield within
+         the internal market'.
+2.       Definitions
+2.1.     "Advertisement" or "ad", as defined in Alticle 3(r) DSA.
+
+2.2.     "Commercial Content Library" or "CCL" means TikTok's publicly accessible online
+         adve1tising repository, as set out in Alticle 39(1) DSA.
+2.3.     "Commercial Content API" or "CC API" means TikTok's application programming
+         interface providing programmatic access to the info1mation contained in the CCL.
+
+2.4.     "Commission" means the European Co1mnission.
+
+2.5.     "Developer TOS" means the TikTok Developer Te1ms of Service.
+
+2.6.     "Digital Services Act" or "DSA" means Regulation (EU) 2022/2065 of the European
+         Pai·liament and of the Council of 19 October 2022 on a Single Mai·ket For Digital Se1vices.
+2. 7.    "Effective Date" means the date on which the Commission notifies TikTok of the Decision
+         making these Commitments binding.
+
+                                                  1
+26 November 2025
+
+
+ 2.8.   "EU" means the Member States of the European Union as constituted at the date of
+        adoption of the Commission's Commitment Decision, including any subsequent Member
+        State acceding to the EU dming the te1m of these Commitments, and excluding any
+        Member State that exits the EU during the te1m of these Commitments.
+ 2.9.   "Fuzzy search" means a search methodology that identifies and retrieves results which
+        approximately match an input que1y, where the input que1y is not an exact match.
+2.10.   "Implementation Periods" means the periods from the Effective Date to the end of the
+        periods specified for each individual Commitment in paragraph 4.1 of these Cormnitments.
+2.11.   "Preliminary Findings" means the European Cormnission's Prelimina1y Findings in
+        Case DSA.100109 of 15 May 2025.
+2.12.   "Promote Advertisement" or "Promote Ad" means any adve1tisement created through
+        TilcTok's "Promote" feature.
+2.13.   "TikTok" means TilcTok Technology Limited, a company inco1porated under the laws of
+        freland, with its principal place of business at The Sorting Office, Ropemaker Place, Dublin
+        2, freland.
+2.14.   "Very Large Online Platform" or "VLOP" means an online platfo1m designated by the
+        Collllllission pursuant to A1ticle 33 DSA.
+
+ 3.     Commitments
+ 3.1.   TilcTok is proposing the following updates to its CCL and CC API.
+ 3.2.   API Access
+        3.2.1. TilcTok shall modify the CC API application fonn to require only the following
+               mandato1y fields: name, countiy, email address, and a link to a professional profile.
+               All other fields, such as organization name, job title, and research project
+               description, shall be removed or made optional. Where a field is optional, TilcTok
+               shall specify this. To complete the application fo1m, the user shall then confum that
+               the info1mation is accurate and accept the Developer TOS.
+        3.2.2. TilcTok shall process all CC API applications within an average of two (2) working
+               days of receipt of a complete and accurate application fonn.
+        3.2.3. TilcTok shall amend the Developer TOS to clarify the conditions for use of the
+               CC API and limit the following contractual resti·ictions: (a) deleting references to
+               conduct "detrimental to TikTok's goodwill or reputation"; and (b) replacing
+               references to "excessive or abusive use" with language limiting use to that which
+               presents material security, stability, integrity, or other legitimate risks to the CC
+               API or TilcTok's wider systems.
+        3.2.4. TilcTok shall remove the current ninety (90)-day access limit. Once approved,
+               access to the CC API shall continue, subject to compliance with the Developer
+               TOS, and any material security, legal, or integrity, or other legitimate risks.
+                                                 2
+26 November 2025
+
+
+       3.2.5. TikTok is entitled to maintain security-related checks on applications to prevent
+              misuse of the CC API, including automated or bulk data extrnction that could affect
+              system performance or compromise user or adve1tiser data. These checks shall not
+              restrict access for bona fide researchers and regulators.
+
+3.3.   CCL Search Functionality
+       3.3.1. TikTok shall add new filters to the search tool for CCL adveliisements to enhance
+              functionality, including: (a) an "Ad Type" filter, enabling users to select between
+              video, image, and text advertisements; (b) an "Ad Status" filter, allowing users to
+              distinguish between active and inactive campaigns; (c) a multi-countiy selection
+              option that allows simultaneous queries across multiple EU Member States; (d) an
+              "Ad Reach" (unique users) filter; (e) an "Age" filter, enabling users to search
+              according to age ranges targeted; and (f) a "Gender" filter, enabling users to search
+              according to gender targeted.
+       3.3.2. TikTok shall expand its public guidance to explain the scope and operation of the
+              search and filtering tools.
+       3.3.3. TikTok shall increase the cunent limit on fuzzy-search results from 1,000 to 5,000
+              entries per que1y.
+
+       3.3.4. TikTok shall describe the fuzzy search methodology in its public guidance.
+3.4.   Content of Adve1tisements
+
+       3.4.1. TikTok shall introduce a dedicated field for each adve1tisement entiy that provides
+              the URL address of the external website the adve1tiser asked TikTok to direct users
+              to when they interact with the ad, where provided by the adve11iser. TikTok shall
+              not be responsible for ensuring the completeness, accuracy, availability, or proper
+              functioning of the websites, the content on the websites or the links to the websites.
+       3.4.2. TikTok shall display the ad caption text accompanying each adve1tisement entiy,
+              where such text is provided by adve1tisers.
+       3.4.3. TikTok will include a field for the subject matter in each adve1tisement entiy.
+       3.4.4. TikTok shall include call-to-action information for each advertisement enti·y, where
+              this info1mation is provided by adveliisers.
+3.5.   Speed of Updates
+       3.5.1. TikTok shall reduce the standard timeframe for the inclusion of adve1tisements, and
+              updates to adve1tisements, in the CCL from up to fo1ty-eight ( 48) hours to within
+              twenty-four (24) hours.
+
+       3.5.2. TikTok shall update its public guidance to provide a high-level description of the
+              CCL update process.
+3.6.   Data on Targeting and Reach
+                                                3
+26 November 2025
+
+
+        3.6.1. TikTok shall include for each adveitisement entiy, where applicable, the language,
+               device, and operating system chosen by the adve1tiser.
+        3.6.2. TikTok shall include for each adve1tisement entiy, where applicable, whether high
+               spending power targeting was chosen by the adve1tiser.
+        3.6.3. TikTok shall include for each adveitisement entiy, where applicable, the location
+               (country, state/ province and city) targeting chosen by the adve1tiser.
+        3.6.4. TikTok shall include for each adve1tisement entiy, where applicable, the interest
+               targeting categories chosen by the adveitiser.
+
+        3.6.5. TikTok shall include for each adve1tisement entiy, the adve1tising objective chosen
+               by the adve1tiser, where available.
+        3.6.6. TikTok shall indicate for each advertisement entiy, where applicable, whether an
+               adve1tiser has chosen to exclude recipients using TikTok's custom audience tool.
+               TikTok shall not disclose the contents or composition of custom audiences.
+        3.6.7. TikTok shall provide aggregate reach data broken down by Member State, fmther
+               disaggregated by age and gender, for each adveitisement entiy.
+3. 7.   Promote Adve1tisements
+
+        3.7.1. TikTok shall request payer and beneficia1y names from adve1tisers targeting users
+               in the EU when they next make a pm-chase through Promote.
+        3.7.2. TikTok shall enable adve1tisers to update this infonnation via their settings for
+               subsequent Promote pm-chases.
+
+4.      Timing, duration, and review clause
+4.1.    TikTok c01mnits to implementing the Collliilitinents as soon as reasonably practicable and
+        at the latest within the following timelines:
+
+        4.1.1. C01mnitinents at paragraphs 3.2.1-3.2.4 (API access): each within 2 months of the
+               Effective Date.
+        4.1.2. Cormnitments at paragraphs 3.3.1-3.3.4 (CCL search fonctionality): each within 9
+               months of the Effective Date.
+
+        4.1.3. C01mnitinents at paragraphs 3.4.1-3.4.4 (content of adveitisements):
+                   4.1.3.1.   Cormnitment 3.4.1, within 6 months of the Effective Date;
+                   4.1.3.2.   Cormnitment 3.4.2, within 9 months of the Effective Date;
+
+                   4.1.3.3.   Cormnitment 3.4.3, within 12 months of the Effective Date; and
+                   4.1.3.4.   Cormnitment 3.4.4, within 9 months of the Effective Date.
+
+
+                                                4
+26 November 2025
+
+
+       4.1.4. Commitments at paragraphs 3.5.1-3.5.2 (speed of updates): each within 3 months
+              of the Effective Date.
+       4.1.5. Commitments at paragraphs 3.6.1-3.6.7 (targeting and reach):
+                  4.1.5.1.   Commitments 3.6.1-3.6.4, each within 6 months of the Effective
+                             Date;
+
+                  4.1.5.2.   Commitment 3.6.5, within 9 months of the Effective Date; and
+                  4.1.5.3.   Commitments 3.6.6-3.6.7, each within 6 months of Effective Date.
+       4.1.6. Commitments at paragraphs 3.7.1-3.7.2 (Promote adve1iisements): each within 9
+              months of the Effective Date.
+4.2.   These Commitments shall apply from the end of the Implementation Period applicable to
+       each Commitment for a period of five (5) years. Commitments at paragraphs 3.4 and 3.6
+       shall not apply retrospectively for advertisements uploaded to the CCL prior to the end of
+       the relevant Implementation Periods.
+4.3.   Without prejudice to the general provisions of Article 71(1) DSA, TikTok may ask the
+       Commission to review and modify the Commitments if there has been a material change
+       in any of the relevant circumstances on which the Commission's Decision pursuant to
+       Aliicle 71(1) DSA was based.
+
+5.     Non-Circumvention
+
+5.1.   TikTok shall not knowingly circumvent or attempt to circumvent these Commitments.
+
+5.2.   For the avoidance of doubt, nothing in this provision shall prevent TikTok from exercising
+       good-faith business judgment or making legitimate business decisions in the ordinaiy
+       course of its operations.
+
+
+
+
+[Personal data]
+
+DATE: 11/26/2025
+
+
+
+
+                                               5

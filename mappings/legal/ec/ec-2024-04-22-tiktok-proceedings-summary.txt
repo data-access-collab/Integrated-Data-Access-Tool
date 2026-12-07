@@ -1,0 +1,40 @@
+Title: TikTok: opening of proceedings + communication of intention to impose interim measures + request for information by decision – Decision summary
+Page title: 
+URL: https://ec.europa.eu/newsroom/dae/redirection/document/104804
+Retrieved: 2026-12-03
+SHA-256 (text below): 82072a4188ba15c84643ffed9c0bbe2011371bf15a22ac973d0dbbf2c1d12de9
+
+Summary of the TikTok Lite Opening Decision
+
+
+
+On 22 April 2024, the European Commission initiated a second set of formal proceedings against
+TikTok under the Digital Services Act (DSA), specifically examining the launch of TikTok Lite in France
+and Spain. The proceedings focus on the Commission’s suspicions that the platform failed to comply
+with the DSA by not diligently conducting a risk assessment and submitting a comprehensive risk
+assessment report before introducing new functionalities, such as TikTok Lite's "Task and Reward
+Programme", which are likely to have a critical impact on systemic risks. The initiation of proceedings
+is based on Article 66(1) DSA and concerns the potential infringements of 34, 35, and 42(4) DSA.
+
+Areas of Investigation:
+
+    1. Risk Assessment Compliance
+
+        The Commission is investigating whether TikTok complied with DSA obligations to diligently
+        conduct a risk assessment and submit the respective risk assessment report before
+        deploying new features that are likely to have a critical impact on systemic risks. The concern
+        is particularly acute regarding the TikTok Lite’s "Task and Reward" programme's potential
+        negative effects on the mental health of its users and its propensity to stimulate addictive
+        behaviours, especially among minors and younger users.
+
+    2. Risk Mitigation Measures
+
+        The Commission is also examining the effectiveness of the measures TikTok has implemented
+        to mitigate the risks associated with TikTok Lite and its reward program.
+
+
+
+Should these concerns be substantiated, TikTok could be found in violation of Articles 34, 35 and
+42(4) DSA. The Commission will now prioritize an in-depth investigation. The initiation of formal
+proceedings does not imply a conclusion but indicates the seriousness with which the case is being
+treated.

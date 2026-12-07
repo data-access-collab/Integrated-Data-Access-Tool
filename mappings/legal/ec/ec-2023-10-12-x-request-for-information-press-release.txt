@@ -1,0 +1,30 @@
+Title: X: request for information – Press release
+Page title: The Commission sends request for information to X under the Digital Services Act*
+URL: https://ec.europa.eu/commission/presscorner/detail/en/IP_23_4953
+Final URL: https://ec.europa.eu/commission/presscorner/detail/en/IP_23_4953 (press corner API)
+Retrieved: 2026-12-03
+SHA-256 (text below): f9c216f65de0668ae39ada4cbb53b10366fd8a25d955de929f63b2ab8a8c7766
+
+The Commission sends request for information to X under the Digital Services Act*
+
+The Commission sends request for information to X under DSA
+
+Today the European Commission services formally sent X a request for information under the Digital Services Act (DSA). This request follows indications received by the Commission services of the alleged spreading of illegal content and disinformation, in particular the spreading of terrorist and violent content and hate speech. The request addresses compliance with other provisions of the DSA as well.
+
+Following its designation as Very Large Online Platform, X is required to comply with the full set of provisions introduced by the DSA since late August 2023, including the assessment and mitigation of risks related to the dissemination of illegal content, disinformation, gender-based violence, and any negative effects on the exercise of fundamental rights, rights of the child, public security and mental well-being.
+
+In this particular case, the Commission services are investigating X's compliance with the DSA, including with regard to its policies and actions regarding notices on illegal content, complaint handling, risk assessment and measures to mitigate the risks identified. The Commission services are empowered to request further information to X in order to verify the correct implementation of the law.
+
+Next Steps
+
+X needs to provide the requested information to the Commission services by 18 October 2023 for questions related to the activation and functioning of X's crisis response protocol and by 31 October 2023 on the rest. Based on the assessment of X replies, the Commission will assess next steps. This could entail the formal opening of proceedings pursuant to Article 66 of the DSA.
+
+Pursuant to Article 74 (2) of the DSA, the Commission can impose fines for incorrect, incomplete or misleading information in response to a request for information. In case of failure to reply by X, the Commission may decide to request the information by decision. In this case, failure to reply by the deadline could lead to the imposition of periodic penalty payments.
+
+Background
+
+The DSA is a cornerstone of the EU's digital strategy and sets out an unprecedented new standard for the accountability of online platforms regarding disinformation, illegal content, such as illegal hate speech, and other societal risks. It includes overarching principles and robust guarantees for freedom of expression and other users' rights.
+
+On 25 April 2023, the Commission had designated 19 Very Large Online Platforms (VLOPs) and Very Large Online Search Engines (VLOSEs) on the ground of their number of users being above 45 million, or 10% of EU population. These services need to comply with the full set of provisions introduced by the DSA since the end of August 2023.
+
+*Updated on 13/10/2023

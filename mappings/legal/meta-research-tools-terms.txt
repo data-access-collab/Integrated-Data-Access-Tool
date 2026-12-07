@@ -1,0 +1,424 @@
+Title: Meta Research Tools Terms and Conditions
+Source: browser PDF meta-research-tools-terms.pdf
+URL: https://transparency.meta.com/researchtools/product-terms-meta-research
+Retrieved: 2026-12-03
+SHA-256 (text below): 5a23c35f23917909edbf6f3d009c89442e1981357ec922b9b8ada8203a888cc4
+
+Meta Research Tools Terms and Conditions| Transpar...
+
+1 of 9
+
+https://transparency.meta.com/researchtools/product-...
+
+English (UK)
+
+Home
+
+Research tools and datasets
+
+Meta Research Tools Terms and Conditions
+
+Meta Research Tools Terms and
+Conditions
+UPDATED 8 DEC 2025
+
+The Meta Research Tools Terms and Conditions (“Terms”) are a legal agreement by and
+between Meta and You. By applying for access and using the Research Tools (defined below),
+You agree to the terms and conditions listed here, which may be updated by Meta from time to
+time. The access to and use of the Research Tools may also be governed by any applicable
+agreements between Meta and Your Institution, and any applicable agreements between Meta
+and any third party involved in Your access to the Research Tools.
+
+1. Applicable Research Tools.
+a. The Terms apply to the following Research Tools:
+(a) Meta Content Library User Interface
+(b) Meta Content Library API
+(c) Ads Transparency and Targeting Dataset
+Additional Research Tools may be added to this list at Meta’s sole discretion from time to time.
+
+2. Definitions.
+a. “APAC Data Protection Requirements” has the meaning given to it in the DPA.
+b. “Application” means a formal, written request submitted for access to the Research Tools.
+c. “Approved Purpose” means conducting Research, as defined herein, using the Research
+Tools, as authorized by Meta in its sole discretion. Access to the Research Tools is granted
+solely for the Approved Purpose and for no other purpose whatsoever without the prior written
+consent of Meta.
+d. “Confidential Information” includes, without limitation, all technical and non-technical
+information provided by a party (“Disclosing Party”) to the other party (“Receiving Party”) that
+is either: (a) designated as confidential by the Disclosing Party at the time of disclosure; or (b)
+should reasonably be considered confidential, given the nature of the information or the
+03/12/2026, 00:04
+
+Meta Research Tools Terms and Conditions| Transpar...
+
+2 of 9
+
+https://transparency.meta.com/researchtools/product-...
+
+circumstances surrounding its disclosure. Notwithstanding the above, all Meta Data and all
+technical and non-technical information concerning or related to Meta’s products, services,
+online properties (including the discovery, invention, research, improvement, development,
+marketing, or sale thereof), financial data and models, business and marketing plans and any
+information related to the foregoing constitutes Meta’s Confidential Information and is the
+property of Meta.
+e. “Combined Data” means any data, file, or output created by combining, integrating, or jointly
+analyzing Meta Data with uploaded external data as allowed via the Import & Export Policy. For
+purposes hereunder, Combined Data is subject to the same restrictions, protections, and
+proprietary rights as Meta Data, unless and until such data qualifies as a Research Output. Only
+Combined Data that meets the criteria for Research Output may be exported, published, or
+shared outside the approved research environment.
+f. “Data Protection Requirements” means, to the extent applicable, (a) APAC Data Protection
+Requirements; (b) European Data Protection Requirements; (c) “LATAM, AMET, and Canadian
+Data Protection Requirements”; (d) USA Data Protection Requirements; (e) mandatory industry
+rules and standards including, without limitation, and to the extent applicable, the Payment Card
+Industry Data Security Standard (“PCI-DSS”); and (f) any and all other applicable laws related to
+data protection, data security, marketing, privacy, or the processing of Personal Data.
+Application of the Data Protection Requirements (and the definitions of the foregoing) are set
+forth in the DPA.
+g. “DPA” means Meta’s Data Protection Addendum available at https://www.facebook.com/legal/
+terms/Privacy (or a successor URL).
+h. “European Data Protection Requirements” has the meaning given to it in the DPA.
+i. “Institution” means an organization with which You are currently employed or currently
+affiliated that may have an agreement with Meta for purposes of an Approved Purpose.
+j. “LATAM, AMET and Canadian Data Protection Requirements” has the meaning given to it in
+the DPA.
+k. “Meta” means Meta Platforms, Inc. (MPI), Meta Platforms Ireland Limited (MPIL), and/or any
+affiliates (as applicable).
+l. “Meta Data” means any and all data and information made available by or on behalf of Meta, or
+accessed by You via the Research Tools, including any Confidential Information or Personal
+Data contained therein.
+m. “Meta TOS” means Meta’s Terms of Service available at https://www.facebook.com/legal/
+terms (or a successor URL) and all applicable terms and policies incorporated or referenced
+therein.
+n. “Personal Data” means any information in any form, whether true or not, that identifies,
+relates to, describes, is capable of being associated with, or could be linked directly, or
+indirectly, to or used to identify, contact or locate a natural person including by reference to an
+identifier such as a name, an identification number, location data, an online identifier or to one or
+
+03/12/2026, 00:04
+
+Meta Research Tools Terms and Conditions| Transpar...
+
+3 of 9
+
+https://transparency.meta.com/researchtools/product-...
+
+more factors specific to the physical, physiological, genetic, mental, economic, financial, cultural
+or social identity of that natural person. The term "personal data" includes any "personal
+information," "personal data," "personally identifiable information," "non-public personal data,"
+or similar terms as defined by Data Protection requirements, and also covers information of
+juristic persons and deceased natural persons where required under Data Protection
+Requirements. For clarity, Personal Data includes any such data that may be present in Meta
+Data, external data, or Combined Data.
+o. “Publication” means works containing the results and findings of the Research and any
+supporting information that is made available externally or to any third party.
+p. “Research” means research and innovation programs, including, but not limited to general
+social welfare or health and well-being, conducted for non-commercial purposes for science or
+in the public interest.
+q. “Research Outputs” means the applicable data that represents the findings and results of
+your Research and may include tables, charts, code, graphs, figures, and statistics, provided
+there is no Confidential Information or Personal Data unless (i) expressly permitted by Meta, ii)
+directly related to the Approved Purpose, and iii) it was disclosed by Meta via the Research
+Tools. Qualifying Research Outputs are no longer considered Meta Data within these Terms,
+provided that any Confidential Information or Personal Data included in such outputs complies
+with the DPA, all relevant Data Protection Requirements, and Data Use provisions. Researchers
+may, in accordance with these Terms (and Import & Export Policy), export the Research Outputs
+(i.e., applicable data representing the findings of the Research conducted via the Research
+Tools) without exporting the Meta Data or any Combined Data itself in whole or in part.
+Researchers shall own all rights, title, and interest in the Research Outputs, subject to
+compliance with these Terms and applicable law.
+r. “Research Tools” mean one or more of Meta-supplied tools designed for Research, including
+but not limited to, the tools listed in Section 1 herein, the tools set forth at https://
+transparency.meta.com/researchtools, and other interfaces, cleanrooms, datasets, and APIs
+that Meta may make available under these Terms for an Approved Purpose.
+s. “Research Tools Manager” is where individuals may manage their Application including but
+not limited to applying for access to the Research Tools, confirming and reviewing Application
+statuses, adding collaborators, etc.
+t. “USA Data Protection Requirements” has the meaning given to it in the DPA.
+u. “You” or “Your” has the meaning given to it in the DPA.
+
+3. Access.
+a. If You are interested in receiving access to a Research Tool, You must submit an Application
+for access through a Meta-approved channel (e.g., Research Tools Manager).
+b. The information provided by You in the Application will be used to review Your eligibility to
+access the Research Tool(s) and for support and improvement of the Research Tools.
+
+03/12/2026, 00:04
+
+Meta Research Tools Terms and Conditions| Transpar...
+
+4 of 9
+
+https://transparency.meta.com/researchtools/product-...
+
+c. After a certain period of time, You may be required to confirm certain information to Meta
+(e.g., that You remain engaged in Research for an Approved Purpose, affiliation with Your
+Institution when granted access, etc). In the event that You cannot confirm, Your access may be
+terminated immediately.
+d. Meta may provide an opportunity to test and provide feedback about the Research Tools.
+Your participation in a test is voluntary and subject to the relevant terms such as the Beta
+Product Testing Terms, available at https://www.facebook.com/legal/
+BetaProductTestingTerms(or a successor URL).
+
+4. Import & Export Policies. The Meta Research Tools Import & Export Policy ( “Import & Export
+Policy” ) is incorporated by reference into these Terms and defines the rules and restrictions for
+importing data into a Research Tool and exporting Research Outputs from a Research Tool. Your
+activities concerning data import and export must comply with the Import & Export Policy, as
+updated from time to time. In case of conflict, the Import & Export Policy will control all import
+and export matters related to the Research Tools.
+
+5. Data Use.
+a. Obligations. You agree to:
+i. access Research Tool(s) solely as is necessary for an Approved Purpose;
+ii. comply with the obligations and restrictions set forth herein, the Meta TOS, and any other
+applicable terms or policies;
+iii. processing Research Outputs and/or Combined Data in compliance with the Meta Data
+privacy and security obligations and restrictions set forth herein, the Meta TOS, and any other
+applicable terms or policies;
+iv. comply with Applicable Law when conducting Research via Research Tools including without
+limitation ensuring that any Personal Data is processed in compliance with all applicable Data
+Protection Requirements;
+v. promptly disclose to Meta any conflicts of interest that currently exist or may arise with
+respect to the Research performed in connection with the Research Tools or these Terms; and
+vi. notify Meta in writing as soon as possible if You are no longer affiliated with the Institution on
+your Application, Your research agenda or topic changes, and/or You no longer require access
+to the Research Tool(s).
+b. Prohibited Practices. You will not:
+i. make any attempt to circumvent privacy or security protections and/or link de-identified,
+anonymized, aggregated, or redacted Meta Data to an identifiable individual or process Meta
+Data for purposes of identifying an individual;
+ii. make any attempt to export or download Meta Data from a Research Tool outside the Metaapproved environment in which the Meta Data is accessed, unless otherwise allowed by Meta;
+
+03/12/2026, 00:04
+
+Meta Research Tools Terms and Conditions| Transpar...
+
+5 of 9
+
+https://transparency.meta.com/researchtools/product-...
+
+iii. make any attempt to combine Meta Data with any other data, including other Meta Data, and
+any other data provided by Meta, unless otherwise allowed by Meta;
+iv. make any attempt to incorporate Meta Data (or any portion or derivative work thereof,
+including Combined Data or Research Outputs) in unauthorized research, services, and/or
+products (whether or not intended for a commercial purpose);
+v. make any attempt to sell, rent, or commercially exploit any Meta Data, Combined Data, or
+Research Outputs (or any portion or derivative work thereof);
+vi. “crawl” or “scrape” any Research Tool and/or perform any text and data mining on any
+Research Tool;
+vii. use any Research Tool or Meta Data in connection with the development of a competing
+product or for benchmarking purposes;
+viii. violate or abuse any research, privacy, or security related policy at Your Institution including
+but not limited to misuse of Institution-provided assets or equipment; or
+ix. seek or assert patent protection for any patentable inventions conceived or reduced to
+practice in connection with Research conducted in connection with these Terms or against
+Meta or its products or services.
+c. Publication. You may publish Your Research Outputs (in accordance with the Import & Export
+Policy), or make them available to other scholars, researchers, and research organizations,
+subject to the obligations and restrictions set forth herein. For clarity, You may not disclose or
+publish Confidential Information or Personal Data with the exception of Personal Data in
+Research Outputs relating to the subject matter of Your Approved Purpose that has been
+disclosed by Meta via the Research Tools. For publications based solely on Meta Data, Meta
+asks that You make efforts to provide notice to Meta upon publishing any Publications by
+emailing research_publications@meta.com. You acknowledge and agree to comply with any
+attribution or other publication requirements or guidelines that Meta may make available from
+time to time. Unless otherwise notified in writing, You shall include the following attribution
+format of any and all publications and derivative works following the guidelines at https://
+developers.facebook.com/docs/content-library-and-api/citations. Except for the foregoing
+attribution, these Terms grant You no right to use the Meta name, trademarks, or other logos or
+make any statement or act in any manner to imply that Meta endorses, advocates, recommends,
+or supports any publications.
+d. Open Access.You will make efforts to ensure that any published results and findings from
+Research are published in Open Access journals or publications consistent with the principles of
+“Open Science.”
+
+6. Data Protection.
+a. You will ensure an appropriate level of security for the Meta Data and to protect the Meta Data
+against accidental or unlawful destruction, loss, alteration, unauthorized disclosure of, or access
+to the Meta Data.
+
+03/12/2026, 00:04
+
+Meta Research Tools Terms and Conditions| Transpar...
+
+6 of 9
+
+https://transparency.meta.com/researchtools/product-...
+
+b. You will store the Meta Data separately from any other data unless otherwise authorized by
+Meta.
+c. You will ensure access to any Research Tool is limited only to You, and You will not share
+access with any third-party, including any other researcher, collaborator, or partner that You may
+work with.
+d. You will promptly delete from applicable systems all Meta Data and all copies thereof and
+cease the use of any Research Tool(s) (i) when retaining the Meta Data is no longer necessary
+for the Approved Purpose for which such Meta Data was accessed in accordance with these
+Terms (except to the extent retaining such Meta Data is required by Applicable Law or
+regulation); (ii) upon expiration or termination of these Terms; or (iii) otherwise at Meta’s request.
+e. You acknowledge that, when receiving Meta Data under these Terms, You are an independent
+controller under applicable Data Protection Requirements, and as such, shall independently
+determine the purposes and means of processing such Meta Data. These Terms are not
+intended to create any joint-controllership obligations. Each Party will be responsible for its
+compliance with Data Protection Requirements.
+f. If You are granted access to any: (a) Meta facility or location (each a “Site”); or (b) Meta’s
+systems, networks, databases, computers, telecommunications or other information systems
+owned, controlled or operated by or on their respective behalf (collectively “Systems”), then
+such access is subject to Your compliance with all then-current Meta policies and terms of
+access (as provided to Institution on an as-needed basis). Any access to any Sites or Systems is
+strictly in furtherance of the purposes of these Terms.
+g. You shall, without undue delay (and in any event within two (2) days): (i) inform Meta of any
+investigation, inspection, audit, administrative sanction or fine by any authority or any claim,
+proceedings or complaint by a data subject which is relevant to the Personal Data or processing
+activities under these Terms; (ii) notify Meta in writing of any request received from any
+authority (including a law enforcement agency or government agency) for disclosure of or
+access to Personal Data; and (iii) inform Meta if You cannot comply with these Terms, in which
+case Meta, at its discretion, may suspend any processing (in whole or in part) and/or terminate
+the Terms (in whole or in part) and immediately terminate Your access to the Research Tool. In
+the event of Your failure to do so, Meta may terminate Your access immediately upon notice in
+writing.
+h. Data Protection Addendum. You agree to comply with the DPA which may be updated from
+time to time and is hereby incorporated to these Terms. To the extent that Meta Data includes
+Personal Data, as defined by the European Data Protection Requirements, the European Region
+Terms in the DPA shall apply. For the purposes of the DPA, You are deemed a “Third Party” or
+“Controller” and the relevant processing and transfer details are as follows:
+• i. Categories of data subjects: Users of and visitors to Meta’s platforms and products.
+• ii. Categories of personal data: Public user generated content.
+• iii. Frequency of the transfer: Personal data will be transferred on a continuous basis.
+• iv. Nature and purpose of the processing: Meta may provide You with access to personal
+
+data in order for You to conduct research for the Approved Purpose (as further described in
+
+03/12/2026, 00:04
+
+Meta Research Tools Terms and Conditions| Transpar...
+
+7 of 9
+
+https://transparency.meta.com/researchtools/product-...
+
+the Terms) and for no other purpose.
+• v. Period for which data will be retained: Period required to facilitate, perform and otherwise
+conduct research for the Approved Purpose or as further described herein.
+
+7. Confidentiality.
+a. Sharing. The Parties may share Confidential Information under these Terms either: (a) under
+the terms set forth herein; or (b) after entering into a separate agreement.
+b. Use and Disclosures. Meta Data, Research Tools, and the information contained therein, are
+considered Confidential Information for purposes of these Terms. You will not: (1) use any
+Confidential Information except and only to the extent necessary to perform its obligations
+(within the Approved Purpose); or (2) disclose any Confidential Information of the Disclosing
+Party to any person or entity, except to the Parties who are involved in performing this
+Agreement, have a need to know, and have signed a non-disclosure agreement with terms no
+less restrictive than those herein.
+c. Exclusions. Except for in relation to Meta Data, section 7.1 (b) (Use and Disclosures) will not
+apply to any information that: (a) is rightfully known by the Receiving Party prior to disclosure by
+the Disclosing Party; (b) is rightfully obtained by the Receiving Party from a third party without
+restrictions on disclosure; (c) is disclosed by the Receiving Party with the prior written approval
+of the Disclosing Party; or (d) to the extent required by law or court order so long as Receiving
+Party provides advance notice to the Disclosing Party as promptly as possible and, if applicable,
+cooperates with the Disclosing Party’s efforts to obtain a protective order regarding such
+disclosure.
+d. Return of Materials. Notwithstanding the obligations set forth above, upon expiration or
+termination of these Terms or Your access to the Research Tools, You will promptly destroy or
+return Meta’s Confidential Information and all copies thereof, as requested by Meta.
+e. Feedback. You agree that Meta may develop information internally or receive information from
+other parties that may be similar to Your or your institution’s Confidential Information. Nothing in
+this Agreement will prohibit Meta from developing (or having others develop) products, services
+or any other materials that compete with those products or services. Notwithstanding anything
+to the contrary, if You provide any ideas, suggestions or recommendations to Meta regarding
+Meta’s products, services or Meta’s Confidential Information (“Feedback”), Meta is free to
+retain, use and incorporate such Feedback in Meta’s and/or its affiliates’ products and/or
+services, without payment of royalties or other consideration to You or your institution.
+
+8. Publicity. Subject to the Publication section, You agree to not use Meta’s name, logo or
+trademarks or issue any public announcements or press releases, or confirm or comment on any
+information, public or otherwise, concerning Meta or its business, regarding these Terms.
+
+9. Indemnification. You will defend, indemnify and hold harmless Meta, its affiliates and their
+respective officers, directors, employees, sublicensees, contractors, users and agents from any
+and all claims, losses, liabilities, damages, expenses, penalties, taxes, and costs (including
+attorneys’ fees and court costs) arising out of or related to: (a) any actual or alleged breach of
+any representation, warranty or other provision of this Agreement; (b) any actual or alleged
+
+03/12/2026, 00:04
+
+Meta Research Tools Terms and Conditions| Transpar...
+
+8 of 9
+
+https://transparency.meta.com/researchtools/product-...
+
+infringement of any intellectual property rights; (c) negligent, willful or reckless acts or
+omissions, dishonesty or fraud by You or Your agents, employees or representatives; and (d) any
+personal injury, bodily injury, advertising injury, or property damage caused by the negligence,
+acts or omissions of Institution (each a “Claim”). Meta shall give prompt written notice of a Claim
+and Meta has the right (but no obligation) to participate in the defense of such Claim at its
+expense. In no event will the Researcher or their Institution settle any Claim without Meta’s prior
+written consent, not to be unreasonably delayed.
+
+10. Limitation of Liability. EXCEPT FOR INFRINGEMENT OF META’S INTELLECTUAL PROPERTY
+RIGHTS, BREACH OF SECTION 6 (DATA PROTECTION), BREACH OF SECTION 7
+(CONFIDENTIALITY), BREACH OF INDEMNITY OBLIGATIONS UNDER SECTION 9, AND/OR
+BREACH OF SECTION 13.b. (COMPLIANCE WITH LAWS); (A) NEITHER PARTY WILL BE LIABLE
+FOR ANY INDIRECT, SPECIAL, INCIDENTAL, CONSEQUENTIAL, EXEMPLARY OR PUNITIVE
+DAMAGES, REGARDLESS OF THE FORM OF ACTION WHETHER IN CONTRACT, TORT
+(INCLUDING NEGLIGENCE), STRICT LIABILITY, OR OTHERWISE, EVEN IF SUCH PARTY HAS
+BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES; AND (B) EACH PARTY’S MAXIMUM
+AGGREGATE LIABILITY UNDER THIS AGREEMENT SHALL BE LIMITED TO THE GREATER OF
+THE TOTAL AMOUNTS PAID BY META TO INSTITUTION DURING THE TWELVE (12) MONTHS
+IMMEDIATELY PRECEDING THE CLAIM, OR ONE MILLION DOLLARS ($1,000,000 USD). THE
+PARTIES AGREE THAT THE ABOVE PROVISIONS FAIRLY ALLOCATE THE PARTIES’ RISKS AND
+ARE ESSENTIAL ELEMENTS OF THE BASIS OF THE BARGAIN.
+
+11. Disclaimer of Warranties. NOTWITHSTANDING ANYTHING TO THE CONTRARY, META
+DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING THE IMPLIED
+WARRANTIES OF MERCHANTABILITY FITNESS FOR A PARTICULAR PURPOSE, AND TITLE
+AND NON-INFRINGEMENT. THE META DATA, RESEARCH TOOLS, AND META PROPERTIES
+MADE AVAILABLE BY OR ON BEHALF OF META ARE FURNISHED ON AN “AS-IS” BASIS,
+WITHOUT WARRANTY OF ANY KIND, WHETHER EXPRESS, IMPLIED, STATUTORY OR
+OTHERWISE. META MAKES NO REPRESENTATION OR WARRANTY, EXPRESS OR IMPLIED,
+INCLUDING WITHOUT LIMITATION, ANY WARRANTIES OF FITNESS FOR A PARTICULAR
+PURPOSE OR WARRANTIES AS TO THE QUALITY, ACCURACY OR COMPLETENESS OF DATA
+OR INFORMATION. YOU AND INSTITUTION ACKNOWLEDGE THAT THE DATA MAY CONTAIN
+SOME NONCONFORMITIES, DEFECTS, OR ERRORS. META DOES NOT WARRANT THAT THE
+DATA OR RESEARCH TOOL(S) WILL MEET YOUR NEEDS OR EXPECTATIONS, THAT THE USE
+OF THE DATA OR ANY RESEARCH TOOL WILL BE UNINTERRUPTED, OR THAT ALL
+NONCONFORMITIES, DEFECTS, OR ERRORS CAN OR WILL BE CORRECTED.
+12. Termination.
+a. Termination. Meta may terminate these Terms at any time and for any or no reason upon
+notice to You.
+b. Survival. The following Sections will survive any expiration or terminate of the Agreement
+Sections: Sections 1 (Definitions), 5 (Data Use), 6 (Data Protection), 7 (Confidentiality), 8
+(Indemnity), 9 (Publicity), 10 (Liability), 11 (Disclaimer of Warranties), and any other Section
+which should by their nature are intended to survive termination or expiration of these Terms.
+
+13. General.
+03/12/2026, 00:04
+
+Meta Research Tools Terms and Conditions| Transpar...
+
+9 of 9
+
+https://transparency.meta.com/researchtools/product-...
+
+a. Governing Law. These Terms will be governed and construed under the laws of the State of
+California without regard to conflicts of law provisions. Any suit or proceeding arising out of or
+relating to these Terms will be brought in the federal or state courts, as applicable, in San Mateo
+County, California, and each party irrevocably submits to the jurisdiction and venue of such
+courts.
+b. Compliance with Laws. Your performance under these Terms is and will be in compliance with
+all applicable international, federal, state, county, local laws, Executive Orders and government
+rules and regulations and all Meta policies, including, but not limited to, anti-corruption laws, and
+U.S. and non-U.S. export control and trade sanctions laws (“Trade Control Laws”). Further, You
+will not, directly or indirectly, use, export, re-export, provide, or otherwise transfer the Research
+Tools, any Meta Data, hardware, software or technology (including, without limitation, any Meta
+Properties) in violation of Trade Control Laws.
+c. Waiver and Severability. No provision of these Terms will be waived by any act, omission or
+knowledge of a Party or its agents or employees except specifically in a writing signed by the
+waiving Party. If any provision is deemed by a court unenforceable or invalid, that provision will
+be stricken or modified, and the remainder of these Terms will be in full force and effect.
+d. Modification of Product Terms. Meta reserves the right to change these Terms at any time
+with or without notice. Your continued access of and use of any Research Tool constitutes Your
+agreement to and acceptance of all such changes.
+
+03/12/2026, 00:04

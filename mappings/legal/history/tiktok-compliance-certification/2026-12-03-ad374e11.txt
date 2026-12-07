@@ -1,0 +1,19 @@
+Compliance Certification
+
+Compliance Certification
+
+We have spoken with our DPO, the person responsible for data protection compliance, or equivalent in our organisation about the submitted research proposal, and have incorporated their feedback.
+
+We have conducted a data protection or privacy impact assessment (which our organisation's DPO, person responsible for data protection compliance or equivalent has advised on) for our proposed data usage and management plan (e.g. the Consortium of European Social Science Data Archives offers a Data Management Expert Guide) submitted together with the research proposal.
+
+We will not use data obtained from the Research API for other projects or in our capacity working for other institutions where applicable.
+
+We do not envisage reliance on any exemptions from data subject rights (following consultation with organisation's DPO, person responsible for data protection compliance or equivalent).
+
+We have done analysis of any local law requirements (i.e. in the Member States/jurisdictions where we intend to carry out the research), which we are solely responsible for ensuring compliance, and can comply with such requirements.
+
+{"slardarClient":"slardarClient","bid":"tiktok_article_legal","env":"production","disableInit":true,"plugins":{"fmp":{"renderType":"SSR"},"tti":true,"performance":{"fp":true,"fcp":true,"fid":true,"mpfid":true,"lcp":true,"cls":true,"longtask":true},"jsError":{"onerror":true,"onunhandledrejection":true}},"sdkUrl":"https://sf16-website-login.neutral.ttwstatic.com/obj/tiktok_web_login_static/slardar/fe/sdk-web/browser.sg.js","domain":"https://mon-i18n.tiktokv.com","pluginPathPrefix":"https://sf16-website-login.neutral.ttwstatic.com/obj/tiktok_web_login_static/slardar/fe/sdk-web/plugins","pid":"legal"}
+
+{"region":"US-EASTRED","locale":"en","isCookieBannerDisabled":false}
+
+{"state":{},"config":{"url":"https://www.tiktok.com/api/legal-pages"}}

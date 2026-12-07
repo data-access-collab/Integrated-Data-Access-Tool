@@ -1,0 +1,189 @@
+Title: Meta Content Library and API product documentation
+Source: browser PDF meta-mcl-docs.pdf
+URL: https://developers.facebook.com/docs/content-library-and-api
+Retrieved: 2026-12-03
+SHA-256 (text below): cf71d2c05768275a0c6c8ec96b5ed3274bceaefa208961e09e18612781502cff
+
+Meta-Content-Bibliothek und Meta Content Library AP...
+
+1 of 5
+
+https://developers.facebook.com/documentation/meta...
+
+Meine Apps
+
+Datentransparenz
+Dokumente
+
+Übersicht
+
+Meta-Content-Bibliothek und Meta Content Library API
+
+Der Inhalt auf dieser Seite wurde mit KI aus dem Englischen in eine andere Sprache
+übersetzt. Der mit KI übersetzte Inhalt kann Fehler, Auslassungen oder unbeabsichtigte
+Bedeutungen enthalten. Da mit KI übersetzte Texte ungenau oder unklar sein können,
+empfiehlt es sich, für diese Seite den Originalinhalt auf Englisch zu lesen, um die
+beabsichtigte Bedeutung zu verstehen.
+
+Meta-Content-Bibliothek und Meta
+Content Library API
+
+War das hilfreich?
+
+Aktualisiert: 01.12.2026
+Willkommen bei der Meta-Content-Bibliothek und der Meta Content Library API. Diese Seite
+bietet eine Übersicht über diese Produkte und die verfügbaren Dokumentationsressourcen.
+Informationen zum Erlangen des Zugriffs findest du unter Zugriff erhalten.
+• Content-Bibliothek: Ein webbasiertes Tool, mit dem Forschende Daten über Facebook und
+
+Instagram hinweg erkunden und verstehen können. Die Bibliothek bietet eine umfassende,
+visuelle und durchsuchbare Sammlung öffentlich zugänglicher Inhalte. Erfahre mehr über die
+Content-Bibliothek.
+• Content Library API: Eine API zum Abfragen und Analysieren des kompletten öffentlichen
+
+Inhaltsarchivs von Meta. Die API unterstützt die Datenanalyse in Python und R in der
+sicheren digitalen Cleanroom-Umgebung von Metas Secure Research Environment. Secure
+Research Environment führt eine modifizierte Version von Jupyter in einer Amazon
+WorkSpaces Secure Browser-Instanz aus. Erfahre mehr über die Content Library API.
+Die Content-Bibliothek und die API sind Umgebungen mit kontrolliertem Zugriff. Die Funktion
+zum Herunterladen der öffentlichen Daten ist nur in der Benutzungsoberfläche der ContentBibliothek verfügbar (nicht in der API) und nur dann, wenn das Secure Data Access Center
+(CASD) deine Bewerbung für die Meta-Content-Bibliothek genehmigt hat und du oder deine
+Institution den entsprechenden Vertragsbedingungen zugestimmt haben (MetaNutzungsbedingungen für Forschungstools , Vereinbarung zur gemeinsamen Nutzung von
+Informationen). Mit der Content Library API in der Secure Research Environment kannst du
+programmgesteuerte Analysen der öffentlichen Inhalte aus der Bibliothek durchführen.
+
+03/12/2026, 00:02
+
+Meta-Content-Bibliothek und Meta Content Library AP...
+
+2 of 5
+
+https://developers.facebook.com/documentation/meta...
+
+Highlights in der Content-Bibliothek
+
+Meine Apps
+
+Suchen und Filtern
+Alle öffentlichen Beiträge auf Facebook oder Instagram zu durchsuchen, ist dank umfassender
+Sortier- und Filteroptionen ohne Weiteres möglich. Die Beiträge in den Suchergebnissen können
+nach Sprache, Anzahl der Aufrufe, Medienart, Content-Ersteller*in und mehr gefiltert werden.
+Suchergebnisse können entweder als Karten- oder Tabellenansicht angezeigt werden.
+
+Multimedia
+Fotos, Videos und Reels stehen für Recherche-, Forschungs- und Analysezwecke zur
+Verfügung.
+
+Produzent*innenlisten
+Du kannst selbstdefinierte Ersteller*innen-Listen in deinen Suchanfragen anwenden, um
+öffentliche Inhalte bestimmter Creator*innen auf Facebook und Instagram einzusehen.
+
+Trends in erstellten Beiträgen
+Forschende können die Darstellung einer normalisierten Verlaufskurve aufrufen. Diese zeigt an,
+wie häufig Inhalte, die mit ihren Suchbegriffen übereinstimmen, in einem von ihnen
+ausgewählten Datumsbereich auf Facebook und Instagram gepostet worden sind.
+
+Dokumentationsressourcen
+• Der „Info“-Tag der Content-Bibliothek
+
+enthält eine umfassende Dokumentation direkt in
+
+der UI.
+• Dokumentation zur Content-Bibliothek enthält eine Übersicht derselben Informationen und
+
+erfordert keinen Zugriff auf die UI der Content-Bibliothek.
+• Quick Links bieten schnellen Zugriff auf wichtige Themen für Nutzer*innen der Content-
+
+Bibliothek und API.
+
+Content Library API – Highlights
+03/12/2026, 00:02
+
+Meta-Content-Bibliothek und Meta Content Library AP...
+
+3 of 5
+
+https://developers.facebook.com/documentation/meta...
+
+Endpunkte und Datenfelder
+
+Meine Apps
+
+Mit acht dedizierten Endpunkten durchsucht die Content-Bibliotheks-API über 100 Datenfelder.
+Im Fall von Instagram gehören hierzu z. B. Konten, Beiträge und Kommentare. Im Fall von
+Facebook gehören hierzu Seiten, Beiträge, Marketplace-Inserate, Kommentare, Profile, Gruppen
+und Veranstaltungen.
+
+Suchindexierung und Ergebnisse
+Die API verfügt über leistungsstarke Suchfunktionen und kann bis zu 100.000 Ergebnisse pro
+Anfrage liefern.
+
+Asynchrone Suche
+Neben der synchronen Suche kannst du in der Content-Bibliotheks-API auch asynchrone
+Abfragen stellen. Das bedeutet, dass eine Suche im Hintergrund laufen kann, während du
+andere Abfragen absendest oder an anderen Aufgaben arbeitest.
+
+Dokumentationsressourcen
+• Dokumentation zur Content-Bibliotheks-API.
+• Quick Links bieten schnellen Zugriff auf wichtige Themen für Nutzer*innen der Content-
+
+Bibliothek und API.
+
+Highlights der sicheren Forschungsumgebung
+Die Secure Research Environment ist eine virtuelle Daten-Clean-Room-Umgebung, die sicheren
+Zugriff auf Facebook- und Instagram-Datensätze sowie Tools für Forschende bietet.
+
+Kostenlose Berechnung
+Berechnungen und Datenanalysen in der sicheren Forschungsumgebung sind kostenlos.
+Forschende können auf der Plattform an Datensätzen von Terabyte- bis Petabyte-Größe
+zusammenarbeiten.
+
+03/12/2026, 00:02
+
+Meta-Content-Bibliothek und Meta Content Library AP...
+
+4 of 5
+
+https://developers.facebook.com/documentation/meta...
+
+JupyterHub-Umgebung
+Meine Apps
+Secure Research Environment führt eine geänderte, zugriffskontrollierte Version von
+JupyterHub aus. Dabei handelt es sich um ein Open-Source-Tool, das R, Python, SQL und eine
+Reihe von Standard-Paketen für Statistiken unterstützt. Der Dienst bietet sowohl CPU- als auch
+GPU-Server.
+
+Forschungsergebnisse
+Du kannst deine Forschungsergebnisse unter den vereinbarten Nutzungsbedingungen
+exportieren. Forschungsergebnisse können aus Code, Abbildungen, Tabellen, Diagrammen und
+Statistiken bestehen.
+
+Dokumentationsressourcen
+• Dokumentation zur sicheren Forschungsumgebung
+
+War diese Seite hilfreich?
+
+Build with Meta
+
+AI
+Meta Horizon
+Social technologies
+
+03/12/2026, 00:02
+
+Meta-Content-Bibliothek und Meta Content Library AP...
+
+5 of 5
+
+https://developers.facebook.com/documentation/meta...
+
+Wearables
+Meine Apps
+News
+Support
+About us
+Terms and policies
+
+English (US)
+
+03/12/2026, 00:02

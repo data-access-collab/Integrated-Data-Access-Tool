@@ -1,0 +1,33 @@
+Title: TikTok: opening of proceedings – Decision summary
+Page title: 
+URL: https://ec.europa.eu/newsroom/dae/redirection/document/102958
+Retrieved: 2026-12-03
+SHA-256 (text below): ada6a523c0f0e633c8d2a5fad2f3b5c0681122350d4da14358aa613a0b55235c
+
+Summary of the TikTok decision
+
+
+On 19 February, the European Commission initiated formal proceedings to scrutinize TikTok's adherence
+to the Digital Services Act (DSA), focusing on the protection of minors, advertising transparency, and the
+safeguarding of public data for research. The initiation of proceedings is based on Article 66(1) DSA and
+concerns the potential infringements of Articles 34(1), 34(2), 35(1) 28(1), 39(1), and 40(12) DSA.
+Areas of Investigation:
+    1.   Risk Management related to Addictive Design, ‘'Rabbit Holes’, and the Protection of Minors
+         The Commission is examining whether TikTok has diligently carried out its risk assessment and
+         implemented sufficient risk mitigation measures. Concretely, the Commission is assessing
+         TikTok’s risk management related to its (i) potentially addictive design, (ii) the service’s risk of
+         leading users down 'rabbit holes' of harmful content, and (iii) the effectiveness of TikTok’s
+         measures for preventing minors from accessing inappropriate content, in particular age assurance
+         tools.
+    2. Privacy and Safety for Minors
+         TikTok's commitment to ensuring a high level of privacy, safety, and security for its younger
+         users is being assessed, with particular attention to the default privacy settings for minors,
+         including in the design and functioning of their recommender systems.
+    3. Advertising Transparency
+         The company’s compliance with DSA obligations to maintain a searchable and reliable
+         advertising repository is being investigated to ensure transparency on TikTok.
+    4. Data Access for Researchers
+         The Commission is looking into potential deficiencies in TikTok's provision of access to publicly
+         available data for qualified researchers, as mandated by Article 40 of the DSA.
+The initiation of proceedings does not signify that the Commission has made a definitive finding of an
+infringement but merely signifies that the Commission will deal with the case as a matter of priority.

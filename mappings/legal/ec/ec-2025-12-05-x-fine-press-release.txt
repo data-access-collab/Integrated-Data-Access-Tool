@@ -1,0 +1,196 @@
+Title: X: Commission fines X €120 million – Press release
+Page title: Commission fines X €120 million under the Digital Services Act | Shaping Europe’s digital future
+URL: https://digital-strategy.ec.europa.eu/en/news/commission-fines-x-eu120-million-under-digital-services-act
+Retrieved: 2026-12-03
+SHA-256 (text below): 1cf9eb5703ae800047eabd41048a9331021e835e9c7575093e56a13d26f060b4
+
+Skip to main content
+
+en
+
+Select your language
+Close
+
+bgбългарски
+
+esespañol
+
+csčeština
+
+dadansk
+
+deDeutsch
+
+eteesti
+
+elελληνικά
+
+enEnglish
+
+frfrançais
+
+gaGaeilge
+
+hrhrvatski
+
+ititaliano
+
+lvlatviešu
+
+ltlietuvių
+
+humagyar
+
+mtMalti
+
+nlNederlands
+
+plpolski
+
+ptportuguês
+
+roromână
+
+skslovenčina
+
+slslovenščina
+
+fisuomi
+
+svsvenska
+
+Search
+Search
+
+Shaping Europe’s digital future
+
+Menu
+Close
+Menu
+BackPrevious itemsNext items
+Home
+
+Policies
+
+Activities
+
+News
+
+Library
+
+Funding
+
+Calendar
+
+Consultations
+
+AI Office
+
+Home
+
+News & Views
+
+Commission fines X €120 million under the Digital Services Act
+
+Commission fines X €120 million under the Digital Services Act
+
+PRESS RELEASE
+
+Publication 05 December 2025
+
+The Commission has issued a fine of €120 million to X for breaching its transparency obligations under the Digital Services Act (DSA).
+
+The breaches include the deceptive design of its ‘blue checkmark', the lack of transparency of its advertising repository, and the failure to provide access to public data for researchers.
+
+Deceptive design of X's ‘blue checkmark'
+
+X's use of the ‘blue checkmark' for ‘verified accounts' deceives users. This violates the DSA obligation for online platforms to prohibit deceptive design practices on their services. On X, anyone can pay to obtain the ‘verified' status without the company meaningfully verifying who is behind the account, making it difficult for users to judge the authenticity of accounts and content they engage with. This deception exposes users to scams, including impersonation frauds, as well as other forms of manipulation by malicious actors. While the DSA does not mandate user verification, it clearly prohibits online platforms from falsely claiming that users have been verified, when no such verification took place.
+
+Lack of transparency of X's ads repository
+
+X's advertisement repository fails to meet the transparency and accessibility requirements of the DSA. Accessible and searchable ad repositories are critical for researchers and civil society to detect scams, hybrid threat campaigns, coordinated information operations and fake advertisements.
+
+X incorporates design features and access barriers, such as excessive delays in processing, which undermine the purpose of ad repositories. X's ads repository also lacks critical information, such as the content and topic of the advertisement, as well as the legal entity paying for it. This hinders researchers and the public to independently scrutinise any potential risks in online advertising.
+
+Failure to provide researchers access to public data
+
+X fails to meet its DSA obligations to provide researchers with access to the platform's public data. For instance, X's terms of service prohibit eligible researchers from independently accessing its public data, including through scraping. Moreover, X's processes for researchers' access to public data impose unnecessary barriers, effectively undermining research into several systemic risks in the European Union.
+
+The fine issued today was calculated taking into account the nature of these infringements, their gravity in terms of affected EU users, and their duration.
+
+This is the first non-compliance decision under the DSA.
+
+Read the full press release.
+
+Find out more about:
+
+Digital Services Act (DSA).
+
+Supervision under DSA
+
+Related topics
+
+Online platforms and e-commerce
+DSA - Digital Services Act
+
+Last update
+
+16 January 2026
+
+Print as PDF
+
+Shaping Europe’s digital future
+
+This site is managed by:
+
+Directorate-General for Communications Networks, Content and Technology
+
+Digital EU on Mastadon
+
+Digital EU on LinkedIn
+
+Digital EU on Facebook
+
+Digital EU on Youtube
+
+Digital EU on Instagram
+
+Digital EU on X
+
+About us
+
+Privacy statement
+
+Copyright notice
+
+About Directorate-General CONNECT
+
+Language Policy
+
+Follow the European Commission
+
+Mastodon
+
+LinkedIn
+
+Bluesky
+
+Facebook
+
+Youtube
+
+Other
+
+Contact us
+
+Report an IT vulnerability
+
+Languages on our websites
+
+Cookies
+
+Privacy policy
+
+Legal notice
+
+Accessibility

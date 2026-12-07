@@ -95,6 +95,7 @@ WB_TYPES = {
     "file_upload": "file upload", "date_select": "date-select", "iso-3166-1": "selection",
 }
 CATEGORY_LABELS = dict(gt.CATEGORY_LABELS)  # replaced by the labels set in the editor in main()
+MAINS: dict[str, dict] = {}  # MAIN questions by key, filled in main() (options_from in platform_config)
 KEY_RE = re.compile(r"^[A-Za-z][\w-]*$")
 SKOS = {"exact": "skos:exactMatch", "close": "skos:closeMatch", "broader": "skos:broadMatch",
         "narrower": "skos:narrowMatch", "related": "skos:relatedMatch"}
@@ -117,7 +118,11 @@ def platform_config(platform: dict, warn: list[str]) -> dict:
         # what this question receives for a source its show_when rule hid (overrides the MAIN default)
         hidden = {k: v for k, v in (q.get("when_hidden") or {}).items() if k in src and v}
         per_item = (q.get("list") or {}).get("mode") == "per-item"
-        if op or hidden or per_item:
+        # a source whose options come from each form (options_from "platform", e.g. accmod): idat builds this
+        # platform's field from the question's own type and options
+        own_options = len(src) == 1 and not op and platform.get("route", "art40-12") == "art40-12" \
+            and (MAINS.get(src[0]) or {}).get("options_from") == "platform"
+        if op or hidden or per_item or own_options:
             entry = {"src": src[0] if len(src) == 1 else src}
             if per_item:
                 entry["per_item"] = True  # the form asks this once per item of the source's list
@@ -125,6 +130,10 @@ def platform_config(platform: dict, warn: list[str]) -> dict:
                 entry["operation"] = op
             if hidden:
                 entry["when_hidden"] = hidden
+            if own_options:
+                entry["input_type"] = q["input_type"]
+                if q.get("options"):
+                    entry["options"] = q["options"]
             mappings[q["key"]] = entry
         else:
             mappings[q["key"]] = src[0]
@@ -134,7 +143,7 @@ def platform_config(platform: dict, warn: list[str]) -> dict:
         for main_key in src:
             bucket = conditions.setdefault(main_key, [])
             for c in q.get("conditions", []):
-                c = {"question_id": c["question_id"], "operator": c["operator"], "value": c["value"]}
+                c = {"question_id": c["question_id"], "operator": c["operator"], "value": c.get("value") or ""}
                 if c not in bucket:
                     bucket.append(c)
     return {"mappings": mappings, "conditions": {k: v for k, v in conditions.items() if v}}
@@ -273,6 +282,12 @@ def granularity(data: dict) -> dict:
     for m in data["main_questions"]:
         out[m["key"]] = {"parent": m.get("parent") or None, "children": children.get(m["key"], []),
                          "checklist": m.get("checklist", []), "asked_by": asked.get(m["key"], [])}
+        if m.get("options_from"):
+            # asked per platform with that form's type and options (Art. 40(12) forms)
+            out[m["key"]]["options_from"] = m["options_from"]
+            out[m["key"]]["options_by_platform"] = {
+                p["slug"]: {"question": q["key"], "input_type": q["input_type"], "options": q.get("options", [])}
+                for p, q in gt.option_sources(data, m["key"])}
         if gt.is_list(m):
             # a list: its card is asked once per entry (e.g. per collaborator); each item is a MAIN question
             out[m["key"]]["items"] = gt.list_items(m)
@@ -903,6 +918,7 @@ def main() -> int:
     dropped_main = art40_12_only(data) if only12 else []
 
     CATEGORY_LABELS.update(gt.category_labels(data))
+    MAINS.update({m["key"]: m for m in data["main_questions"]})
     out: Path = args.out
     if out.exists():
         shutil.rmtree(out)

@@ -1,0 +1,198 @@
+Title: TikTok: preliminary findings – Press release
+Page title: Commission preliminarily finds TikTok's addictive design in breach of the Digital Services Act | Shaping Europe’s digital future
+URL: https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-tiktoks-addictive-design-breach-digital-services-act
+Retrieved: 2026-12-03
+SHA-256 (text below): 95e4f3e3be6fac66d0950e4264cc2c273591c4a65e63fe0f8bdf4cfe6d6d4835
+
+Skip to main content
+
+en
+
+Select your language
+Close
+
+bgбългарски
+
+esespañol
+
+csčeština
+
+dadansk
+
+deDeutsch
+
+eteesti
+
+elελληνικά
+
+enEnglish
+
+frfrançais
+
+gaGaeilge
+
+hrhrvatski
+
+ititaliano
+
+lvlatviešu
+
+ltlietuvių
+
+humagyar
+
+mtMalti
+
+nlNederlands
+
+plpolski
+
+ptportuguês
+
+roromână
+
+skslovenčina
+
+slslovenščina
+
+fisuomi
+
+svsvenska
+
+Search
+Search
+
+Shaping Europe’s digital future
+
+Menu
+Close
+Menu
+BackPrevious itemsNext items
+Home
+
+Policies
+
+Activities
+
+News
+
+Library
+
+Funding
+
+Calendar
+
+Consultations
+
+AI Office
+
+Home
+
+News & Views
+
+Commission preliminarily finds TikTok's addictive design in breach of the Digital Services Act
+
+Commission preliminarily finds TikTok's addictive design in breach of the Digital Services Act
+
+PRESS RELEASE
+
+Publication 06 February 2026
+
+The European Commission preliminarily found TikTok in breach of the Digital Services Act for its addictive design.
+
+This includes features such as infinite scroll, autoplay, push notifications, and its highly personalised recommender system.
+
+Risk assessment
+
+The Commission's investigation preliminarily indicates that TikTok did not adequately assess how these addictive features could harm the physical and mental wellbeing of its users, including minors and vulnerable adults.
+
+For example, by constantly ‘rewarding' users with new content, certain design features of TikTok fuel the urge to keep scrolling and shift the brain of users into ‘autopilot mode'. Scientific research shows that this may lead to compulsive behaviour and reduce users' self-control.
+
+Additionally, in its assessment, TikTok disregarded important indicators of compulsive use of the app, such as the time that minors spend on TikTok at night, the frequency with which users open the app, and other potential indicators.
+
+Risk mitigation measures
+
+TikTok seems to fail to implement reasonable, proportionate and effective measures to mitigate risks stemming from its addictive design.
+
+For example, the current measures on TikTok, particularly the screentime management tools and parental control tools, do not seem to effectively reduce the risks stemming from TikTok's addictive design. The time management tools do not seem to be effective in enabling users to reduce and control their use of TikTok because they are easy to dismiss and introduce limited friction. Similarly, parental controls may not be effective because they require additional time and skills from parents to introduce the controls.
+
+At this stage, the Commission considers that TikTok needs to change the basic design of its service. For instance, by disabling key addictive features such as ‘infinite scroll' over time, implementing effective ‘screen time breaks', including during the night, and adapting its recommender system.
+
+These preliminary findings do not prejudge the outcome of the investigation.
+
+The Commission's preliminary views are based on an in-depth investigation that included an analysis of TikTok's risk assessments reports, internal data and documents and TikTok's responses to multiple requests for information, a review of the extensive scientific research on this topic, and interviews with experts in multiple fields, including behavioural addiction.
+
+Read the full press release and find further information about the:
+
+Digital Services Act - main aspects of the regulation
+
+User rights under the Digital Services Act - an overview
+
+Supervision of the designated very large online platforms and search engines under DSA
+
+Related topics
+
+Online platforms and e-commerce
+DSA - Digital Services Act
+
+Last update
+
+9 February 2026
+
+Print as PDF
+
+Shaping Europe’s digital future
+
+This site is managed by:
+
+Directorate-General for Communications Networks, Content and Technology
+
+Digital EU on Mastadon
+
+Digital EU on LinkedIn
+
+Digital EU on Facebook
+
+Digital EU on Youtube
+
+Digital EU on Instagram
+
+Digital EU on X
+
+About us
+
+Privacy statement
+
+Copyright notice
+
+About Directorate-General CONNECT
+
+Language Policy
+
+Follow the European Commission
+
+Mastodon
+
+LinkedIn
+
+Bluesky
+
+Facebook
+
+Youtube
+
+Other
+
+Contact us
+
+Report an IT vulnerability
+
+Languages on our websites
+
+Cookies
+
+Privacy policy
+
+Legal notice
+
+Accessibility

@@ -1,0 +1,226 @@
+Title: Zalando: designation – Commission decision
+Page title: 
+URL: https://ec.europa.eu/newsroom/dae/redirection/document/101020
+Retrieved: 2026-12-03
+SHA-256 (text below): 540e53956388b55c4aa7369926bd3d65293d3d5be4a0222fde1bdd48e3094e1f
+
+EUROPEAN
+                                     COMMISSION
+
+
+
+
+                                                                  Brussels, 25.4.2023
+                                                                  C(2023) 2727 final
+
+                                                                  SENSITIVE*
+
+                                           COMMISSION DECISION
+
+                                                     of 25.4.2023
+
+         designating Zalando as a very large online platform in accordance with Article 33(4) of
+               Regulation (EU) 2022/2065 of the European Parliament and of the Council
+
+
+
+
+                                        Only the English text is authentic
+
+
+
+
+     *
+               Distribution only on a ‘Need to know’ basis - Do not read or carry openly in public places. Must be
+               stored securely and encrypted in storage and transmission. Destroy copies by shredding or secure
+               deletion. Full handling instructions https://europa.eu/!db43PX
+
+
+
+EN                                                                                                                   EN
+                                           COMMISSION DECISION
+
+                                                   of 25.4.2023
+
+         designating Zalando as a very large online platform in accordance with Article 33(4) of
+               Regulation (EU) 2022/2065 of the European Parliament and of the Council
+
+
+                                         Only the English text is authentic
+
+
+
+     THE EUROPEAN COMMISSION,
+     Having regard to the Treaty on the Functioning of the European Union,
+     Having regard to Regulation (EU) 2022/2065 of the European Parliament and of the Council
+     of 19 October 2022 on a Single Market for Digital Services and amending Directive
+     2000/31/EC (Digital Services Act)1, and in particular Article 33(4) thereof,
+     Having given the provider an opportunity to make known its views on the preliminary finding
+     that Zalando meets all requirements for designation as a very large online platform pursuant
+     to Article 33(4) of Regulation (EU) 2022/2065,
+     Having consulted the Federal Republic of Germany as Member State of establishment within
+     the meaning of Article 33(4) of Regulation (EU) 2022/2065,
+     Whereas:
+     (1)       Zalando is a hosting service within the meaning of Article 3, point (g)(iii), of
+               Regulation (EU) 2022/2065 that stores and disseminates information to the public at
+               the request of recipients of its service. It is therefore an online platform within the
+               meaning of Article 3, point (i), of Regulation (EU) 2022/2065.
+     (2)       On 17 February 2023, information was published, on a publicly available section of
+               Zalando’s online interface, on the number of average monthly active recipients of that
+               service in the Union: https://www.zalando.de/zalando-impressum/ (downloaded on 20
+               February 2023 at 16:59 CET). That information consisted of two sets of figures. The
+               first figure reflected the number of average monthly active recipients of Zalando in
+               proportion to the value of sales attributable to third party sellers on that platform. The
+               second figure reflected the overall number of average monthly active recipients of
+               Zalando. It is only in relation to the second figure that the number of average monthly
+               active recipients of Zalando in the Union in the period preceding its publication
+               exceeded the threshold laid down in Article 33(1) of Regulation (EU) 2022/2065.
+     (3)       On 22 February 2023, the Commission informed Germany of its intention to designate
+               Zalando as a very large online platform pursuant to Article 33(4) of Regulation (EU)
+               2022/2065. On 27 February 2023, Germany informed the Commission that it had no
+               observations to the proposed designation.
+
+
+
+     1
+               OJ L 277, 27.10.2022, p. 1–102.
+
+
+
+EN                                                       1                                                  EN
+     (4)   On 22 February 2023, the Commission communicated to Zalando SE its preliminary
+           findings that Zalando meets all requirements for designation as a very large online
+           platform pursuant to Article 33(4) of Regulation (EU) 2022/2065 and that it intended
+           to designate Zalando as a very large online platform pursuant to that provision.2 In
+           support of those findings, the Commission provisionally concluded that the overall
+           number of average monthly active recipients of Zalando, i.e. the ‘second figure’
+           referred to in recital 2 of this Decision, should be taken into consideration for
+           determining whether Zalando meets the threshold for designation as a very large
+           online platform.3 Finally, the Commission indicated its intention to address the
+           decision designating Zalando as a very large online platform to Zalando SE.4
+     (5)   On 1 March 2023, Zalando SE submitted its observations on the Commission’s
+           preliminary findings. On 20 March 2023, Zalando SE submitted additional
+           clarifications on its observations. In its observations, Zalando SE took issue with the
+           Commission’s reliance on the second figure for the proposed designation of Zalando
+           as a very large online platform.5 It argued that, given the hybrid nature of its online
+           platform, only those recipients of its service that reflect the proportion of sales
+           attributable to third party sellers, i.e. the ‘first figure’ referred to in recital 2 of this
+           Decision, should be considered as active recipients of its intermediary service for the
+           purpose of Regulation (EU) 2022/2065. In support of that argument, Zalando SE
+           explained that its online platform combines a proprietary retail business with an
+           intermediary service. The latter is based on a “partner program” and a “connected
+           retail program”, whereby partner third-party traders sell their merchandise directly to
+           the recipients of Zalando SE’s intermediary service on Zalando. 6 Zalando SE argues
+           that only a proportion of recipients of its service attributable to third-party sales should
+           be considered as active recipients of its intermediary service for the purpose of
+           Regulation (EU) 2022/2065. Based on the calculations that it made by relying on the
+           proportion of value of sales attributable to third party sellers on its online platform, i.e.
+           the first figure, Zalando SE argues that the average number of average monthly active
+           recipients of Zalando does not exceed the threshold laid down in Article 33(1) of
+           Regulation (EU) 2022/2065 and that Zalando should therefore not be designated as a
+           very large online platform pursuant to Article 33(4) of that regulation.
+     (6)   As a preliminary matter, the Commission recalls that Article 1 of Regulation (EU)
+           2022/2065 lists as one of the aims of that regulation contributing to the proper
+           functioning of the internal market for intermediary services by setting out ‘harmonised
+           rules for a safe, predictable and trusted online environment […] in which fundamental
+           rights enshrined in the Charter, including the principle of consumer protection, are
+           effectively protected’. As clarified in recital 9 of that regulation, this includes in
+           particular the objective of ‘addressing the dissemination of illegal content online’. In
+           line with those objectives, Article 3, point (b), of Regulation (EU) 2022/2065 defines
+           ‘recipient of the service’ as ‘any natural or legal person who uses an intermediary
+           service, in particular for the purposes of seeking information or making it accessible’.
+
+     2
+           Preliminary findings, recital 5.
+     3
+           Preliminary findings, recital 4.
+     4
+           Preliminary findings, Article 2.
+     5
+           Zalando SE’s observations of 1 March 2023, section A), and, in particular, page 4.
+     6
+           According to Zalando SE, a given product can therefore be sold under two different models by three
+           types of sellers: retail, where the seller is Zalando, or platform, where the seller can either be a brand or
+           retailer (Zalando Partner Program) or a brick-and-mortar store (Connected Retail). See Zalando SE’s
+           observations of 20 March 2023, first indent.
+
+
+
+EN                                                          2                                                              EN
+           Article 3, point (p), of that Regulation defines ‘active recipient of an online platform’
+           as ‘a recipient of the service that has engaged with an online platform by either
+           requesting the online platform to host information or being exposed to information
+           hosted by the online platform and disseminated through its online interface’. Finally,
+           recital 77 of Regulation (EU) 2022/2065 explains that the number of average monthly
+           active recipients ‘should reflect all the recipients actually engaging with the service at
+           least once in a given period of time, by being exposed to information disseminated on
+           the online interface of the online platform’ and that ‘engagement is not limited to
+           interacting with information by clicking on, commenting, linking, sharing, purchasing
+           or carrying out transactions on an online platform’. It follows from those provisions
+           and recitals that, in the light of the objectives of Regulation (EU) 2022/2065, the
+           notion of active recipient of the service covers all recipients actually engaging with the
+           service, notably by being exposed to information disseminated on the online platform,
+           and is not limited to those recipients that conclude transactions on that online platform.
+     (7)   In that regard, the Commission observes that products offered by Zalando SE itself
+           and by third party traders on Zalando are displayed together on the online interface of
+           that online platform without any distinction and without it even being possible to make
+           a distinction between the different categories of content, namely related to own
+           products or third party products, to which recipients of the service are exposed. In the
+           specific case of Zalando, third party traders may display their products together with
+           Zalando SE’s own products under one single product page on the online interface by
+           completing the full stock of a given product for different sizes, colours or models at
+           any given moment. This means that recipients of the service can only identify the
+           seller of the product when they specify the size, colour or distinct features of a specific
+           item. Moreover, even where third-party sellers sell specific items or brands on Zalando
+           on a stand-alone basis, their products are displayed indistinctively from Zalando SE’s
+           products to recipients of the service through the different functionalities of Zalando’s
+           online interface (e.g. showcasing, recommender system, searching, etc.). The recipient
+           of the service is therefore exposed to content made available both by Zalando SE and
+           by third-party sellers on Zalando, without distinction.
+     (8)   For these reasons it is impossible to discern whether a particular recipient of Zalando
+           is exposed to products stemming from Zalando SE’s proprietary retail business or
+           from third-party traders using its intermediation service, as both types of products are
+           indistinctly displayed on Zalando’s online interface. That is why Zalando SE was only
+           able to determine the first figure as a proportion of the second figure (the overall
+           number of recipients) calculated on the inappropriate metric of the value of sales
+           transactions with third-party sellers over the value of total sales transactions made on
+           Zalando. In light of the explanations provided in recital 77 of Regulation (EU)
+           2022/2065, that metric does not appropriately reflect the average active monthly
+           recipients of Zalando SE’s intermediation service, since it fails to consider those
+           recipients that concluded a sales transaction with Zalando SE after having been
+           exposed to products offered by third-party sellers on Zalando, as well as recipients that
+           did not conclude a transaction either with Zalando SE or third-party sellers after
+           having been exposed to products offered by third-party sellers on Zalando’s online
+           interface.
+     (9)   In light of the foregoing considerations, the Commission concludes that the second
+           figure referred to in recital 2 of this Decision reflects the average active monthly
+           recipients of Zalando in the Union and that Zalando should therefore be designated as
+
+
+
+
+EN                                                  3                                                    EN
+            a very large online platform within the meaning of Article 33(1) of Regulation (EU)
+            2022/2065.
+     (10)   This Decision is addressed to Zalando SE as the main establishment of the provider in
+            the Union within the meaning of Article 56(1) of Regulation (EU) 2022/2065,
+     HAS ADOPTED THIS DECISION:
+
+                                              Article 1
+     Zalando is designated as a very large online platform within the meaning of Regulation (EU)
+     2022/2065.
+
+                                              Article 2
+     This Decision is addressed to Zalando SE, Valeska-Gert-Str.5, 10243 Berlin, Germany.
+     Done at Brussels, 25.4.2023
+
+
+
+                                                For the Commission
+                                                Thierry BRETON
+                                                Member of the Commission
+
+
+
+
+EN                                                4                                                 EN

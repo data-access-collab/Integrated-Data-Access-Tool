@@ -1,0 +1,180 @@
+Title: Amazon Store: request for information – Press release
+Page title: Commission requests information to Amazon under the Digital Services Act | Shaping Europe’s digital future
+URL: https://digital-strategy.ec.europa.eu/en/news/commission-requests-information-amazon-under-digital-services-act
+Retrieved: 2026-12-03
+SHA-256 (text below): a8d3e0a735cfb8387685f4f0a20ae51f52cdd6a069f65b6b88e83fd9c698e9ea
+
+Skip to main content
+
+en
+
+Select your language
+Close
+
+bgбългарски
+
+esespañol
+
+csčeština
+
+dadansk
+
+deDeutsch
+
+eteesti
+
+elελληνικά
+
+enEnglish
+
+frfrançais
+
+gaGaeilge
+
+hrhrvatski
+
+ititaliano
+
+lvlatviešu
+
+ltlietuvių
+
+humagyar
+
+mtMalti
+
+nlNederlands
+
+plpolski
+
+ptportuguês
+
+roromână
+
+skslovenčina
+
+slslovenščina
+
+fisuomi
+
+svsvenska
+
+Search
+Search
+
+Shaping Europe’s digital future
+
+Menu
+Close
+Menu
+BackPrevious itemsNext items
+Home
+
+Policies
+
+Activities
+
+News
+
+Library
+
+Funding
+
+Calendar
+
+Consultations
+
+AI Office
+
+Home
+
+News & Views
+
+Commission requests information to Amazon under the Digital Services Act
+
+Commission requests information to Amazon under the Digital Services Act
+
+PRESS RELEASE
+
+Publication 05 July 2024
+
+The Commission has sent Amazon a request for information (RFI) under the Digital Services Act (DSA).
+
+The Commission is requesting Amazon to provide more information on the measures the platform has taken to comply with the DSA obligations related to the transparency of recommender systems and their parameters, as well as to the provisions on maintaining an ad repository and its risk assessment report.
+
+In particular, Amazon is asked to provide detailed information on its compliance with the provisions concerning transparency of the recommender systems, the input factors, features, signals, information and metadata applied for such systems and options offered to users to opt out of being profiled for the recommender systems. The company also has to provide more information on the design, development, deployment, testing and maintenance of the online interface of Amazon Store’s Ad Library and supporting documents regarding its risk assessment report.
+
+Amazon must provide the requested information by 26 July 2024. Based on the assessment of the replies, the Commission will assess the next steps. This could entail the formal opening of proceedings pursuant to Article 66 of the DSA.
+
+Pursuant to Article 74 (2) of the DSA, the Commission can impose fines for incorrect, incomplete, or misleading information in response to RFIs. In case of failure to reply, the Commission may issue a formal request by decision. In this case, failure to reply by the deadline could lead to the imposition of periodic penalty payments.
+
+Following its designation as a Very Large Online Platform and the Court’s decision to reject Amazon’s request to suspend the obligation to make its advertisement repository publicly available, Amazon is required to comply with the full set of DSA obligations. This includes diligently identifying and assessing all systemic risks relevant to its service, providing an option in their recommender systems that is not based on user profiling, and have an advertisement repository publicly available.
+
+Find further information about the Digital Services Act and the supervision of designated VLOPs under DSA
+
+Related topics
+
+Online platforms and e-commerce
+DSA - Digital Services Act
+
+Last update
+
+11 July 2024
+
+Print as PDF
+
+Shaping Europe’s digital future
+
+This site is managed by:
+
+Directorate-General for Communications Networks, Content and Technology
+
+Digital EU on Mastadon
+
+Digital EU on LinkedIn
+
+Digital EU on Facebook
+
+Digital EU on Youtube
+
+Digital EU on Instagram
+
+Digital EU on X
+
+About us
+
+Privacy statement
+
+Copyright notice
+
+About Directorate-General CONNECT
+
+Language Policy
+
+Follow the European Commission
+
+Mastodon
+
+LinkedIn
+
+Bluesky
+
+Facebook
+
+Youtube
+
+Other
+
+Contact us
+
+Report an IT vulnerability
+
+Languages on our websites
+
+Cookies
+
+Privacy policy
+
+Legal notice
+
+Accessibility

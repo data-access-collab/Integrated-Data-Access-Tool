@@ -1,0 +1,340 @@
+[Not a legal document: AliExpress information page for vetted researchers, saved 2026-12-03.]
+Title: Researcher's Data Access and Use – Terms and Conditions
+Source: browser PDF aliexpress-researcher-terms.pdf
+URL: https://www.aliexpress.com/p/transparencycenter/accessDesc.html
+Retrieved: 2026-12-03
+SHA-256 (text below): 13a595a5d27f334cc905948565a6f63017a4ebd6aa889da651b4be64b9247525
+
+Firefox
+
+1 of 3
+
+https://www.aliexpress.com/p/transparencycenter/acc...
+
+AliExpress
+Transparency Center
+
+Home
+
+Policies
+
+Reports
+
+Tools
+
+Ad Repository
+
+English
+
+Contact us
+
+Login
+
+AliExpress EU/EEA - DSA Data Access for Vetted Researchers
+With regard to Article 6(4) of the Commission Delegated Regulation supplementing Regulation (EU) 2022/2065 (Digital Services Act), AliExpress
+provides the following information regarding data access for vetted researchers.
+
+Point of Contact
+Vetted researchers may contact AliExpress regarding DSA data access via the following dedicated email address: openresearch@aliexpress.com
+Please note that this contact point is exclusively for queries related to the DSA data access process and not for customer or seller support.
+
+Link to the DSA Data Access Portal
+Applications for access to AliExpress data under Article 40(4) of the DSA must be submitted through the European Commission's DSA Data Access
+Portal, available here.
+Requests are assessed by the competent Digital Services Coordinator (DSC) of the EU Member State where the researcher's organisation is
+established. Once validated by the DSC and transmitted to AliExpress, the platform will process the request and provide access through secure
+modalities consistent with Article 40(4) DSA.
+
+Data Catalogue
+The following table provides a non-exhaustive overview of data assets that may be made available to vetted researchers for the purposes set out in
+Article 40(4) DSA. These data assets aim to support research related to the detection, identification, and understanding of systemic risks arising
+from the use of online services, and the assessment of corresponding mitigation measures.
+Category
+
+Dataset / Description
+
+Access Type
+
+Key Fields
+
+1. Advertising
+
+Ad Targeting Transparency
+
+Public
+
+Shop Name;
+
+Includes granular, ad-level targeting information for EU
+
+Contents of Advertising;
+
+advertising exposure.
+
+Period of Publication;
+
+The dataset includes advertising criteria, such as Shop
+
+Advertising Volume;
+
+Name, Contents of Advertising, Period of Publication,
+
+Targeting Selections.
+
+Advertising volume in targeted country and other
+detailed targeting selections.
+2. User Controls
+
+Personalisation & Visibility Controls
+
+Vetted Researchers
+
+Feature Type; Date.
+
+Aggregated statistics on user opt-outs and settings
+
+Enabled/Disabled Ratio;
+
+affecting visibility/personalisation.
+
+Date.
+
+3. Product & Content
+
+Illegal Product / Content Punishment
+
+Compliance
+
+Includes the restriction punishment applied to products
+
+Public
+
+PunishID;
+Content Type;
+
+or contents.
+
+Legal Grounds;
+
+This data includes data points such as PunishID,
+
+Punish Reason;
+
+Content Type, Illegal Content Legal Grounds, Punish
+
+Territorial Scope;
+
+Reason, Territorial Scope, Application Date and other
+
+Application Date.
+
+punishment-related data.
+Recall (Prohibited / Controlled Products)
+
+Vetted Researchers
+
+Listings removed following recall actions (e.g., RAPEX).
+
+Product Category;
+Basis of Removal;
+Detection Channel;
+Removal Date.
+
+User Reports & Trusted Flaggers
+Reports received and actions taken.
+
+Vetted Researchers
+
+Report Source;
+Report Category;
+Decision Result.
+
+03/12/2026, 00:02
+
+Firefox
+
+2 of 3
+
+https://www.aliexpress.com/p/transparencycenter/acc...
+
+AliExpress
+4.
+Seller & Transaction
+Transparency Center
+Integrity
+
+Seller
+Store Account
+Home
+Policies
+Reports Restriction
+Tools
+Ad Repository
+
+Public
+
+PunishID;
+English
+
+Includes the restriction punishment to seller stores. This
+
+Contact us
+
+Account Type;
+
+data includes PunishID, Account Type, Restriction
+
+Restriction Category;
+
+Category, Punish Reason, Application Date, End Date of
+
+Punish Reason;
+
+Account Restriction and other restriction data.
+
+Application Dates.
+
+Transaction Risk (Affiliates)
+
+Vetted Researchers
+
+Irregular or fraudulent traffic in affiliate campaigns.
+
+Login
+
+Detection Date; Response
+Type.
+
+5. Marketplace
+
+Generally Publicly Available Data
+
+Overview
+
+Information which could be requested about sellers'
+
+Public
+
+Store Name/ID;
+Product Name/ID;
+
+stores and their products. Specifically, it encompasses
+
+Price;
+
+seller store names and IDs, product names and IDs,
+
+Rating; Reviews;
+
+product prices, ratings, reviews and sales figures (i.e.
+
+Sales Volume.
+
+number of items sold).
+
+Notes
+• The catalogue is non-exhaustive and may be updated as new categories of systemic-risk data become available.
+• Availability of specific datasets depends on the scope of the approved research request and on data protection requirements under EU law.
+• Datasets already disclosed publicly or through transparency reports are accessible separately via the AliExpress Transparency Portal.
+
+Data Structure and Metadata
+Information on data structure and metadata may vary across systems and datasets, reflecting differencs in data formats, update frequency, and
+underlying technical architecture.
+For this reason, such details will be assessed and shared with vetted researchers on a case-by-case basis as part of the data access process.
+
+Access Modalities
+Vetted researchers may access readily-available datasets through an API (where available), adapted to the technical capabilities and specific data
+needs. The scope of datasets accessible through this API will be progressively expanded based on the most frequently requested data.
+
+AliExpress
+Transparency Center
+
+Policies
+
+Reports
+
+Tools
+
+Terms and Condition
+
+Transparency Report
+
+Open Research & Transparency
+
+General Policy
+
+AliExpress Digital Service Act Audit Report
+
+Advertising transparency repository
+
+Product Policy
+
+AliExpress Digital Service Act Audit Implementation
+Report
+
+Appeal/report channel
+
+Intellectual Property Rules
+
+AliExpress Digital Service Act Risk Assessment and
+Mitigation Report
+
+Help
+Help Center, Disputes & Reports, Return&refund policy, Report IPR infringement, DSA/OSA Information,
+Information and contacts for Brazil, Integrity Compliance, Transparency Center, Submit report (non-registered users),
+Return Policy
+
+AliExpress Multi-Language Sites
+Russian, Portuguese, Spanish, French, German, Italian, Dutch,
+Turkish, Japanese, Korean, Thai, Arabic, Hebrew, Polish
+
+Browse by Category
+All Popular, Product, Promotion, Low Price, Great Value, Reviews, Wiki, Blog, Video
+
+03/12/2026, 00:02
+
+Firefox
+
+3 of 3
+
+https://www.aliexpress.com/p/transparencycenter/acc...
+
+AliExpress
+Transparency Center
+
+Alibaba
+Home Group
+Policies
+
+Reports
+
+Tools
+
+Ad Repository
+
+English
+
+Contact us
+
+Login
+
+Alibaba Group Website, AliExpress, Alimama, Fliggy, Alibaba
+Cloud, Alibaba International, AliTelecom, DingTalk, Juhuasuan,
+Taobao Marketplace, Tmall, Taobao Global, AliOS, 1688
+
+Intellectual Property Protection - Privacy Policy - Sitemap - Terms of Use - Terms of Use for South Korea Users Information for EU consumers - Transaction Services Agreement for non-EU/UK
+Consumers - Terms and Conditions for EU/EEA/UK Consumers - Transaction Service Agreement for South Korea Users
+- User Information Legal Enquiry Guide
+2010-2025 AliExpress.com. All rights reserved.
+
+Legal Information / Imprint
+
+浙B2-20120091-8
+
+©️
+
+浙公网安备33010802014622号 浙ICP备2024067534号-11
+
+增值电信业务经营许可证
+
+03/12/2026, 00:02

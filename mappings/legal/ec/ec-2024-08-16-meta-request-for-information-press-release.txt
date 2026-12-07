@@ -1,0 +1,184 @@
+Title: Facebook, Instagram: request for information – Press release
+Page title: Commission sends request for information to Meta under the Digital Services Act | Shaping Europe’s digital future
+URL: https://digital-strategy.ec.europa.eu/en/news/commission-sends-request-information-meta-under-digital-services-act-2
+Retrieved: 2026-12-03
+SHA-256 (text below): d7e3f760081d69909842edbd4235f156ef55f56dd92236377e6930d6c9d1a914
+
+Skip to main content
+
+en
+
+Select your language
+Close
+
+bgбългарски
+
+esespañol
+
+csčeština
+
+dadansk
+
+deDeutsch
+
+eteesti
+
+elελληνικά
+
+enEnglish
+
+frfrançais
+
+gaGaeilge
+
+hrhrvatski
+
+ititaliano
+
+lvlatviešu
+
+ltlietuvių
+
+humagyar
+
+mtMalti
+
+nlNederlands
+
+plpolski
+
+ptportuguês
+
+roromână
+
+skslovenčina
+
+slslovenščina
+
+fisuomi
+
+svsvenska
+
+Search
+Search
+
+Shaping Europe’s digital future
+
+Menu
+Close
+Menu
+BackPrevious itemsNext items
+Home
+
+Policies
+
+Activities
+
+News
+
+Library
+
+Funding
+
+Calendar
+
+Consultations
+
+AI Office
+
+Home
+
+News & Views
+
+Commission sends request for information to Meta under the Digital Services Act
+
+Commission sends request for information to Meta under the Digital Services Act
+
+PRESS RELEASE
+
+Publication 16 August 2024
+
+The Commission has sent Meta a request for information (RFI) under the Digital Services Act (DSA).
+
+Following the discontinuation of CrowdTangle on 14 August 2024, the Commission is requesting Meta to provide more information on the measures it has taken to comply with its obligations to give researchers access to data that is publicly accessible on the online interface of Facebook and Instagram, as required by the DSA, and on its plans to update its election and civic discourse monitoring functionalities. Specifically, the Commission is requesting information about Meta’s content library and application programming interface (API), including their eligibility criteria, the application process, the data that can be accessed and functionalities.
+
+On 30 April 2024, the Commission opened formal proceedings against Meta under the DSA, which are ongoing. One of the grievances focused on the non-availability of an effective third-party, real-time civic discourse and election-monitoring tool ahead of the elections to the European Parliament and national elections, as well as shortcomings in Meta’s provision of access for researchers to publicly available data. To alleviate the Commission’s concerns in view of the European Parliament elections, at the end of May Meta deployed new functionalities in CrowdTangle, notably 27 new public real time visual dashboards, one for each Member State, to allow third party real time civic discourse and election monitoring. These functionalities have now been discontinued.
+
+Meta must provide the requested information by 6 September 2024. Based on the assessment of the replies, the Commission will determine the next steps, which could include interim measures, and non-compliance decisions. The Commission can also accept commitments made by Meta to remedy the issues raised in the proceedings. Pursuant to Article 74(2) of the DSA, the Commission can impose fines for incorrect, incomplete, or misleading information in response to an RFI. In case of failure to reply, the Commission may issue a formal request by decision. In this case, failure to reply by the deadline could lead to the imposition of periodic penalty payments.
+
+Find further information:
+
+The Digital Services Act package
+
+DSA: Very large online platforms and search engines
+
+Supervision of the designated very large online platforms and search engines under DSA
+
+The enforcement framework under the Digital Services Act
+
+Related topics
+
+Online platforms and e-commerce
+DSA - Digital Services Act
+
+Last update
+
+20 August 2024
+
+Print as PDF
+
+Shaping Europe’s digital future
+
+This site is managed by:
+
+Directorate-General for Communications Networks, Content and Technology
+
+Digital EU on Mastadon
+
+Digital EU on LinkedIn
+
+Digital EU on Facebook
+
+Digital EU on Youtube
+
+Digital EU on Instagram
+
+Digital EU on X
+
+About us
+
+Privacy statement
+
+Copyright notice
+
+About Directorate-General CONNECT
+
+Language Policy
+
+Follow the European Commission
+
+Mastodon
+
+LinkedIn
+
+Bluesky
+
+Facebook
+
+Youtube
+
+Other
+
+Contact us
+
+Report an IT vulnerability
+
+Languages on our websites
+
+Cookies
+
+Privacy policy
+
+Legal notice
+
+Accessibility

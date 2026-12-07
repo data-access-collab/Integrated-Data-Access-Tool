@@ -1,0 +1,240 @@
+Title: X: opening of proceedings – Commission decision
+Page title: 
+URL: https://ec.europa.eu/newsroom/dae/redirection/document/101292
+Retrieved: 2026-12-03
+SHA-256 (text below): ea6204b94d4f7b710e0524e847a1e5dae2c62ca2105c7ef00b735cbbff858c5b
+
+EUROPEAN COMMISSION
+
+
+
+
+                                                                     Brussels, 18.12.2023
+                                                                     C(2023)9137 final
+
+                                                                     Twitter International Unlimited
+                                                                     Company
+                                                                     One Cumberland Place
+                                                                     Fenian St.
+                                                                     Dublin 2, D02 AX 07
+                                                                     Ireland
+
+                                                                     [Name of company's representative], via: [email
+                                                                     address]
+
+Subject:       DSA.100100 – X (formerly Twitter) – INVESTIGATION INTO
+               COMPLIANCE WITH ARTICLES 34(1) and (2), 35(1), 16(5) and (6) of
+               Regulation (EU) 2022/2065
+
+               DSA.100101 – X (formerly Twitter) – INVESTIGATION INTO
+               COMPLIANCE WITH ARTICLE 25(1) of Regulation (EU) 2022/2065
+
+               DSA.100103 – X (formerly Twitter) – INVESTIGATION INTO
+               COMPLIANCE WITH ARTICLE 39 of Regulation (EU) 2022/2065
+
+               DSA.100102 – X (formerly Twitter) – INVESTIGATION INTO
+               COMPLIANCE WITH ARTICLE 40(12) of Regulation (EU) 2022/2065
+
+               (Please quote these references in all correspondence)
+
+
+               Commission decision initiating proceedings pursuant to Article 66(1) of
+               Regulation (EU) 2022/20651
+
+
+Dear Sir,
+
+(1)        By decision of 25 April 2023,2 the Commission designated X, formerly Twitter,
+           as a very large online platform (“VLOP”) pursuant to Article 33(4) of
+           Regulation (EU) 2022/2065 (the “Designation Decision”). On the following day,
+           the Designation Decision was notified to Twitter International Unlimited
+
+1
+      Regulation (EU) 2022/2065 of the European Parliament and of the Council of 19 October 2022 on a
+      Single Market for Digital Services and amending Directive 2000/31/EC (hereinafter, “Regulation (EU)
+      2022/2065”), OJ L 277, 27.10.2022, p. 1.
+2
+      Commission Decision C(2023) 2721 final
+
+
+
+Commission européenne/Europese Commissie, 1049 Bruxelles/Brussel, BELGIQUE/BELGIË - Tel. +32 22991111
+           Company (“TIUC”) as the main establishment of the provider of X in the
+           European Union. A copy of the Designation Decision was sent to X Holdings
+           Corp., the company controlling the group of legal entities to which TIUC
+           belongs, and X Corp. Pursuant to Articles 33(6) and 92 of Regulation (EU)
+           2022/2065, that Regulation started to apply to X as of four months after the
+           notification of the Designation Decision.
+
+(2)        Pursuant to Articles 34 and 42(4) of Regulation (EU) 2022/2065, TIUC and X
+           Holdings Corp. were required, as of four months after the notification of the
+           Designation Decision, to diligently identify, analyse and assess any systemic
+           risks in the European Union stemming from (i) the design or functioning of X
+           and its related systems, including algorithmic systems, or (ii) the use made of its
+           services. They were also required to transmit to the Commission, within four
+           months from the notification of the Designation Decision, a report setting out
+           the results of that assessment without undue delay upon completion. On 14
+           September 2023, TIUC submitted X’s risk assessment report to the
+           Commission.
+
+(3)        By letter of 5 September 2023,3 the Commission asked TIUC questions on
+           systemic risks stemming from X in relation to civic discourse and electoral
+           processes, risks that TIUC, as provider of X, must assess pursuant to Article
+           34(1) of Regulation (EU) 2022/2065. By letter of 20 September 2023, TIUC
+           replied to those questions.4
+
+(4)        By letter of 12 October 2023,5 the Commission sent TIUC a request for
+           information regarding its compliance with various provisions of Regulation
+           (EU) 2022/2065 in relation to X. By letters of 20 October 2023 6 and 17
+           November 2023,7 TIUC responded to the Commission’s request for information.
+
+(5)        Pursuant to Article 66(1) of Regulation (EU) 2022/2065, the Commission may
+           initiate proceedings in view of the possible adoption of decisions pursuant to
+           Articles 73 and 74 of that Regulation in respect of the relevant conduct by the
+           provider of the very large online platform or of the very large online search
+           engine that the Commission suspects of having infringed any of the provisions
+           of that Regulation.
+
+(6)        With the present decision, the Commission initiates proceedings to investigate
+           the following suspected infringements by TIUC and X Holdings Corp. of
+           Regulation (EU) 2022/2065 in relation to X.
+
+(7)        First, the Commission suspects that TIUC and X Holdings Corp. failed to
+           diligently assess certain systemic risks in the European Union stemming from
+           the design and functioning of X and its related systems, including algorithmic
+           systems, or from the use made of their services. The Commission further
+
+3
+      Ref: Ares(2023)6025944
+4
+      Ref: Ares (2023)6473647
+5
+      Ref: Ares(2023)6948036
+6
+      Ref: Ares(2023)7344240
+7
+      Ref: Ares(2023)8199067
+
+
+                                               2
+       suspects that TIUC and X Holdings Corp failed to put in place reasonable,
+       proportionate and effective mitigation measures, which are tailored to the
+       specific systemic risks identified pursuant to the aforementioned assessment.
+
+(8)    More specifically, the actual and foreseeable negative effects on civic discourse
+       and electoral process stemming from the design and functioning of X in the
+       European Union appear to have been insufficiently assessed in X’s risk
+       assessment, notably as regards specific regional or linguistic aspects. The
+       effectiveness of the mitigation measures put in place as regards those systemic
+       risks also appear inadequate, notably in the absence of well-defined and
+       objectively verifiable performance metrics, and suspicions linked to insufficient
+       resources dedicated to mitigation measures. These suspected failures concern, in
+       particular the functioning of X’s “Community Notes” system, as well as the
+       consistent application of X’s platform manipulation policy, as set out in its terms
+       and conditions and the effectiveness of mitigation measures linked to
+       subscription products, such as the blue checkmark.
+
+(9)    In addition, TIUC’s and X Holdings Corp.’s assessment of the design and
+       functioning of X’s “Freedom of Speech Not Freedom of Reach” system in the
+       European Union linked to the dissemination of illegal content, such as illegal
+       hate speech and terrorist content, through X appears inadequate. Moreover,
+       TIUC and X Holdings Corp. provided insufficient evidence that X’s risk
+       assessment of actual or foreseeable effects for the exercise of fundamental
+       rights, notably the right to human dignity and the right to non-discrimination,
+       was tested with impacted groups, independent experts and civil society
+       organisations.
+
+(10)   Furthermore, the regional and linguistic aspects of X’s policies on ‘Violent and
+       Hateful Entities’, ‘Violent Speech’, ‘Hateful Conduct’ and ‘Sensitive Media‘, in
+       the European Union, as well as the content moderation resources and other
+       systems dedicated by TIUC and X Holdings Corp. to implement those policies
+       appear inadequate to consistently and effectively mitigate the risk of
+       disseminating illegal content and the risk of actual or foreseeable negative
+       effects for the exercise of fundamental rights on X, particularly in light of the
+       apparent absence of adequate and verifiable performance metrics.
+
+(11)   If confirmed, these failures would constitute infringements of Articles 34(1),
+       34(2) and 35(1) of Regulation (EU) 2022/2065.
+
+(12)   Second, TIUC and X Holdings Corp. appear to have systematically failed to (i)
+       process notices submitted by individuals or entities of allegedly illegal content
+       hosted on X; (ii) take decisions in a diligent, non-arbitrary, and objective
+       manner in relation to those notices, and (iii) notify those individuals or entities
+       without undue delay of any action taken in response to those notices and of
+       possibilities for redress in respect of those decisions. If confirmed, these failures
+       would constitute infringements of Article 16(5) and 16(6) of Regulation (EU)
+       2022/2065.
+
+
+
+                                            3
+(13)   Third, TIUC’s and X Holdings Corp.’s labelling of certain subscription products
+       by checkmarks on X, and the consequences of that labelling in terms of
+       visibility of posts by subscribed users, appear to be designed, organised or
+       operated in a way that deceives or manipulates recipients of X or in a way that
+       otherwise materially distorts or impairs the ability of the recipients of X to make
+       free and informed decisions. In particular, recipients of X are led to interpret
+       certain labels via checkmarks as an indication that they are interacting with an
+       account whose identity has been verified or is otherwise more trustworthy, when
+       in fact no such verification or confirmation of trustworthiness appear to have
+       taken place. If confirmed, this conduct would constitute an infringement of
+       Article 25(1) of Regulation (EU) 2022/2065.
+
+(14)   Fourth, by offering a functionality with what appears to be limited input queries
+       for downloading data on advertisements presented on X, TIUC and X Holdings
+       Corp. failed to provide the required transparency on advertising by not
+       providing searchable and reliable tools that allow multicriteria queries and
+       application programming interfaces to obtain all the information on such
+       advertisements as required by Article 39(2) of Regulation (EU) 2022/2065. If
+       confirmed, this failure would constitute an infringement of Article 39 of
+       Regulation (EU) 2022/2065.
+
+(15)   Fifth, TIUC and X Holdings Corp. appear to have denied access to data that are
+       publicly accessible on X’s online interface to qualified researchers. In particular,
+       the costs set by those providers for using their application programming
+       interface to access that data appear to have suppressed the ability of researchers,
+       qualifying for access under Article 40(12) of Regulation (EU) 2022/2065, to
+       conduct research contributing to the detection, identification and understanding
+       of systemic risks in the European Union from 28 August 2023 until at least 15
+       November 2023. In addition, X’s terms of service seem to prohibit qualified
+       researchers under Article 40(12) of Regulation (EU) 2022/2065 to scrape X’s
+       publicly accessible data. If confirmed, this denial of access would constitute an
+       infringement of Article 40(12) of Regulation (EU) 2022/2065.
+
+(16)   In light of the foregoing, the Commission has decided to initiate proceedings, in
+       view of the possible adoption of decisions pursuant to Articles 73 and 74 of
+       Regulation (EU) 2022/2065, in respect of TIUC’s and X Holdings Corp.’s
+       compliance with Articles 16(5) and (6), 25(1), 34(1) and (2), 35(1), 39 and
+       40(12) of that Regulation in relation to X.
+
+(17)   The initiation of proceedings does not prejudge in any way the outcome of the
+       Commission’s investigation into the suspected infringements of Regulation
+       (EU) 2022/2065.
+
+(18)   Pursuant to Article 66(2), third subparagraph of Regulation (EU) 2022/2065, the
+       Digital Services Coordinators, or any other competent authority as the case may
+       be, are hereby relieved of their powers to supervise and enforce that Regulation
+       in relation to the suspected infringements of Articles 16(5), 16(6) and 25(1), as
+       described above.
+
+
+                                           4
+(19)   This decision is addressed to Twitter International Unlimited Company, which
+       according to the information available to the Commission is a subsidiary
+       belonging to the group of legal entities controlled by X Holdings Corp., as the
+       main establishment of the provider of X in the European Union within the
+       meaning of Article 56(1) of Regulation (EU) 2022/2065. A copy of this decision
+       is sent to X Holdings Corp.
+
+                                                  For the Commission
+
+
+
+
+                                                  Thierry BRETON
+                                                  Member of the Commission
+
+
+
+
+                                         5

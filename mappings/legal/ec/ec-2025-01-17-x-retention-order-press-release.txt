@@ -1,0 +1,188 @@
+Title: X: retention order in the context of the ongoing investigation + request for information by decision + request for access to APIs – Press release
+Page title: Commission addresses additional investigatory measures to X in the ongoing proceedings under the Digital Services Act | Shaping Europe’s digital future
+URL: https://digital-strategy.ec.europa.eu/en/news/commission-addresses-additional-investigatory-measures-x-ongoing-proceedings-under-digital-services
+Retrieved: 2026-12-03
+SHA-256 (text below): 296a87b2f013590fe377fee4c33f9c302703fedefb31e32ae49c51ae4e5bc7fd
+
+Skip to main content
+
+en
+
+Select your language
+Close
+
+bgбългарски
+
+esespañol
+
+csčeština
+
+dadansk
+
+deDeutsch
+
+eteesti
+
+elελληνικά
+
+enEnglish
+
+frfrançais
+
+gaGaeilge
+
+hrhrvatski
+
+ititaliano
+
+lvlatviešu
+
+ltlietuvių
+
+humagyar
+
+mtMalti
+
+nlNederlands
+
+plpolski
+
+ptportuguês
+
+roromână
+
+skslovenčina
+
+slslovenščina
+
+fisuomi
+
+svsvenska
+
+Search
+Search
+
+Shaping Europe’s digital future
+
+Menu
+Close
+Menu
+BackPrevious itemsNext items
+Home
+
+Policies
+
+Activities
+
+News
+
+Library
+
+Funding
+
+Calendar
+
+Consultations
+
+AI Office
+
+Home
+
+News & Views
+
+Commission addresses additional investigatory measures to X in the ongoing proceedings under the Digital Services Act
+
+Commission addresses additional investigatory measures to X in the ongoing proceedings under the Digital Services Act
+
+PRESS RELEASE
+
+Publication 17 January 2025
+
+The Commission has addressed three additional technical investigatory measures to X relating to the platform’s recommender system. These fact-finding steps take place within the scope of the formal proceedings opened on 18 December 2023 under the Digital Services Act (DSA).
+
+Executive Vice-President for Tech Sovereignty, Security and Democracy, Henna Virkkunen, said:
+
+“Today we are taking further steps to shed light on the compliance of X’s recommender systems with the obligations under the DSA. We are committed to ensuring that every platform operating in the EU respects our legislation, which aims to make the online environment fair, safe, and democratic for all European citizens.”
+
+First, the Commission is requesting the company to provide internal documentation on its recommender systems and any recent changes made to it, by 15 February 2025.
+
+In addition, a ‘retention order’ requires the platform to preserve internal documents and information regarding future changes to the design and functioning of its recommender algorithms, for the period between 17 January 2025 and 31 December 2025, unless the Commission’s ongoing investigation is concluded beforehand.
+
+Finally, the Commission issued a request for access to certain of X’s commercial APIs, technical interfaces to its content that allow direct fact-finding on content moderation and virality of accounts.
+
+These steps will allow the Commission services to take all relevant facts into account in the complex assessment under the DSA of systemic risks and their mitigation.
+
+Find further information about:
+
+Digital Services Act (DSA)
+
+Supervision of the designated very large online platforms and search engines under DSA
+
+The enforcement framework under the Digital Services Act
+
+Related topics
+
+Online platforms and e-commerce
+DSA - Digital Services Act
+
+Last update
+
+21 January 2025
+
+Print as PDF
+
+Shaping Europe’s digital future
+
+This site is managed by:
+
+Directorate-General for Communications Networks, Content and Technology
+
+Digital EU on Mastadon
+
+Digital EU on LinkedIn
+
+Digital EU on Facebook
+
+Digital EU on Youtube
+
+Digital EU on Instagram
+
+Digital EU on X
+
+About us
+
+Privacy statement
+
+Copyright notice
+
+About Directorate-General CONNECT
+
+Language Policy
+
+Follow the European Commission
+
+Mastodon
+
+LinkedIn
+
+Bluesky
+
+Facebook
+
+Youtube
+
+Other
+
+Contact us
+
+Report an IT vulnerability
+
+Languages on our websites
+
+Cookies
+
+Privacy policy
+
+Legal notice
+
+Accessibility

@@ -1,0 +1,417 @@
+{
+ "aliexpress-researcher-terms": [
+  {
+   "sha256": "a8c72ebc777b31bae1f883c10d69cf9844eb55c0508b7c084350552a9d53817d",
+   "retrieved": "2026-12-03",
+   "source": "browser",
+   "chars": 9235,
+   "files": {
+    "txt": "aliexpress-researcher-terms/2026-12-03-a8c72ebc.txt",
+    "pdf": "aliexpress-researcher-terms/2026-12-03-a8c72ebc.pdf"
+   }
+  }
+ ],
+ "aliexpress-privacy": [
+  {
+   "sha256": "e32b51c8f5582afd98a818eb3d49dfa350af6726c0b25ca2e23c21261ad30029",
+   "retrieved": "2026-11-26",
+   "source": "urllib",
+   "chars": 73202,
+   "files": {
+    "txt": "aliexpress-privacy/2026-11-26-e32b51c8.txt"
+   }
+  }
+ ],
+ "linkedin-research-terms": [
+  {
+   "sha256": "9a43bf36789443a91ec5f542bbd0ebc62ecc995db265537e3391c33117c325d0",
+   "retrieved": "2026-12-03",
+   "source": "urllib",
+   "chars": 23825,
+   "files": {
+    "txt": "linkedin-research-terms/2026-12-03-9a43bf36.txt"
+   }
+  }
+ ],
+ "google-search-researcher-terms": [
+  {
+   "sha256": "0d6ebe2fd59b715e44bf6fa98db3445b67093b83b8c87d565b45ee631bdaa0c7",
+   "retrieved": "2026-12-03",
+   "source": "browser",
+   "chars": 2104,
+   "files": {
+    "txt": "google-search-researcher-terms/2026-12-03-0d6ebe2f.txt",
+    "pdf": "google-search-researcher-terms/2026-12-03-0d6ebe2f.pdf"
+   }
+  }
+ ],
+ "google-apis-terms": [
+  {
+   "sha256": "1bdb82f55363bd63ba878e1c81c20465204a06e3905c14a12b72987d08dbc208",
+   "retrieved": "2026-12-03",
+   "source": "browser",
+   "chars": 24783,
+   "files": {
+    "txt": "google-apis-terms/2026-12-03-1bdb82f5.txt",
+    "pdf": "google-apis-terms/2026-12-03-1bdb82f5.pdf"
+   }
+  }
+ ],
+ "google-researcher-aup": [
+  {
+   "sha256": "5d6d1f0b3b8973f0cc25d3b84b4ab3793cb2168eddc0f37b9b4c375484a38444",
+   "retrieved": "2026-12-03",
+   "source": "browser",
+   "chars": 6885,
+   "files": {
+    "txt": "google-researcher-aup/2026-12-03-5d6d1f0b.txt",
+    "pdf": "google-researcher-aup/2026-12-03-5d6d1f0b.pdf"
+   }
+  }
+ ],
+ "google-cloud-terms": [
+  {
+   "sha256": "d5a22a6a7a9c6a2f9b089a9390dae64e305576dc7228c2f7e72b365c22e762f7",
+   "retrieved": "2026-11-26",
+   "source": "urllib",
+   "chars": 96846,
+   "files": {
+    "txt": "google-cloud-terms/2026-11-26-d5a22a6a.txt"
+   }
+  }
+ ],
+ "google-cloud-fees": [
+  {
+   "sha256": "fd05f7a2e99f0411b1392c032281d0a1fab1944e24aa1b07f79f0fe7c92f0710",
+   "retrieved": "2026-11-26",
+   "source": "urllib",
+   "chars": 39344,
+   "files": {
+    "txt": "google-cloud-fees/2026-11-26-fd05f7a2.txt"
+   }
+  }
+ ],
+ "google-play-terms": [
+  {
+   "sha256": "eb4dad4c475097f64df222993c62ff66f82eeb54ea1173d9b58298d79546c421",
+   "retrieved": "2026-11-26",
+   "source": "urllib",
+   "chars": 26608,
+   "files": {
+    "txt": "google-play-terms/2026-11-26-eb4dad4c.txt"
+   }
+  }
+ ],
+ "google-privacy": [
+  {
+   "sha256": "7e7d5e3ad14cb8fa627f663cba0bdbc860d646808e6c254f3548cc9bcbd082a4",
+   "retrieved": "2026-11-26",
+   "source": "urllib",
+   "chars": 91877,
+   "files": {
+    "txt": "google-privacy/2026-11-26-7e7d5e3a.txt"
+   }
+  },
+  {
+   "sha256": "65ed7d18087879ecd0c89f8771b0b89c0542c2650556e50e0a400bc4aece7a43",
+   "retrieved": "2026-12-03",
+   "source": "urllib",
+   "chars": 93516,
+   "files": {
+    "txt": "google-privacy/2026-12-03-65ed7d18.txt",
+    "html": "google-privacy/2026-12-03-65ed7d18.html.gz"
+   }
+  }
+ ],
+ "youtube-terms": [
+  {
+   "sha256": "6d4f2acf5e0e7c06a5a1a90fb6b866deb3cad8605d70b1b88b2b1f1473307598",
+   "retrieved": "2026-11-26",
+   "source": "urllib",
+   "chars": 29990,
+   "files": {
+    "txt": "youtube-terms/2026-11-26-6d4f2acf.txt",
+    "html": "youtube-terms/2026-11-26-6d4f2acf.html.gz"
+   }
+  }
+ ],
+ "youtube-api-terms": [
+  {
+   "sha256": "c0a3c9e82b26d94764c26e24b47bb32317c5fff378dcd39961ffe4235aae3db3",
+   "retrieved": "2026-11-26",
+   "source": "urllib",
+   "chars": 42616,
+   "files": {
+    "txt": "youtube-api-terms/2026-11-26-c0a3c9e8.txt"
+   }
+  }
+ ],
+ "youtube-developer-policies": [
+  {
+   "sha256": "2dd37cd934d8a0d9fe9f17527587d397fb4f1309804f10f95179b643b01c8e67",
+   "retrieved": "2026-11-26",
+   "source": "urllib",
+   "chars": 60008,
+   "files": {
+    "txt": "youtube-developer-policies/2026-11-26-2dd37cd9.txt"
+   }
+  }
+ ],
+ "youtube-researcher-terms": [
+  {
+   "sha256": "62699398a817e49273919c3b181de41d095bb4e0d385f55d33dcda444d31792c",
+   "retrieved": "2026-11-26",
+   "source": "urllib",
+   "chars": 12249,
+   "files": {
+    "txt": "youtube-researcher-terms/2026-11-26-62699398.txt"
+   }
+  }
+ ],
+ "meta-mcl-docs": [
+  {
+   "sha256": "cf71d2c05768275a0c6c8ec96b5ed3274bceaefa208961e09e18612781502cff",
+   "retrieved": "2026-12-03",
+   "source": "browser",
+   "chars": 6443,
+   "files": {
+    "txt": "meta-mcl-docs/2026-12-03-cf71d2c0.txt",
+    "pdf": "meta-mcl-docs/2026-12-03-cf71d2c0.pdf"
+   }
+  }
+ ],
+ "meta-research-tools-terms": [
+  {
+   "sha256": "5a23c35f23917909edbf6f3d009c89442e1981357ec922b9b8ada8203a888cc4",
+   "retrieved": "2026-12-03",
+   "source": "browser",
+   "chars": 26511,
+   "files": {
+    "txt": "meta-research-tools-terms/2026-12-03-5a23c35f.txt",
+    "pdf": "meta-research-tools-terms/2026-12-03-5a23c35f.pdf"
+   }
+  }
+ ],
+ "meta-dpa": [
+  {
+   "sha256": "8a344fda790757dddf8abe3d05c68fe4d50d3e0b53707b4706447eb576be8ca0",
+   "retrieved": "2026-12-03",
+   "source": "browser",
+   "chars": 32078,
+   "files": {
+    "txt": "meta-dpa/2026-12-03-8a344fda.txt",
+    "pdf": "meta-dpa/2026-12-03-8a344fda.pdf"
+   }
+  }
+ ],
+ "meta-terms": [
+  {
+   "sha256": "4f50c6643912df9612fc504cd5064544242aecc4fba43c8033db1b8a0116bc90",
+   "retrieved": "2026-12-03",
+   "source": "browser",
+   "chars": 47594,
+   "files": {
+    "txt": "meta-terms/2026-12-03-4f50c664.txt",
+    "pdf": "meta-terms/2026-12-03-4f50c664.pdf"
+   }
+  }
+ ],
+ "meta-privacy": [
+  {
+   "sha256": "9e22cd999023f9dfabe08f3a38229e7ecad83b8a7f5019d79e828dc28ff20b5c",
+   "retrieved": "2026-12-03",
+   "source": "browser",
+   "chars": 148120,
+   "files": {
+    "txt": "meta-privacy/2026-12-03-9e22cd99.txt",
+    "pdf": "meta-privacy/2026-12-03-9e22cd99.pdf"
+   }
+  }
+ ],
+ "shein-privacy": [
+  {
+   "sha256": "92f3be63189c003504f9db44801e755dd9f2408670cbb38713d7d303b5533fe8",
+   "retrieved": "2026-12-03",
+   "source": "formwatch",
+   "chars": 60975,
+   "files": {
+    "txt": "shein-privacy/2026-12-03-92f3be63.txt",
+    "pdf": "shein-privacy/2026-12-03-92f3be63.pdf"
+   }
+  }
+ ],
+ "tiktok-research-terms": [
+  {
+   "sha256": "a8a7c23f066a03b3d6c096e7653491e0926f7cf9f4475d7bfd8ab21b6a1e5b4f",
+   "retrieved": "2026-11-26",
+   "source": "urllib",
+   "chars": 62093,
+   "files": {
+    "txt": "tiktok-research-terms/2026-11-26-a8a7c23f.txt",
+    "html": "tiktok-research-terms/2026-11-26-a8a7c23f.html.gz"
+   }
+  }
+ ],
+ "tiktok-research-appendix": [
+  {
+   "sha256": "11214b9e47e2dc3d41b4ee84e7c809c8bfb1414e283bb375d742e0ac23139269",
+   "retrieved": "2026-12-03",
+   "source": "urllib",
+   "chars": 33875,
+   "files": {
+    "txt": "tiktok-research-appendix/2026-12-03-11214b9e.txt"
+   }
+  }
+ ],
+ "tiktok-developer-terms": [
+  {
+   "sha256": "cd7b249cfff477cac86510ad87ce18402a66cf6b52ed015872337a7a3002760a",
+   "retrieved": "2026-12-03",
+   "source": "urllib",
+   "chars": 22041,
+   "files": {
+    "txt": "tiktok-developer-terms/2026-12-03-cd7b249c.txt"
+   }
+  }
+ ],
+ "tiktok-developer-data-sharing": [
+  {
+   "sha256": "d0e5658074ebc7a9ac2d1c6507f3ee08c59b66a8b6b69b5f67dea4e7a10ee1b6",
+   "retrieved": "2026-12-03",
+   "source": "urllib",
+   "chars": 32764,
+   "files": {
+    "txt": "tiktok-developer-data-sharing/2026-12-03-d0e56580.txt"
+   }
+  }
+ ],
+ "tiktok-compliance-certification": [
+  {
+   "sha256": "ad374e11622cbbb6650fd3f517d5506f3aae872c85a54ec7a7def3a30c8446f5",
+   "retrieved": "2026-12-03",
+   "source": "urllib",
+   "chars": 1928,
+   "files": {
+    "txt": "tiktok-compliance-certification/2026-12-03-ad374e11.txt"
+   }
+  }
+ ],
+ "tiktok-security-measures": [
+  {
+   "sha256": "a8a7c23f066a03b3d6c096e7653491e0926f7cf9f4475d7bfd8ab21b6a1e5b4f",
+   "retrieved": "2026-11-26",
+   "source": "urllib",
+   "chars": 62093,
+   "files": {
+    "txt": "tiktok-security-measures/2026-11-26-a8a7c23f.txt"
+   }
+  }
+ ],
+ "x-developer-agreement": [
+  {
+   "sha256": "cbfcc674611a5363c1fdb39ffcda107323c06f632018bafeee55ab219a230413",
+   "retrieved": "2026-12-03",
+   "source": "formwatch",
+   "chars": 50995,
+   "files": {
+    "txt": "x-developer-agreement/2026-12-03-cbfcc674.txt",
+    "pdf": "x-developer-agreement/2026-12-03-cbfcc674.pdf"
+   }
+  }
+ ],
+ "x-developer-policy": [
+  {
+   "sha256": "a394899f7330c8b5b6bf8787057694311ea4f69f46400e4ae36941b14927cce6",
+   "retrieved": "2026-12-03",
+   "source": "formwatch",
+   "chars": 28092,
+   "files": {
+    "txt": "x-developer-policy/2026-12-03-a394899f.txt",
+    "pdf": "x-developer-policy/2026-12-03-a394899f.pdf"
+   }
+  }
+ ],
+ "x-tos": [
+  {
+   "sha256": "e319332039a3ff442f9c91399d5e85493cd62dbf2d0d127e057621387b4fb7d1",
+   "retrieved": "2026-12-03",
+   "source": "browser",
+   "chars": 91203,
+   "files": {
+    "txt": "x-tos/2026-12-03-e3193320.txt",
+    "pdf": "x-tos/2026-12-03-e3193320.pdf"
+   }
+  }
+ ],
+ "linkedin-api-tou": [
+  {
+   "sha256": "36018b2866f5c82d34897f1ab0837950a9d766656ab88ce67e538ac25b75c091",
+   "retrieved": "2026-12-03",
+   "source": "browser",
+   "chars": 73458,
+   "files": {
+    "txt": "linkedin-api-tou/2026-12-03-36018b28.txt",
+    "pdf": "linkedin-api-tou/2026-12-03-36018b28.pdf"
+   }
+  }
+ ],
+ "dsa": [
+  {
+   "sha256": "ced78544a84a1be08802e9ab46e5e1b31b0878f615c37bd1829473463ed1efea",
+   "retrieved": "2026-12-03",
+   "source": "urllib",
+   "chars": 416525,
+   "files": {
+    "txt": "dsa/2026-12-03-ced78544.txt",
+    "html": "dsa/2026-12-03-ced78544.html.gz"
+   }
+  }
+ ],
+ "dsa-delegated-data-access": [
+  {
+   "sha256": "bc5f9bd2ba59d5dbb3dd8bd8cb53e18a34daab1540f6139427f0e61144d9a822",
+   "retrieved": "2026-12-03",
+   "source": "urllib",
+   "chars": 56802,
+   "files": {
+    "txt": "dsa-delegated-data-access/2026-12-03-bc5f9bd2.txt",
+    "html": "dsa-delegated-data-access/2026-12-03-bc5f9bd2.html.gz"
+   }
+  }
+ ],
+ "gdpr": [
+  {
+   "sha256": "01b17b50e1877c65f69b6744a8d982d8671485c9ff0eb6ceeac069cfeaea1ba3",
+   "retrieved": "2026-12-03",
+   "source": "urllib",
+   "chars": 352335,
+   "files": {
+    "txt": "gdpr/2026-12-03-01b17b50.txt",
+    "html": "gdpr/2026-12-03-01b17b50.html.gz"
+   }
+  }
+ ],
+ "awo-fairer-terms-report": [
+  {
+   "sha256": "d3026f19760736dd0d1147cd34f00632ab63a90a32f58ef456d690e0f110f713",
+   "retrieved": "2026-12-03",
+   "source": "browser",
+   "chars": 72092,
+   "files": {
+    "txt": "awo-fairer-terms-report/2026-12-03-d3026f19.txt",
+    "pdf": "awo-fairer-terms-report/2026-12-03-d3026f19.pdf"
+   }
+  }
+ ],
+ "awo-model-research-dsa": [
+  {
+   "sha256": "14d472d78d1353cc2ddae35bf5986ccfc06ef7ae5f0985bd150c08448edbbcde",
+   "retrieved": "2026-12-03",
+   "source": "urllib",
+   "chars": 42340,
+   "files": {
+    "txt": "awo-model-research-dsa/2026-12-03-14d472d7.txt"
+   }
+  }
+ ]
+}
