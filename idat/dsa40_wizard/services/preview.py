@@ -5,21 +5,15 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Any
+from typing import Any
+from warnings import deprecated
 
-import pycountry
-
-from idat.dsa40_form_handler.models import InputType, VLOPSEQuestion
 from idat.dsa40_form_handler.schema import Answer as MappingInput
-from idat.dsa40_form_handler.schema import MappedAnswer, MappingError
-from idat.dsa40_form_handler.validation.config import get_vlopse_configuration_for
-from idat.dsa40_form_handler.validation.mapping import hydrate_mapping
-from idat.dsa40_form_handler.validation.transform import AnswerTransformer
+from idat.dsa40_form_handler.services.form_engine import FormService, TransformResult
 from idat.dsa40_wizard.forms import FormQuestion, QuestionsForm, is_unanswered
 from idat.vlopse.models import Vlopse
 
-if TYPE_CHECKING:
-    from idat.dsa40_form_handler.schema import ErrorDetails
+form_service = FormService()
 
 
 @dataclass
@@ -41,29 +35,25 @@ def to_mapping_input_value(value: Any, input_type: str | None) -> str | None:  #
     """Convert one stored wizard answer into a mapping operator input string
     accepted by AnswerTransformer.map.
 
-    "DE" (country) -> "Germany", ["Posts", "Comments"] -> "Posts, Comments",
-    file metadata -> its JSON; unanswered (see is_unanswered) -> None.
+    File metadata -> its JSON; unanswered (see is_unanswered) -> None; anything
+    else unchanged.
     """
     if is_unanswered(value):
         return None
-    if input_type == InputType.ISO_3166_1:
-        # stored as an alpha-2 code (country_field); make-iso expects the name
-        country = pycountry.countries.get(alpha_2=value)
-        return country.name if country else value
-    if isinstance(value, list):  # multi-select
-        return ", ".join(value)
     if isinstance(value, dict):  # file metadata: ClientFileField parses it back
         return json.dumps(value)
-    return str(value)
+    return value
 
 
+@deprecated("Pretty useless, maps all unanswered to None using to_mapping_input_value")
 def build_mapping_input(
     state_answers: dict[str, Any],
     input_types: dict[str, str],
     not_asked: dict[str, str] | None = None,
-) -> list[MappingInput]:
+) -> dict[str, MappingInput]:
     """The wizard state's DSA answers ({DSA question key: value}) as input for the
-    mapping engine (AnswerTransformer), converted per question input type.
+    mapping engine (AnswerTransformer), by question key, converted per question
+    input type.
 
     `not_asked` ({key: when_hidden}, QuestionsForm.not_asked) marks the questions
     their show_when rule hid: the mapping fills in when_hidden (or a platform's
@@ -71,8 +61,8 @@ def build_mapping_input(
     """
     not_asked = not_asked or {}
     answers = {**dict.fromkeys(not_asked), **state_answers}
-    return [
-        MappingInput(
+    return {
+        key: MappingInput(
             question_id=key,
             value=None
             if key in not_asked
@@ -81,11 +71,11 @@ def build_mapping_input(
             when_hidden=not_asked.get(key) or None,
         )
         for key, value in answers.items()
-    ]
+    }
 
 
 def build_application_preview(
-    vlopse: Vlopse, mapping_input: list[MappingInput]
+    vlopse: Vlopse, mapping_input: dict[str, Any]
 ) -> VlopseApplicationPreview:
     """Map the DSAQuestion answers to the VLOPSEQuestions and bind them to a
     read-only form.
@@ -93,38 +83,60 @@ def build_application_preview(
     Lists every question the VLOPSE maps, answered or not.
     Assumes that all required questions are answered when this stage is reached.
     """
-    # TODO: Update the form_handler site to not read files from disk on every call
-    mappings = get_vlopse_configuration_for(vlopse.name).mappings
-    answered = {i.question_id for i in mapping_input if i.value is not None}
+    # TODO: Let the caller pass the questionaire instead of rebuilding it here
+    questionaire = form_service.build_questionaire(Vlopse.objects.filter(pk=vlopse.pk))
 
-    values: dict[str, str] = {}
-    errors: dict[str, list[ErrorDetails]] = {}
-    for result in AnswerTransformer(mappings).map(mapping_input):
-        key = result.question_id
-        if isinstance(result, MappedAnswer):
-            values[key] = result.value
-        elif isinstance(result, MappingError):
-            # operators reject empty input:
-            #  only an error if something was answered (= intersection exists)
-            sources = hydrate_mapping(key, mappings[key]).dsa_ids
-            if answered.intersection(sources):
-                errors[key] = result.errors
+    result = form_service.transform(questionaire, mapping_input)[vlopse]
 
-    questions = list(
-        VLOPSEQuestion.objects.filter(vlopse=vlopse, key__in=mappings.keys())
-    )
-    texts = {q.key: q.text for q in questions}
+    return convert_transform_result_to_preview(result, vlopse)
+
+
+def convert_transform_result_to_preview(
+    result: TransformResult, vlopse: Vlopse
+) -> VlopseApplicationPreview:
+    questionaire = result.questionaire
+    texts = questionaire.texts
+    errors = result.errors
+
+    answered = {
+        key: mapped.value
+        for key, mapped in result.form.items()
+        if not is_unanswered(mapped.value)
+    }
     return VlopseApplicationPreview(
         vlopse_name=vlopse.name,
         form=QuestionsForm(
-            data=values,
-            form_questions=[FormQuestion(q, q.required) for q in questions],
+            data=answered,
+            form_questions=[
+                FormQuestion(q, q.required) for (q, _) in result.result_form()
+            ],
         ),
         mapping_errors={
             texts.get(key, key): "; ".join(e.message for e in errs)
             for key, errs in errors.items()
         },
     )
+
+
+def build_application_previews_new(
+    vlopse_ids: list[int],
+    state_answers: dict[str, Any],
+) -> list[VlopseApplicationPreview]:
+    """One preview per selected VLOPSE, in state["vlopses"] order;
+    unknown ids are skipped.
+    """
+
+    questionaire = form_service.build_questionaire(
+        Vlopse.objects.filter(pk__in=vlopse_ids)
+    )
+    mapping_input = build_mapping_input(state_answers, {})
+    # TODO: transform handles list anyhow so we don't need seperation
+    results = form_service.transform(questionaire, mapping_input)
+    # TODO: turn this into a dict once we want tabbed previews
+    return [
+        convert_transform_result_to_preview(result, vlopse)
+        for vlopse, result in results.items()
+    ]
 
 
 def build_application_previews(

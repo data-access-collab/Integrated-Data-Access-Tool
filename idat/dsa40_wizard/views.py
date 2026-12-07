@@ -5,6 +5,7 @@ from http import HTTPStatus
 from typing import Any, NamedTuple
 
 from django.core.exceptions import SuspiciousOperation
+from django.db.models import QuerySet
 from django.http import (
     Http404,
     HttpResponse,
@@ -21,8 +22,8 @@ from django.views.decorators.vary import vary_on_headers
 from django.views.generic import TemplateView
 from django_htmx.http import push_url, replace_url
 
-from idat.dsa40_form_handler.services.questions import QuestionService
-from idat.dsa40_form_handler.validation.mapping import QuestionMapper
+from idat.dsa40_form_handler.services.form_engine import FormService
+from idat.dsa40_form_handler.validation.questionaire import Questionaire
 from idat.dsa40_wizard.forms import (
     FormQuestion,
     QuestionsForm,
@@ -107,20 +108,17 @@ def get_steps_context(current_step: WizardStep) -> dict[str, Any]:
     }
 
 
+def build_questionaire(vlopse: QuerySet[Vlopse]) -> Questionaire:
+    """The questionaire of the selected VLOPSEs."""
+    return FormService().build_questionaire(vlopse)
+
+
 def get_mapped_vlopse_questions(vlopse_ids: list[int]) -> list[FormQuestion]:
     """The DSA questions the selected VLOPSEs map to, each required if at least one
     of them requires it, plus the questions those depend on (show_when).
     """
-    vlopses = Vlopse.objects.filter(id__in=vlopse_ids).values_list("name", flat=True)
-    service = QuestionService()
-    mapper = QuestionMapper.from_vlopse_names(list(vlopses), service)
-    return add_controlling_questions(
-        [
-            FormQuestion(question, required)
-            for required, question in mapper.map_vlopse_to_unified()
-        ],
-        service,
-    )
+    vlopses = Vlopse.objects.filter(id__in=vlopse_ids)
+    return add_controlling_questions(build_questionaire(vlopses).dsa_questions())
 
 
 def has_vlopse_configs(state: WizardState) -> bool:
@@ -175,6 +173,16 @@ class WizardFormStep(View):
     form_class: type[forms.Form]
     state: WizardState
     can_save: bool = False
+
+    def vlopses(self) -> QuerySet[Vlopse]:
+        """The single selected VLOPSE, or None if multiple are selected."""
+
+        return Vlopse.objects.filter(pk__in=self.state["vlopses"])
+
+    def questionaire(self) -> Questionaire:
+        """The questionaire of the stored VLOPSE selection."""
+        print(f"ACTIVE VLOPSES: {self.vlopses()=}")
+        return build_questionaire(self.vlopses())
 
     def form_questions(self) -> list[FormQuestion]:
         """The DSA questions of the stored VLOPSE selection."""
@@ -344,13 +352,16 @@ class VlopseSelectionStep(WizardFormStep):
     def update_state(self, form: forms.Form) -> None:
         """Update state in place and drop answers for deselected Vlopses."""
         vlopse_ids = [v.id for v in form.cleaned_data["vlopses"]]
-        active_qs = {
-            str(fq.question.key) for fq in get_mapped_vlopse_questions(vlopse_ids)
-        }
+        active_qs = {str(dsa_q.key) for dsa_q in self.questionaire().sources.values()}
+        print(f"BEFORE: {self.state=}, {active_qs=}")
         self.state["vlopses"] = vlopse_ids
+        active_qs = {
+            str(dsa_q) for dsa_q in self.questionaire().dsa_questions_dict().keys()
+        }
         self.state["answers"] = {
             k: v for k, v in self.state["answers"].items() if k in active_qs
         }
+        print(f"AFTER: {self.state}, {active_qs=}")
 
 
 class QuestionsStep(WizardFormStep):

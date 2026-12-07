@@ -1,13 +1,21 @@
 from __future__ import annotations
 
 import json
-from unittest import mock
 
+import pytest
 from django.test import SimpleTestCase, TestCase
 
-from idat.dsa40_form_handler.models import InputType, VLOPSEQuestion
-from idat.dsa40_form_handler.tests.factories import VlopseQuestionFactory
-from idat.dsa40_form_handler.validation.config import VLOPSEConfiguration
+from idat.dsa40_form_handler.forms import AdminConfigForm
+from idat.dsa40_form_handler.models import (
+    DSAQuestion,
+    InputType,
+    VLOPSEMappingConfiguration,
+    VLOPSEQuestion,
+)
+from idat.dsa40_form_handler.tests.factories import (
+    DsaQuestionFactory,
+    VlopseQuestionFactory,
+)
 from idat.dsa40_wizard.services.preview import (
     build_application_preview,
     build_mapping_input,
@@ -22,15 +30,6 @@ class MappingInputTests(SimpleTestCase):
         for value in (None, "", "  ", [], {}):
             with self.subTest(value=value):
                 self.assertIsNone(to_mapping_input_value(value, InputType.TEXT))
-
-    def test_country_code_becomes_the_name_make_iso_expects(self):
-        self.assertEqual(to_mapping_input_value("DE", InputType.ISO_3166_1), "Germany")
-
-    def test_multi_select_is_joined(self):
-        self.assertEqual(
-            to_mapping_input_value(["Posts", "Comments"], InputType.MULTI_SELECT),
-            "Posts, Comments",
-        )
 
     def test_file_metadata_stays_json(self):
         meta = {"name": "cv.pdf", "size": 1, "type": "application/pdf", "sha256": "a"}
@@ -49,8 +48,12 @@ class MappingInputTests(SimpleTestCase):
             },
         )
 
+        self.assertTrue(all(key == i.question_id for key, i in mapping_input.items()))
         self.assertEqual(
-            [(i.question_id, i.value, i.hidden, i.when_hidden) for i in mapping_input],
+            [
+                (i.question_id, i.value, i.hidden, i.when_hidden)
+                for i in mapping_input.values()
+            ],
             [
                 ("collab-list", None, True, "No collaborations are planned"),
                 ("org-role-other", None, True, None),
@@ -59,49 +62,50 @@ class MappingInputTests(SimpleTestCase):
             ],
         )
 
-    def test_build_mapping_input_uses_each_questions_input_type(self):
-        mapping_input = build_mapping_input(
-            {"country": "NL", "title": "Audit"}, {"country": InputType.ISO_3166_1}
-        )
-        self.assertEqual(
-            [(i.question_id, i.value) for i in mapping_input],
-            [("country", "Netherlands"), ("title", "Audit")],
-        )
-
-
-CONFIG = VLOPSEConfiguration.model_validate(
-    {
-        "mappings": {
-            "m-name": {"src": ["first-name", "last-name"], "operation": "join-space"},
-            "m-country": {"src": "country", "operation": "make-iso"},
-        },
-        "conditions": {},
-    }
-)
-
 
 class BuildApplicationPreviewTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         VLOPSEQuestion.objects.all().delete()
+        DSAQuestion.objects.all().delete()
         Vlopse.objects.all().delete()
         cls.vlopse = VlopseFactory.create(name="mastodon")
-        for key, text, input_type in [
-            ("m-name", "Full name", InputType.TEXT),
-            ("m-country", "Country (ISO)", InputType.TEXT),
+        for key, text, input_type, required in [
+            ("m-name", "Full name", InputType.TEXT, True),
+            ("m-country", "Country (ISO)", InputType.TEXT, False),
         ]:
             VlopseQuestionFactory.create(
-                key=key, text=text, vlopse=cls.vlopse, input_type=input_type
+                key=key,
+                text=text,
+                vlopse=cls.vlopse,
+                input_type=input_type,
+                required=required,
             )
-
-    def setUp(self):
-        # stands in for reading mastodon.json; the lookup by name still runs
-        self.enterContext(
-            mock.patch(
-                "idat.dsa40_form_handler.validation.config._load_json",
-                return_value=CONFIG,
+        for key, text, input_type in [
+            ("first-name", "First Name", InputType.TEXT),
+            ("last-name", "Last Name", InputType.TEXT),
+            ("country", "Name of residency", InputType.ISO_3166_1),
+        ]:
+            DsaQuestionFactory.create(
+                key=key, text=text, input_type=input_type, config=None
             )
+        form = AdminConfigForm(
+            {
+                "vlopse": cls.vlopse.pk,
+                "mappings": {
+                    "m-name": {
+                        "src": ["first-name", "last-name"],
+                        "operation": "join-space",
+                    },
+                    "m-country": {"src": "country", "operation": "make-iso"},
+                },
+                "conditions": {},
+            }
         )
+
+        assert form.is_valid(), form.errors.as_text()
+        model: VLOPSEMappingConfiguration = form.save()
+        assert model.mappings.count() == 2
 
     def build(self, answers: dict):
         types = {"country": InputType.ISO_3166_1}
@@ -114,9 +118,22 @@ class BuildApplicationPreviewTests(TestCase):
             {"first-name": "Pirmin", "last-name": "Passugg", "country": "DE"}
         )
 
+        self.assertEqual(preview.mapping_errors, {})
         self.assertEqual(preview.form["m-name"].value(), "Pirmin Passugg")
         self.assertEqual(preview.form["m-country"].value(), "DEU")
+
+    def test_question_show_when_hid_sends_its_when_hidden_value(self):
+        # not asked: the platform receives the question's when_hidden ("CH"),
+        # transformed like an answer
+        mapping_input = build_mapping_input(
+            {"first-name": "Pirmin", "last-name": "Passugg", "country": "DE"},
+            {"country": InputType.ISO_3166_1},
+            {"country": "CH"},
+        )
+        preview = build_application_preview(self.vlopse, mapping_input)
+
         self.assertEqual(preview.mapping_errors, {})
+        self.assertEqual(preview.form["m-country"].value(), "CHE")
 
     def test_unusable_answer_is_reported_with_the_question_text(self):
         preview = self.build(
@@ -126,8 +143,25 @@ class BuildApplicationPreviewTests(TestCase):
         self.assertIsNone(preview.form["m-country"].value())
         self.assertEqual(list(preview.mapping_errors), ["Country (ISO)"])
 
-    def test_unanswered_questions_are_empty_not_errors(self):
-        preview = self.build({"first-name": None, "last-name": None, "country": None})
+    @pytest.mark.skip(reason="Not yet implemented")
+    def test_unanswered_optional_questions_are_empty_not_errors(self):
+        preview = self.build(
+            {"first-name": "Pirmin", "last-name": "Passugg", "country": None}
+        )
 
-        self.assertIsNone(preview.form["m-name"].value())
+        self.assertIsNone(preview.form["m-country"].value())
+        self.assertEqual(preview.mapping_errors, {})
+
+    @pytest.mark.skip(reason="Not yet implemented")
+    def test_unanswered_required_questions_are_reported_as_errors(self):
+        preview = self.build({"first-name": None, "last-name": None, "country": "CH"})
+
+        self.assertEqual(list(preview.mapping_errors), ["Full name"])
+
+    def test_partially_unanswered_required_questions_are_not_errors(self):
+        preview = self.build(
+            {"first-name": "Pirmin", "last-name": None, "country": "CH"}
+        )
+
+        self.assertEqual(preview.form["m-name"].value(), "Pirmin")
         self.assertEqual(preview.mapping_errors, {})

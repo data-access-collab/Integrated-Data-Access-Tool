@@ -6,6 +6,10 @@
     account_required: False
     application_link: https://joinmastodon.org/hosting
     modality: form
+- model: dsa40_form_handler.VLOPSEMappingConfiguration
+  pk: 1
+  fields:
+    vlopse: 1
 - model: dsa40_form_handler.VLOPSEQuestion
   fields:
     key: test1
@@ -40,14 +44,14 @@
     key: test5
     text: "When does the access end?"
     input_type: free-form
-    required: True
+    required: False
     vlopse: 1
 - model: dsa40_form_handler.VLOPSEQuestion
   fields:
     key: test6
     text: "Please upload your most recent cv"
     input_type: file-upload
-    required: True
+    required: False
     vlopse: 1
 - model: dsa40_form_handler.VLOPSEQuestion
   fields:

@@ -9,12 +9,17 @@ from urllib.parse import quote
 from django.test import RequestFactory, TestCase
 from django.urls import reverse
 
-from idat.dsa40_form_handler.models import DSAQuestion, InputType, VLOPSEQuestion
+from idat.dsa40_form_handler.models import (
+    DSAQuestion,
+    InputType,
+    MappingRule,
+    VLOPSEMappingConfiguration,
+    VLOPSEQuestion,
+)
 from idat.dsa40_form_handler.tests.factories import (
     DsaQuestionFactory,
     VlopseQuestionFactory,
 )
-from idat.dsa40_form_handler.validation.config import VLOPSEConfiguration
 from idat.dsa40_wizard.forms import VlopseSelectionForm
 from idat.dsa40_wizard.state import (
     DRAFT_UNAVAILABLE_HEADER,
@@ -40,50 +45,14 @@ from idat.dsa40_wizard.views import (
 from idat.vlopse.models import Vlopse
 from idat.vlopse.tests.factories import VlopseFactory
 
-
-def platform_config(name: str, mappings: dict[str, str]) -> VLOPSEConfiguration:
-    return VLOPSEConfiguration.model_validate(
-        {
-            "info": {
-                "name": name,
-                "account_required": False,
-                "application_link": f"https://{name}.example.org/apply",
-                "modality": "form",
-            },
-            "mappings": mappings,
-            "conditions": {},
-        }
-    )
-
-
-# Example mappings for the real Mastodon and TikTok VLOPSEs, defined here so the
-# tests do not depend on dsa40/fixtures/vlopses. Both ask for an institutional
+# Example mappings for the Mastodon and TikTok VLOPSEs. Both ask for an institutional
 # e-mail; Mastodon also asks for an optional project title, TikTok for the
 # applicant's role. Keyed by config file name: the mock replaces reading the file,
 # so looking the file up by the VLOPSE's name still runs.
 PLATFORM_CONFIGS = {
-    "mastodon.json": platform_config(
-        "mastodon", {"mastodon-email": "email", "mastodon-title": "project-title"}
-    ),
-    "tiktok.json": platform_config(
-        "tiktok", {"tiktok-email": "email", "tiktok-role": "role"}
-    ),
+    "mastodon": {"mastodon-email": "email", "mastodon-title": "project-title"},
+    "tiktok": {"tiktok-email": "email", "tiktok-role": "role"},
 }
-
-CONFIG_FILE_READER = "idat.dsa40_form_handler.validation.config._load_json"
-
-
-def config_reader(configs: dict[str, VLOPSEConfiguration]):
-    """Stand-in for reading config files: `configs` by file name, no other file
-    exists."""
-
-    def read(filename: str) -> VLOPSEConfiguration:
-        try:
-            return configs[filename]
-        except KeyError as err:
-            raise FileNotFoundError(filename) from err
-
-    return read
 
 
 def get_submit_url(step: WizardStep) -> str:
@@ -116,8 +85,6 @@ def response_state(response) -> WizardState:
     return load_wizard_state(request)
 
 
-# mocked to use the stable test configs defined above
-@mock.patch(CONFIG_FILE_READER, new=config_reader(PLATFORM_CONFIGS))
 class WizardViewTests(TestCase):
     @classmethod
     def setUpTestData(cls):
@@ -125,9 +92,22 @@ class WizardViewTests(TestCase):
         VLOPSEQuestion.objects.all().delete()
         DSAQuestion.objects.all().delete()
         Vlopse.objects.all().delete()
+        VLOPSEMappingConfiguration.objects.all().delete()
         # named like the seeded VLOPSEs, unlike their config files
         cls.mastodon = VlopseFactory.create(name="Mastodon")
         cls.tiktok = VlopseFactory.create(name="TikTok")
+
+        cls.mastodon_config = VLOPSEMappingConfiguration.objects.create(
+            vlopse=cls.mastodon
+        )
+        for key, value in PLATFORM_CONFIGS["mastodon"].items():
+            MappingRule.objects.create(
+                configuration=cls.mastodon_config, target=key, args=[value]
+            )
+        config = VLOPSEMappingConfiguration.objects.create(vlopse=cls.tiktok)
+        for key, value in PLATFORM_CONFIGS["tiktok"].items():
+            MappingRule.objects.create(configuration=config, target=key, args=[value])
+
         for key, text in [
             ("email", "Institutional e-mail"),
             ("project-title", "Project title"),
@@ -467,26 +447,24 @@ class WizardViewTests(TestCase):
             required=True,
             input_type=InputType.DATE_SELECT,
         )
-        configs = {
-            "mastodon.json": platform_config(
-                "mastodon",
-                {
-                    "mastodon-email": "email",
-                    "mastodon-title": "project-title",
-                    "mastodon-start": "start",
-                },
-            )
-        }
 
-        with mock.patch(CONFIG_FILE_READER, new=config_reader(configs)):
-            response = self.client.post(
-                get_save_url(WizardStep.ENTER_DETAILS),
-                data=step_data(
-                    create_state([self.mastodon.pk]),
-                    {"email": "", "project-title": "Audit", "start": "2026-13"},
-                ),
-                headers=HTMX_HEADERS,
+        for target, arg in {
+            "mastodon-email": "email",
+            "mastodon-title": "project-title",
+            "mastodon-start": "start",
+        }.items():
+            MappingRule.objects.create(
+                configuration=self.mastodon_config, target=target, args=[arg]
             )
+
+        response = self.client.post(
+            get_save_url(WizardStep.ENTER_DETAILS),
+            data=step_data(
+                create_state([self.mastodon.pk]),
+                {"email": "", "project-title": "Audit", "start": "2026-13"},
+            ),
+            headers=HTMX_HEADERS,
+        )
 
         self.assertEqual(response.status_code, HTTPStatus.OK)
         self.assertNotIn("HX-Push-Url", response)
@@ -651,33 +629,30 @@ class WizardViewTests(TestCase):
             "type": "application/pdf",
             "sha256": "b" * 64,
         }
-        configs = {
-            "mastodon.json": platform_config(
-                "mastodon",
+
+        for target, arg in {
+            "mastodon-email": "email",
+            "mastodon-cv": "cv",
+            "mastodon-start": "start",
+        }.items():
+            MappingRule.objects.create(
+                configuration=self.mastodon_config, target=target, args=[arg]
+            )
+
+        response = self.client.post(
+            get_submit_url(WizardStep.ENTER_DETAILS),
+            data=step_data(
+                create_state([self.mastodon.pk]),
                 {
-                    "mastodon-email": "email",
-                    "mastodon-cv": "cv",
-                    "mastodon-start": "start",
+                    "email": "a@example.org",
+                    "cv": json.dumps(meta),
+                    "start": "2026-01-31",
                 },
-            )
-        }
+            ),
+            headers=HTMX_HEADERS,
+        )
 
-        # override mock to include the file and date fields in the configs
-        with mock.patch(CONFIG_FILE_READER, new=config_reader(configs)):
-            response = self.client.post(
-                get_submit_url(WizardStep.ENTER_DETAILS),
-                data=step_data(
-                    create_state([self.mastodon.pk]),
-                    {
-                        "email": "a@example.org",
-                        "cv": json.dumps(meta),
-                        "start": "2026-01-31",
-                    },
-                ),
-                headers=HTMX_HEADERS,
-            )
-
-        self.assertEqual(response["HX-Push-Url"], get_step_url(WizardStep.REVIEW))
+        self.assertEqual(response["HX-Push-Url"], get_step_url("review"))
         self.assertContains(response, "cv.pdf (2.0\xa0KB)")
         answers = response_state(response)["answers"]
         self.assertEqual(answers["cv"], meta)

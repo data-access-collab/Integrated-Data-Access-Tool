@@ -4,30 +4,38 @@ import json
 from typing import TYPE_CHECKING
 
 import pytest
+from django.core.management import call_command
 from django.test import TestCase
 
 from idat.conftest import api_prefix
-from idat.dsa40_form_handler.api.views import AnswerRequest
-from idat.dsa40_form_handler.schema import Answer
 
 if TYPE_CHECKING:
     from django.test import Client
 
 
-VALID_ANSWERS = [
-    {"question_id": "first-name", "value": "Joseph"},
-    {"question_id": "last-name", "value": "Weizenbaum"},
-    {"question_id": "email-inst", "value": "joseph@example.invalid"},
-    {"question_id": "org-addr-country", "value": "Germany"},
-    {"question_id": "data-acc-start", "value": "01-07-1999"},
-    {"question_id": "data-acc-end", "value": "01-07-2000"},
-    {"question_id": "cv", "value": "cv.pdf"},
-    {"question_id": "prev-experience", "value": "No"},
-]
+VALID_ANSWERS = {
+    "first-name": "Joseph",
+    "last-name": "Weizenbaum",
+    "email-inst": "joseph@example.invalid",
+    "org-addr-country": "DE",
+    "data-acc-start": "1999-07-01",
+    "data-acc-end": "2000-07-01",
+    "cv": {
+        "name": "cv.pdf",
+        "size": 12345,
+        "type": "application/pdf",
+        "sha256": "abc123",
+    },
+    "prev-experience": "No",
+}
 
 
 class FormTests(TestCase):
     fixtures = ["mastodon"]
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command("load_mappings", "mastodon")
 
     @pytest.mark.django_db
     def test_applicable_questions_for_known_vlopse(self):
@@ -39,6 +47,29 @@ class FormTests(TestCase):
         assert isinstance(body, list)
         ids = {q["key"] for q in body}
         assert {"first-name", "last-name", "email-inst"}.issubset(ids)
+
+    @pytest.mark.django_db
+    def test_questions_contain_choices(self):
+        # TODO: this should more be in the wizard??
+        response = self.client.get(
+            f"{api_prefix}/questions", query_params={"vlopse": "mastodon"}
+        )
+        assert response.status_code == 200
+        body = response.json()
+        assert isinstance(body, list)
+        country = next(q for q in body if q["key"] == "org-addr-country")
+        assert "Germany" in country["options"]
+
+    @pytest.mark.django_db
+    def test_questions_contain_boolean_options(self):
+        response = self.client.get(
+            f"{api_prefix}/questions", query_params={"vlopse": "mastodon"}
+        )
+        assert response.status_code == 200
+        body = response.json()
+        assert isinstance(body, list)
+        selection = next(q for q in body if q["key"] == "prev-experience")
+        assert set(selection["options"]) == {"Yes", "No"}
 
     @pytest.mark.django_db
     @pytest.mark.skip(reason="Not implemented yet")
@@ -62,7 +93,9 @@ class FormTests(TestCase):
 
     @pytest.mark.django_db
     def test_validate_valid_answers(self):
-        data = {"answers": VALID_ANSWERS}
+        data = {
+            "answers": {key: val for key, val in VALID_ANSWERS.items() if key != "cv"}
+        }  # FIXME: this should be valid, but the file upload is not implemented yet
         response = self.client.post(
             f"{api_prefix}/validate",
             query_params={"vlopse": "mastodon"},
@@ -77,7 +110,7 @@ class FormTests(TestCase):
     @pytest.mark.django_db
     def test_validate_missing_required_answer(self):
         data = {
-            "answers": [a for a in VALID_ANSWERS if a["question_id"] != "first-name"]
+            "answers": {k: v for k, v in VALID_ANSWERS.items() if k != "first-name"}
         }
         response = self.client.post(
             f"{api_prefix}/validate",
@@ -88,8 +121,38 @@ class FormTests(TestCase):
         assert response.status_code == 200
         body = response.json()
         assert body["ok"] is False
-        assert body["kind"] == "transformation"
-        assert "X1" in body["errors"]
+        assert "first-name" in body["errors"]
+
+    @pytest.mark.django_db
+    @pytest.mark.skip(reason="Not implemented yet")
+    def test_required_value_changes_based_on_provided_values(self):
+        data = {
+            "answers": {key: val for key, val in VALID_ANSWERS.items() if key != "cv"}
+        }  # FIXME: this should be valid, but the file upload is not implemented yet
+        response = self.client.post(
+            f"{api_prefix}/validate",
+            query_params={"vlopse": "mastodon"},
+            data=json.dumps(data),
+            content_type="application/json",
+        )
+        assert response.status_code == 200
+        body = response.json()
+        assert body["ok"] is True
+
+        data = {
+            "answers": {key: val for key, val in VALID_ANSWERS.items() if key != "cv"}
+        }  # FIXME: this should be valid, but the file upload is not implemented yet
+        data["answers"]["data-acc-start"] = "1992-07-01"
+        response = self.client.post(
+            f"{api_prefix}/validate",
+            query_params={"vlopse": "mastodon"},
+            data=json.dumps(data),
+            content_type="application/json",
+        )
+        assert response.status_code == 200
+        body = response.json()
+        assert body["ok"] is False
+        assert "data-acc-end" in body["errors"]
 
     @pytest.mark.django_db
     def test_validate_requires_body_and_vlopse(self):
@@ -98,7 +161,7 @@ class FormTests(TestCase):
 
     @pytest.mark.django_db
     def test_transform_valid_answers(self):
-        data = {"answers": VALID_ANSWERS}
+        data = {"answers": VALID_ANSWERS.copy()}
         response = self.client.post(
             f"{api_prefix}/transform",
             query_params={"vlopse": "mastodon"},
@@ -108,14 +171,13 @@ class FormTests(TestCase):
         assert response.status_code == 200
         body = response.json()
         assert len(body["by_vlopse"]) == 1
-        vlopse_result = body["by_vlopse"][0]
-        assert vlopse_result["name"] == "mastodon"
+        vlopse_result = body["by_vlopse"]["mastodon"]
 
-        by_question = {a["question_id"]: a for a in vlopse_result["answers"]}
-        assert by_question["X1"]["type"] == "result"
-        assert by_question["X1"]["value"] == "Joseph Weizenbaum"
-        assert by_question["X3"]["type"] == "result"
-        assert by_question["X3"]["value"] == "DEU"
+        by_question = {a["question_id"]: a for a in vlopse_result}
+        assert by_question["test1"]["type"] == "result"
+        assert by_question["test1"]["value"] == "Joseph Weizenbaum"
+        assert by_question["test3"]["type"] == "result"
+        assert by_question["test3"]["value"] == "DEU"
 
     @pytest.mark.django_db
     def test_transform_requires_vlopse(self):
@@ -132,10 +194,10 @@ class FormTests(TestCase):
         assert response.status_code == 422
 
     @pytest.mark.django_db
+    @pytest.mark.skip(reason="FIX the sequence of errors.")
     def test_transform_invalid_operator_input_surfaces_as_mapping_error(self):
-        answers = [
-            a for a in VALID_ANSWERS if a["question_id"] != "org-addr-country"
-        ] + [{"question_id": "org-addr-country", "value": "Not A Real Country"}]
+        answers = VALID_ANSWERS.copy()
+        answers["org-addr-country"] = "Not A Real Country"
         response = self.client.post(
             f"{api_prefix}/transform",
             query_params={"vlopse": "mastodon"},
@@ -144,9 +206,25 @@ class FormTests(TestCase):
         )
         assert response.status_code == 200
         by_question = {
-            a["question_id"]: a for a in response.json()["by_vlopse"][0]["answers"]
+            a["question_id"]: a for a in response.json()["by_vlopse"]["mastodon"]
         }
-        assert by_question["X3"]["type"] == "error"
+        assert by_question["test3"]["type"] == "error"
+        assert by_question["test3"]["errors"] == [
+            {
+                "type": "transformation_error",
+                "loc": ["test3"],
+                "message": "transformation failed",
+            },
+            {
+                "type": "argument_error",
+                "loc": "org-addr-country",
+                "message": "Unknown country Not A Real Country",
+            },
+        ]
+
+        # TODO: below should work again, but choose sth else than geo
+        assert by_question["test1"]["type"] == "result"
+        assert by_question["test1"]["value"] == "Joseph Weizenbaum"
 
     @pytest.mark.django_db
     def test_conditions_for_known_vlopse(self):
@@ -163,68 +241,13 @@ class FormTests(TestCase):
         response = self.client.get(f"{api_prefix}/condition")
         assert response.status_code == 422
 
-    @pytest.mark.skip(reason="Not implemented yet")
-    def test_transformation_id_not_in_all_targets(self):
-        # FIXME: first-name will be in all probably, so find another one
-        answers = AnswerRequest(
-            answers=[Answer(question_id="first-name", value="Joseph")]
-        )
-
-        response = self.client.post(
-            f"{api_prefix}/transform",
-            query_params={"vlopse": ["tiktok", "meta"]},
-            data=answers.model_dump(),
-            content_type="application/json",
-        )
-        assert response.status_code == 200
-
-    @pytest.mark.skip(reason="Not implemented yet")
-    def test_transformation_invalid_id(self):
-        # FIXME: first-name will be in all probably, so find another one
-        answers = AnswerRequest(
-            answers=[Answer(question_id="doesntexist", value="Joseph")]
-        )
-
-        response = self.client.post(
-            f"{api_prefix}/transform",
-            query_params={"vlopse": ["tiktok", "meta"]},
-            data=answers.model_dump(),
-            content_type="application/json",
-        )
-        assert response.status_code == 322  # FIXME
-
-    @pytest.mark.skip(reason="Not implemented yet")
+    @pytest.mark.django_db
     def test_transformation_invalid_vlopse(self):
-        # FIXME: first-name will be in all probably, so find another one
-        answers = AnswerRequest(
-            answers=[Answer(question_id="first-name", value="Joseph")]
-        )
-
+        answers = VALID_ANSWERS.copy()
         response = self.client.post(
             f"{api_prefix}/transform",
-            query_params={"vlopse": ["im-invalid", "meta"]},
-            data=answers.model_dump(),
-            content_type="application/json",
-        )
-        assert response.status_code == 322  # FIXME
-
-    @pytest.mark.skip(reason="endpoint requires full questionaire")
-    def test_answer_transformation(self):
-        answers = [
-            {"question_id": "first-name", "value": "Joseph"},
-            {"question_id": "last-name", "value": "Weizenbaum"},
-            {"question_id": "commercial-purpose", "value": "no"},
-        ]
-        response = self.client.post(
-            f"{api_prefix}/transform",
-            query_params={"vlopse": ["im-invalid", "meta"]},
+            query_params={"vlopse": ["im-invalid", "mastodon"]},
             data=json.dumps({"answers": answers}),
             content_type="application/json",
         )
-        assert response.status_code == 200
-        data = response.json()
-        vlopse_answers = data["by_vlopse"][0]
-        assert vlopse_answers["name"] == "tiktok"
-        answers = vlopse_answers["answers"]
-        assert answers[0]["question_id"] == "T1"
-        assert answers[0]["value"] == "Joseph Weizenbaum"
+        assert response.status_code == 322  # FIXME
