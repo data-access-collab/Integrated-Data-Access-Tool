@@ -1,7 +1,7 @@
 from enum import StrEnum
-from typing import Literal
+from typing import Literal, Self
 
-from pydantic import BaseModel
+from pydantic import BaseModel, model_validator
 
 
 class PlatformMappingComplex(BaseModel):
@@ -11,6 +11,11 @@ class PlatformMappingComplex(BaseModel):
     # MAIN key -> what this platform question receives for that source when show_when
     # hid it; overrides DSAQuestion.when_hidden
     when_hidden: dict[str, str] = {}
+    # set when the MAIN question takes its options from each platform's form
+    # (options_from "platform", e.g. accmod): this form's own type and options,
+    # for the platform's field in the wizard
+    input_type: str | None = None
+    options: list[str] = []
 
 
 PlatformMapping = str | PlatformMappingComplex
@@ -46,11 +51,41 @@ class MappingError(MappingResult):
 
 
 class Operator(StrEnum):
+    """How a platform question's display condition tests another question's
+    answer. Kept in step with mappings/tools/gt.py (CONDITION_OPS)."""
+
     eq = "eq"
     neq = "neq"
+    in_ = "in"  # the answer is one of value (a list)
+    not_in = "not_in"
+    contains = "contains"  # a multi-select answer includes value
+    not_contains = "not_contains"
+    answered = "answered"  # no value
+    empty = "empty"
+
+
+LIST_OPERATORS = {Operator.in_, Operator.not_in}
+NO_VALUE_OPERATORS = {Operator.answered, Operator.empty}
 
 
 class Condition(BaseModel):
+    """One display condition of a platform question (all of them must hold)."""
+
     question_id: str
     operator: Operator
-    value: str
+    value: str | list[str] = ""
+
+    @model_validator(mode="after")
+    def _value_fits_operator(self) -> Self:
+        if self.operator in LIST_OPERATORS:
+            if not isinstance(self.value, list) or not self.value:
+                msg = f"{self.operator} needs a non-empty list of values"
+                raise ValueError(msg)
+        elif self.operator in NO_VALUE_OPERATORS:
+            if self.value:
+                msg = f"{self.operator} takes no value"
+                raise ValueError(msg)
+        elif not isinstance(self.value, str):
+            msg = f"{self.operator} needs one value"
+            raise ValueError(msg)
+        return self
