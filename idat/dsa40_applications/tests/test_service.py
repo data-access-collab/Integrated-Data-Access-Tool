@@ -3,11 +3,21 @@ from __future__ import annotations
 import datetime
 
 import pytest
+from django.test import TestCase
 from django.utils import timezone
 
 from idat.dsa40_applications.models import AccessApplication, AccessCase, Communication
-from idat.dsa40_applications.service import log_communication
+from idat.dsa40_applications.service import create_research_project, log_communication
 from idat.dsa40_applications.tests.factories import AccessCaseFactory
+from idat.dsa40_form_handler.models import DSAQuestion, InputType, VLOPSEQuestion
+from idat.dsa40_form_handler.tests.factories import (
+    DsaQuestionFactory,
+    VlopseQuestionFactory,
+)
+from idat.dsa40_wizard.state import WizardState
+from idat.users.tests.factories import UserFactory
+from idat.vlopse.models import Vlopse
+from idat.vlopse.tests.factories import VlopseFactory
 
 pytestmark = pytest.mark.django_db
 
@@ -142,3 +152,61 @@ class TestLogCommunication:
             log(case, Received.GRANT)
 
         assert not case.events.exists()
+
+
+class CreateAccessApplicationTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        VLOPSEQuestion.objects.all().delete()
+        DSAQuestion.objects.all().delete()
+        Vlopse.objects.all().delete()
+        cls.user = UserFactory.create()
+        cls.mastodon = VlopseFactory.create(name="Mastodon")
+        cls.tiktok = VlopseFactory.create(name="TikTok")
+        DsaQuestionFactory.create(key="email", input_type=InputType.TEXT, config=None)
+        DsaQuestionFactory.create(key="title", input_type=InputType.TEXT, config=None)
+        VlopseQuestionFactory.create(
+            key="mastodon-email",
+            input_type=InputType.TEXT,
+            config=None,
+            vlopse=cls.mastodon,
+        )
+
+    def state(self, **kwargs) -> WizardState:
+        return WizardState(
+            wizard_id="draft-1",
+            vlopses=[self.mastodon.pk, self.tiktok.pk],
+            answers=kwargs.get(
+                "answers",
+                {
+                    "email": "a@x.org",
+                    "title": "wizard",
+                    "mastodon-email": "mastodon@x.org",
+                },
+            ),
+        )
+
+    @pytest.mark.skip(reason="Not implemented yet")
+    def test_stores_platforms_answered_questions_overrides(self):
+        project = create_research_project(
+            self.user,
+            self.state(),
+        )
+        assert project.owner == self.user
+        assert [
+            p.vlopse.name for p in project.access_cases.order_by("vlopse__name")
+        ] == ["Mastodon", "TikTok"]
+
+        shared = {a.question.key: a.value for a in project.answers.all()}
+        assert shared == {"email": "a@x.org", "title": "wizard"}
+
+        mastodon_application = project.access_cases.get(
+            vlopse=self.mastodon
+        ).applications.get()
+        mastodon_answers = {
+            answer.question.key: answer.value for answer in mastodon_application.answers
+        }
+        assert mastodon_answers == {
+            "mastodon-email": "mastodon@x.org",
+            "mastodon-title": "wizard",
+        }
