@@ -36,6 +36,18 @@ def build_transformation(sth: dict[str, PlatformMapping]):
     return Transformation.from_raw(*sth.popitem())
 
 
+def build_transformer(raw_mapping: dict[str, PlatformMapping]) -> AnswerTransformer:
+    """A transformer for all rules of one platform's raw mapping."""
+    return AnswerTransformer(
+        build_mapping(raw_mapping),
+        [Transformation.from_raw(key, tgt) for key, tgt in raw_mapping.items()],
+    )
+
+
+def by_key(*answers: Answer) -> dict[str, Answer]:
+    return {a.question_id: a for a in answers}
+
+
 def test_missing_argument_gets_location_prepended():
     mapping: dict[str, PlatformMapping] = {
         "T1": PlatformMappingComplex(
@@ -176,14 +188,14 @@ def test_or_other():
             src=["org-role", "org-role-other"], operation="or-other"
         )
     }
-    transformer = AnswerTransformer(mapping)
+    transformer = build_transformer(mapping)
 
     def mapped(role, other):
         res = transformer.map(
-            [
+            by_key(
                 Answer(question_id="org-role", value=role),
                 Answer(question_id="org-role-other", value=other),
-            ]
+            )
         )
         assert isinstance(res[0], MappedAnswer), res
         return res[0].value
@@ -201,11 +213,11 @@ def test_or_other_needs_a_choice():
             src=["org-role", "org-role-other"], operation="or-other"
         )
     }
-    res = AnswerTransformer(mapping).map(
-        [
+    res = build_transformer(mapping).map(
+        by_key(
             Answer(question_id="org-role", value=None),
             Answer(question_id="org-role-other", value="x"),
-        ]
+        )
     )
     assert isinstance(res[0], MappingError)
 
@@ -224,8 +236,8 @@ def test_when_hidden():
     }
 
     def mapped(**answers):
-        res = AnswerTransformer(mapping).map(
-            [Answer(question_id=k, **v) for k, v in answers.items()]
+        res = build_transformer(mapping).map(
+            by_key(*(Answer(question_id=k, **v) for k, v in answers.items()))
         )
         return {r.question_id: getattr(r, "value", None) for r in res}
 
@@ -236,12 +248,12 @@ def test_when_hidden():
         "B27": "No collaborations, EU",
     }
 
-    # hidden without a default: nothing, as before (the operator rejects None)
+    # hidden without a default: nothing for it; join-* skips the empty part
     nothing = {"value": None, "hidden": True}
     assert mapped(**{"collab-list": nothing, "funding-sources": {"value": "EU"}}) == {
         "M27": None,
         "AE25": "None",
-        "B27": None,
+        "B27": "EU",
     }
 
     # shown but left empty: no default
