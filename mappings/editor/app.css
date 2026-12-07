@@ -348,3 +348,7 @@ summary[draggable="true"] { cursor: grab; }
 /* sidebar: mapping badge, then the handover badge of "on the platform" questions */
 .side-badges { display: inline-flex; gap: var(--sp-2xs); align-items: center; white-space: nowrap; }
 .badge .icon-xs { width: 12px; height: 12px; vertical-align: -2px; margin-right: 2px; }
+/* map-options: our option → the platform's */
+.vmap td { padding: 2px var(--sp-2xs); vertical-align: middle; }
+.vmap td:first-child { max-width: 28ch; }
+.vmap select.warn { border-color: var(--warning); }

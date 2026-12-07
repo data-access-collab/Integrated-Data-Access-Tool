@@ -554,7 +554,8 @@ def validate_constraints(where: str, rules: dict | None, errors: list[str]) -> N
             errors.append(f"{where}: {lo} is larger than {hi}")
 
 
-INPUT_TYPES = ["text", "file_upload", "date_select", "selection", "multi_select", "iso-3166-1", "list"]
+# amount: a number (idat's AmountField, e.g. funding-amount); its currency is a question of its own
+INPUT_TYPES = ["text", "file_upload", "date_select", "selection", "multi_select", "iso-3166-1", "list", "amount"]
 # "list": a MAIN question answered with one entry per collaborator, funding source …; its "card" holds the
 # item questions (see list_items). idat has no repeating input type yet: the seed exports it as "text".
 # on-platform: the researcher answers this on the platform's own form (a consent or agreement idat can't give for
@@ -836,6 +837,16 @@ def validate(data: dict) -> list[str]:
             elif set(wh) - set(q.get("src", [])):
                 errors.append(f"{p.get('name')} {q.get('key')}: when_hidden for {sorted(set(wh) - set(q.get('src', [])))}, "
                               f"which are not its MAIN sources")
+    for p in data.get("platforms", []):
+        for q in p.get("questions", []):
+            where = f"{p.get('name')} {q.get('key')}"
+            vm = q.get("value_map")
+            # map-options: our option -> the platform's; "*" is the fallback, "" drops an item
+            if vm is not None and not (isinstance(vm, dict) and all(
+                    isinstance(k, str) and isinstance(v, str) for k, v in vm.items())):
+                errors.append(f"{where}: value_map must be {{our option: the platform's}}")
+            if not isinstance(q.get("value", ""), str):
+                errors.append(f"{where}: value must be text")
     checklist_ids = {i["id"] for c in data.get("checklists", []) for i in c.get("items", [])}
     for key, m in mains.items():
         parent, seen = m.get("parent") or "", {key}

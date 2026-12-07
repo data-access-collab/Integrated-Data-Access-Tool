@@ -96,9 +96,21 @@ WB_TYPES = {
 }
 CATEGORY_LABELS = dict(gt.CATEGORY_LABELS)  # replaced by the labels set in the editor in main()
 MAINS: dict[str, dict] = {}  # MAIN questions by key, filled in main() (options_from in platform_config)
+IMPLEMENTED: set[str] = set(gt.implemented_operations())  # idat's operations (validation/operator.py)
 KEY_RE = re.compile(r"^[A-Za-z][\w-]*$")
 SKOS = {"exact": "skos:exactMatch", "close": "skos:closeMatch", "broader": "skos:broadMatch",
         "narrower": "skos:narrowMatch", "related": "skos:relatedMatch"}
+
+
+FUNDING_BY_TYPE = {"GOOGLE-gov-funding", "GOOGLE-priv-funding"}
+
+
+def type_translation(platform: dict) -> dict:
+    """The value_map of the form's map-options question on funding-type, or {}."""
+    for q in platform["questions"]:
+        if q.get("operation") == "map-options" and "funding-type" in q["src"] and q.get("value_map"):
+            return dict(q["value_map"])
+    return {}
 
 
 def platform_config(platform: dict, warn: list[str]) -> dict:
@@ -115,6 +127,26 @@ def platform_config(platform: dict, warn: list[str]) -> dict:
         if len(src) > 1 and not op:
             warn.append(f"{where}: {len(src)} MAIN sources but no operation; skipped")
             continue
+        # idat's load_mappings rejects an operation it doesn't implement, or one
+        # without what it needs: leave the question out instead of the whole platform
+        if op and op not in IMPLEMENTED:
+            warn.append(f"{where}: operation {op!r} not implemented in idat; skipped")
+            continue
+        value_map = {k: v for k, v in (q.get("value_map") or {}).items()}
+        if op in FUNDING_BY_TYPE:
+            # government / private funders: by the form's own translation of the funding types
+            # (Google G23), so the two questions can't disagree
+            value_map = type_translation(platform)
+            if not value_map:
+                warn.append(f"{where}: {op} needs the form's map-options question on funding-type; skipped")
+                continue
+        value = (q.get("value") or "").strip()
+        if op == "map-options" and not value_map:
+            warn.append(f"{where}: map-options without a value_map; skipped")
+            continue
+        if op == "set-value" and not value:
+            warn.append(f"{where}: set-value without a value; skipped")
+            continue
         # what this question receives for a source its show_when rule hid (overrides the MAIN default)
         hidden = {k: v for k, v in (q.get("when_hidden") or {}).items() if k in src and v}
         per_item = (q.get("list") or {}).get("mode") == "per-item"
@@ -123,13 +155,20 @@ def platform_config(platform: dict, warn: list[str]) -> dict:
         own_options = len(src) == 1 and not op and platform.get("route", "art40-12") == "art40-12" \
             and (MAINS.get(src[0]) or {}).get("options_from") == "platform"
         if op or hidden or per_item or own_options:
-            entry = {"src": src[0] if len(src) == 1 else src}
+            entry = {"src": src[0] if len(src) == 1 else src} if src else {"src": []}
             if per_item:
                 entry["per_item"] = True  # the form asks this once per item of the source's list
             if op:
                 entry["operation"] = op
             if hidden:
                 entry["when_hidden"] = hidden
+            if op == "map-options" or op in FUNDING_BY_TYPE:
+                entry["value_map"] = value_map
+            # the entry questions it takes from a list source (G44: names, G45: emails)
+            if op and (q.get("list") or {}).get("items"):
+                entry["item_fields"] = list(q["list"]["items"])
+            if op == "set-value":
+                entry["value"] = value
             if own_options:
                 entry["input_type"] = q["input_type"]
                 if q.get("options"):
@@ -930,7 +969,7 @@ def main() -> int:
 
     warn: list[str] = []
     diff: list[str] = []
-    implemented = set(gt.implemented_operations())
+    implemented = IMPLEMENTED
     used_ops = set()
     gran = granularity(data)
     if only12:

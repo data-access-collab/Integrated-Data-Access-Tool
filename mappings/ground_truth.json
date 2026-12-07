@@ -31,7 +31,7 @@
     {
       "key": "make-report",
       "description": "create research report based on template",
-      "implemented": false,
+      "implemented": true,
       "inputs": [
         {
           "key": "sections",
@@ -44,7 +44,7 @@
     {
       "key": "make-duration",
       "description": "substract start from end date",
-      "implemented": false,
+      "implemented": true,
       "inputs": [
         {
           "key": "start",
@@ -88,7 +88,7 @@
     {
       "key": "make-address",
       "description": "create full address",
-      "implemented": false,
+      "implemented": true,
       "inputs": [
         {
           "key": "parts",
@@ -372,12 +372,18 @@
     },
     {
       "key": "APPLE-funding-calc",
-      "description": "",
-      "inputs": [],
+      "description": "each funding source with its amount and share of the total (percentage), and the total; without shares when the sources are in different currencies",
+      "inputs": [
+        {
+          "key": "funding",
+          "label": "the funding sources",
+          "many": false
+        }
+      ],
       "platforms": [
         "apple"
       ],
-      "implemented": false
+      "implemented": true
     },
     {
       "key": "404-map-funding-nature",
@@ -476,7 +482,7 @@
       "description": "\"; \".join(inputs)",
       "inputs": [],
       "platforms": [],
-      "implemented": false
+      "implemented": true
     },
     {
       "key": "APPLE-confirm-purposelimit",
@@ -498,21 +504,33 @@
     },
     {
       "key": "GOOGLE-gov-funding",
-      "description": "",
-      "inputs": [],
+      "description": "the names of the funding sources whose type the form's funding-type translation (G23) makes \"Government agencies\"",
+      "inputs": [
+        {
+          "key": "funding",
+          "label": "the funding sources",
+          "many": false
+        }
+      ],
       "platforms": [
         "google"
       ],
-      "implemented": false
+      "implemented": true
     },
     {
       "key": "GOOGLE-priv-funding",
-      "description": "",
-      "inputs": [],
+      "description": "the names of the funding sources whose type the form's funding-type translation (G23) makes \"Private sector organizations\"",
+      "inputs": [
+        {
+          "key": "funding",
+          "label": "the funding sources",
+          "many": false
+        }
+      ],
       "platforms": [
         "google"
       ],
-      "implemented": false
+      "implemented": true
     },
     {
       "key": "GOOGLE-other-funding",
@@ -525,21 +543,48 @@
     },
     {
       "key": "GOOGLE-extract-same-org-collab-binary",
-      "description": "",
-      "inputs": [],
+      "description": "\"Yes\" if a collaborator is from the researcher's own organisation (collab-organisation = org-name), else \"No\"; \"No\" also when not collaborating",
+      "inputs": [
+        {
+          "key": "collaborating",
+          "label": "are you collaborating",
+          "many": false
+        },
+        {
+          "key": "collaborators",
+          "label": "the collaborators' list",
+          "many": false
+        },
+        {
+          "key": "own-org",
+          "label": "the researcher's organisation",
+          "many": false
+        }
+      ],
       "platforms": [
         "google"
       ],
-      "implemented": false
+      "implemented": true
     },
     {
       "key": "GOOGLE-extract-same-org-collab",
-      "description": "",
-      "inputs": [],
+      "description": "the collaborators from the researcher's own organisation, one line each, with the entry questions the platform question needs (G44 names, G45 emails)",
+      "inputs": [
+        {
+          "key": "collaborators",
+          "label": "the collaborators' list",
+          "many": false
+        },
+        {
+          "key": "own-org",
+          "label": "the researcher's organisation",
+          "many": false
+        }
+      ],
       "platforms": [
         "google"
       ],
-      "implemented": false
+      "implemented": true
     },
     {
       "key": "TIKTOK-map-org-type",
@@ -549,6 +594,26 @@
         "tiktok"
       ],
       "implemented": false
+    },
+    {
+      "key": "map-options",
+      "description": "our option(s) translated into the platform's by the question's table (value_map); \"*\" translates anything else, \"\" leaves an item out",
+      "implemented": true,
+      "inputs": [
+        {
+          "key": "choice",
+          "label": "choice question",
+          "many": false
+        }
+      ],
+      "platforms": []
+    },
+    {
+      "key": "set-value",
+      "description": "always the question's fixed text (value), whatever the answers",
+      "implemented": true,
+      "inputs": [],
+      "platforms": []
     }
   ],
   "main_questions": [
@@ -2015,7 +2080,7 @@
       "show_when": {
         "question": "collab-binary",
         "values": [
-          "No"
+          "Yes"
         ]
       },
       "card": {
@@ -2454,7 +2519,11 @@
           },
           {
             "key": "funding-amount",
-            "width": "full"
+            "width": "half"
+          },
+          {
+            "key": "funding-currency",
+            "width": "half"
           },
           {
             "key": "funding-nonfinancial",
@@ -4341,13 +4410,13 @@
     },
     {
       "key": "funding-amount",
-      "text": "Funding Amount in EUR",
+      "text": "Funding amount",
       "category": "funding_commercial_interests",
-      "input_type": "text",
+      "input_type": "amount",
       "options": [],
       "granularity": "platform-specific",
       "help": "",
-      "comments": "validate",
+      "comments": "a number; its currency is funding-currency (EUR preselected)",
       "orda": {
         "term": null,
         "match": "none",
@@ -4364,6 +4433,48 @@
       "edited": true,
       "tips": [],
       "cards": []
+    },
+    {
+      "key": "funding-currency",
+      "text": "Currency",
+      "category": "funding_commercial_interests",
+      "input_type": "selection",
+      "options": [
+        "EUR",
+        "USD",
+        "GBP",
+        "CHF",
+        "SEK",
+        "DKK",
+        "NOK",
+        "PLN",
+        "CZK",
+        "HUF",
+        "RON",
+        "BGN",
+        "ISK",
+        "JPY",
+        "CAD",
+        "AUD",
+        "CNY"
+      ],
+      "granularity": "platform-specific",
+      "help": "",
+      "comments": "of funding-amount; EUR is the first option, so it is preselected",
+      "orda": {
+        "term": null,
+        "match": "none",
+        "path": "",
+        "workbook": "",
+        "proposed": "",
+        "suggested": false
+      },
+      "parent": "",
+      "checklist": [],
+      "tips": [],
+      "cards": [],
+      "origin": "new",
+      "status": "draft"
     },
     {
       "key": "funding-nonfinancial",
@@ -4618,8 +4729,7 @@
       "category": "requested_data",
       "input_type": "selection",
       "options": [
-        "Yes",
-        "No"
+        "Yes"
       ],
       "granularity": "general",
       "help": "",
@@ -7368,11 +7478,15 @@
           "src": [
             "collab-binary"
           ],
-          "operation": "APPLE-collab-to-text",
+          "operation": "map-options",
           "relation": "same",
           "review": "done",
           "note": "",
-          "decided_by": "editor"
+          "decided_by": "editor",
+          "value_map": {
+            "Yes": "I am making this application as part of a team of researchers.",
+            "No": "I am making this application as an individual researcher."
+          }
         },
         {
           "key": "A4",
@@ -7647,11 +7761,14 @@
           "src": [
             "data-purposelimit"
           ],
-          "operation": "APPLE-confirm-purposelimit",
+          "operation": "map-options",
           "relation": "same",
           "review": "done",
           "note": "",
-          "decided_by": "editor"
+          "decided_by": "editor",
+          "value_map": {
+            "Yes": "I confirm that there is no other intended use of the data outside of this research."
+          }
         },
         {
           "key": "A15",
@@ -7773,7 +7890,8 @@
             "key": "funding-sources",
             "items": [
               "funding-source-name",
-              "funding-amount"
+              "funding-amount",
+              "funding-currency"
             ],
             "mode": "joined"
           }
@@ -9375,11 +9493,12 @@
           "conditions": [],
           "resolution": "mapped",
           "src": [],
-          "operation": "GOOGLE-always-new",
+          "operation": "set-value",
           "relation": "same",
           "review": "done",
           "note": "",
-          "decided_by": "editor"
+          "decided_by": "editor",
+          "value": "New Research Program Application"
         },
         {
           "key": "G3",
@@ -9465,11 +9584,21 @@
           "src": [
             "org-type"
           ],
-          "operation": "GOOGLE-make-org-type",
+          "operation": "map-options",
           "relation": "same",
           "review": "done",
           "note": "",
-          "decided_by": "editor"
+          "decided_by": "editor",
+          "value_map": {
+            "Academic (universities, colleges)": "Academic Institution",
+            "Independent research institute": "Independent Research Organization",
+            "Independent research lab": "Independent Research Organization",
+            "Government research body": "Government Affiliated Research Organization",
+            "Government agency": "Government Affiliated Research Organization",
+            "Intergovernmental agency": "Other [free form]",
+            "Nonprofit /NGO": "Non-Profit Organization / Charity / NGO",
+            "Other": "Other [free form]"
+          }
         },
         {
           "key": "G6",
@@ -9612,11 +9741,44 @@
           "src": [
             "org-addr-country"
           ],
-          "operation": "GOOGLE-map-to-country",
+          "operation": "map-options",
           "relation": "same",
           "review": "done",
           "note": "",
-          "decided_by": "editor"
+          "decided_by": "editor",
+          "value_map": {
+            "AT": "Austria",
+            "BE": "Belgium",
+            "BG": "Bulgaria",
+            "HR": "Croatia",
+            "CY": "Cyprus",
+            "CZ": "Czechia",
+            "DK": "Denmark",
+            "EE": "Estonia",
+            "FI": "Finland",
+            "FR": "France",
+            "DE": "Germany",
+            "GR": "Greece",
+            "HU": "Hungary",
+            "IE": "Ireland",
+            "IT": "Italy",
+            "LV": "Latvia",
+            "LT": "Lithuania",
+            "LU": "Luxembourg",
+            "MT": "Malta",
+            "NL": "Netherlands",
+            "PL": "Poland",
+            "PT": "Portugal",
+            "RO": "Romania",
+            "SK": "Slovakia",
+            "SI": "Slovenia",
+            "ES": "Spain",
+            "SE": "Sweden",
+            "IS": "Iceland",
+            "LI": "Liechtenstein",
+            "NO": "Norway",
+            "*": "* None of the below *"
+          }
         },
         {
           "key": "G11",
@@ -9932,11 +10094,24 @@
           "src": [
             "research-sysrisk-selection"
           ],
-          "operation": "GOOGLE-map-sysrisk",
+          "operation": "map-options",
           "relation": "same",
           "review": "done",
           "note": "",
-          "decided_by": "editor"
+          "decided_by": "editor",
+          "value_map": {
+            "Illegal content": "Illegal content: dissemination of illegal content such as child sexual abuse material or illegal hate speech or other types of misuse of services for criminal offences, and the conduct of illegal activities, such as the sale of products or services prohibited by law, including dangerous or counterfeit products, or illegally-traded animals.",
+            "↳ Illegal or unsafe products": "Illegal content: dissemination of illegal content such as child sexual abuse material or illegal hate speech or other types of misuse of services for criminal offences, and the conduct of illegal activities, such as the sale of products or services prohibited by law, including dangerous or counterfeit products, or illegally-traded animals.",
+            "Fundamental rights": "Fundamental rights: actual or foreseeable impact on the exercise of fundamental rights, including but not limited to human dignity, freedom of expression and of information, including media freedom and pluralism, the right to private life, data protection, the right to non-discrimination, the rights of the child and consumer protection.",
+            "↳ Discrimination\tDiscrimination": "Fundamental rights: actual or foreseeable impact on the exercise of fundamental rights, including but not limited to human dignity, freedom of expression and of information, including media freedom and pluralism, the right to private life, data protection, the right to non-discrimination, the rights of the child and consumer protection.",
+            "↳ Consumer protection": "Fundamental rights: actual or foreseeable impact on the exercise of fundamental rights, including but not limited to human dignity, freedom of expression and of information, including media freedom and pluralism, the right to private life, data protection, the right to non-discrimination, the rights of the child and consumer protection.",
+            "↳ Market distortion": "Fundamental rights: actual or foreseeable impact on the exercise of fundamental rights, including but not limited to human dignity, freedom of expression and of information, including media freedom and pluralism, the right to private life, data protection, the right to non-discrimination, the rights of the child and consumer protection.",
+            "Public health": "Public health: concerns relating to the design, functioning or use, including through manipulation, of very large online platforms and of very large online search engines with an actual or foreseeable negative effect on the protection of public health, minors and serious negative consequences to a person's physical and mental well-being, or on gender-based violence.",
+            "↳ Health misinformation": "Public health: concerns relating to the design, functioning or use, including through manipulation, of very large online platforms and of very large online search engines with an actual or foreseeable negative effect on the protection of public health, minors and serious negative consequences to a person's physical and mental well-being, or on gender-based violence.",
+            "Political processes": "Political processes: actual or foreseeable negative effects on democratic processes, civic discourse and electoral processes, as well as public security.",
+            "↳ Electoral / civic misinformation": "Political processes: actual or foreseeable negative effects on democratic processes, civic discourse and electoral processes, as well as public security.",
+            "Other": ""
+          }
         },
         {
           "key": "G22",
@@ -9990,11 +10165,21 @@
           "src": [
             "funding-type"
           ],
-          "operation": "GOOGLE-map-funding-nature",
+          "operation": "map-options",
           "relation": "same",
           "review": "done",
           "note": "",
-          "decided_by": "editor"
+          "decided_by": "editor",
+          "value_map": {
+            "Self-funded (i.e., by you or your organization),": "Self-funded (i.e., by your organization)",
+            "Academic Institutions": "Other third parties (besides your own organization)",
+            "Research institutions": "Other third parties (besides your own organization)",
+            "Governmental Institutions": "Government agencies",
+            "Commercial interests": "Private sector organizations",
+            "Non-profit entities": "Other third parties (besides your own organization)",
+            "Philanthropies": "Other third parties (besides your own organization)",
+            "Other third parties": "Other third parties (besides your own organization)"
+          }
         },
         {
           "key": "G24a",
@@ -10540,7 +10725,9 @@
           ],
           "resolution": "mapped",
           "src": [
-            "collab-list"
+            "collab-binary",
+            "collab-list",
+            "org-name"
           ],
           "operation": "GOOGLE-extract-same-org-collab-binary",
           "relation": "same",
@@ -10592,7 +10779,8 @@
           "condition_raw": "if G1 == Search AND G35 == Yes",
           "resolution": "mapped",
           "src": [
-            "collab-list"
+            "collab-list",
+            "org-name"
           ],
           "operation": "GOOGLE-extract-same-org-collab",
           "constraints": {
@@ -10644,7 +10832,8 @@
           "condition_raw": "if G1 == Search AND G35 == Yes",
           "resolution": "mapped",
           "src": [
-            "collab-list"
+            "collab-list",
+            "org-name"
           ],
           "operation": "GOOGLE-extract-same-org-collab",
           "constraints": {
@@ -12231,7 +12420,7 @@
           "src": [
             "discipline"
           ],
-          "operation": "set-discipline",
+          "operation": null,
           "relation": "same",
           "review": "done",
           "note": "",
@@ -12394,12 +12583,22 @@
           "src": [
             "org-type"
           ],
-          "operation": "META-make-org-tyoe",
+          "operation": "map-options",
           "relation": "same",
           "review": "done",
           "note": "",
           "decided_by": "editor",
-          "workbook_key": "M13"
+          "workbook_key": "M13",
+          "value_map": {
+            "Academic (universities, colleges)": "Academic institution",
+            "Independent research institute": "Independent research organization (IRO)",
+            "Independent research lab": "Independent research organization (IRO)",
+            "Government research body": "Government agency",
+            "Government agency": "Government agency",
+            "Intergovernmental agency": "Intergovernmental organization (IGO)",
+            "Nonprofit /NGO": "Non-governmental organization (NGO)",
+            "Other": "Other"
+          }
         },
         {
           "key": "M15",
@@ -12480,12 +12679,26 @@
           "src": [
             "org-role"
           ],
-          "operation": "META-map-org-role",
+          "operation": "map-options",
           "relation": "same",
           "review": "done",
           "note": "",
           "decided_by": "editor",
-          "workbook_key": "M16"
+          "workbook_key": "M16",
+          "value_map": {
+            "Professor": "Professor",
+            "Associate Professor": "Associate professor",
+            "Assistant Professor": "Assistant professor",
+            "Lecturer": "Lecturer",
+            "Postdoc": "Postdoctoral fellow",
+            "Staff Researcher": "Staff researcher",
+            "Independent / Non-academic Researcher": "Independent researcher",
+            "PhD Student": "PhD student",
+            "Master's Student": "Master’s student",
+            "Undergraduate Student": "Other",
+            "Developer / Engineer": "Other",
+            "Other": "Other"
+          }
         },
         {
           "key": "M18",
@@ -12597,7 +12810,7 @@
             "research-method",
             "research-outcomes"
           ],
-          "operation": null,
+          "operation": "make-report",
           "relation": "same",
           "review": "done",
           "note": "",
@@ -14173,11 +14386,22 @@
           "src": [
             "org-type"
           ],
-          "operation": "TIKTOK-map-org-type",
+          "operation": "map-options",
           "relation": "same",
           "review": "done",
-          "note": "SUGGESTED: asks which kind of organisation the applicant belongs to (academic institution / not-for-profit body), not independence from commercial interests: org-type fits (was src=['commercial-purpose-binary'])",
-          "decided_by": "editor"
+          "note": "",
+          "decided_by": "editor",
+          "value_map": {
+            "Academic (universities, colleges)": "Academic institution",
+            "Nonprofit /NGO": "Not-for-profit body, organization or association (based in the EU 27 Member States only)",
+            "Independent research institute": "Not-for-profit body, organization or association (based in the EU 27 Member States only)",
+            "Independent research lab": "Not-for-profit body, organization or association (based in the EU 27 Member States only)",
+            "Government research body": "Not-for-profit body, organization or association (based in the EU 27 Member States only)",
+            "Government agency": "Not-for-profit body, organization or association (based in the EU 27 Member States only)",
+            "Intergovernmental agency": "Not-for-profit body, organization or association (based in the EU 27 Member States only)",
+            "Other": "Not-for-profit body, organization or association (based in the EU 27 Member States only)",
+            "*": ""
+          }
         },
         {
           "key": "T3",
@@ -14440,11 +14664,25 @@
           "src": [
             "org-role"
           ],
-          "operation": "TIKTOK-map-org-role",
+          "operation": "map-options",
           "relation": "same",
           "review": "done",
           "note": "",
-          "decided_by": "editor"
+          "decided_by": "editor",
+          "value_map": {
+            "Professor": "Faculty member / Postdoc",
+            "Associate Professor": "Faculty member / Postdoc",
+            "Assistant Professor": "Faculty member / Postdoc",
+            "Lecturer": "Faculty member / Postdoc",
+            "Postdoc": "Faculty member / Postdoc",
+            "Staff Researcher": "Faculty member / Postdoc",
+            "Independent / Non-academic Researcher": "Non-academic researcher",
+            "PhD Student": "Research student",
+            "Master's Student": "Research student",
+            "Undergraduate Student": "Research student",
+            "Developer / Engineer": "Other",
+            "Other": "Other"
+          }
         },
         {
           "key": "T9",
@@ -14967,7 +15205,7 @@
             "discipline",
             "discipline-other"
           ],
-          "operation": "set-discipline",
+          "operation": "or-other",
           "relation": "same",
           "review": "done",
           "note": "",

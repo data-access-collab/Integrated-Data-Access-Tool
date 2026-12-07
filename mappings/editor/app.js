@@ -155,6 +155,49 @@ function whenHiddenRows(p, q, ref) {
   });
   return rows.join("");
 }
+// map-options: our options (of the MAIN source) translated into the platform question's. value_map
+// {ours: theirs}; "*" translates anything else, "" leaves the item out. set-value: one fixed text.
+const VM_ANY = "*";
+const VM_ADDED = new WeakMap(); // q -> values added in this session that have no translation yet
+const vmSourceOptions = (q) => [...new Set(q.src.flatMap((k) => mainOptions(mainByKey(k))))];
+function vmMissing(q) {
+  const vm = q.value_map || {};
+  if (VM_ANY in vm) return [];
+  return vmSourceOptions(q).filter((o) => !(o in vm));
+}
+function valueRows(p, q, ref) {
+  if (q.operation === "set-value") {
+    const v = q.value || "";
+    const ctl = (q.options || []).length
+      ? `<select data-a-input="set-value" ${ref} aria-label="Value"><option value="">— pick —</option>${q.options.map((x) => `<option ${x === v ? "selected" : ""}>${esc(x)}</option>`).join("")}</select>`
+      : `<input class="grow" style="flex:1" value="${esc(v)}" data-a-input="set-value" ${ref} placeholder="the text this question always gets" aria-label="Value">`;
+    return `<div class="edit-row"><span class="lbl">Value</span>${ctl}${v ? "" : `<span class="warn-text">no value: not exported</span>`}</div>`;
+  }
+  if (q.operation !== "map-options") return "";
+  const vm = q.value_map || {}; const target = q.options || [];
+  const keys = [...new Set([...vmSourceOptions(q), ...Object.keys(vm).filter((k) => k !== VM_ANY), ...(VM_ADDED.get(q) || [])])];
+  const ctl = (k) => {
+    const has = k in vm; const v = vm[k];
+    if (!target.length) return `<input class="grow" style="flex:1" value="${esc(v ?? "")}" data-a-input="vmap" data-k="${esc(k)}" ${ref}
+      placeholder="${k === VM_ANY ? "nothing (untranslated answers fail)" : "not translated"}" aria-label="Translation of ${esc(k)}">`;
+    return `<select data-a-input="vmap" data-k="${esc(k)}" ${ref} aria-label="Translation of ${esc(k)}" class="${has ? "" : "warn"}">
+      <option value="\u0001" ${has ? "" : "selected"}>${k === VM_ANY ? "— nothing: untranslated answers fail —" : "— not translated —"}</option>
+      <option value="" ${has && v === "" ? "selected" : ""}>(leave out)</option>
+      ${target.map((x) => `<option ${has && v === x ? "selected" : ""}>${esc(x)}</option>`).join("")}
+      ${has && v && !target.includes(v) ? `<option selected>${esc(v)}</option>` : ""}</select>`;
+  };
+  const row = (k, label) => `<tr><td>${label}</td><td>→</td><td>${ctl(k)}</td>
+    <td>${k !== VM_ANY && !vmSourceOptions(q).includes(k) ? `<button type="button" class="btn btn-small btn-ghost" data-a="vmap-del" data-k="${esc(k)}" ${ref} aria-label="Remove ${esc(k)}">×</button>` : ""}</td></tr>`;
+  const missing = vmMissing(q);
+  return `<div class="edit-row vmap-row"><span class="lbl" title="our option → ${esc(p.name)}'s option">Translation</span>
+    <div class="grow" style="flex:1"><table class="small vmap"><tbody>
+      ${keys.map((k) => row(k, esc(k))).join("")}
+      ${row(VM_ANY, `<span class="muted">anything else</span>`)}
+    </tbody></table>
+    <span class="chips"><input size="18" placeholder="add a value…" data-a-input="vmap-add" ${ref} aria-label="Add a value to translate">
+      ${missing.length ? `<span class="warn-text">${missing.length} option${missing.length > 1 ? "s" : ""} not translated</span>` : ""}
+      ${!keys.length ? `<span class="small muted">the MAIN source has no options: add the values it can take</span>` : ""}</span></div></div>`;
+}
 // options_from "platform": what each Art. 40(12) form asks, read-only (edit them on the platform question)
 function platformOptionsHtml(m) {
   const rows = optionSources(m);
@@ -478,7 +521,8 @@ function progress(p) {
     if (q.resolution === "on-platform") {
       const ready = !handoverGaps(q).length; const reviewed = q.review === "done";
       c.hand.total++; c.hand.ready += ready; c.hand.reviewed += reviewed; c.hand.complete += ready && reviewed;
-    } else { c.total++; if (q.review === "done") c.done++; }
+    // "not needed" is a decision that needs no review tick: it counts as done
+    } else { c.total++; if (q.review === "done" || q.resolution === "not-needed") c.done++; }
   }
   return c;
 }
@@ -900,6 +944,7 @@ function issues() {
     mappedNoSrc: { title: "Optional questions mapped without MAIN source or operation (not exported)", tone: "warning", items: [] },
     multi: { title: "Several MAIN sources but no operation (not exported)", tone: "warning", items: [] },
     unimpl: { title: "Operation used but not implemented in idat (validation/operator.py)", tone: "warning", items: [] },
+    vmap: { title: "Translations (map-options) or fixed values (set-value) missing: untranslated answers fail in idat", tone: "warning", items: [] },
     cond: { title: "Conditions that are free text only (not exported)", tone: "warning", items: [] },
     keys: { title: "MAIN keys that are not valid identifiers", tone: "warning", items: [] },
     unused: { title: "MAIN questions not used by any platform", tone: "info", items: [] },
@@ -951,6 +996,12 @@ function issues() {
     if (q.resolution === "mapped" && !q.src.length && !q.operation && q.required === false) g.mappedNoSrc.items.push({ text: label, href });
     if (q.resolution === "mapped" && q.src.length > 1 && !q.operation) g.multi.items.push({ text: `${label} [${q.src.join(", ")}]`, href });
     if (q.resolution === "mapped" && q.operation && !isImplemented(q.operation)) g.unimpl.items.push({ text: `${q.operation} — ${label}`, href });
+    if (q.resolution === "mapped" && q.operation === "map-options") {
+      const miss = vmMissing(q);
+      if (!Object.keys(q.value_map || {}).length) g.vmap.items.push({ text: `${label}: no translations (not exported)`, href });
+      else if (miss.length) g.vmap.items.push({ text: `${label}: ${miss.length} not translated (${miss.slice(0, 4).join(" · ")}${miss.length > 4 ? " …" : ""})`, href });
+    }
+    if (q.resolution === "mapped" && q.operation === "set-value" && !q.value) g.vmap.items.push({ text: `${label}: no value (not exported)`, href });
     if (q.condition_raw && !q.conditions.length) g.cond.items.push({ text: `${p.name} ${q.key}: “${q.condition_raw}”`, href });
     if (/^CHECK/.test(q.note || "")) g.flagged.items.push({ text: `${p.name} ${q.key}: ${q.note}`, href });
     if (q.decided_by === "suggestion") g.suggested.items.push({ text: `${p.name} ${q.key}: ${q.note || q.src.join(", ")}`, href });
@@ -1194,7 +1245,7 @@ function renderPlatform(slug, params) {
 }
 function visibleQuestions(p) {
   const s = S.f.pSearch.toLowerCase();
-  return p.questions.filter((q) => (!S.f.pRes || q.resolution === S.f.pRes) && (!S.f.pTodo || q.review !== "done")
+  return p.questions.filter((q) => (!S.f.pRes || q.resolution === S.f.pRes) && (!S.f.pTodo || (q.review !== "done" && q.resolution !== "not-needed"))
     && (!s || q.key.toLowerCase().includes(s) || q.text.toLowerCase().includes(s) || q.src.some((k) => k.includes(s))));
 }
 function qlistHtml(p) {
@@ -1262,6 +1313,7 @@ function qrowHtml(p, q) {
         ${unimpl ? `<span class="warn-text">not implemented in idat</span>` : ""}
         ${arity ? `<span class="warn-text">${esc(arity)}</span>` : ""}
         ${offPlatform ? `<span class="warn-text">assigned to ${esc(op.platforms.map((sl) => platformBySlug(sl)?.name || sl).join(", "))} only</span>` : ""}</div>
+      ${valueRows(p, q, ref)}
       ${whenHiddenRows(p, q, ref)}
       ${listRows(q, ref)}
       ${partsRows(q, ref)}` : ""}
@@ -2449,6 +2501,11 @@ const actions = {
     q.resolution = el.dataset.res; touch(q);
     markDirty(); rerenderRow(p, q);
   },
+  "vmap-del"(el) {
+    const q = S.reg[+el.dataset.o]; const k = el.dataset.k;
+    VM_ADDED.get(q)?.delete(k);
+    if (q.value_map && k in q.value_map) { const vm = { ...q.value_map }; delete vm[k]; if (Object.keys(vm).length) q.value_map = vm; else delete q.value_map; }
+    touch(q); markDirty(); rerenderRow(S.reg[+el.dataset.p], q); },
   "src-del"(el) {
     const q = S.reg[+el.dataset.o]; const [gone] = q.src.splice(+el.dataset.i, 1);
     syncList(q);
@@ -2733,6 +2790,22 @@ function bind() {
       else c.value = condList(c.operator) ? condValueFor(c.operator, el.value) : el.value;
       touch(q); markDirty();
       if (f !== "value" || el.tagName === "SELECT") rerenderRow(S.reg[+el.dataset.p], q);
+    }
+    else if (["vmap", "vmap-add", "set-value"].includes(el.dataset.aInput)) {
+      const q = S.reg[+el.dataset.o];
+      if (el.dataset.aInput === "set-value") { const v = el.value.trim(); if (v) q.value = v; else delete q.value; }
+      else if (el.dataset.aInput === "vmap-add") {
+        // shown as a row until it gets a translation (only translations are stored)
+        const k = el.value.trim(); if (!k || k === VM_ANY) return;
+        VM_ADDED.set(q, new Set([...(VM_ADDED.get(q) || []), k]));
+      }
+      else {
+        const vm = { ...(q.value_map || {}) }; const k = el.dataset.k;
+        if (el.value === "\u0001" || (el.tagName !== "SELECT" && !el.value.trim())) delete vm[k]; else vm[k] = el.tagName === "SELECT" ? el.value : el.value.trim();
+        if (Object.keys(vm).length) q.value_map = vm; else delete q.value_map;
+      }
+      touch(q); markDirty();
+      if (el.dataset.p) rerenderRow(S.reg[+el.dataset.p], q); else route();
     }
     else if (el.dataset.aInput === "wh") {
       const q = S.reg[+el.dataset.o]; const v = el.value.trim();
