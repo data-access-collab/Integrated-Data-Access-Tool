@@ -47,3 +47,26 @@ class TestMappingCreationForm(TestCase):
         assert form.errors["configuration"][0] == _(
             "Select a valid choice. That choice is not one of the available choices."
         )
+
+    def test_rule_with_extras_is_valid(self):
+        form = AdminMappingRuleForm(
+            {
+                "rule": {"test1": {"src": "foo", "when_hidden": {"foo": "none"}}},
+                "configuration": self.config.pk,
+            }
+        )
+
+        assert form.is_valid(), form.errors
+        model: MappingRule = form.save()
+        assert model.when_hidden == {"foo": "none"}
+
+    def test_invalid_extras_are_reported_on_the_rule(self):
+        form = AdminMappingRuleForm(
+            {
+                "rule": {"test1": {"src": "foo", "input_type": "dropdown"}},
+                "configuration": self.config.pk,
+            }
+        )
+
+        assert not form.is_valid()
+        assert list(form.errors) == ["rule"]

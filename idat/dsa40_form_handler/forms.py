@@ -1,28 +1,48 @@
 from typing import Any
 
+from django.core.exceptions import NON_FIELD_ERRORS
 from django.db import transaction
 from django.forms import JSONField, ModelForm, ValidationError
 
 from .models import Condition, MappingRule, VLOPSEMappingConfiguration
 
-RULE_FORMAT = '{"tgt": "src", "tgt2": {"operation": "...", "src": "..." | [...]}}'
+RULE_FORMAT = (
+    '{"tgt": "src", "tgt2": {"operation": "...", "src": "..." | [...], '
+    '"when_hidden": {"src": "..."}, "per_item": true, "input_type": "...", '
+    '"options": [...]}}'
+)
 CONDITION_FORMAT = (
     '{"field": [{"question_id": "...", "operator": "...", "value": ...}, ...]}'
 )
 CONDITION_KEYS = {"question_id", "operator", "value"}
+# keys of a rule's long form beside operation and src, as written by the mapper's
+# export (mappings/tools/export_idat.py), with their MappingRule defaults
+RULE_EXTRAS: dict[str, Any] = {
+    "when_hidden": {},
+    "per_item": False,
+    "input_type": "",
+    "options": [],
+}
+RULE_EXTRA_TYPES: dict[str, type] = {
+    "when_hidden": dict,
+    "per_item": bool,
+    "input_type": str,
+    "options": list,
+}
 
 
-def parse_rule(spec: Any) -> tuple[str, list[Any]]:
-    """Return (operation, src) for one rule value, short or long form."""
+def parse_rule(spec: Any) -> dict[str, Any]:
+    """The MappingRule fields of one rule value, short or long form: operation,
+    args, and the extras (RULE_EXTRAS) with their defaults."""
     if isinstance(spec, str):
         # Short form: "X2": "email-inst"
-        return "id", [spec]
+        return {"operation": "id", "args": [spec], **RULE_EXTRAS}
     if not isinstance(spec, dict):
         msg = "Rule must be a string or an object."
         raise ValidationError(msg)
 
-    # Long form: "X1": {"operation": "join-space", "src": [...] | "..."}
-    unknown = set(spec) - {"operation", "src"}
+    # Long form: "X1": {"operation": "join-space", "src": [...] | "...", ...}
+    unknown = set(spec) - {"operation", "src", *RULE_EXTRAS}
     if unknown:
         msg = f"Unknown keys: {', '.join(sorted(unknown))}"
         raise ValidationError(msg)
@@ -36,15 +56,46 @@ def parse_rule(spec: Any) -> tuple[str, list[Any]]:
     if not isinstance(src, list):
         msg = '"src" must be a string or a list.'
         raise ValidationError(msg)
-    return operation, src
+    fields = {"operation": operation, "args": src}
+    for key, default in RULE_EXTRAS.items():
+        value = spec.get(key, default)
+        if not isinstance(value, RULE_EXTRA_TYPES[key]):
+            msg = f'"{key}" must be a {RULE_EXTRA_TYPES[key].__name__}.'
+            raise ValidationError(msg)
+        fields[key] = value
+    return fields
 
 
 def serialize_rule(rule: MappingRule) -> dict[str, Any]:
+    """The rule as parse_rule reads it: the short form when it is a plain
+    pass-through of one source, else the long form with the extras that are set."""
     args = rule.args
-    if rule.operation == "id" and len(args) == 1 and isinstance(args[0], str):
+    extras = {
+        key: getattr(rule, key)
+        for key, default in RULE_EXTRAS.items()
+        if getattr(rule, key) != default
+    }
+    if (
+        rule.operation == "id"
+        and len(args) == 1
+        and isinstance(args[0], str)
+        and not extras
+    ):
         return {rule.target: args[0]}
     src = args[0] if len(args) == 1 and isinstance(args[0], str) else args
-    return {rule.target: {"operation": rule.operation, "src": src}}
+    return {rule.target: {"operation": rule.operation, "src": src, **extras}}
+
+
+def error_messages(e: ValidationError) -> list[str]:
+    """The messages of a model's ValidationError, each with its field if it has one
+    ("input_type: Value 'x' is not a valid choice.")."""
+    if not hasattr(e, "error_dict"):
+        return e.messages
+    return [
+        m if field == NON_FIELD_ERRORS else f"{field}: {m}"
+        for field, messages in e.message_dict.items()
+        for m in messages
+    ]
 
 
 def parse_condition_list(checks: Any) -> list[dict[str, Any]]:
@@ -94,11 +145,12 @@ class AdminConfigForm(ModelForm):
         errors: list[ValidationError] = []
         for target, spec in self._get_object("mappings").items():
             try:
-                operation, src = parse_rule(spec)
-                rule = MappingRule(target=target, operation=operation, args=src)
+                rule = MappingRule(target=target, **parse_rule(spec))
                 rule.full_clean(exclude=["configuration"])
             except ValidationError as e:
-                errors.extend(ValidationError(f"{target}: {m}") for m in e.messages)
+                errors.extend(
+                    ValidationError(f"{target}: {m}") for m in error_messages(e)
+                )
             else:
                 rules.append(rule)
         if errors:
@@ -152,7 +204,8 @@ class AdminConfigForm(ModelForm):
 
 class AdminMappingRuleForm(ModelForm):
     rule = JSONField(
-        help_text='{"tgt": "src"} or {"tgt": {"operation": "...", "src": ...}}'
+        help_text='{"tgt": "src"} or {"tgt": {"operation": "...", "src": ..., '
+        '"when_hidden": {...}, "per_item": ..., "input_type": "...", "options": [...]}}'
     )
 
     class Meta:
@@ -164,21 +217,27 @@ class AdminMappingRuleForm(ModelForm):
         if self.instance.pk:
             self.initial["rule"] = serialize_rule(self.instance)
 
-    def clean_rule(self) -> tuple[str, str, list[Any]]:
+    def clean_rule(self) -> tuple[str, dict[str, Any]]:
         data = self.cleaned_data["rule"]
         if not isinstance(data, dict) or len(data) != 1:
             msg = "Rule must be an object with exactly one key."
             raise ValidationError(msg)
         ((target, spec),) = data.items()
-        return target, *parse_rule(spec)
+        return target, parse_rule(spec)
 
     def clean(self) -> dict[str, Any]:
         super().clean()
         if "rule" in self.cleaned_data:
-            target, operation, args = self.cleaned_data["rule"]
+            target, fields = self.cleaned_data["rule"]
             self.instance.target = target
-            self.instance.operation = operation
-            self.instance.args = args
+            for name, value in fields.items():
+                setattr(self.instance, name, value)
+            # the rule's fields aren't form fields, so the ModelForm doesn't
+            # check them (e.g. input_type's choices): report them on "rule"
+            try:
+                self.instance.clean_fields(exclude=["configuration"])
+            except ValidationError as e:
+                self.add_error("rule", error_messages(e))
         return self.cleaned_data
 
 
