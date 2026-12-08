@@ -372,6 +372,10 @@ AUDITLOG_INCLUDE_TRACKING_MODELS = (
     "dsa40_form_handler.DSAQuestion",
     "dsa40_form_handler.VLOPSEQuestion",
     "dsa40_wizard.WizardInfo",
+    # Configuration models managed in the admin
+    "dsa40_form_handler.Condition",
+    "dsa40_form_handler.MappingRule",
+    "dsa40_form_handler.VLOPSEMappingConfiguration",
     # Research projects and their cases
     "dsa40_applications.ResearchProject",
     "dsa40_applications.AccessCase",
