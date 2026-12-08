@@ -1,11 +1,12 @@
 {
   "mappings": {
-    "A1": {
+    "Z1": {
       "src": ["first-name", "last-name"],
       "operation": "join-space"
     },
-    "A2": "email-inst",
-    "A3": "prev-experience"
+    "Z2": "email-inst",
+    "Z3": "prev-experience",
+    "Z4": "cv"
   },
   "conditions": {
     "email-inst": [
