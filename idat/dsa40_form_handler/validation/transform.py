@@ -40,16 +40,26 @@ class TransformationError(Exception):
 class Transformation:
     mapping: Mapping
     operator: AbstractOperator
+    # DSA key -> what this platform question receives when show_when hid that
+    # question; overrides DSAQuestion.when_hidden (see fill_hidden)
+    when_hidden: dict[str, str]
 
-    def __init__(self, mapping: Mapping, operator: AbstractOperator) -> None:
+    def __init__(
+        self,
+        mapping: Mapping,
+        operator: AbstractOperator,
+        when_hidden: dict[str, str] | None = None,
+    ) -> None:
         self.mapping = mapping
         self.operator = operator
+        self.when_hidden = when_hidden or {}
 
     @classmethod
     def from_raw(cls, key: str, tgt: PlatformMapping) -> Transformation:
         operator = hydrate_operator(tgt)
         mapping = hydrate_mapping(key, tgt)
-        return cls(mapping, operator)
+        when_hidden = {} if isinstance(tgt, str) else tgt.when_hidden
+        return cls(mapping, operator, when_hidden)
 
     @property
     def vlopse_id(self) -> str:
@@ -86,6 +96,17 @@ class Transformation:
                 cause=cause["message"],
             ) from e
         return result
+
+
+def fill_hidden(answer: Answer, overrides: dict[str, str]) -> Answer:
+    """What a platform question receives for an answer its show_when rule hid: the
+    mapping's override for that question, else the question's when_hidden, else
+    nothing (the answer unchanged). Answers that were asked stay as they are, also
+    when empty."""
+    if not answer.hidden:
+        return answer
+    value = overrides.get(answer.question_id, answer.when_hidden)
+    return answer if value is None else answer.model_copy(update={"value": value})
 
 
 class AnswerTransformer:
@@ -131,10 +152,14 @@ class AnswerTransformer:
     ) -> MappingError | MappedAnswer:
         question_id = transformation.vlopse_id
 
+        # in the rule's src order: operators get positional values, and the mapping
+        # defines their slots by position (make-duration: start, end). Answers that
+        # show_when hid get their when_hidden value (or the mapping's override)
+        # before they are checked and transformed
         args = [
-            answer
-            for q_id, answer in answers.items()
-            if q_id in transformation.mapping.dsa_ids
+            fill_hidden(answers[q_id], transformation.when_hidden)
+            for q_id in transformation.mapping.dsa_ids
+            if q_id in answers
         ]
         try:
             self.check_required_are_present(transformation.mapping, args)

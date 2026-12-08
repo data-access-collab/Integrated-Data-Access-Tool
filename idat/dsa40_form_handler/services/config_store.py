@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 
 from idat.dsa40_form_handler.models import (
     Condition,
+    DSAQuestion,
     MappingRule,
     VLOPSEMappingConfiguration,
 )
@@ -41,11 +42,28 @@ class ConfigService:
     def load_transformations(
         self, config: VLOPSEMappingConfiguration
     ) -> list[Transformation]:
-        return [self._to_transformation(rule) for rule in config.mappings.all()]
+        rules = list(config.mappings.all())
+        # make-report heads each source's paragraph with that question's text
+        keys = {a for rule in rules for a in rule.args if isinstance(a, str)}
+        texts = dict(
+            DSAQuestion.objects.filter(key__in=keys).values_list("key", "text")
+        )
+        return [self._to_transformation(rule, texts) for rule in rules]
 
-    def _to_transformation(self, rule: MappingRule) -> Transformation:
-        operator = get_operator_by_identifier(rule.operation)
-        return Transformation(Mapping(rule.target, rule.args), operator)
+    def _to_transformation(
+        self, rule: MappingRule, texts: dict[str, str] | None = None
+    ) -> Transformation:
+        texts = texts or {}
+        operator = get_operator_by_identifier(
+            rule.operation,
+            value_map=rule.value_map,
+            value=rule.value,
+            headings=[texts.get(a, a) for a in rule.args],
+            item_fields=rule.item_fields,
+        )
+        return Transformation(
+            Mapping(rule.target, rule.args), operator, rule.when_hidden
+        )
 
     def load_conditions(
         self, vlopses: QuerySet[Vlopse]

@@ -4,7 +4,7 @@
 
   Props:
     title     question
-    slot      answer
+    slot      answer; for help.json text: {{ tip.body|help_markup }} (bold, italic, links, lists)
     expanded  boolean attribute: open on page load
     tip       help-tip id; the accordion opens and scrolls into view when a field's help
               icon dispatches "help-tip" with this id (see <c-field-layout> help-tip)
@@ -17,6 +17,7 @@
       <c-help.accordion title="How detailed should my research question be?" tip="research-question" expanded>
         Platforms assess whether your question relates to systemic risks in the EU …
       </c-help.accordion>
+      <c-help.accordion :title="tip.title" :tip="tip.id">{{ tip.body|help_markup }}</c-help.accordion>
     </div>
 {% endcomment %}
 
@@ -52,7 +53,7 @@
     {% if tip %}id="help-{{ tip }}-body"{% endif %}
     {% if not expanded %}hidden{% endif %}
     x-bind:hidden="!open"
-    class="px-lg pb-md type-body-md text-secondary"
+    class="help-text px-lg pb-md type-body-md text-secondary"
   >
     {{ slot }}
   </div>

@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import json
+
 import pytest
-from django.test import TestCase
+from django.test import SimpleTestCase, TestCase
 
 from idat.dsa40_form_handler.forms import AdminConfigForm
 from idat.dsa40_form_handler.models import (
@@ -17,9 +19,48 @@ from idat.dsa40_form_handler.tests.factories import (
 from idat.dsa40_wizard.services.preview import (
     build_application_preview,
     build_mapping_input,
+    to_mapping_input_value,
 )
 from idat.vlopse.models import Vlopse
 from idat.vlopse.tests.factories import VlopseFactory
+
+
+class MappingInputTests(SimpleTestCase):
+    def test_unanswered_is_none(self):
+        for value in (None, "", "  ", [], {}):
+            with self.subTest(value=value):
+                self.assertIsNone(to_mapping_input_value(value, InputType.TEXT))
+
+    def test_file_metadata_stays_json(self):
+        meta = {"name": "cv.pdf", "size": 1, "type": "application/pdf", "sha256": "a"}
+        self.assertEqual(
+            json.loads(to_mapping_input_value(meta, InputType.FILE_UPLOAD)), meta
+        )
+
+    def test_not_asked_questions_are_marked_with_their_default(self):
+        mapping_input = build_mapping_input(
+            {"collab-binary": "No", "collab-list": "", "org-role-other": "stale"},
+            {},
+            {
+                "collab-list": "No collaborations are planned",
+                "org-role-other": "",
+                "x": "",
+            },
+        )
+
+        self.assertTrue(all(key == i.question_id for key, i in mapping_input.items()))
+        self.assertEqual(
+            [
+                (i.question_id, i.value, i.hidden, i.when_hidden)
+                for i in mapping_input.values()
+            ],
+            [
+                ("collab-list", None, True, "No collaborations are planned"),
+                ("org-role-other", None, True, None),
+                ("x", None, True, None),
+                ("collab-binary", "No", False, None),
+            ],
+        )
 
 
 class BuildApplicationPreviewTests(TestCase):
@@ -80,6 +121,19 @@ class BuildApplicationPreviewTests(TestCase):
         self.assertEqual(preview.mapping_errors, {})
         self.assertEqual(preview.form["m-name"].value(), "Pirmin Passugg")
         self.assertEqual(preview.form["m-country"].value(), "DEU")
+
+    def test_question_show_when_hid_sends_its_when_hidden_value(self):
+        # not asked: the platform receives the question's when_hidden ("CH"),
+        # transformed like an answer
+        mapping_input = build_mapping_input(
+            {"first-name": "Pirmin", "last-name": "Passugg", "country": "DE"},
+            {"country": InputType.ISO_3166_1},
+            {"country": "CH"},
+        )
+        preview = build_application_preview(self.vlopse, mapping_input)
+
+        self.assertEqual(preview.mapping_errors, {})
+        self.assertEqual(preview.form["m-country"].value(), "CHE")
 
     def test_unusable_answer_is_reported_with_the_question_text(self):
         preview = self.build(
