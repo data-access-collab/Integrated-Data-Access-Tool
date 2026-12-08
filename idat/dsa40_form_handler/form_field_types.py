@@ -111,7 +111,60 @@ class DateSelect(BaseModel):
     type: Literal["date_select"]
 
 
-ConstraintConfig = Annotated[Selection | Text | ISO_3166_1, Field(discriminator="type")]
+class ListEntryQuestion(BaseModel):
+    """One question of each entry of a list, and its width in the entry's layout:
+    "half"-width questions next to each other share a row."""
+
+    key: str
+    width: Literal["full", "half"] = "full"
+
+
+class ListConfig(BaseModel):
+    """A list question (input_type "list", e.g. collab-list, funding-sources),
+    answered in entries (Figma: Form / Item Block). Each entry asks the entry
+    questions, DSAQuestions of their own; the answer is a list of entries
+    ({entry question key: value}). From the mapper's card.
+
+    - noun / add_label: "researcher" / "Add researcher"
+    - name_from: the entry questions that name an entry in its header ("Ada
+      Lovelace"); "New {noun}" until they are answered
+    - min / max: how many entries (max: also the lowest of the selected
+      platforms, MappingRule.max_items)
+    - link_by: the entry question that identifies a registered researcher
+      (collab-email); not used yet
+    """
+
+    type: Literal["list"]
+    entries: list[ListEntryQuestion] = Field(min_length=1)
+    noun: str = "entry"
+    add_label: str = ""
+    name_from: list[str] = []
+    min: int = Field(default=0, ge=0)
+    max: int | None = Field(default=None, ge=1)
+    link_by: str = ""
+
+    @property
+    def keys(self) -> list[str]:
+        return [e.key for e in self.entries]
+
+    @property
+    def nouns(self) -> str:
+        """The noun in the plural ("researchers", "funding sources")."""
+        return f"{self.noun}s"
+
+    def validate_answer(self, value: object) -> str | None:
+        if not isinstance(value, list) or not all(isinstance(e, dict) for e in value):
+            return "Expected a list of entries"
+        if len(value) < self.min:
+            return f"At least {self.min} {self.noun}(s) needed"
+        if self.max is not None and len(value) > self.max:
+            return f"At most {self.max} {self.noun}(s) allowed"
+        return None
+
+
+ConstraintConfig = Annotated[
+    Selection | Text | ISO_3166_1 | ListConfig, Field(discriminator="type")
+]
 
 
 config_adapter = TypeAdapter(ConstraintConfig)

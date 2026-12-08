@@ -31,6 +31,7 @@ from idat.dsa40_wizard.forms import (
     add_controlling_questions,
 )
 from idat.dsa40_wizard.help import HelpTips, find_help_tips
+from idat.dsa40_wizard.lists import fold_entry_questions, list_options
 from idat.dsa40_wizard.services.preview import build_application_previews
 from idat.dsa40_wizard.state import (
     DRAFT_UNAVAILABLE_HEADER,
@@ -115,10 +116,13 @@ def build_questionaire(vlopse: QuerySet[Vlopse]) -> Questionaire:
 
 def get_mapped_vlopse_questions(vlopse_ids: list[int]) -> list[FormQuestion]:
     """The DSA questions the selected VLOPSEs map to, each required if at least one
-    of them requires it, plus the questions those depend on (show_when).
+    of them requires it, plus the questions those depend on (show_when). Entry
+    questions of a list are asked within the list (fold_entry_questions).
     """
     vlopses = Vlopse.objects.filter(id__in=vlopse_ids)
-    return add_controlling_questions(build_questionaire(vlopses).dsa_questions())
+    return add_controlling_questions(
+        fold_entry_questions(build_questionaire(vlopses).dsa_questions())
+    )
 
 
 def has_vlopse_configs(state: WizardState) -> bool:
@@ -381,8 +385,10 @@ class QuestionsStep(WizardFormStep):
         return None
 
     def get_form_kwargs(self) -> dict[str, Any]:
+        form_questions = self.form_questions()
         return {
-            "form_questions": self.form_questions(),
+            "form_questions": form_questions,
+            "list_options": list_options(self.state["vlopses"], form_questions),
             "initial": self.state["answers"],
         }
 
