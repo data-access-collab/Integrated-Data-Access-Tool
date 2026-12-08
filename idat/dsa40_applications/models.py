@@ -3,13 +3,15 @@ logged-in user submits it."""
 
 from __future__ import annotations
 
+import hashlib
 from pathlib import PurePath
 from typing import TYPE_CHECKING, ClassVar
 
 from django.conf import settings
 from django.db import models, transaction
-from django.db.models import Q
+from django.db.models import Max, Q
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 from idat.dsa40_applications.states import (
     INDEPENDENT_CASE_STATES,
@@ -49,7 +51,6 @@ class ResearchProject(models.Model):
     created_on = models.DateTimeField(auto_now_add=True)
 
     files: QuerySet[VersionedUploadedFile]
-    answers: QuerySet[DSAAnswer]
     access_cases: QuerySet[AccessCase]
 
     class Meta:
@@ -57,6 +58,10 @@ class ResearchProject(models.Model):
 
     def __str__(self) -> str:
         return f"{self.title}"
+
+    @property
+    def answers(self) -> QuerySet[DSAAnswer]:
+        return DSAAnswer.objects.filter(project=self)
 
 
 class CaseEvent(models.Model):
@@ -306,7 +311,9 @@ class Answer(models.Model):
     in case of file, value returns `VersionedUploadedFile`."""
 
     _value = models.TextField()
-    files: QuerySet[VersionedUploadedFile]
+    file = models.ForeignKey(
+        "VersionedUploadedFile", on_delete=models.PROTECT, blank=True, null=True
+    )
 
     question: DSAQuestion | VLOPSEQuestion
 
@@ -319,7 +326,7 @@ class Answer(models.Model):
     @property
     def value(self) -> str | VersionedUploadedFile | None:
         if self.should_have_file_answer():
-            return self.files.first()
+            return self.file
         return self._value
 
 
@@ -330,7 +337,6 @@ class DSAAnswer(Answer):
     question = models.ForeignKey(
         DSAQuestion,
         on_delete=models.PROTECT,
-        db_index=True,
     )
 
     project = models.ForeignKey(
@@ -340,6 +346,7 @@ class DSAAnswer(Answer):
     )
 
     class Meta:
+        indexes = [models.Index(fields=["question"])]
         constraints = [
             models.UniqueConstraint(
                 fields=["project", "question"],
@@ -357,7 +364,6 @@ class VLOPSEAnswer(Answer):
         VLOPSEQuestion,
         max_length=16,
         on_delete=models.PROTECT,
-        db_index=True,
     )
 
     application = models.ForeignKey(
@@ -365,6 +371,7 @@ class VLOPSEAnswer(Answer):
     )
 
     class Meta:
+        indexes = [models.Index(fields=["question"])]
         constraints = [
             models.UniqueConstraint(
                 fields=["application", "question"],
@@ -375,83 +382,84 @@ class VLOPSEAnswer(Answer):
 
 class VersionedUploadedFile(models.Model):
     """Provides both access to uploaded files and their version history.
-    Currently linked to a specific answer to either `DSAQuestion` or `VLOPSEQuestion`
+    They are scoped by project and versioned by (project, name). Answers may
+    refer to a specific version in their file attribute.
     """
 
-    # TODO: Autoincrement on save
-    # TODO: remove link to answer and use project / case
-    # TODO: Create super class UploadedFile.
-    dsa_answer = models.ForeignKey(
-        DSAAnswer, null=True, blank=True, on_delete=models.CASCADE, related_name="files"
-    )
-    vlopse_answer = models.ForeignKey(
-        VLOPSEAnswer,
-        null=True,
-        blank=True,
-        on_delete=models.CASCADE,
-        related_name="files",
-    )
     name = models.CharField(max_length=255, blank=True)
+    data = models.BinaryField()
+    uploaded_at = models.DateTimeField(auto_now_add=True)
     creator = models.ForeignKey(
         User, on_delete=models.DO_NOTHING, related_name="documents"
     )
-    version = models.PositiveIntegerField(editable=False)
 
     project = models.ForeignKey(
         ResearchProject,
         on_delete=models.CASCADE,
         related_name="files",
     )
-    data = models.BinaryField()
-    uploaded_at = models.DateTimeField(auto_now_add=True)
-
-    question: DSAQuestion | VLOPSEQuestion
+    # Humans would start counting from 1 I assume
+    version = models.PositiveIntegerField(default=1, editable=False)
 
     class Meta:
+        verbose_name = _("Versioned uploaded file")
         ordering: ClassVar = ["-version"]
         constraints: ClassVar = [
-            models.CheckConstraint(
-                condition=(
-                    Q(dsa_answer__isnull=False, vlopse_answer__isnull=True)
-                    | Q(dsa_answer__isnull=True, vlopse_answer__isnull=False)
-                ),
-                name="file_belongs_to_exactly_one_answer",
-            ),
             models.UniqueConstraint(
-                fields=["dsa_answer", "version"],
-                name="unique_file_version_per_dsa_answer",
-            ),
-            models.UniqueConstraint(
-                fields=["vlopse_answer", "version"],
-                name="unique_file_version_per_vlopse_answer",
+                fields=["project", "name", "version"],
+                name="unique_file_version_per_project_name",
             ),
         ]
 
     def __str__(self) -> str:
         return f"{self.name} (v{self.version})"
 
+    def save(self, *args, **kwargs) -> None:
+        """A new file with the same name in the project gets appended"""
+        is_new = not self.pk
+        if self._state.adding and self.project_id is not None:
+            with transaction.atomic():
+                if is_new:
+                    ResearchProject.objects.select_for_update().get(pk=self.project_id)
+                    self.version = (
+                        self.versions.aggregate(Max("version"))["version__max"] or 0
+                    ) + 1
+        super().save(*args, **kwargs)
+
     @property
-    def answer(self) -> DSAAnswer | VLOPSEAnswer:
-        if self.dsa_answer is not None:
-            return self.dsa_answer
-        return self.vlopse_answer
+    def metadata(self) -> dict:
+        return {
+            "name": self.name,
+            "size": self.size,
+            "type": self.file_type,
+            "sha256": self.sha256,
+        }
+
+    @property
+    def size(self) -> int:
+        return len(self.data)
 
     @property
     def file_type(self) -> str:
         """The file extension in capitals, e.g. "PDF"; "" without an extension."""
         return PurePath(self.name).suffix.lstrip(".").upper()
 
-    def _answer_lookup(self) -> dict[str, int]:
-        if self.dsa_answer_id is not None:
-            return {"dsa_answer_id": self.dsa_answer_id}
-        return {"vlopse_answer_id": self.vlopse_answer_id}
+    @property
+    def sha256(self) -> str:
+        return hashlib.sha256(self.data).hexdigest()
 
     @property
     def versions(self) -> models.QuerySet[VersionedUploadedFile]:
-        return VersionedUploadedFile.objects.filter(**self._answer_lookup())
+        return VersionedUploadedFile.objects.filter(
+            project_id=self.project_id, name=self.name
+        )
 
     @property
-    def most_recent(self) -> VersionedUploadedFile:
+    def is_latest(self) -> bool:
+        return self.pk == self.latest.pk
+
+    @property
+    def latest(self) -> VersionedUploadedFile:
         return self.versions.first()
 
     @property
