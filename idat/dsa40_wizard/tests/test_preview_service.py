@@ -45,9 +45,7 @@ class BuildApplicationPreviewTests(TestCase):
             ("last-name", "Last Name", InputType.TEXT),
             ("country", "Name of residency", InputType.ISO_3166_1),
         ]:
-            DsaQuestionFactory.create(
-                key=key, text=text, input_type=input_type, config=None
-            )
+            DsaQuestionFactory.create(key=key, text=text, input_type=input_type)
         form = AdminConfigForm(
             {
                 "vlopse": cls.vlopse.pk,

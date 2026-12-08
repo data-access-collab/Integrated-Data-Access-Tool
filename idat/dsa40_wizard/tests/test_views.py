@@ -113,9 +113,7 @@ class WizardViewTests(TestCase):
             ("project-title", "Project title"),
             ("role", "Role in organisation"),
         ]:
-            DsaQuestionFactory.create(
-                key=key, text=text, input_type=InputType.TEXT, config=None
-            )
+            DsaQuestionFactory.create(key=key, text=text, input_type=InputType.TEXT)
         for key, vlopse, required in [
             ("mastodon-email", cls.mastodon, True),
             ("mastodon-title", cls.mastodon, False),
