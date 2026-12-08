@@ -199,6 +199,45 @@ class GalleryDemoForm(forms.Form):
         label="Share the reason anonymously with the community", required=False
     )
 
+    # Dialog / Request modification
+    types = forms.MultipleChoiceField(
+        label="What do you want to change?",
+        choices=[
+            ("access_quota", "Access quota"),
+            ("collaborators", "Collaborators"),
+            ("data_scope", "Data scope"),
+            ("access_period", "Access period"),
+            ("technical_setup", "Technical setup"),
+            ("other", "Other"),
+        ],
+        widget=forms.CheckboxSelectMultiple,
+        help_text="Pick all that apply. They go into the e-mail subject.",
+        initial=["access_quota", "collaborators"],
+    )
+    description = forms.CharField(
+        label="Describe the change",
+        widget=forms.Textarea,
+        max_length=2000,
+        help_text=(
+            "What should change and why your research needs it. "
+            "It goes into the e-mail as you write it."
+        ),
+        initial=(
+            "Please raise our daily request quota from 1,000 to 5,000 for the "
+            "election period (May–June 2027) and add Dr. Max Muster (Weizenbaum "  # noqa: RUF001
+            "Institute) as a collaborator. Both are needed for the second wave of "
+            "data collection described in section 3 …"
+        ),
+    )
+    recipient = forms.EmailField(
+        label="Send to",
+        help_text=(
+            "TikTok’s research contact from your case. "  # noqa: RUF001
+            "Change it if TikTok gave you another address."
+        ),
+        initial="DSA-Researcher-Access@tiktok.com",
+    )
+
     @property
     def data_request_platforms(self) -> list[dict[str, Any]]:
         return [
@@ -236,6 +275,127 @@ class DefaultRenderingForm(forms.Form):
     attachment = forms.FileField(required=False)
     # no component yet: native widget inside <c-field-layout>
     meeting_time = forms.TimeField(required=False)
+
+
+def _list_question(key: str, text: str, input_type: str = "text", **extra) -> Any:  # noqa: ANN401
+    """An unsaved DSAQuestion for the list demos (no database)."""
+    from idat.dsa40_form_handler.models import DSAQuestion  # noqa: PLC0415
+
+    options = extra.pop("options", None)
+    config = (
+        {"type": "selection", "options": options, "multiple": False}
+        if options
+        else None
+    )
+    return DSAQuestion(
+        key=key, text=text, input_type=input_type, config=config, **extra
+    )
+
+
+def _collaborators_field(*, max_entries: int, required: bool = True) -> forms.Field:
+    """Form / Item Block demo: collab-list as Google Search asks it (with the Google
+    account follow-up inside each researcher)."""
+    from idat.dsa40_form_handler.form_field_types import ListConfig  # noqa: PLC0415
+    from idat.dsa40_wizard.forms import FormQuestion  # noqa: PLC0415
+    from idat.dsa40_wizard.lists import ListField, ListOptions  # noqa: PLC0415
+
+    entries = [
+        FormQuestion(_list_question("collab-email", "E-mail (institutional)"), True),
+        FormQuestion(
+            _list_question(
+                "collab-google",
+                "Is this e-mail address linked to a Google account?",
+                "selection",
+                options=["Yes", "No"],
+                help_text="Only Google Search asks this, for each researcher.",
+            ),
+            False,
+        ),
+        FormQuestion(
+            _list_question(
+                "collab-gmail",
+                "E-mail address of the Google account",
+                help_text="Google gives this account access to the data.",
+                show_when={"question": "collab-google", "values": ["No"]},
+            ),
+            True,
+        ),
+        FormQuestion(_list_question("collab-first-name", "First name"), True),
+        FormQuestion(_list_question("collab-last-name", "Last name"), True),
+        FormQuestion(_list_question("collab-organisation", "Organisation"), True),
+        FormQuestion(
+            _list_question(
+                "collab-role",
+                "Role in the project",
+                "selection",
+                options=["Co-investigator", "Data analyst", "Research assistant"],
+            ),
+            False,
+        ),
+    ]
+    config = ListConfig(
+        type="list",
+        entries=[
+            {"key": "collab-email"},
+            {"key": "collab-google"},
+            {"key": "collab-gmail"},
+            {"key": "collab-first-name", "width": "half"},
+            {"key": "collab-last-name", "width": "half"},
+            {"key": "collab-organisation"},
+            {"key": "collab-role"},
+        ],
+        noun="researcher",
+        add_label="Add researcher",
+        name_from=["collab-first-name", "collab-last-name"],
+        link_by="collab-email",
+    )
+    return ListField(
+        config=config,
+        entry_questions=entries,
+        options=ListOptions(max_entries=max_entries, max_platform="Google Search"),
+        label="Other researchers involved",
+        help_text=(
+            "One entry per researcher. Open one to edit it; every entry asks the "
+            "same questions. Some questions appear only after a certain answer."
+        ),
+        required=required,
+    )
+
+
+ANA = {
+    "collab-email": "ana.ruiz@univie.ac.at",
+    "collab-google": "Yes",
+    "collab-first-name": "Ana",
+    "collab-last-name": "Ruiz",
+    "collab-organisation": "University of Vienna",
+    "collab-role": "Co-investigator",
+}
+JONAS = {
+    "collab-email": "j.berg@weizenbaum-institut.de",
+    "collab-google": "No",
+    "collab-gmail": "jonas.berg.research@gmail.com",
+    "collab-first-name": "Jonas",
+    "collab-last-name": "Berg",
+    "collab-organisation": "Weizenbaum Institute",
+    "collab-role": "Data analyst",
+}
+MEI = {
+    "collab-email": "m.lin@hertie-school.org",
+    "collab-first-name": "Mei",
+    "collab-last-name": "Lin",
+    "collab-role": "Research assistant",
+}
+
+
+class ListDemoForm(forms.Form):
+    """Form / Item Block and Review / Item List demos."""
+
+    def __init__(self, *args, **kwargs) -> None:
+        super().__init__(*args, **kwargs)
+        self.fields["several"] = _collaborators_field(max_entries=9)
+        self.fields["one"] = _collaborators_field(max_entries=9)
+        self.fields["maximum"] = _collaborators_field(max_entries=3)
+        self.fields["errors"] = _collaborators_field(max_entries=9)
 
 
 class ComponentGalleryView(TemplateView):
@@ -285,5 +445,33 @@ class ComponentGalleryView(TemplateView):
             "form_errors": form_errors,
             # Dialogs: second copy opened as a real modal next to the in-place preview.
             "modal_form": GalleryDemoForm(prefix=f"{theme}-modal"),
+            # Two-step dialogs: in-place preview of the second step.
+            "second_form": GalleryDemoForm(prefix=f"{theme}-second"),
             "default_form": DefaultRenderingForm(prefix=f"{theme}-default"),
+            "lists_form": ListDemoForm(
+                prefix=f"{theme}-lists",
+                initial={
+                    "several": [ANA, JONAS, MEI],
+                    "one": [ANA],
+                    "maximum": [ANA, MEI, JONAS],
+                },
+            ),
+            "lists_errors_form": ComponentGalleryView._list_errors_form(theme),
         }
+
+    @staticmethod
+    def _list_errors_form(theme: str) -> forms.Form:
+        """Item with error: a submitted list whose second researcher has answers to
+        fix (Google account e-mail missing, organisation empty)."""
+        prefix = f"{theme}-lists-err"
+        data = {}
+        for n, entry in enumerate(
+            [ANA, {**JONAS, "collab-gmail": "", "collab-organisation": ""}, MEI]
+        ):
+            data[f"{prefix}-errors-{n}"] = ""
+            for key, value in entry.items():
+                data[f"{prefix}-errors-{n}-{key}"] = value
+        form = ListDemoForm(data=data, prefix=prefix)
+        form.fields = {"errors": form.fields["errors"]}
+        form.is_valid()
+        return form

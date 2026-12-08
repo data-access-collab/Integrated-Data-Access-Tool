@@ -25,6 +25,7 @@ RULE_EXTRAS: dict[str, Any] = {
     "value_map": {},
     "value": "",
     "item_fields": [],
+    "max_items": None,
 }
 RULE_EXTRA_TYPES: dict[str, type] = {
     "when_hidden": dict,
@@ -34,7 +35,9 @@ RULE_EXTRA_TYPES: dict[str, type] = {
     "value_map": dict,
     "value": str,
     "item_fields": list,
+    "max_items": (int, type(None)),
 }
+RULE_EXTRA_TYPE_NAMES = {"max_items": "number"}
 
 
 def parse_rule(spec: Any) -> dict[str, Any]:
@@ -66,7 +69,8 @@ def parse_rule(spec: Any) -> dict[str, Any]:
     for key, default in RULE_EXTRAS.items():
         value = spec.get(key, default)
         if not isinstance(value, RULE_EXTRA_TYPES[key]):
-            msg = f'"{key}" must be a {RULE_EXTRA_TYPES[key].__name__}.'
+            name = RULE_EXTRA_TYPE_NAMES.get(key) or RULE_EXTRA_TYPES[key].__name__
+            msg = f'"{key}" must be a {name}.'
             raise ValidationError(msg)
         fields[key] = value
     return fields

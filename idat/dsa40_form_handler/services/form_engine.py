@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import logging
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 from warnings import deprecated
@@ -27,6 +28,8 @@ from idat.vlopse.models import Vlopse
 
 if TYPE_CHECKING:
     from django.db.models import QuerySet
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True, slots=True)
@@ -130,16 +133,29 @@ class FormService:
                 questionaire.mapping.mapping,
                 self.config_service.load_transformations(config),
             )
+            targets = self.question_service.vlopse_questions_by_key(
+                Vlopse.objects.filter(pk=vlopse.pk)
+            )
             transformed = [
                 MappingResult.model_validate(t) for t in transformer.map(answered)
             ]
+            # a rule for a question the platform does not have (its questions not
+            # reseeded after the mappings changed) is left out, not a crash
+            unknown = [
+                t.question_id for t in transformed if t.question_id not in targets
+            ]
+            if unknown:
+                logger.warning(
+                    "%s: mapping rules for unknown questions %s left out; "
+                    "run manage.py load_questions",
+                    vlopse.name,
+                    ", ".join(unknown),
+                )
             result[vlopse] = TransformResult(
                 vlopse,
                 questionaire,
-                transformed,
+                [t for t in transformed if t.question_id in targets],
                 answers,
-                self.question_service.vlopse_questions_by_key(
-                    Vlopse.objects.filter(pk=vlopse.pk)
-                ),
+                targets,
             )
         return result

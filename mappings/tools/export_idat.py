@@ -2,7 +2,7 @@
 """Export mappings/ground_truth.json into idat's formats (and the ORDA alignment).
 
     python3 mappings/tools/export_idat.py              # -> mappings/export/
-    python3 mappings/tools/export_idat.py --install    # also overwrite idat's fixtures/vlopses/*.json
+    python3 mappings/tools/export_idat.py --install    # also overwrite idat's fixtures (then: manage.py load_questions, load_mappings)
     python3 mappings/tools/export_idat.py --art40-12-only --out mappings/export-art40-12
                                                        # Art. 40(12) platforms only, without ORDA
 
@@ -429,14 +429,15 @@ def seed_main(data: dict) -> list[dict]:
     for m in sorted(data["main_questions"], key=lambda m: order.get(m["key"], len(order))):
         entry = {
             "id": m["key"], "text_en": m["text"], "category": m["category"],
-            # idat has no repeating input type yet: a list is seeded as text (its card is in granularity.json)
-            "type": "text" if m["input_type"] == "list" else m["input_type"],
+            "type": m["input_type"],
             "granularity": m["granularity"].replace("-", "_"),
         }
         if m.get("help"):
             entry["help_text"] = m["help"]
         if m["options"] and m["input_type"] in ("selection", "multi_select"):
             entry["options"] = m["options"]
+        if m["input_type"] == "list":
+            entry["list"] = list_config(m)
         # asked only while other MAIN questions have given values (not unreviewed suggestions):
         # {"question", "values"} or {"all" | "any": [those]}, as stored
         if m.get("show_when") and not m.get("show_when_suggested"):
@@ -446,6 +447,25 @@ def seed_main(data: dict) -> list[dict]:
                 entry["when_hidden"] = m["when_hidden"].strip()
         out.append(entry)
     return out
+
+
+def list_config(m: dict) -> dict:
+    """A list MAIN question's card as idat's ListConfig (form_field_types.py): its entry
+    questions with their widths, noun, button label, naming questions and limits."""
+    card = m.get("card") or {}
+    config = {
+        "type": "list",
+        "entries": [{"key": q["key"], "width": q.get("width") or "full"} for q in card.get("questions", [])],
+        "noun": card.get("noun") or "entry",
+        "add_label": card.get("add_label") or "",
+        "name_from": card.get("name_from") or [],
+        "min": card.get("min") or 0,
+    }
+    if card.get("max"):
+        config["max"] = card["max"]
+    if card.get("link_by"):
+        config["link_by"] = card["link_by"]
+    return config
 
 
 def seed_platform(platform: dict) -> list[dict]:
@@ -1090,16 +1110,23 @@ def main() -> int:
     item_fields = list_report(data)
     if item_fields:
         report += ["## Lists", "",
-                   "Not in idat's fixtures yet: idat has no repeating input type (lists are seeded as text).", "", *item_fields]
+                   "Seeded as input type list (ListConfig); the entry questions each rule needs are its item_fields.", "", *item_fields]
     (out / "report.md").write_text("\n".join(report), encoding="utf-8")
 
     if args.install:
         for name in ("categories.json", "flow.json", "help.json", "validation.json"):
             shutil.copy(out / name, gt.FORM_HANDLER / "fixtures" / name)
+        # MAIN questions: `manage.py load_questions` (and migration 0009) upsert them
+        shutil.copy(out / "seed" / "0002_initial_data_dsa_questions.json",
+                    gt.FORM_HANDLER / "fixtures" / "dsa_questions.json")
+        # platform questions: `manage.py load_questions` (and migration 0010) reseed them
+        gt.VLOPSE_QUESTION_FIXTURES.mkdir(exist_ok=True)
         for p in data["platforms"]:
             if p.get("idat_fixture"):
                 shutil.copy(out / "vlopses" / f"{p['slug']}.json",
                             gt.VLOPSE_FIXTURES / f"{p['idat_fixture']}.json")
+                shutil.copy(out / "seed" / "0003_initial_data_vlopse_questions" / f"{p['name']}.json",
+                            gt.VLOPSE_QUESTION_FIXTURES / f"{p['idat_fixture']}.json")
         print(f"installed fixtures into {gt.VLOPSE_FIXTURES}")
 
     print("\n".join(report))

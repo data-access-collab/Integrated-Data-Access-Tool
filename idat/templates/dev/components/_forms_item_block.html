@@ -1,0 +1,10 @@
+<div class="flex flex-col gap-lg">
+  <p class="type-body-sm text-tertiary">Several items (Jonas Berg: the Google account follow-up), limit 9 · Google Search</p>
+  <c-forms.item-block :field="lists_form.several" />
+  <p class="type-body-sm text-tertiary">One item: Remove becomes “Clear this researcher”</p>
+  <c-forms.item-block :field="lists_form.one" />
+  <p class="type-body-sm text-tertiary">Maximum reached (3)</p>
+  <c-forms.item-block :field="lists_form.maximum" />
+  <p class="type-body-sm text-tertiary">Item with error (submitted)</p>
+  <c-forms.item-block :field="lists_errors_form.errors" />
+</div>

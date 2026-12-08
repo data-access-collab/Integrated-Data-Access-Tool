@@ -1,0 +1,35 @@
+<div x-data class="flex flex-col items-start gap-md">
+  <c-button
+    variant="secondary"
+    label="Open as modal"
+    leading-icon="external-link"
+    x-on:click="$dispatch('open-dialog', { id: 'modification-{{ theme }}' })"
+  />
+  {# In-place previews of both steps: open, not modal. #}
+  <c-dialog.request-modification
+    id="modification-preview-{{ theme }}"
+    platform="TikTok"
+    case-id="TT-RA-2026-1187"
+    :form="form"
+    action="#dialog-request-modification"
+    open
+    class="static mx-0"
+  />
+  <c-dialog.request-modification
+    id="modification-sent-{{ theme }}"
+    platform="TikTok"
+    case-id="TT-RA-2026-1187"
+    :form="second_form"
+    action="#dialog-request-modification"
+    step="sent"
+    open
+    class="static mx-0"
+  />
+  <c-dialog.request-modification
+    id="modification-{{ theme }}"
+    platform="TikTok"
+    case-id="TT-RA-2026-1187"
+    :form="modal_form"
+    action="#dialog-request-modification"
+  />
+</div>

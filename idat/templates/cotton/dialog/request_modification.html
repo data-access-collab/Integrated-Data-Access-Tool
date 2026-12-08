@@ -1,0 +1,129 @@
+{% comment %}
+  Dialog / Request modification
+  Ask the platform to modify granted access. Offered when the case is Granted or Data
+  received ("Request modification" in the case header). IDAT sends nothing itself:
+    Step compose  the researcher classifies the request (form.types: access quota,
+                  collaborators, data scope …), describes it in their own words and checks
+                  the recipient. "Open e-mail" opens the system mail handler (mailto: To,
+                  Subject "Modification request · <case ID> · <types>", the description
+                  unchanged plus the case ID as body) and moves to step sent.
+    Step sent     "Mark as sent" submits the form: the backend records to_status =
+                  Modification requested and a Timeline Event (types and description).
+                  "Open e-mail again" reopens it; × closes without recording.
+  Access stays granted meanwhile; the platform's answer is logged with
+  the log-platform-reply dialog (access case page). "Open e-mail" stays disabled until a type, a description
+  and a valid recipient are given. Closing the dialog returns it to step compose.
+  State: modificationRequest (idat/assets/js/components/modification_request.js).
+
+  Props:
+    platform  platform name used in the copy, e.g. "TikTok"
+    case-id   case ID for the subject and body, e.g. "TT-RA-2026-1187"
+    form      Django form with the fields types (MultipleChoiceField), description
+              (CharField, Textarea) and recipient (EmailField, initial: the platform's
+              research contact from the case) (:form="modification_form")
+    action    form target (POST)
+    id        dialog id, default "request-modification"
+    step      "compose" (default) or "sent": the step shown first (gallery)
+    open      boolean attribute: render open in place (gallery)
+
+  Open it with $dispatch('open-dialog', { id: 'request-modification' }).
+
+  Usage:
+    <c-dialog.request-modification platform="TikTok" case-id="TT-RA-2026-1187"
+      :form="modification_form" action="{% url … %}" />
+{% endcomment %}
+
+{% load i18n %}
+<c-vars platform="" case-id="" form="" action="" id="request-modification" step="compose" :open="False" class="" />
+{% blocktranslate asvar subject %}Modification request · {{ case_id }}{% endblocktranslate %}
+{% blocktranslate asvar signature %}Case ID: {{ case_id }}{% endblocktranslate %}
+<c-dialog
+  :id="id"
+  :action="action"
+  :open="open"
+  :class="class"
+  :attrs="attrs"
+  alpine-data="modificationRequest({ step: '{{ step|escapejs }}', subject: '{{ subject|escapejs }}', signature: '{{ signature|escapejs }}', types: '{{ form.types.html_name|escapejs }}', description: '{{ form.description.html_name|escapejs }}', recipient: '{{ form.recipient.html_name|escapejs }}' })"
+>
+  <c-slot name="title">
+    <span x-show="step === 'compose'" {% if step == "sent" %}x-cloak{% endif %}>
+      {% blocktranslate %}Request a modification from {{ platform }}{% endblocktranslate %}
+    </span>
+    <span x-show="step === 'sent'" {% if step != "sent" %}x-cloak{% endif %}>
+      {% blocktranslate %}Did you send the e-mail to {{ platform }}?{% endblocktranslate %}
+    </span>
+  </c-slot>
+  <c-slot name="description">
+    <span x-show="step === 'compose'" {% if step == "sent" %}x-cloak{% endif %}>
+      {% blocktranslate %}Ask {{ platform }} to change your granted access. IDAT opens an e-mail in your mail app with your request and case ID; you send it yourself. Your access stays as granted while {{ platform }} decides.{% endblocktranslate %}
+    </span>
+    <span x-show="step === 'sent'" {% if step != "sent" %}x-cloak{% endif %}>
+      {% blocktranslate %}We opened the e-mail in your mail app. Once you have sent it, mark it here: the case shows “Modification requested” with today’s date, and you can log {{ platform }}’s reply as usual.{% endblocktranslate %}
+    </span>
+  </c-slot>
+
+  {# Stays in the form in step sent, so "Mark as sent" submits the answers. The click
+     handler catches chips removed with ×, which uncheck an option without a change event. #}
+  <div
+    x-show="step === 'compose'"
+    {% if step == "sent" %}x-cloak{% endif %}
+    x-on:change="check()"
+    x-on:input="check()"
+    x-on:click="$nextTick(() => check())"
+    class="flex flex-col gap-md"
+  >
+    <c-multi-select :field="form.types" />
+    <c-textarea :field="form.description" rows="6" />
+    <c-text-field :field="form.recipient" />
+  </div>
+
+  <dl
+    x-show="step === 'sent'"
+    {% if step != "sent" %}x-cloak{% endif %}
+    class="flex flex-col gap-xs rounded-md bg-surface-muted p-md"
+  >
+    <div class="flex gap-sm">
+      <dt class="w-16 shrink-0 type-label-md text-secondary">{% translate "To" %}</dt>
+      <dd class="min-w-0 flex-1 break-words type-body-sm text-primary" x-text="mail.to"></dd>
+    </div>
+    <div class="flex gap-sm">
+      <dt class="w-16 shrink-0 type-label-md text-secondary">{% translate "Subject" %}</dt>
+      <dd class="min-w-0 flex-1 break-words type-body-sm text-primary" x-text="mail.subject"></dd>
+    </div>
+    <div class="flex gap-sm">
+      <dt class="w-16 shrink-0 type-label-md text-secondary">{% translate "Request" %}</dt>
+      <dd class="line-clamp-2 min-w-0 flex-1 type-body-sm text-primary" x-text="mail.request"></dd>
+    </div>
+  </dl>
+
+  <c-slot name="footer">
+    <c-button
+      variant="secondary"
+      label="{% translate "Cancel" %}"
+      x-show="step === 'compose'"
+      x-on:click="$el.closest('dialog').close()"
+    />
+    <c-button
+      label="{% translate "Open e-mail" %}"
+      icon="external-link"
+      x-show="step === 'compose'"
+      x-bind:disabled="!ready"
+      x-on:click="openMail()"
+    />
+    <c-button
+      variant="secondary"
+      label="{% translate "Open e-mail again" %}"
+      icon="external-link"
+      x-show="step === 'sent'"
+      x-cloak
+      x-on:click="openMail()"
+    />
+    <c-button
+      label="{% translate "Mark as sent" %}"
+      leading-icon="check"
+      type="submit"
+      x-show="step === 'sent'"
+      x-cloak
+    />
+  </c-slot>
+</c-dialog>

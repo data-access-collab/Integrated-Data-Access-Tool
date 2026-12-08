@@ -11,6 +11,7 @@ GROUND_TRUTH = ROOT / "mappings" / "ground_truth.json"
 ORDA_TERMS = ROOT / "mappings" / "orda_terms.json"
 FORM_HANDLER = ROOT / "idat" / "dsa40_form_handler"
 VLOPSE_FIXTURES = FORM_HANDLER / "fixtures" / "vlopses"
+VLOPSE_QUESTION_FIXTURES = FORM_HANDLER / "fixtures" / "vlopse_questions"
 OPERATOR_PY = FORM_HANDLER / "validation" / "operator.py"
 DSA_SEED = FORM_HANDLER / "migrations" / "data" / "0002_initial_data_dsa_questions.json"
 # idat's icons: only names in idat/assets/icons/allowlist.json exist, their shapes are built
