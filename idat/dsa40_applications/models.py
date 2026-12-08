@@ -3,6 +3,7 @@ logged-in user submits it."""
 
 from __future__ import annotations
 
+import hashlib
 from pathlib import PurePath
 from typing import TYPE_CHECKING, ClassVar
 
@@ -49,7 +50,6 @@ class ResearchProject(models.Model):
     created_on = models.DateTimeField(auto_now_add=True)
 
     files: QuerySet[VersionedUploadedFile]
-    answers: QuerySet[DSAAnswer]
     access_cases: QuerySet[AccessCase]
 
     class Meta:
@@ -57,6 +57,10 @@ class ResearchProject(models.Model):
 
     def __str__(self) -> str:
         return f"{self.title}"
+
+    @property
+    def answers(self) -> QuerySet[DSAAnswer]:
+        return DSAAnswer.objects.filter(project=self)
 
 
 class CaseEvent(models.Model):
@@ -392,20 +396,19 @@ class VersionedUploadedFile(models.Model):
         related_name="files",
     )
     name = models.CharField(max_length=255, blank=True)
+    data = models.BinaryField()
+    uploaded_at = models.DateTimeField(auto_now_add=True)
     creator = models.ForeignKey(
         User, on_delete=models.DO_NOTHING, related_name="documents"
     )
-    version = models.PositiveIntegerField(editable=False)
 
     project = models.ForeignKey(
         ResearchProject,
         on_delete=models.CASCADE,
         related_name="files",
     )
-    data = models.BinaryField()
-    uploaded_at = models.DateTimeField(auto_now_add=True)
-
-    question: DSAQuestion | VLOPSEQuestion
+    # Humans would start counting from 1 I assume
+    version = models.PositiveIntegerField(default=1, editable=False)
 
     class Meta:
         ordering: ClassVar = ["-version"]
@@ -431,6 +434,17 @@ class VersionedUploadedFile(models.Model):
         return f"{self.name} (v{self.version})"
 
     @property
+    def metadata(self) -> dict:
+        return {
+            "name": self.name,
+            "size": self.size,
+            "type": self.file_type,
+            "sha256": self.sha256,
+        }
+
+    @property
+    def size(self) -> int:
+        return len(self.data)
     def answer(self) -> DSAAnswer | VLOPSEAnswer:
         if self.dsa_answer is not None:
             return self.dsa_answer
@@ -441,6 +455,9 @@ class VersionedUploadedFile(models.Model):
         """The file extension in capitals, e.g. "PDF"; "" without an extension."""
         return PurePath(self.name).suffix.lstrip(".").upper()
 
+    @property
+    def sha256(self) -> str:
+        return hashlib.sha256(self.data).hexdigest()
     def _answer_lookup(self) -> dict[str, int]:
         if self.dsa_answer_id is not None:
             return {"dsa_answer_id": self.dsa_answer_id}
