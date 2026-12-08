@@ -1,0 +1,1802 @@
+[
+  {
+    "id": "first-name",
+    "text_en": "First name",
+    "category": "contact_details",
+    "type": "text",
+    "granularity": "general",
+    "help_text": "as shown on your professional profile"
+  },
+  {
+    "id": "middle-name",
+    "text_en": "Middle name",
+    "category": "contact_details",
+    "type": "text",
+    "granularity": "general",
+    "help_text": "as shown on your professional profile"
+  },
+  {
+    "id": "last-name",
+    "text_en": "Last name",
+    "category": "contact_details",
+    "type": "text",
+    "granularity": "general",
+    "help_text": "as shown on your professional profile"
+  },
+  {
+    "id": "pref-name",
+    "text_en": "Preferred name",
+    "category": "contact_details",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "orcid",
+    "text_en": "ORCID iD",
+    "category": "contact_details",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "email-inst",
+    "text_en": "Institutional email address",
+    "category": "contact_details",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "phone",
+    "text_en": "Phone number",
+    "category": "contact_details",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "profile-inst",
+    "text_en": "Institutional Profile",
+    "category": "contact_details",
+    "type": "text",
+    "granularity": "general",
+    "help_text": "link to your profile on your organization's website"
+  },
+  {
+    "id": "researcher-addr-city",
+    "text_en": "City",
+    "category": "contact_details",
+    "type": "text",
+    "granularity": "general",
+    "help_text": "city in which you are located"
+  },
+  {
+    "id": "researcher-addr-state",
+    "text_en": "State or province",
+    "category": "contact_details",
+    "type": "text",
+    "granularity": "general",
+    "help_text": "state in which you are located"
+  },
+  {
+    "id": "researcher-addr-country",
+    "text_en": "Country",
+    "category": "contact_details",
+    "type": "selection",
+    "granularity": "general",
+    "help_text": "country in which you are located",
+    "options": [
+      "Afghanistan (AF)",
+      "Albania (AL)",
+      "Algeria (DZ)",
+      "Andorra (AD)",
+      "Angola (AO)",
+      "Antigua and Barbuda (AG)",
+      "Argentina (AR)",
+      "Armenia (AM)",
+      "Australia (AU)",
+      "Austria (AT)",
+      "Azerbaijan (AZ)",
+      "Bahamas (BS)",
+      "Bahrain (BH)",
+      "Bangladesh (BD)",
+      "Barbados (BB)",
+      "Belarus (BY)",
+      "Belgium (BE)",
+      "Belize (BZ)",
+      "Benin (BJ)",
+      "Bhutan (BT)",
+      "Bolivia (BO)",
+      "Bosnia and Herzegovina (BA)",
+      "Botswana (BW)",
+      "Brazil (BR)",
+      "Brunei (BN)",
+      "Bulgaria (BG)",
+      "Burkina Faso (BF)",
+      "Burundi (BI)",
+      "Cambodia (KH)",
+      "Cameroon (CM)",
+      "Canada (CA)",
+      "Cape Verde (CV)",
+      "Central African Republic (CF)",
+      "Chad (TD)",
+      "Chile (CL)",
+      "China (CN)",
+      "Colombia (CO)",
+      "Comoros (KM)",
+      "Costa Rica (CR)",
+      "Croatia (HR)",
+      "Cuba (CU)",
+      "Cyprus (CY)",
+      "Czech Republic (CZ)",
+      "Democratic Republic of the Congo (CD)",
+      "Denmark (DK)",
+      "Djibouti (DJ)",
+      "Dominica (DM)",
+      "Dominican Republic (DO)",
+      "Ecuador (EC)",
+      "Egypt (EG)",
+      "El Salvador (SV)",
+      "Equatorial Guinea (GQ)",
+      "Eritrea (ER)",
+      "Estonia (EE)",
+      "Eswatini (SZ)",
+      "Ethiopia (ET)",
+      "Fiji (FJ)",
+      "Finland (FI)",
+      "France (FR)",
+      "Gabon (GA)",
+      "Gambia (GM)",
+      "Georgia (GE)",
+      "Germany (DE)",
+      "Ghana (GH)",
+      "Greece (GR)",
+      "Grenada (GD)",
+      "Guatemala (GT)",
+      "Guinea (GN)",
+      "Guinea-Bissau (GW)",
+      "Guyana (GY)",
+      "Haiti (HT)",
+      "Honduras (HN)",
+      "Hong Kong,China (HK)",
+      "Hungary (HU)",
+      "Iceland (IS)",
+      "India (IN)",
+      "Indonesia (ID)",
+      "Iran (IR)",
+      "Iraq (IQ)",
+      "Ireland (IE)",
+      "Israel (IL)",
+      "Italy (IT)",
+      "Ivory Coast (CI)",
+      "Jamaica (JM)",
+      "Japan (JP)",
+      "Jordan (JO)",
+      "Kazakhstan (KZ)",
+      "Kenya (KE)",
+      "Kiribati (KI)",
+      "Kuwait (KW)",
+      "Kyrgyzstan (KG)",
+      "Laos (LA)",
+      "Latvia (LV)",
+      "Lebanon (LB)",
+      "Lesotho (LS)",
+      "Liberia (LR)",
+      "Libya (LY)",
+      "Liechtenstein (LI)",
+      "Lithuania (LT)",
+      "Luxembourg (LU)",
+      "Macau,China (MO)",
+      "Madagascar (MG)",
+      "Malawi (MW)",
+      "Malaysia (MY)",
+      "Maldives (MV)",
+      "Mali (ML)",
+      "Malta (MT)",
+      "Mauritania (MR)",
+      "Mauritius (MU)",
+      "Mexico (MX)",
+      "Moldova (MD)",
+      "Monaco (MC)",
+      "Mongolia (MN)",
+      "Montenegro (ME)",
+      "Morocco (MA)",
+      "Mozambique (MZ)",
+      "Myanmar (MM)",
+      "Namibia (NA)",
+      "Nauru (NR)",
+      "Nepal (NP)",
+      "Netherlands (NL)",
+      "New Zealand (NZ)",
+      "Nicaragua (NI)",
+      "Niger (NE)",
+      "Nigeria (NG)",
+      "North Korea (KP)",
+      "North Macedonia (MK)",
+      "Norway (NO)",
+      "Oman (OM)",
+      "Pakistan (PK)",
+      "Palau (PW)",
+      "Panama (PA)",
+      "Papua New Guinea (PG)",
+      "Paraguay (PY)",
+      "Peru (PE)",
+      "Philippines (PH)",
+      "Poland (PL)",
+      "Portugal (PT)",
+      "Qatar (QA)",
+      "Republic of the Congo (CG)",
+      "Romania (RO)",
+      "Russia (RU)",
+      "Rwanda (RW)",
+      "Saint Kitts and Nevis (KN)",
+      "Saint Lucia (LC)",
+      "Saint Vincent and the Grenadines (VC)",
+      "Samoa (WS)",
+      "San Marino (SM)",
+      "Sao Tome and Principe (ST)",
+      "Saudi Arabia (SA)",
+      "Senegal (SN)",
+      "Serbia (RS)",
+      "Seychelles (SC)",
+      "Sierra Leone (SL)",
+      "Singapore (SG)",
+      "Slovakia (SK)",
+      "Slovenia (SI)",
+      "Solomon Islands (SB)",
+      "Somalia (SO)",
+      "South Africa (ZA)",
+      "South Korea (KR)",
+      "South Sudan (SS)",
+      "Spain (ES)",
+      "Sri Lanka (LK)",
+      "Sudan (SD)",
+      "Suriname (SR)",
+      "Sweden (SE)",
+      "Switzerland (CH)",
+      "Syria (SY)",
+      "Taiwan,China (TW)",
+      "Tajikistan (TJ)",
+      "Tanzania (TZ)",
+      "Thailand (TH)",
+      "Timor-Leste (TL)",
+      "Togo (TG)",
+      "Tonga (TO)",
+      "Trinidad and Tobago (TT)",
+      "Tunisia (TN)",
+      "Turkey (TR)",
+      "Turkmenistan (TM)",
+      "Tuvalu (TV)",
+      "Uganda (UG)",
+      "Ukraine (UA)",
+      "United Arab Emirates (AE)",
+      "United Kingdom (GB)",
+      "United Kingdom (UK)",
+      "United States (US)",
+      "Uruguay (UY)",
+      "Uzbekistan (UZ)",
+      "Vanuatu (VU)",
+      "Vatican City (VA)",
+      "Venezuela (VE)",
+      "Vietnam (VN)",
+      "Yemen (YE)",
+      "Zambia (ZM)",
+      "Zimbabwe (ZW)"
+    ]
+  },
+  {
+    "id": "profile-platform",
+    "text_en": "User Profile on <PLATFORM_NAME>",
+    "category": "contact_details",
+    "type": "text",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "discipline",
+    "text_en": "Discipline",
+    "category": "contact_details",
+    "type": "selection",
+    "granularity": "general",
+    "help_text": "Please select your discipline or or area of expertise",
+    "options": [
+      "Business communication",
+      "Civic communication",
+      "Climate and environment",
+      "Computer science",
+      "Coordinated inauthentic behavior",
+      "Digital culture",
+      "Education",
+      "Election monitoring",
+      "Fact-checking",
+      "Hate speech and extremism",
+      "Health communication",
+      "Journalism, news and media",
+      "Marketing",
+      "Political communication",
+      "Public health",
+      "Science communication",
+      "Trust and safety",
+      "Other"
+    ]
+  },
+  {
+    "id": "discipline-other",
+    "text_en": "Discipline (Other)",
+    "category": "contact_details",
+    "type": "text",
+    "granularity": "general",
+    "show_when": {
+      "question": "discipline",
+      "values": [
+        "Other"
+      ]
+    }
+  },
+  {
+    "id": "email-inst-google",
+    "text_en": "Institutional email address linked to a Google Account",
+    "category": "contact_details",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "email-inst-google-binary",
+    "text_en": "Is the additional researcher's institutional email address linked to the Google Account that will be used for data access?",
+    "category": "contact_details",
+    "type": "selection",
+    "granularity": "general",
+    "options": [
+      "Yes",
+      "No"
+    ]
+  },
+  {
+    "id": "collab-list",
+    "text_en": "Name and organization of other researchers involved",
+    "category": "collaboration",
+    "type": "list",
+    "granularity": "general",
+    "list": {
+      "type": "list",
+      "entries": [
+        {
+          "key": "collab-email",
+          "width": "full"
+        },
+        {
+          "key": "collab-first-name",
+          "width": "half"
+        },
+        {
+          "key": "collab-last-name",
+          "width": "half"
+        },
+        {
+          "key": "collab-organisation",
+          "width": "half"
+        },
+        {
+          "key": "collab-role",
+          "width": "half"
+        },
+        {
+          "key": "collab-discipline",
+          "width": "half"
+        },
+        {
+          "key": "collab-profile-url",
+          "width": "half"
+        }
+      ],
+      "noun": "researcher",
+      "add_label": "Add researcher",
+      "name_from": [
+        "collab-first-name",
+        "collab-last-name"
+      ],
+      "min": 0
+    },
+    "show_when": {
+      "question": "collab-binary",
+      "values": [
+        "Yes"
+      ]
+    },
+    "when_hidden": "No collaborations are planned for this project."
+  },
+  {
+    "id": "collab-lead",
+    "text_en": "Are you the principal researcher in the collaboration?",
+    "category": "collaboration",
+    "type": "selection",
+    "granularity": "general",
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "show_when": {
+      "question": "collab-binary",
+      "values": [
+        "Yes"
+      ]
+    },
+    "when_hidden": "No"
+  },
+  {
+    "id": "collab-share-binary",
+    "text_en": "Do you plan to share the data with other third parties?",
+    "category": "collaboration",
+    "type": "selection",
+    "granularity": "general",
+    "options": [
+      "Yes",
+      "No"
+    ]
+  },
+  {
+    "id": "collab-share",
+    "text_en": "Please specify the third party",
+    "category": "collaboration",
+    "type": "text",
+    "granularity": "platform_specific",
+    "show_when": {
+      "question": "collab-share-binary",
+      "values": [
+        "Yes"
+      ]
+    }
+  },
+  {
+    "id": "collab-share-datause",
+    "text_en": "Please upload any relevant data use agreements.",
+    "category": "collaboration",
+    "type": "file_upload",
+    "granularity": "platform_specific",
+    "show_when": {
+      "question": "collab-share-binary",
+      "values": [
+        "Yes"
+      ]
+    }
+  },
+  {
+    "id": "collab-binary",
+    "text_en": "Are you collaborating on this project?",
+    "category": "collaboration",
+    "type": "selection",
+    "granularity": "general",
+    "options": [
+      "Yes",
+      "No"
+    ]
+  },
+  {
+    "id": "cv",
+    "text_en": "Curriculum vitae",
+    "category": "qualifications",
+    "type": "file_upload",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "area-of-expertise",
+    "text_en": "Area of expertise",
+    "category": "qualifications",
+    "type": "text",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "publications-conferences",
+    "text_en": "Please provide links to your past publications or attended conferences",
+    "category": "qualifications",
+    "type": "text",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "endorsement",
+    "text_en": "Please attach an endorsement letter from your dissertation advisor or equivalent.",
+    "category": "qualifications",
+    "type": "file_upload",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "org-name",
+    "text_en": "Organisation name",
+    "category": "affiliation",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "org-phone",
+    "text_en": "Organisation phone number",
+    "category": "affiliation",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "org-department",
+    "text_en": "Department in organisation",
+    "category": "affiliation",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "org-type",
+    "text_en": "Type of Organisation",
+    "category": "affiliation",
+    "type": "selection",
+    "granularity": "general",
+    "options": [
+      "Academic (universities, colleges)",
+      "Independent research institute",
+      "Independent research lab",
+      "Government research body",
+      "Government agency",
+      "Intergovernmental agency",
+      "Nonprofit /NGO",
+      "Other"
+    ]
+  },
+  {
+    "id": "org-id",
+    "text_en": "Organisation's registration number",
+    "category": "affiliation",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "org-addr-street",
+    "text_en": "Street Address",
+    "category": "affiliation",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "org-addr-city",
+    "text_en": "City",
+    "category": "affiliation",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "org-addr-postcode",
+    "text_en": "Postcode",
+    "category": "affiliation",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "org-addr-state",
+    "text_en": "State",
+    "category": "affiliation",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "org-addr-country",
+    "text_en": "Country",
+    "category": "affiliation",
+    "type": "iso-3166-1",
+    "granularity": "general"
+  },
+  {
+    "id": "org-website",
+    "text_en": "Organisation Website",
+    "category": "affiliation",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "org-role",
+    "text_en": "Role in the Organisation",
+    "category": "affiliation",
+    "type": "selection",
+    "granularity": "general",
+    "options": [
+      "Professor",
+      "Associate Professor",
+      "Assistant Professor",
+      "Lecturer",
+      "Postdoc",
+      "Staff Researcher",
+      "Independent / Non-academic Researcher",
+      "PhD Student",
+      "Master's Student",
+      "Undergraduate Student",
+      "Developer / Engineer",
+      "Other"
+    ]
+  },
+  {
+    "id": "org-role-other",
+    "text_en": "Role in the Organisation (Other)",
+    "category": "affiliation",
+    "type": "text",
+    "granularity": "general",
+    "show_when": {
+      "question": "org-role",
+      "values": [
+        "Other"
+      ]
+    }
+  },
+  {
+    "id": "org-evidence",
+    "text_en": "Evidence for Affiliation",
+    "category": "affiliation",
+    "type": "file_upload",
+    "granularity": "general"
+  },
+  {
+    "id": "org-affil-proof-type",
+    "text_en": "What type of affiliation proof are you providing?",
+    "category": "affiliation",
+    "type": "selection",
+    "granularity": "platform_specific",
+    "options": [
+      "Have EU institutional affiliation",
+      "Represent an EU-established entity",
+      "Non-commercial Declaration"
+    ]
+  },
+  {
+    "id": "independent-research",
+    "text_en": "Are you conducting your research individually or as part of an organization exercise?",
+    "category": "affiliation",
+    "type": "selection",
+    "granularity": "general",
+    "options": [
+      "Individual",
+      "Organization"
+    ]
+  },
+  {
+    "id": "org-affil-binary",
+    "text_en": "Are you affiliated to an organisation?",
+    "category": "affiliation",
+    "type": "selection",
+    "granularity": "general",
+    "options": [
+      "Yes",
+      "No"
+    ]
+  },
+  {
+    "id": "commercial-purpose-binary",
+    "text_en": "Independence from commercial interests",
+    "category": "funding_commercial_interests",
+    "type": "selection",
+    "granularity": "general",
+    "options": [
+      "Yes",
+      "No"
+    ]
+  },
+  {
+    "id": "funding-sources",
+    "text_en": "Funding Sources",
+    "category": "funding_commercial_interests",
+    "type": "list",
+    "granularity": "general",
+    "list": {
+      "type": "list",
+      "entries": [
+        {
+          "key": "funding-type",
+          "width": "full"
+        },
+        {
+          "key": "funding-source-name",
+          "width": "full"
+        },
+        {
+          "key": "funding-year",
+          "width": "full"
+        },
+        {
+          "key": "funding-amount",
+          "width": "half"
+        },
+        {
+          "key": "funding-currency",
+          "width": "half"
+        },
+        {
+          "key": "funding-nonfinancial",
+          "width": "full"
+        },
+        {
+          "key": "funding-start",
+          "width": "half"
+        },
+        {
+          "key": "funding-end",
+          "width": "half"
+        },
+        {
+          "key": "funding-terms",
+          "width": "full"
+        },
+        {
+          "key": "funding-grant-rn",
+          "width": "full"
+        },
+        {
+          "key": "funding-eu",
+          "width": "full"
+        },
+        {
+          "key": "funding-country",
+          "width": "full"
+        }
+      ],
+      "noun": "funding source",
+      "add_label": "Add funding source",
+      "name_from": [
+        "funding-source-name"
+      ],
+      "min": 0
+    }
+  },
+  {
+    "id": "funding-moreInfo",
+    "text_en": "Addtional Information on the funding of the research project",
+    "category": "funding_commercial_interests",
+    "type": "text",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "funding-evidence",
+    "text_en": "Please provide documentation for the funding.",
+    "category": "funding_commercial_interests",
+    "type": "file_upload",
+    "granularity": "general"
+  },
+  {
+    "id": "commercial-purpose-text",
+    "text_en": "Information to demonstrate that you and your organisation are free from commercial interests / work not for profit.",
+    "category": "funding_commercial_interests",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "commercial-purpose-evidence",
+    "text_en": "Information to demonstrate that you and your organisation are free from commercial interests.",
+    "category": "funding_commercial_interests",
+    "type": "file_upload",
+    "granularity": "general"
+  },
+  {
+    "id": "commercial-purpose-evidence-type",
+    "text_en": "What is the type of evidence for your independence of commercial interests?",
+    "category": "funding_commercial_interests",
+    "type": "selection",
+    "granularity": "general",
+    "options": [
+      "URL for pages on your organization's website confirming independence from commercial interests",
+      "Articles of incorporation for your organization",
+      "Certificate of registration for your organization issued by the appropriate government agency",
+      "Official letter certifying your organization's independent status",
+      "Founding legislation or executive order to create your organization",
+      "Tax-exemption certification",
+      "Annual report for your organization confirming independent status",
+      "Bylaws of your organization confirming independent status",
+      "Reports of third-party certification or external audits proving independence",
+      "Other"
+    ]
+  },
+  {
+    "id": "commercial-purpose-evidence-type-other",
+    "text_en": "What is the type of evidence for your independence of commercial interests? (Other)",
+    "category": "funding_commercial_interests",
+    "type": "text",
+    "granularity": "general",
+    "show_when": {
+      "question": "commercial-purpose-evidence-type",
+      "values": [
+        "Other"
+      ]
+    }
+  },
+  {
+    "id": "commercial-interests-binary",
+    "text_en": "Independence from Commercial Interests",
+    "category": "funding_commercial_interests",
+    "type": "selection",
+    "granularity": "general",
+    "options": [
+      "Yes",
+      "No"
+    ]
+  },
+  {
+    "id": "commercial-interests-text",
+    "text_en": "Which commercial interests fund the research?",
+    "category": "funding_commercial_interests",
+    "type": "text",
+    "granularity": "general",
+    "help_text": "Any commercial interests (such as private companies, partnerships or other businesses in any form whatsoever) in which you are involved in any capacity, including through contractual or other arrangements of employment, engagement, retention or any other association.\n\nRelevant information includes, but is not limited to, the following: (i) purpose and mission, (ii) information about your board members, officers, and individuals with access to X data, (iii) previously published research, (iv) affiliation with other organizations, networks, or causes, and (v) the organization’s membership, shareholders, or grant recipients."
+  },
+  {
+    "id": "funding-binary",
+    "text_en": "Did you receive funding to conduct this research?",
+    "category": "funding_commercial_interests",
+    "type": "selection",
+    "granularity": "general",
+    "options": [
+      "Yes",
+      "No"
+    ]
+  },
+  {
+    "id": "research-title",
+    "text_en": "Title",
+    "category": "research_project",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "research-keywords",
+    "text_en": "Keywords",
+    "category": "research_project",
+    "type": "multi_select",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "research-summary",
+    "text_en": "Summary",
+    "category": "research_project",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "research-summary-litreview",
+    "text_en": "Literature Review",
+    "category": "research_project",
+    "type": "text",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "research-question",
+    "text_en": "Research Questions",
+    "category": "research_project",
+    "type": "text",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "research-method",
+    "text_en": "Please provide a description of your research design and methods",
+    "category": "research_project",
+    "type": "text",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "research-sysrisk",
+    "text_en": "Systemic Risk",
+    "category": "research_project",
+    "type": "text",
+    "granularity": "general",
+    "help_text": "Make sure that your descriptions directly reference the risk categories in Art. 34(1) DSA."
+  },
+  {
+    "id": "research-outcomes",
+    "text_en": "Planned Research Outcomes",
+    "category": "research_project",
+    "type": "text",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "research-citations",
+    "text_en": "Citations",
+    "category": "research_project",
+    "type": "text",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "research-start",
+    "text_en": "Research Start Date",
+    "category": "research_project",
+    "type": "date_select",
+    "granularity": "general"
+  },
+  {
+    "id": "research-end",
+    "text_en": "Research End Date",
+    "category": "research_project",
+    "type": "date_select",
+    "granularity": "general"
+  },
+  {
+    "id": "research-timeline",
+    "text_en": "Research Questions",
+    "category": "research_project",
+    "type": "text",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "research-publication",
+    "text_en": "How do you plan to publish your research?",
+    "category": "research_project",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "research-ethics",
+    "text_en": "Evidence of ethics approval",
+    "category": "research_project",
+    "type": "file_upload",
+    "granularity": "platform_specific",
+    "help_text": "Upload your institutional review board or ethics review board approval or exemption document"
+  },
+  {
+    "id": "research-role",
+    "text_en": "Which role do you hold in the research project?",
+    "category": "research_project",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "data-combination-binary",
+    "text_en": "Do you foresee that the data requested will be combined with other datasets?",
+    "category": "requested_data",
+    "type": "selection",
+    "granularity": "general",
+    "options": [
+      "Yes",
+      "No"
+    ]
+  },
+  {
+    "id": "research-sysrisk-selection",
+    "text_en": "Please specify which systemic risks in the European Union your research is related to, and how your research is expected to contribute to its detection, identification and understanding.",
+    "category": "research_project",
+    "type": "multi_select",
+    "granularity": "general",
+    "options": [
+      "Illegal content",
+      "↳ Illegal or unsafe products",
+      "Fundamental rights",
+      "↳ Discrimination\tDiscrimination",
+      "↳ Consumer protection",
+      "↳ Market distortion",
+      "Public health",
+      "↳ Health misinformation",
+      "Political processes",
+      "↳ Electoral / civic misinformation",
+      "Other"
+    ]
+  },
+  {
+    "id": "research-sysrisk-risk-level",
+    "text_en": "Risk Level",
+    "category": "research_project",
+    "type": "selection",
+    "granularity": "general",
+    "options": [
+      "Low",
+      "Middle",
+      "High"
+    ]
+  },
+  {
+    "id": "research-sysrisk-binary",
+    "text_en": "Will your research contribute to the detection, identification and understanding of systemic risks in the European Union?",
+    "category": "research_project",
+    "type": "selection",
+    "granularity": "general",
+    "options": [
+      "Yes",
+      "No"
+    ]
+  },
+  {
+    "id": "research-purpose-selection",
+    "text_en": "Please describe what is the purpose of your research (e.g., importance, potential findings).",
+    "category": "research_project",
+    "type": "multi_select",
+    "granularity": "general",
+    "options": [
+      "Academic Publication",
+      "Policy Advocacy",
+      "Commercial Product Development",
+      "Regulatory Compliance Assessment",
+      "Other"
+    ]
+  },
+  {
+    "id": "research-publication-binary",
+    "text_en": "Do you plan to publish your research?",
+    "category": "research_project",
+    "type": "selection",
+    "granularity": "general",
+    "options": [
+      "Yes",
+      "No"
+    ]
+  },
+  {
+    "id": "research-publication-date",
+    "text_en": "Expected Publication Date",
+    "category": "research_project",
+    "type": "date_select",
+    "granularity": "general"
+  },
+  {
+    "id": "research-abstract",
+    "text_en": "Short abstract of the project: research problem, data, timeline and outcomes",
+    "category": "research_project",
+    "type": "text",
+    "granularity": "general",
+    "help_text": "At most 250 characters. Some platforms only allow a short abstract."
+  },
+  {
+    "id": "research-summary-file",
+    "text_en": "Your research summary (file)",
+    "category": "research_project",
+    "type": "file_upload",
+    "granularity": "general"
+  },
+  {
+    "id": "research-website",
+    "text_en": "Website related to your specific area of research",
+    "category": "research_project",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "research-keywords-other",
+    "text_en": "Keywords (Other)",
+    "category": "research_project",
+    "type": "text",
+    "granularity": "general",
+    "show_when": {
+      "question": "research-keywords",
+      "values": [
+        "Other",
+        "Other (please specify)"
+      ]
+    }
+  },
+  {
+    "id": "tech-client-ip",
+    "text_en": "Static IP for scraping",
+    "category": "technical",
+    "type": "text",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "tech-client-token",
+    "text_en": "Product Token",
+    "category": "technical",
+    "type": "text",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "accmod",
+    "text_en": "Through which modality do you want to access the data?",
+    "category": "technical",
+    "type": "multi_select",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "data-acc-start",
+    "text_en": "Data Access Start Date",
+    "category": "technical",
+    "type": "date_select",
+    "granularity": "general"
+  },
+  {
+    "id": "data-acc-end",
+    "text_en": "Data Access End Date",
+    "category": "technical",
+    "type": "date_select",
+    "granularity": "general"
+  },
+  {
+    "id": "data-refresh",
+    "text_en": "How often is data refreshed?",
+    "category": "technical",
+    "type": "text",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "tech-client-ip-type",
+    "text_en": "What type of IP address are you providing?",
+    "category": "technical",
+    "type": "selection",
+    "granularity": "general",
+    "options": [
+      "IPv4",
+      "IPv6",
+      "None"
+    ]
+  },
+  {
+    "id": "accmod-scraping-type",
+    "text_en": "How do you plan to scrape?",
+    "category": "technical",
+    "type": "selection",
+    "granularity": "general",
+    "options": [
+      "Client-Side Scraping",
+      "Third-Party (3P) Tools",
+      "Browser Plug-Ins",
+      "Other"
+    ]
+  },
+  {
+    "id": "accmod-scraping-type-other",
+    "text_en": "How do you plan to scrape [SERVICE]?",
+    "category": "technical",
+    "type": "text",
+    "granularity": "general",
+    "show_when": {
+      "question": "accmod-scraping-type",
+      "values": [
+        "Other"
+      ]
+    }
+  },
+  {
+    "id": "tech-client-project-ids",
+    "text_en": "Please list all the project numbers used for each of your API Client(s)",
+    "category": "technical",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "tech-client-availability",
+    "text_en": "Is this a publicly or privately available API Client?",
+    "category": "technical",
+    "type": "selection",
+    "granularity": "general",
+    "options": [
+      "Publicly accessible",
+      "Internal use only"
+    ]
+  },
+  {
+    "id": "tech-client-link",
+    "text_en": "If publicly available, provide a link to the client",
+    "category": "technical",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "tech-client-demo-info",
+    "text_en": "If there is a log-in required to access the API client, please provide a demo account and instructions on how to access the API Client",
+    "category": "technical",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "data-commercialised",
+    "text_en": "Do you plan to commercialise the data received?",
+    "category": "technical",
+    "type": "selection",
+    "granularity": "general",
+    "options": [
+      "Yes",
+      "No"
+    ]
+  },
+  {
+    "id": "tech-client-projects-binary",
+    "text_en": "Does your API Client use multiple projects to access YouTube APIs?",
+    "category": "technical",
+    "type": "selection",
+    "granularity": "general",
+    "options": [
+      "Yes",
+      "No"
+    ]
+  },
+  {
+    "id": "tech-client-crossplatform-binary",
+    "text_en": "Does your client display data from, or provide features or services across, multiple platforms (ex: Facebook, Twitter, etc.)?",
+    "category": "technical",
+    "type": "selection",
+    "granularity": "general",
+    "options": [
+      "Yes",
+      "No"
+    ]
+  },
+  {
+    "id": "tech-client-evidence",
+    "text_en": "Send documents (e.g., design documents, etc.) relating to your implementation, access, integration and use of YouTube API Services by each of your API Client/If the API Client is not accessible publicly, please upload a detailed screencast of each YouTube API Service functionality and YouTube data, content and information as displayed on, or integrated into, this API Client. * No files chosen",
+    "category": "technical",
+    "type": "file_upload",
+    "granularity": "general"
+  },
+  {
+    "id": "accmod-scraping-prev",
+    "text_en": "Have you scraped [SERVICE] before?",
+    "category": "technical",
+    "type": "selection",
+    "granularity": "general",
+    "options": [
+      "Yes",
+      "No"
+    ]
+  },
+  {
+    "id": "accmod-api",
+    "text_en": "Do you want access to an API",
+    "category": "technical",
+    "type": "selection",
+    "granularity": "general",
+    "options": [
+      "Yes",
+      "No"
+    ]
+  },
+  {
+    "id": "data-requested",
+    "text_en": "Data Requested",
+    "category": "requested_data",
+    "type": "text",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "data-requested-U18",
+    "text_en": "Does your research require you to have access to data for users who are under the age of 18?",
+    "category": "requested_data",
+    "type": "selection",
+    "granularity": "platform_specific",
+    "options": [
+      "Yes",
+      "No"
+    ]
+  },
+  {
+    "id": "data-geoscope",
+    "text_en": "Geographical scope of requested data",
+    "category": "requested_data",
+    "type": "text",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "data-timescope",
+    "text_en": "Temporal scope of requested data",
+    "category": "requested_data",
+    "type": "text",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "data-necprop",
+    "text_en": "Why are the data and time frames requested are necessary for, and proportionate to, the purposes of the research?",
+    "category": "requested_data",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "data-personal",
+    "text_en": "Does your research require you to have access to personal data?",
+    "category": "requested_data",
+    "type": "selection",
+    "granularity": "platform_specific",
+    "options": [
+      "Yes",
+      "No"
+    ]
+  },
+  {
+    "id": "data-grounds",
+    "text_en": "Which are the processing grounds for your processing of personal data?",
+    "category": "requested_data",
+    "type": "text",
+    "granularity": "platform_specific",
+    "show_when": {
+      "question": "data-personal",
+      "values": [
+        "Yes"
+      ]
+    }
+  },
+  {
+    "id": "data-combination",
+    "text_en": "Do you foresee that the data requested will be combined with other datasets?",
+    "category": "requested_data",
+    "type": "multi_select",
+    "granularity": "platform_specific",
+    "options": [
+      "Yes",
+      "No"
+    ]
+  },
+  {
+    "id": "data-purposelimit",
+    "text_en": "I confirm that there is no other intended use of the data outside of this research project.",
+    "category": "requested_data",
+    "type": "selection",
+    "granularity": "general",
+    "options": [
+      "Yes"
+    ]
+  },
+  {
+    "id": "prev-application",
+    "text_en": "Have you applied for access with the platform before?",
+    "category": "previous_experience",
+    "type": "selection",
+    "granularity": "platform_specific",
+    "options": [
+      "Yes",
+      "No"
+    ]
+  },
+  {
+    "id": "past-publications",
+    "text_en": "Links to your past publications, if applicable",
+    "category": "previous_experience",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "credentials",
+    "text_en": "Please provide some background materials to evidence your credentials/prior research in this field of study.",
+    "category": "previous_experience",
+    "type": "selection",
+    "granularity": "general"
+  },
+  {
+    "id": "credentials-type",
+    "text_en": "Which type of evidence for your credentials will you supply?",
+    "category": "previous_experience",
+    "type": "selection",
+    "granularity": "general",
+    "options": [
+      "CV",
+      "Grant",
+      "Cert",
+      "Other"
+    ]
+  },
+  {
+    "id": "credentials-file",
+    "text_en": "Or upload files (PNG/PDF, max 5MB)",
+    "category": "previous_experience",
+    "type": "file_upload",
+    "granularity": "general"
+  },
+  {
+    "id": "prev-application-text",
+    "text_en": "If yes for the above: please explain the date of request, outcome, and subject of the research.",
+    "category": "previous_experience",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "credentials-cv",
+    "text_en": "Please provide your CV.",
+    "category": "previous_experience",
+    "type": "file_upload",
+    "granularity": "general"
+  },
+  {
+    "id": "tom-storage-start",
+    "text_en": "Data Storage Start Date",
+    "category": "data_security",
+    "type": "date_select",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "tom-storage-end",
+    "text_en": "Data Storage End Date",
+    "category": "data_security",
+    "type": "text",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "tom-storagelocation",
+    "text_en": "Data Storage Location",
+    "category": "data_security",
+    "type": "text",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "tom-purposelimit",
+    "text_en": "How you will ensure the requested data is only used for the research described in this application?",
+    "category": "data_security",
+    "type": "text",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "tom-general",
+    "text_en": "Data protection, data security and confidentiality arrangements (e.g. access control, encryption, storage).",
+    "category": "data_security",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "tom-responsible",
+    "text_en": "Who is responsible for compliance with GDPR?",
+    "category": "data_security",
+    "type": "text",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "tom-evidence",
+    "text_en": "Evidence or any compliance certifications of technical and organisational measures.",
+    "category": "data_security",
+    "type": "file_upload",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "tom-measures-selection",
+    "text_en": "Information and documents to demonstrate that you are capable of fulfilling the specific data security and confidentiality requirements corresponding to each request and which are necessary to protect personal data.",
+    "category": "data_security",
+    "type": "multi_select",
+    "granularity": "platform_specific",
+    "options": [
+      "Strong password policy",
+      "Multi-factor authentication",
+      "Malware and antivirus protection",
+      "Access management (restricting access to individuals with legitimate research purposes)",
+      "Access logging (record of all individuals accessing data)",
+      "Secure backup of data accessed / downloaded",
+      "Wipeout policy for deleting data periodically and/or at the end of the research",
+      "Periodic training on data security",
+      "Other"
+    ]
+  },
+  {
+    "id": "tom-measures-selection-other",
+    "text_en": "Information and documents to demonstrate that you are capable of fulfilling the specific data security and confidentiality requirements corresponding to each request and which are necessary to protect personal data. (Other [free form])",
+    "category": "data_security",
+    "type": "text",
+    "granularity": "platform_specific",
+    "show_when": {
+      "question": "tom-measures-selection",
+      "values": [
+        "Other"
+      ]
+    }
+  },
+  {
+    "id": "tom-binary",
+    "text_en": "Is your organization, including all teams involved in this research, capable of fulfilling applicable data security and confidentiality requirements, such as the obligations imposed by the GDPR?",
+    "category": "data_security",
+    "type": "selection",
+    "granularity": "general",
+    "options": [
+      "Yes",
+      "No",
+      "Not Sure"
+    ]
+  },
+  {
+    "id": "tom-security",
+    "text_en": "What are your organization's data security policies and procedures?",
+    "category": "data_security",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "tom-confidentiality",
+    "text_en": "How will you ensure the confidentiality of any personal data collected?",
+    "category": "data_security",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "tom-data-privacy",
+    "text_en": "How will protect the accessed personal data of the data subjects affected and potential third parties?",
+    "category": "data_security",
+    "type": "text",
+    "granularity": "general",
+    "help_text": "Detail the terms of your research data and privacy governance."
+  },
+  {
+    "id": "tom-data-storage",
+    "text_en": "How will you store the data?",
+    "category": "data_security",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "tom-breach-protocols",
+    "text_en": "What are your procedures for handling data breaches?",
+    "category": "data_security",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "tom-platform-rights",
+    "text_en": "How will you protects other relevant rights and legitimate interests, including, trade secrets, and other confidential information?",
+    "category": "data_security",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "legal-authority-name",
+    "text_en": "Institutional signatory name",
+    "category": "legal",
+    "type": "text",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "legal-authority-title",
+    "text_en": "Institutional signatory title",
+    "category": "legal",
+    "type": "text",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "legal-authority-email",
+    "text_en": "Institutional signatory email",
+    "category": "legal",
+    "type": "text",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "legal-docs",
+    "text_en": "",
+    "category": "legal",
+    "type": "file_upload",
+    "granularity": "general"
+  },
+  {
+    "id": "tech-client-demo-consent",
+    "text_en": "If I provide a demo account and instructions on how Google can access my API Client, I understand and agree that Google is not bound to any terms of service or policies that applies to such account or access to my API Client.",
+    "category": "legal",
+    "type": "selection",
+    "granularity": "general",
+    "options": [
+      "I understand"
+    ]
+  },
+  {
+    "id": "more-docs",
+    "text_en": "",
+    "category": "general",
+    "type": "file_upload",
+    "granularity": "general"
+  },
+  {
+    "id": "confirmation-4012",
+    "text_en": "I plan to conduct my research under Article 40(12) of the Digital Services Act",
+    "category": "general",
+    "type": "selection",
+    "granularity": "general",
+    "options": [
+      "Yes",
+      "No"
+    ]
+  },
+  {
+    "id": "collab-first-name",
+    "text_en": "First name",
+    "category": "collaboration",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "collab-last-name",
+    "text_en": "Last name",
+    "category": "collaboration",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "collab-organisation",
+    "text_en": "Organisation",
+    "category": "collaboration",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "collab-email",
+    "text_en": "Email",
+    "category": "collaboration",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "collab-profile-url",
+    "text_en": "Profile page at the organisation",
+    "category": "collaboration",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "collab-role",
+    "text_en": "Role in the project",
+    "category": "collaboration",
+    "type": "selection",
+    "granularity": "general"
+  },
+  {
+    "id": "collab-discipline",
+    "text_en": "Discipline",
+    "category": "collaboration",
+    "type": "selection",
+    "granularity": "general",
+    "options": [
+      "Business communication",
+      "Civic communication",
+      "Climate and environment",
+      "Computer science",
+      "Coordinated inauthentic behavior",
+      "Digital culture",
+      "Education",
+      "Election monitoring",
+      "Fact-checking",
+      "Hate speech and extremism",
+      "Health communication",
+      "Journalism, news and media",
+      "Marketing",
+      "Political communication",
+      "Public health",
+      "Science communication",
+      "Trust and safety",
+      "Other"
+    ]
+  },
+  {
+    "id": "accmod-compute-platform",
+    "text_en": "Which secure computing platform do you want to use?",
+    "category": "technical",
+    "type": "selection",
+    "granularity": "general",
+    "options": [
+      "Meta Secure Research Environment",
+      "SOMAR Virtual Data Enclave"
+    ],
+    "show_when": {
+      "question": "accmod",
+      "values": [
+        "MCL API (via secure computing platform)"
+      ]
+    }
+  },
+  {
+    "id": "legal-consent",
+    "text_en": "",
+    "category": "legal",
+    "type": "selection",
+    "granularity": "general"
+  },
+  {
+    "id": "legal-agreement",
+    "text_en": "",
+    "category": "legal",
+    "type": "selection",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "funding-type",
+    "text_en": "Type of Funding Source",
+    "category": "funding_commercial_interests",
+    "type": "selection",
+    "granularity": "platform_specific",
+    "help_text": "\n",
+    "options": [
+      "Self-funded (i.e., by you or your organization),",
+      "Academic Institutions",
+      "Research institutions",
+      "Governmental Institutions",
+      "Commercial interests",
+      "Non-profit entities",
+      "Philanthropies",
+      "Other third parties"
+    ]
+  },
+  {
+    "id": "funding-eu",
+    "text_en": "EU-Funding",
+    "category": "funding_commercial_interests",
+    "type": "selection",
+    "granularity": "platform_specific",
+    "options": [
+      "Yes",
+      "No"
+    ]
+  },
+  {
+    "id": "funding-country",
+    "text_en": "Country of Funding Source",
+    "category": "funding_commercial_interests",
+    "type": "selection",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "funding-source-name",
+    "text_en": "Name of Funding Source",
+    "category": "funding_commercial_interests",
+    "type": "text",
+    "granularity": "platform_specific",
+    "help_text": "including grants, bursaries, commissions, contingency fees, other expected future payments or other funding provided in connection with your research"
+  },
+  {
+    "id": "funding-grant-rn",
+    "text_en": "Grant Reference Number",
+    "category": "funding_commercial_interests",
+    "type": "text",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "funding-year",
+    "text_en": "Year in which funding was obtained",
+    "category": "funding_commercial_interests",
+    "type": "date_select",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "funding-start",
+    "text_en": "Date of funding start",
+    "category": "funding_commercial_interests",
+    "type": "date_select",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "funding-amount",
+    "text_en": "Funding amount",
+    "category": "funding_commercial_interests",
+    "type": "amount",
+    "granularity": "platform_specific"
+  },
+  {
+    "id": "funding-currency",
+    "text_en": "Currency",
+    "category": "funding_commercial_interests",
+    "type": "selection",
+    "granularity": "platform_specific",
+    "options": [
+      "EUR",
+      "USD",
+      "GBP",
+      "CHF",
+      "SEK",
+      "DKK",
+      "NOK",
+      "PLN",
+      "CZK",
+      "HUF",
+      "RON",
+      "BGN",
+      "ISK",
+      "JPY",
+      "CAD",
+      "AUD",
+      "CNY"
+    ]
+  },
+  {
+    "id": "funding-nonfinancial",
+    "text_en": "Non-financial Contributions",
+    "category": "funding_commercial_interests",
+    "type": "text",
+    "granularity": "platform_specific",
+    "help_text": "Can for instance include the use of facilities, premises or other types of non-financial benefits received in support of the research project"
+  },
+  {
+    "id": "email-eu",
+    "text_en": "EU-Login Email Address",
+    "category": "contact_details",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "funding-end",
+    "text_en": "Date of funding end",
+    "category": "funding_commercial_interests",
+    "type": "date_select",
+    "granularity": "general"
+  },
+  {
+    "id": "funding-terms",
+    "text_en": "Terms under which funding was granted.",
+    "category": "funding_commercial_interests",
+    "type": "text",
+    "granularity": "general"
+  },
+  {
+    "id": "research-field",
+    "text_en": "Field of Research",
+    "category": "research_project",
+    "type": "selection",
+    "granularity": "general",
+    "options": [
+      "Astronomical Sciences, Atmospheric & Geospace Sciences, Behavioural & Cognitive Sciences, Biological Infrastructure, Chemistry, Computer & Information Sciences, Earth Sciences, Economic Sciences, Engineering, Environmental Biology, Genomics, Life Sciences, Medical &amp",
+      "Health Sciences, Materials Research, Mathematical Sciences, Molecular Celluar Biosciences, Ocean Sciences, Other, Physics, Social Sciences, Statistics"
+    ]
+  }
+]
