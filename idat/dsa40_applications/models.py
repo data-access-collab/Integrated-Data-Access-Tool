@@ -330,7 +330,6 @@ class DSAAnswer(Answer):
     question = models.ForeignKey(
         DSAQuestion,
         on_delete=models.PROTECT,
-        db_index=True,
     )
 
     project = models.ForeignKey(
@@ -340,6 +339,7 @@ class DSAAnswer(Answer):
     )
 
     class Meta:
+        indexes = [models.Index(fields=["question"])]
         constraints = [
             models.UniqueConstraint(
                 fields=["project", "question"],
@@ -357,7 +357,6 @@ class VLOPSEAnswer(Answer):
         VLOPSEQuestion,
         max_length=16,
         on_delete=models.PROTECT,
-        db_index=True,
     )
 
     application = models.ForeignKey(
@@ -365,6 +364,7 @@ class VLOPSEAnswer(Answer):
     )
 
     class Meta:
+        indexes = [models.Index(fields=["question"])]
         constraints = [
             models.UniqueConstraint(
                 fields=["application", "question"],
