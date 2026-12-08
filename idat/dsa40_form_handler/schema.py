@@ -13,6 +13,12 @@ class PlatformMappingComplex(BaseModel):
     when_hidden: dict[str, str] = {}
     # the form asks this question once per entry of its source's list
     per_item: bool = False
+    # map-options: our option -> the platform's ("*": anything else)
+    value_map: dict[str, str] = {}
+    # set-value: the text this question always gets
+    value: str = ""
+    # the entry questions this rule takes from a list source (Google G44: names)
+    item_fields: list[str] = []
     # set when the MAIN question takes its options from each platform's form
     # (options_from "platform", e.g. accmod): this form's own type and options,
     # for the platform's field in the wizard

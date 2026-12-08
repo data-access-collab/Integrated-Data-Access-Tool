@@ -76,7 +76,7 @@ class TestConfigurationCreationForm(TestCase):
         form = AdminConfigForm(
             {
                 "vlopse": self.vlopse.pk,
-                "mappings": {"test1": {"src": [], "operation": "foobar"}},
+                "mappings": {"test1": {"src": [], "operation": "join-space"}},
                 "conditions": [],
             }
         )
@@ -91,8 +91,8 @@ class TestConfigurationCreationForm(TestCase):
             {
                 "vlopse": self.vlopse.pk,
                 "mappings": {
-                    "test1": {"src": [], "operation": "foo"},
-                    "test2": {"src": [], "operation": "bar"},
+                    "test1": {"src": [], "operation": "join-space"},
+                    "test2": {"src": [], "operation": "join-comma"},
                 },
                 "conditions": [],
             }
@@ -205,6 +205,35 @@ class TestRuleExtras(TestCase):
 
         assert by_target["X1"].when_hidden == {"collab-list": "None planned"}
         assert by_target["X4"].when_hidden == {}
+
+    def test_value_map_and_value_are_stored(self):
+        config = self.save(
+            {
+                "mappings": {
+                    "X1": {
+                        "src": "org-type",
+                        "operation": "map-options",
+                        "value_map": {"Nonprofit /NGO": "NGO", "*": "Other"},
+                    },
+                    "X2": {"src": [], "operation": "set-value", "value": "New"},
+                },
+                "conditions": {},
+            }
+        )
+        rules = {r.target: r for r in config.mappings}
+
+        assert rules["X1"].value_map == {"Nonprofit /NGO": "NGO", "*": "Other"}
+        assert rules["X2"].value == "New"
+
+    def test_unknown_operation_is_rejected(self):
+        assert self.errors({"src": "org-type", "operation": "META-make-org-tyoe"}) == [
+            "X1: Invalid operator identifier: META-make-org-tyoe"
+        ]
+
+    def test_operation_without_what_it_needs_is_rejected(self):
+        assert self.errors({"src": "org-type", "operation": "map-options"}) == [
+            "X1: map-options needs a value_map."
+        ]
 
     def test_unknown_key_is_rejected(self):
         assert self.errors({"src": "a", "fields": ["b"]}) == [

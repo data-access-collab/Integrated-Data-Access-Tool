@@ -9,7 +9,7 @@ from .models import Condition, MappingRule, VLOPSEMappingConfiguration
 RULE_FORMAT = (
     '{"tgt": "src", "tgt2": {"operation": "...", "src": "..." | [...], '
     '"when_hidden": {"src": "..."}, "per_item": true, "input_type": "...", '
-    '"options": [...]}}'
+    '"options": [...], "value_map": {"ours": "theirs"}, "value": "...", "item_fields": [...]}}'
 )
 CONDITION_FORMAT = (
     '{"field": [{"question_id": "...", "operator": "...", "value": ...}, ...]}'
@@ -22,12 +22,18 @@ RULE_EXTRAS: dict[str, Any] = {
     "per_item": False,
     "input_type": "",
     "options": [],
+    "value_map": {},
+    "value": "",
+    "item_fields": [],
 }
 RULE_EXTRA_TYPES: dict[str, type] = {
     "when_hidden": dict,
     "per_item": bool,
     "input_type": str,
     "options": list,
+    "value_map": dict,
+    "value": str,
+    "item_fields": list,
 }
 
 

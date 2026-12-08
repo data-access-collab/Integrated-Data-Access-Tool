@@ -19,7 +19,7 @@ class TestMappingCreationForm(TestCase):
 
     def complex_mapping(self):
         return {
-            "rule": {"test1": {"src": ["foo", "bar"], "operation": "baz"}},
+            "rule": {"test1": {"src": ["foo", "bar"], "operation": "join-space"}},
             "configuration": self.config.pk,
         }
 

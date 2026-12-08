@@ -14,7 +14,7 @@ from django.core.exceptions import ValidationError
 from django.utils.translation import gettext as _
 from pydantic import ValidationError as PydanticValidationError
 
-from idat.core.forms.fields import YesNoField, country_field
+from idat.core.forms.fields import AmountField, YesNoField, country_field
 from idat.dsa40_form_handler.form_field_types import ShowWhen
 from idat.dsa40_form_handler.models import (
     DSAQuestion,
@@ -288,6 +288,8 @@ def get_question_field(question: DSAQuestion | VLOPSEQuestion) -> forms.Field:  
             return forms.MultipleChoiceField(choices=get_question_choices(question))
         case InputType.DATE_SELECT:
             return forms.DateField()
+        case InputType.AMOUNT:
+            return AmountField()
         case _:
             return forms.CharField()
 
