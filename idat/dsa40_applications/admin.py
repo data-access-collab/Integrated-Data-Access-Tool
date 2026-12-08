@@ -1,5 +1,6 @@
 from django.contrib import admin
 
+from idat.core.audit import OwnerAccessLogMixin
 from idat.dsa40_applications.models import CaseEvent, Communication
 
 
@@ -10,7 +11,8 @@ class CommunicationInline(admin.StackedInline):
 
 
 @admin.register(CaseEvent)
-class CaseEventAdmin(admin.ModelAdmin):
+class CaseEventAdmin(OwnerAccessLogMixin, admin.ModelAdmin):
+    owner_lookup = "access_case__project__owner"
     list_display = [
         "id",
         "event_date",
@@ -25,7 +27,7 @@ class CaseEventAdmin(admin.ModelAdmin):
         "access_case__project",
         "access_application__access_case__vlopse",
     ]
-    search_fields = ["access_case__vlopse__name", "access_case__project__title", "note"]
+    search_fields = ["access_case__vlopse__name", "access_case__project__title"]
     raw_id_fields = ["access_case", "access_application"]
     date_hierarchy = "event_date"
     readonly_fields = ["created_at", "updated_at"]
@@ -41,7 +43,8 @@ class CaseEventAdmin(admin.ModelAdmin):
 
 
 @admin.register(Communication)
-class CommunicationAdmin(admin.ModelAdmin):
+class CommunicationAdmin(OwnerAccessLogMixin, admin.ModelAdmin):
+    owner_lookup = "event__access_case__project__owner"
     list_display = [
         "id",
         "message_type",
@@ -54,7 +57,7 @@ class CommunicationAdmin(admin.ModelAdmin):
     ]
     list_filter = ["message_direction", "message_type", "message_withheld"]
     list_select_related = ["event__access_case__vlopse", "event__access_case__project"]
-    search_fields = ["message", "event__access_case__vlopse__name"]
+    search_fields = ["event__access_case__vlopse__name"]
     raw_id_fields = ["event"]
     readonly_fields = ["created_at", "updated_at"]
 

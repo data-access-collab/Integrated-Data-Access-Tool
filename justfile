@@ -17,7 +17,7 @@ build *args:
 # up: Start up containers.
 up:
     @echo "Starting up containers..."
-    @docker compose --profile default up -d --remove-orphans
+    @docker compose --profile default up -d --remove-orphans --renew-anon-volumes
 
 # down: Stop containers.
 down:
