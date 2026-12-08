@@ -572,6 +572,29 @@ class WizardViewTests(TestCase):
         # the unanswered optional title is empty, not a mapping error
         self.assertEqual([p.mapping_errors for p in previews], [{}, {}])
 
+    def test_generate_leaves_out_rules_for_unknown_platform_questions(self):
+        MappingRule.objects.create(
+            configuration=self.mastodon_config, target="mastodon-gone", args=["email"]
+        )
+        state = create_state(
+            [self.mastodon.pk], {"email": "a@example.org", "project-title": ""}
+        )
+
+        with self.assertLogs(
+            "idat.dsa40_form_handler.services.form_engine", "WARNING"
+        ) as logs:
+            response = self.client.post(
+                get_step_url(WizardStep.GENERATE),
+                data=step_data(state),
+                headers=HTMX_HEADERS,
+            )
+
+        (preview,) = response.context["application_previews"]
+        self.assertEqual(preview.form["mastodon-email"].value(), "a@example.org")
+        self.assertNotIn("mastodon-gone", preview.form.fields)
+        self.assertEqual(preview.mapping_errors, {})
+        self.assertIn("mastodon-gone", logs.output[0])
+
     def test_review_step_with_missing_or_invalid_stored_answers_falls_back(self):
         for answers in (
             # the questions step never stored the e-mail

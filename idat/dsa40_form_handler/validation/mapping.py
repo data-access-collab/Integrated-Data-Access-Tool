@@ -1,8 +1,11 @@
+import logging
 from collections import defaultdict
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from idat.dsa40_form_handler.schema import PlatformMapping
+
+logger = logging.getLogger(__name__)
 
 
 class Mapping:
@@ -31,7 +34,6 @@ def hydrate_mapping(
 
 class MappingValidationError(Exception):
     pass
-
 
 
 class QuestionMapping:
@@ -92,7 +94,7 @@ class QuestionMapping:
         return result
 
     def possible_paths(self, vlopse_key: str, question_key: str) -> list[Mapping]:
-        tmp =  self._vlopse2mappings[vlopse_key]
+        tmp = self._vlopse2mappings[vlopse_key]
         return [m for m in tmp if m.vlopse_id == question_key]
 
 
@@ -130,7 +132,7 @@ class QuestionMapper:
             for vlopse_id in vlopse_ids:
                 vlopse = self.targets.get(vlopse_id)
                 if vlopse is None:
-                    print(f"WARNING {vlopse_id} MAPPED TO UNKNOWN VLOPSE QUESTION")  # noqa: T201
+                    logger.warning("%s mapped to unknown VLOPSE question", vlopse_id)
                     continue
                 if vlopse:
                     required = True
@@ -140,4 +142,3 @@ class QuestionMapper:
 
     def is_required(self, key: str) -> bool:
         return self.required[key]
-
