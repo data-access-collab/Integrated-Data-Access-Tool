@@ -62,7 +62,10 @@ class ConfigService:
             item_fields=rule.item_fields,
         )
         return Transformation(
-            Mapping(rule.target, rule.args), operator, rule.when_hidden
+            Mapping(rule.target, rule.args),
+            operator,
+            rule.when_hidden,
+            rule.item_fields,
         )
 
     def load_conditions(

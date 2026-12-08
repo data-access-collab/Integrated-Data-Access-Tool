@@ -43,7 +43,15 @@
     },
     require(el, on) {
       el.querySelectorAll('select, textarea, input:not([type=checkbox]):not([type=hidden]):not([type=file])')
-        .forEach((c) => { c.required = on && el.hasAttribute('data-required') })
+        .forEach((c) => {
+          // the fields of a list's items keep their own `required`, unset while the list is hidden
+          if (c.closest('[data-item-block]')) {
+            if (!on) { c.dataset.wasRequired ??= c.required; c.required = false }
+            else if ('wasRequired' in c.dataset) { c.required = c.dataset.wasRequired === 'true'; delete c.dataset.wasRequired }
+            return
+          }
+          c.required = on && el.hasAttribute('data-required')
+        })
     },
   }"
   x-on:change="tick++"

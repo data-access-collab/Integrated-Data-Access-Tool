@@ -19,6 +19,7 @@ class InputType(models.TextChoices):
     MULTI_SELECT = "multi_select"
     ISO_3166_1 = "iso-3166-1"
     AMOUNT = "amount"  # a money amount, optionally with a currency (amounts.py)
+    LIST = "list"  # answered in entries (config: form_field_types.ListConfig)
 
 
 class QuestionCategory(models.TextChoices):
@@ -160,8 +161,11 @@ class MappingRule(models.Model):
     # set-value: the text this question always gets
     value = models.TextField(blank=True, default="")
     # the entry questions this rule takes from a list source (Google G44: the
-    # collaborators' names)
+    # collaborators' names); the wizard requires them in each entry
     item_fields = models.JSONField(default=list, blank=True)
+    # the most entries the platform accepts from its list source (Google: 9
+    # researchers); the wizard allows the lowest of the selected platforms
+    max_items = models.PositiveSmallIntegerField(null=True, blank=True)
 
     def __str__(self) -> str:
         return f"{self.operation}({self.args}) -> {self.target}"

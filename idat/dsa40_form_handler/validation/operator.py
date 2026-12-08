@@ -27,6 +27,10 @@ class OperatorExecutionError(Exception):
 
 
 class AbstractOperator(ABC):
+    # operators that read a list answer's entries themselves (one dict per
+    # entry); the others get each entry as one line of text (transform.py)
+    takes_entries: bool = False
+
     @abstractmethod
     def _apply(self, inputs: Inputs) -> str:
         """Transform *inputs* into a single output string.
@@ -367,6 +371,7 @@ class SameOrgCollaboratorsOperator(AbstractOperator):
     """
 
     ORG_FIELD = "collab-organisation"
+    takes_entries = True
 
     def __init__(self, item_fields: list[str] | None = None) -> None:
         self.fields = [f for f in item_fields or [] if f != self.ORG_FIELD] or [
@@ -416,6 +421,7 @@ class FundingByTypeOperator(AbstractOperator):
     """
 
     TYPE_FIELD = "funding-type"
+    takes_entries = True
 
     def __init__(
         self, kind: str, value_map: dict[str, str], item_fields: list[str] | None
@@ -450,6 +456,7 @@ class FundingSharesOperator(AbstractOperator):
     """
 
     NAME, AMOUNT, CURRENCY = "funding-source-name", "funding-amount", "funding-currency"
+    takes_entries = True
     DEFAULT_CURRENCY = "EUR"  # funding-currency's first option, preselected
 
     def _apply(self, inputs: Inputs) -> str:

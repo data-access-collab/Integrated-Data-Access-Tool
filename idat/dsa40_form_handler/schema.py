@@ -19,6 +19,8 @@ class PlatformMappingComplex(BaseModel):
     value: str = ""
     # the entry questions this rule takes from a list source (Google G44: names)
     item_fields: list[str] = []
+    # the most entries the platform accepts from its list source
+    max_items: int | None = None
     # set when the MAIN question takes its options from each platform's form
     # (options_from "platform", e.g. accmod): this form's own type and options,
     # for the platform's field in the wizard

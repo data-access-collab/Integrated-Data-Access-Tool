@@ -17,7 +17,9 @@
       <dl class="flex flex-col gap-md">
         {% for field, dependent in section.rows %}
           {# a question its show_when rule hid: left out, or listed with what platforms receive #}
-          {% if not dependent or dependent.shown %}
+          {% if field.component == "list" and not dependent or field.component == "list" and dependent.shown %}
+            <c-review.item-list :field="field" />
+          {% elif not dependent or dependent.shown %}
             <div class="flex flex-col gap-xs">
               <dt class="type-body-md text-secondary">{{ field.label }}</dt>
               <dd class="rounded-sm bg-surface-muted p-xs type-body-md text-primary">

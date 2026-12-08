@@ -365,6 +365,9 @@ def is_unanswered(value: object) -> bool:
     empty selection or file."""
     if isinstance(value, str):
         return not value.strip()
+    if isinstance(value, list) and value and all(isinstance(e, dict) for e in value):
+        # a list question's entries: unanswered while no entry has an answer
+        return all(is_unanswered(v) for e in value for v in e.values())
     return value in (None, [], {})
 
 
@@ -413,21 +416,49 @@ class QuestionsForm(forms.Form):
         self,
         *args,
         form_questions: list[FormQuestion],
+        list_options: dict | None = None,
         **kwargs,
     ) -> None:
         """One field per form question. Prefill answers with Django's `initial`
-        ({question key: value}); a bound form shows its data instead."""
+        ({question key: value}); a bound form shows its data instead.
+
+        `list_options` ({list question key: lists.ListOptions}): what the selected
+        platforms need from each list question (required entry questions, maximum)."""
         super().__init__(*args, **kwargs)
         # the question behind each field, by field name (= question key)
         self.questions: dict[str, DSAQuestion | VLOPSEQuestion] = {}
+        self.list_options = list_options or {}
+        self._entry_questions: dict | None = None
+        self._form_questions = form_questions
         for question, required in form_questions:
             self.add_question_field(question, required)
         self._init_show_when()
 
+    def entry_questions(self) -> dict:
+        """The entry questions of the form's list questions, by key (one query)."""
+        if self._entry_questions is None:
+            from .lists import entry_questions_for  # noqa: PLC0415
+
+            self._entry_questions = entry_questions_for(
+                fq.question
+                for fq in self._form_questions
+                if fq.question.input_type == InputType.LIST
+            )
+        return self._entry_questions
+
     def add_question_field(
         self, question: DSAQuestion | VLOPSEQuestion, required: bool
     ) -> None:
-        field = get_question_field(question)
+        field = None
+        if question.input_type == InputType.LIST and isinstance(question, DSAQuestion):
+            from .lists import make_list_field  # noqa: PLC0415
+
+            field = make_list_field(
+                question,
+                self.list_options.get(question.key),
+                self.entry_questions(),
+            )
+        field = field or get_question_field(question)
         field.label = question.text
         field.required = required
         if isinstance(question, DSAQuestion):
@@ -526,13 +557,27 @@ class QuestionsForm(forms.Form):
         return {
             key: DependentField(
                 field=self[key],
-                rule=rule,
+                rule=self._with_field_names(rule),
                 shown=self.is_shown(key),
                 required=self.required_when_shown[key],
                 when_hidden=getattr(self.questions[key], "when_hidden", ""),
             )
             for key, rule in self.rules.items()
         }
+
+    def _with_field_names(self, rule: ShowWhen) -> ShowWhen:
+        """The rule naming its questions by their field names (with the form's
+        prefix, e.g. an entry of a list), as the browser looks them up."""
+        if not self.prefix:
+            return rule
+        return rule.model_copy(
+            update={
+                "conditions": [
+                    c.model_copy(update={"question": self.add_prefix(c.question)})
+                    for c in rule.conditions
+                ]
+            }
+        )
 
     def not_asked(self) -> dict[str, str]:
         """The fields their show_when rule hides now, each with what platforms
