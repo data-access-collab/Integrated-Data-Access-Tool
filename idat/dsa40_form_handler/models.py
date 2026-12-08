@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import BooleanField, CharField, JSONField, QuerySet, TextField
 
@@ -142,6 +143,37 @@ class MappingRule(models.Model):
     target = CharField(max_length=256)
     operation = models.CharField(max_length=64, default="id")
     args = models.JSONField(default=list, blank=True)
+    # what this platform question receives for a source its show_when rule hid:
+    # {DSA question key: text}; overrides DSAQuestion.when_hidden
+    when_hidden = models.JSONField(default=dict, blank=True)
+    # the form asks this question once per entry of its source's list (e.g. one
+    # field per collaborator), not once for all entries joined
+    per_item = BooleanField(default=False)
+    # for a source whose options come from each platform's form (the mapper's
+    # options_from "platform", e.g. accmod): this form's own type and options
+    input_type = CharField(max_length=16, choices=InputType, blank=True, default="")
+    options = models.JSONField(default=list, blank=True)
 
     def __str__(self) -> str:
         return f"{self.operation}({self.args}) -> {self.target}"
+
+    def clean(self) -> None:
+        # not keyed by field: the admin's rule form has one JSON field for all of
+        # them, and a ModelForm rejects errors for fields it doesn't have
+        super().clean()
+        errors: list[str] = []
+        sources = {a for a in self.args if isinstance(a, str)}
+        if not isinstance(self.when_hidden, dict) or not all(
+            isinstance(k, str) and isinstance(v, str)
+            for k, v in self.when_hidden.items()
+        ):
+            errors.append('"when_hidden" must map question keys to texts.')
+        elif unknown := sorted(set(self.when_hidden) - sources):
+            keys = ", ".join(unknown)
+            errors.append(f'"when_hidden": not a source of this rule: {keys}')
+        if not isinstance(self.options, list) or not all(
+            isinstance(o, str) for o in self.options
+        ):
+            errors.append('"options" must be a list of texts.')
+        if errors:
+            raise ValidationError(errors)

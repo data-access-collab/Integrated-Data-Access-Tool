@@ -45,7 +45,9 @@ class ConfigService:
 
     def _to_transformation(self, rule: MappingRule) -> Transformation:
         operator = get_operator_by_identifier(rule.operation)
-        return Transformation(Mapping(rule.target, rule.args), operator)
+        return Transformation(
+            Mapping(rule.target, rule.args), operator, rule.when_hidden
+        )
 
     def load_conditions(
         self, vlopses: QuerySet[Vlopse]
