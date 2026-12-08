@@ -3,6 +3,7 @@ logged-in user submits it."""
 
 from __future__ import annotations
 
+import hashlib
 from pathlib import PurePath
 from typing import TYPE_CHECKING, ClassVar
 
@@ -10,6 +11,7 @@ from django.conf import settings
 from django.db import models, transaction
 from django.db.models import Q
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 from idat.dsa40_applications.states import (
     INDEPENDENT_CASE_STATES,
@@ -57,6 +59,10 @@ class ResearchProject(models.Model):
 
     def __str__(self) -> str:
         return f"{self.title}"
+
+    @property
+    def answers(self) -> QuerySet[DSAAnswer]:
+        return DSAAnswer.objects.filter(project=self)
 
 
 class CaseEvent(models.Model):
@@ -150,6 +156,13 @@ class Communication(models.Model):
         """Whether a message of this type sets the application state
         (states.MESSAGE_TRANSITIONS)."""
         return changes_state(self.message_type)
+
+    def answers_for(self, platform: AccessApplication) -> dict[str, object]:
+        answers = {}
+        overrides = {}
+        for answer in self.answers:
+            answers[answer.question.key] = answer
+        return answers | overrides
 
 
 class AccessCase(models.Model):
@@ -300,6 +313,10 @@ class AccessApplication(models.Model):
     def vlopse(self) -> Vlopse:
         return self.access_case.vlopse
 
+    @property
+    def owner(self) -> User:
+        return self.access_case.owner
+
 
 class Answer(models.Model):
     """Relates a question to it's reply. May have a file or _normal_ reply
@@ -378,36 +395,21 @@ class VersionedUploadedFile(models.Model):
     Currently linked to a specific answer to either `DSAQuestion` or `VLOPSEQuestion`
     """
 
-    # TODO: Autoincrement on save
-    # TODO: remove link to answer and use project / case
-    # TODO: Create super class UploadedFile.
-    dsa_answer = models.ForeignKey(
-        DSAAnswer, null=True, blank=True, on_delete=models.CASCADE, related_name="files"
-    )
-    vlopse_answer = models.ForeignKey(
-        VLOPSEAnswer,
-        null=True,
-        blank=True,
-        on_delete=models.CASCADE,
-        related_name="files",
-    )
     name = models.CharField(max_length=255, blank=True)
+    data = models.BinaryField()
+    uploaded_at = models.DateTimeField(auto_now_add=True)
     creator = models.ForeignKey(
         User, on_delete=models.DO_NOTHING, related_name="documents"
     )
-    version = models.PositiveIntegerField(editable=False)
 
     project = models.ForeignKey(
         ResearchProject,
         on_delete=models.CASCADE,
         related_name="files",
     )
-    data = models.BinaryField()
-    uploaded_at = models.DateTimeField(auto_now_add=True)
-
-    question: DSAQuestion | VLOPSEQuestion
 
     class Meta:
+        verbose_name = _("Versioned uploaded file")
         ordering: ClassVar = ["-version"]
         constraints: ClassVar = [
             models.CheckConstraint(
@@ -431,15 +433,50 @@ class VersionedUploadedFile(models.Model):
         return f"{self.name} (v{self.version})"
 
     @property
+    def metadata(self) -> dict:
+        return {
+            "name": self.name,
+            "size": self.size,
+            "type": self.file_type,
+            "sha256": self.sha256,
+        }
+
+    # TODO: Autoincrement on save
+    # TODO: remove link to answer and use project / case
+    # TODO: Create super class UploadedFile.
+    dsa_answer = models.ForeignKey(
+        DSAAnswer, null=True, blank=True, on_delete=models.CASCADE, related_name="files"
+    )
+    vlopse_answer = models.ForeignKey(
+        VLOPSEAnswer,
+        null=True,
+        blank=True,
+        on_delete=models.CASCADE,
+        related_name="files",
+    )
+    version = models.PositiveIntegerField(editable=False)
+
+    question: DSAQuestion | VLOPSEQuestion
+
+    @property
     def answer(self) -> DSAAnswer | VLOPSEAnswer:
         if self.dsa_answer is not None:
             return self.dsa_answer
         return self.vlopse_answer
 
     @property
+    def size(self) -> int:
+        return len(self.data)
+
+    @property
     def file_type(self) -> str:
         """The file extension in capitals, e.g. "PDF"; "" without an extension."""
         return PurePath(self.name).suffix.lstrip(".").upper()
+
+    @property
+    def sha256(self) -> str:
+
+        return hashlib.sha256(self.data).hexdigest()
 
     def _answer_lookup(self) -> dict[str, int]:
         if self.dsa_answer_id is not None:
