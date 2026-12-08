@@ -1,158 +1,102 @@
 {
   "mappings": {
-    "M3": "first-name",
-    "M4": "last-name",
-    "M5": "email-inst",
-    "M14": {
-      "src": "org-addr-country",
-      "operation": "make-iso"
-    },
-    "M29": "research-publications",
-    "M30": "research-outcomes",
-    "M1": "data-accmod",
-    "M6": "collab-lead-firstname",
-    "M7": "collab-lead-lastname",
-    "M8": "email-inst",
-    "M9": "highest-degree",
-    "M10": "profile-inst",
-    "M11": "profile-platform",
+    "M1": "first-name",
+    "M2": "last-name",
+    "M3": "pref-name",
+    "M4": "researcher-addr-country",
+    "M5": "researcher-addr-state",
+    "M6": "researcher-addr-city",
+    "M7": "email-inst",
+    "M8": "discipline",
+    "M9": "discipline-other",
+    "M10": "orcid",
+    "M11": "cv",
     "M12": "org-name",
-    "M13": "org-type",
-    "M15": "org-addr-state",
-    "M16": "org-addr-city",
-    "M17": "org-department",
-    "M18": "org-role",
-    "M20": "cv",
-    "M21": "collab-binary",
-    "M22": "email",
-    "M23": "research-title",
-    "M24": "research-sysrisk",
-    "M25": "research-summary",
-    "M26": "research-keywords",
-    "M27": "funding-sources",
-    "M28": "data-expl",
-    "M31": "data-geoscope",
-    "M32": "data-geoscope",
-    "M46": "legal-agreement",
-    "M50": "legal-docs",
-    "M51": "legal-authority-name",
-    "M52": "legal-authority-title",
-    "M53": "legal-authority-email",
-    "M54": "legal-consent",
-    "M55": "more-docs"
+    "M13": "org-addr-country",
+    "M14": {
+      "src": "org-type",
+      "operation": "map-options",
+      "value_map": {
+        "Academic (universities, colleges)": "Academic institution",
+        "Independent research institute": "Independent research organization (IRO)",
+        "Independent research lab": "Independent research organization (IRO)",
+        "Government research body": "Government agency",
+        "Government agency": "Government agency",
+        "Intergovernmental agency": "Intergovernmental organization (IGO)",
+        "Nonprofit /NGO": "Non-governmental organization (NGO)",
+        "Other": "Other"
+      }
+    },
+    "M15": "org-website",
+    "M16": "org-department",
+    "M17": {
+      "src": "org-role",
+      "operation": "map-options",
+      "value_map": {
+        "Professor": "Professor",
+        "Associate Professor": "Associate professor",
+        "Assistant Professor": "Assistant professor",
+        "Lecturer": "Lecturer",
+        "Postdoc": "Postdoctoral fellow",
+        "Staff Researcher": "Staff researcher",
+        "Independent / Non-academic Researcher": "Independent researcher",
+        "PhD Student": "PhD student",
+        "Master's Student": "Master’s student",
+        "Undergraduate Student": "Other",
+        "Developer / Engineer": "Other",
+        "Other": "Other"
+      }
+    },
+    "M18": "org-role-other",
+    "M19": "profile-inst",
+    "M20": "research-title",
+    "M21": {
+      "src": [
+        "research-question",
+        "research-method",
+        "research-outcomes"
+      ],
+      "operation": "make-report"
+    },
+    "M22": "data-requested",
+    "M23": "research-sysrisk-binary",
+    "M24": {
+      "src": "accmod",
+      "input_type": "selection",
+      "options": [
+        "MCL (web-based tool)",
+        "MCL API (via secure computing platform)"
+      ]
+    },
+    "M25": "accmod-compute-platform",
+    "M28": {
+      "src": "collab-list",
+      "operation": "join-comma",
+      "item_fields": [
+        "collab-email"
+      ]
+    }
   },
   "conditions": {
-    "research-outcomes": [
+    "discipline-other": [
       {
-        "question_id": "M29",
+        "question_id": "M8",
         "operator": "eq",
         "value": "Other"
       }
     ],
-    "org-role": [
+    "org-role-other": [
       {
-        "question_id": "M18",
+        "question_id": "M17",
         "operator": "eq",
         "value": "Other"
       }
     ],
-    "technical experience": [
+    "accmod-compute-platform": [
       {
-        "question_id": "M2",
+        "question_id": "M24",
         "operator": "eq",
-        "value": "Content Library API"
-      }
-    ],
-    "tech-preference": [
-      {
-        "question_id": "M2",
-        "operator": "eq",
-        "value": "Content Library API"
-      }
-    ],
-    "ethics experience": [
-      {
-        "question_id": "M2",
-        "operator": "eq",
-        "value": "Content Library API"
-      }
-    ],
-    "research-ethics": [
-      {
-        "question_id": "M2",
-        "operator": "eq",
-        "value": "Content Library API"
-      }
-    ],
-    "legal-consent": [
-      {
-        "question_id": "M2",
-        "operator": "eq",
-        "value": "Content Library API"
-      }
-    ],
-    "prev-experience": [
-      {
-        "question_id": "M2",
-        "operator": "eq",
-        "value": "Content Library API"
-      }
-    ],
-    "birthday": [
-      {
-        "question_id": "M2",
-        "operator": "eq",
-        "value": "Content Library API"
-      },
-      {
-        "question_id": "M42",
-        "operator": "eq",
-        "value": "No"
-      }
-    ],
-    "phone": [
-      {
-        "question_id": "M2",
-        "operator": "eq",
-        "value": "Content Library API"
-      },
-      {
-        "question_id": "M42",
-        "operator": "eq",
-        "value": "No"
-      }
-    ],
-    "tech-training": [
-      {
-        "question_id": "M2",
-        "operator": "eq",
-        "value": "Content Library API"
-      },
-      {
-        "question_id": "M42",
-        "operator": "eq",
-        "value": "No"
-      }
-    ],
-    "legal-authority-name": [
-      {
-        "question_id": "M46",
-        "operator": "eq",
-        "value": "Yes"
-      }
-    ],
-    "legal-authority-title": [
-      {
-        "question_id": "M46",
-        "operator": "eq",
-        "value": "Yes"
-      }
-    ],
-    "legal-authority-email": [
-      {
-        "question_id": "M46",
-        "operator": "eq",
-        "value": "Yes"
+        "value": "MCL API (via secure computing platform)"
       }
     ]
   }

@@ -1,4 +1,85 @@
 {
-  "mappings": {},
-  "conditions": {}
+  "mappings": {
+    "Y2": {
+      "src": [
+        "first-name",
+        "middle-name",
+        "last-name"
+      ],
+      "operation": "join-space"
+    },
+    "Y3": "email-inst",
+    "Y4": "org-addr-country",
+    "Y5": "org-name",
+    "Y6": "org-name",
+    "Y7": "org-website",
+    "Y8": {
+      "src": [
+        "org-addr-street",
+        "org-addr-city",
+        "org-addr-postcode",
+        "org-addr-state",
+        "org-addr-country"
+      ],
+      "operation": "join-comma"
+    },
+    "Y10": "org-department",
+    "Y11": "profile-inst",
+    "Y12": "research-title",
+    "Y13": "research-start",
+    "Y14": "research-publication-date",
+    "Y15": {
+      "src": [
+        "research-question",
+        "research-timeline",
+        "research-outcomes",
+        "data-requested"
+      ],
+      "operation": "make-report"
+    },
+    "Y16": "research-field",
+    "Y17": "funding-binary",
+    "Y18": "funding-sources",
+    "Y19": "tech-client-project-ids",
+    "Y20": "tech-client-availability",
+    "Y21": "tech-client-link",
+    "Y22": "tech-client-demo-info",
+    "Y23": "data-commercialised",
+    "Y24": "tech-client-projects-binary",
+    "Y25": "tech-client-project-ids",
+    "Y26": "tech-client-crossplatform-binary",
+    "Y27": {
+      "src": [
+        "tom-storage-start",
+        "tom-storage-end"
+      ],
+      "operation": "make-duration"
+    },
+    "Y28": "data-refresh",
+    "Y29": "tech-client-evidence",
+    "Y31": "tech-client-demo-consent"
+  },
+  "conditions": {
+    "org-name": [
+      {
+        "question_id": "Y5",
+        "operator": "eq",
+        "value": "Other"
+      }
+    ],
+    "funding-sources": [
+      {
+        "question_id": "Y17",
+        "operator": "eq",
+        "value": "Yes"
+      }
+    ],
+    "tech-client-project-ids": [
+      {
+        "question_id": "Y24",
+        "operator": "eq",
+        "value": "Yes"
+      }
+    ]
+  }
 }
