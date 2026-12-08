@@ -10,10 +10,9 @@ from ninja.security import SessionAuth
 
 from config.schema import HealthOut, Status
 from idat.dsa40_form_handler.models import DSAQuestion
-from idat.dsa40_form_handler.services.questions import QuestionService
+from idat.dsa40_form_handler.services.config_store import ConfigService
 from idat.dsa40_form_handler.validation.mapping import (
     MappingValidationError,
-    QuestionMapper,
 )
 from idat.vlopse.models import Vlopse
 
@@ -45,9 +44,9 @@ def retrieve_health(request: HttpRequest) -> HealthOut:
     except DjangoDatabaseError:
         db_status = Status.ERROR
     try:
-        vlopses = Vlopse.objects.values_list("name", flat=True)
-        mapper = QuestionMapper.from_vlopse_names(vlopses, QuestionService())
-        _ = mapper._validate()  # noqa: SLF001
+        vlopses = Vlopse.objects.all()
+        config_service = ConfigService()
+        config_service.load_mapping(vlopses)
         mapping_status = Status.OK
     except MappingValidationError:
         mapping_status = Status.ERROR

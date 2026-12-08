@@ -5,8 +5,11 @@ from idat.dsa40_form_handler.models import DSAQuestion, VLOPSEQuestion
 if TYPE_CHECKING:
     from django.db.models import QuerySet
 
+    from idat.vlopse.models import Vlopse
+
 
 class QuestionService:
+    # TODO: Remove this, only vlopse getting is used
     def __init__(self) -> None:
         # TODO: self, app=.. then app.async session lala
         pass
@@ -44,3 +47,14 @@ class QuestionService:
 
     def get_all_unified(self) -> QuerySet[DSAQuestion]:
         return DSAQuestion.objects.all()
+
+    def unified_by_key(self) -> dict[str, DSAQuestion]:
+        return {question.key: question for question in DSAQuestion.objects.all()}
+
+    def vlopse_questions_by_key(
+        self, vlopses: QuerySet[Vlopse]
+    ) -> dict[str, VLOPSEQuestion]:
+        return {
+            question.key: question
+            for question in VLOPSEQuestion.objects.filter(vlopse__in=vlopses)
+        }
