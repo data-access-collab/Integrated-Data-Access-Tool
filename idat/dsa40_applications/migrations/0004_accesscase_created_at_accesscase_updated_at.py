@@ -7,7 +7,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('dsa40_applications', '0010_access_case_sharing'),
+        ('dsa40_applications', '0003_access_case_sharing'),
     ]
 
     operations = [

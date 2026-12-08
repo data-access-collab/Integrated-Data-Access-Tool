@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('dsa40_applications', '0009_message_transitions'),
+        ('dsa40_applications', '0002_case_views'),
     ]
 
     operations = [
