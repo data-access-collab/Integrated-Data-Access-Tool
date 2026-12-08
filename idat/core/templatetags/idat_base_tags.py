@@ -1,7 +1,10 @@
 import logging
+import re
 from typing import Any
 
 from django import template
+from django.utils.html import escape
+from django.utils.safestring import SafeString, mark_safe
 
 from idat.core.icons import get_icon, icons
 
@@ -42,3 +45,58 @@ def has_icon(name: str) -> bool:
         logger.warning("Icon %r is not in idat/assets/icons/allowlist.json", name)
         return False
     return True
+
+
+_HELP_LINK = re.compile(r"\[([^\]\n]+)\]\((https?://[^\s)]+|mailto:[^\s)]+)\)")
+_HELP_BOLD = re.compile(r"\*\*(?=\S)(.+?)(?<=\S)\*\*")
+_HELP_ITALIC = re.compile(r"(?<![*\w])\*(?=\S)(.+?)(?<=\S)\*(?![*\w])")
+_HELP_ITEM = re.compile(r"^\s*[-•]\s+")
+
+
+def _help_inline(text: str) -> str:
+    """Escape one line, then turn **bold**, *italic* and [text](url) into HTML"""
+    html = escape(text)
+    html = _HELP_LINK.sub(
+        r'<a href="\2" target="_blank" rel="noopener noreferrer">\1</a>',
+        html,
+    )
+    html = _HELP_BOLD.sub(r"<strong>\1</strong>", html)
+    return _HELP_ITALIC.sub(r"<em>\1</em>", html)
+
+
+@register.filter
+def help_markup(value: Any) -> SafeString:  # noqa: ANN401
+    """Render the markup of help tips and cards (mappings/help.json) as safe HTML
+
+    The text is escaped first, so authors cannot inject HTML. Supported:
+      **bold** · *italic* · [link text](https://…) (opens in a new tab)
+      a blank line starts a new paragraph, a line break inside one is kept,
+      lines starting with "- " form a bullet list.
+    Style the result with the help-text utility (input.css), e.g.
+    <div class="help-text type-body-md">{{ body|help_markup }}</div>
+    """
+    blocks: list[str] = []
+    for chunk in re.split(r"\n\s*\n", str(value or "").replace("\r\n", "\n").strip()):
+        lines = [line for line in chunk.split("\n") if line.strip()]
+        if not lines:
+            continue
+        html: list[str] = []
+        items: list[str] = []
+        para: list[str] = []
+        for line in lines:
+            if _HELP_ITEM.match(line):
+                if para:
+                    html.append("<p>" + "<br>".join(para) + "</p>")
+                    para = []
+                items.append("<li>" + _help_inline(_HELP_ITEM.sub("", line)) + "</li>")
+            else:
+                if items:
+                    html.append("<ul>" + "".join(items) + "</ul>")
+                    items = []
+                para.append(_help_inline(line.strip()))
+        if para:
+            html.append("<p>" + "<br>".join(para) + "</p>")
+        if items:
+            html.append("<ul>" + "".join(items) + "</ul>")
+        blocks.extend(html)
+    return mark_safe("".join(blocks))  # noqa: S308 (escaped above, only our own tags added)

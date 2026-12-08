@@ -15,6 +15,43 @@ class ISO_3166_1(BaseModel):  # noqa: N801
         return None
 
 
+class ShowCondition(BaseModel):
+    """One condition of a ShowWhen: the question `question` (a key) has one of
+    `values`."""
+
+    question: str
+    values: list[str] = Field(min_length=1)
+
+
+class ShowWhen(BaseModel):
+    """When a DSAQuestion is asked (DSAQuestion.show_when): only while its
+    conditions hold, all of them (match="all", AND) or any (match="any", OR), e.g.
+    collab-list while collab-binary is "Yes", or org-role-other while org-role is
+    "Other".
+
+    Stored as one condition, {"question": key, "values": [...]}, or as
+    {"all": [condition, ...]} / {"any": [condition, ...]}; read it with from_json.
+    The wizard shows the question right under the question of the first condition,
+    requires it while the conditions hold (if it is required) and clears it
+    otherwise.
+    """
+
+    match: Literal["all", "any"] = "all"
+    conditions: list[ShowCondition] = Field(min_length=1)
+
+    @classmethod
+    def from_json(cls, raw: object) -> ShowWhen:
+        """Parse the stored form; raises pydantic.ValidationError when invalid."""
+        if isinstance(raw, dict) and len(raw) == 1 and ("all" in raw or "any" in raw):
+            [(match, conditions)] = raw.items()
+            return cls(match=match, conditions=conditions)
+        return cls(conditions=[raw])
+
+    @property
+    def questions(self) -> list[str]:
+        return [c.question for c in self.conditions]
+
+
 class Selection(BaseModel):
     # TODO: rename property name
     type: Literal["selection"]

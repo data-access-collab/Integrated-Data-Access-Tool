@@ -121,12 +121,53 @@ class NoopOperator(AbstractOperator):
         return inputs
 
 
+class OrOtherOperator(AbstractOperator):
+    """A choice, with its "Other" option replaced by the free text that came with it.
+
+    Inputs: ``[choice, other]``, the answers to a choice question and to the text
+    question shown while "Other" is chosen (DSAQuestion.show_when). The wizard
+    clears the text unless that option is chosen, so a text means "Other" was picked:
+
+    - ``["Professor", None]`` -> ``"Professor"``
+    - ``["Other", "Data journalist"]`` -> ``"Data journalist"``
+    - multi-select, joined by ", ":
+      ``["Posts, Other", "Stories"]`` -> ``"Posts, Stories"``
+
+    Options are matched by their leading word "Other" ("Other", "Other [free form]").
+    Without a matching option the text is appended. No choice raises ``TypeError``.
+    """
+
+    OTHER_PREFIX = "other"
+
+    def _apply(self, inputs: Inputs) -> str:
+        if not isinstance(inputs, list) or len(inputs) != 2:  # noqa: PLR2004
+            msg = "Expected a choice and its other text."
+            raise TypeError(msg)
+        choice, other = inputs
+        if choice is None:
+            msg = "Cannot map an unanswered choice."
+            raise TypeError(msg)
+        other = (other or "").strip()
+        if not other:
+            return choice
+        items = choice.split(", ")
+        replaced = [other if self._is_other(item) else item for item in items]
+        if replaced == items:
+            replaced.append(other)
+        return ", ".join(dict.fromkeys(replaced))
+
+    def _is_other(self, item: str) -> bool:
+        word = item.strip().split(" ", 1)[0].lower()
+        return word == self.OTHER_PREFIX
+
+
 def hydrate_operator(operator: PlatformMapping) -> AbstractOperator:
     """Instantiate the correct operator for a VLOPSE mapping entry.
 
     *operator* is either a bare string (direct field mapping -> ``NoopOperator``)
     or a ``PlatformMappingComplex`` whose ``operation`` field selects the
     operator:
+
     - ``"join-space"``: ``JoinOperator(" ")``: list of strings joined by a space
     - ``"join-comma"``: ``JoinOperator(", ")``: list of strings joined by ``", "
 
@@ -138,7 +179,7 @@ def hydrate_operator(operator: PlatformMapping) -> AbstractOperator:
 
     Raises ``ValueError`` for unrecognised operation strings.
     """
-    if isinstance(operator, str):
+    if isinstance(operator, str) or operator.operation is None:
         return NoopOperator()
     return get_operator_by_identifier(operator.operation)
 
@@ -158,6 +199,8 @@ def get_operator_by_identifier(identifier: str) -> AbstractOperator:
             return JoinOperator(" ")
         case "join-comma":
             return JoinOperator(", ")
+        case "or-other":
+            return OrOtherOperator()
         case _:
             msg = f"Invalid operator identifier: {identifier}"
             raise ValueError(msg)

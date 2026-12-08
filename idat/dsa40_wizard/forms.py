@@ -12,8 +12,10 @@ from typing import TYPE_CHECKING, NamedTuple
 from django import forms
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext as _
+from pydantic import ValidationError as PydanticValidationError
 
 from idat.core.forms.fields import YesNoField, country_field
+from idat.dsa40_form_handler.form_field_types import ShowWhen
 from idat.dsa40_form_handler.models import (
     DSAQuestion,
     InputType,
@@ -21,6 +23,7 @@ from idat.dsa40_form_handler.models import (
     VLOPSEQuestion,
 )
 from idat.dsa40_form_handler.services.config_store import ConfigService
+from idat.dsa40_form_handler.services.questions import QuestionService
 from idat.dsa40_wizard.sections import SECTION_META
 from idat.vlopse.models import Vlopse
 
@@ -240,6 +243,19 @@ def get_question_choices(
     return [(option, option) for option in question.config.get("options", [])]
 
 
+def get_show_when(question: DSAQuestion | VLOPSEQuestion) -> ShowWhen | None:
+    """The question's show_when rule (only DSAQuestions have one), if it is valid."""
+    rule = getattr(question, "show_when", None)
+    if not isinstance(rule, dict):
+        return None
+    try:
+        parsed = ShowWhen.from_json(rule)
+    except PydanticValidationError:
+        logger.warning("Question %s has an invalid show_when: %s", question.key, rule)
+        return None
+    return None if question.key in parsed.questions else parsed
+
+
 def get_question_field(question: DSAQuestion | VLOPSEQuestion) -> forms.Field:  # noqa: PLR0911
     """Get the correct form field for a question's input_type.
 
@@ -277,6 +293,22 @@ def get_question_field(question: DSAQuestion | VLOPSEQuestion) -> forms.Field:  
 
 
 @dataclass(eq=False)
+class DependentField:
+    """A field asked only while its conditions hold (DSAQuestion.show_when). It
+    stays at its own place in its section and shows or hides there."""
+
+    field: forms.BoundField
+    rule: ShowWhen  # its conditions on fields of the form
+    shown: bool  # the conditions hold now: the field shows on load
+    required: bool  # required while shown
+    when_hidden: str = ""  # what platforms receive while it is hidden
+
+    @property
+    def rule_json(self) -> str:
+        return self.rule.model_dump_json()
+
+
+@dataclass(eq=False)
 class FormSection:
     """The fields of one question category, as one section of the form."""
 
@@ -285,17 +317,37 @@ class FormSection:
     icon: str
     description: str
     fields: list[forms.BoundField]
+    # field name -> how a field asked only while its conditions hold shows
+    dependents: dict[str, DependentField] = field(default_factory=dict)
     # neighbouring sections, for Back / Next
     previous: FormSection | None = field(default=None, repr=False)
     next: FormSection | None = field(default=None, repr=False)
 
     @property
+    def rows(self) -> list[tuple[forms.BoundField, DependentField | None]]:
+        """Each field, with its show_when state if it has one."""
+        return [(f, self.dependents.get(f.name)) for f in self.fields]
+
+    @property
+    def asked(self) -> list[forms.BoundField]:
+        """The fields asked now: dependent fields only while their conditions hold."""
+        return [
+            f
+            for f in self.fields
+            if f.name not in self.dependents or self.dependents[f.name].shown
+        ]
+
+    @property
+    def review_fields(self) -> list[forms.BoundField]:
+        return self.asked
+
+    @property
     def total(self) -> int:
-        return len(self.fields)
+        return len(self.asked)
 
     @property
     def answered(self) -> int:
-        return sum(1 for f in self.fields if not is_unanswered(f.value()))
+        return sum(1 for f in self.asked if not is_unanswered(f.value()))
 
     @property
     def complete(self) -> bool:
@@ -321,6 +373,39 @@ class FormQuestion(NamedTuple):
     required: bool
 
 
+def add_controlling_questions(
+    form_questions: list[FormQuestion], service: QuestionService | None = None
+) -> list[FormQuestion]:
+    """Add the questions that form questions depend on (show_when) when no selected
+    platform asks them, e.g. collab-binary for collab-list: the researcher still
+    says whether the dependent question applies. Each added question comes right
+    before the first question that needs it, and is required if a required
+    question depends on it. Repeats for questions that depend on added ones.
+    """
+    service = service or QuestionService()
+    result = list(form_questions)
+    keys = {fq.question.key for fq in result}
+    pending = result
+    while pending:
+        needed: dict[str, tuple[bool, str]] = {}  # key -> (required, first dependent)
+        for fq in pending:
+            rule = get_show_when(fq.question)
+            for key in rule.questions if rule else []:
+                if key in keys:
+                    continue
+                required, first = needed.get(key, (False, fq.question.key))
+                needed[key] = (required or fq.required, first)
+        keys |= needed.keys()  # unknown keys too, so the loop ends
+        pending = []
+        for question in service.get_all_unified_for(list(needed)):
+            required, first = needed[question.key]
+            added = FormQuestion(question, required)
+            at = next(i for i, fq in enumerate(result) if fq.question.key == first)
+            result.insert(at, added)
+            pending.append(added)
+    return result
+
+
 class QuestionsForm(forms.Form):
     def __init__(
         self,
@@ -335,6 +420,7 @@ class QuestionsForm(forms.Form):
         self.questions: dict[str, DSAQuestion | VLOPSEQuestion] = {}
         for question, required in form_questions:
             self.add_question_field(question, required)
+        self._init_show_when()
 
     def add_question_field(
         self, question: DSAQuestion | VLOPSEQuestion, required: bool
@@ -352,6 +438,108 @@ class QuestionsForm(forms.Form):
         help icon, and the help panel shows their tips while they are active."""
         for question in tips.questions:
             self.fields[question.key].help_tip = question.key
+
+    def _init_show_when(self) -> None:
+        """Collect the show_when rules, with their conditions on questions in the
+        form (a condition on a question outside the form does not apply; without
+        any, the field always shows)."""
+        # field name -> its rule
+        self.rules: dict[str, ShowWhen] = {}
+        for key, question in self.questions.items():
+            rule = get_show_when(question)
+            kept = (
+                [c for c in rule.conditions if c.question in self.fields]
+                if rule
+                else []
+            )
+            if kept:
+                self.rules[key] = ShowWhen(match=rule.match, conditions=kept)
+        for key in list(self.rules):
+            if self._loops(key):
+                logger.warning("show_when of %s loops; ignored", key)
+                del self.rules[key]
+        self.required_when_shown = {k: self.fields[k].required for k in self.rules}
+        # unbound, the browser sets `required` while a field shows
+        # (_questions_form.html), so the asterisk shows when it appears
+        if self.is_bound:
+            for key in self.rules:
+                self.fields[key].required = self.required_when_shown[
+                    key
+                ] and self.is_shown(key)
+
+    def _loops(self, key: str) -> bool:
+        """Whether field `key` depends on itself through its conditions."""
+        pending, seen = [key], set()
+        while pending:
+            at = pending.pop()
+            for question in self.rules[at].questions if at in self.rules else []:
+                if question == key:
+                    return True
+                if question not in seen:
+                    seen.add(question)
+                    pending.append(question)
+        return False
+
+    def answer_values(self, key: str) -> list[str]:
+        """The answer to field `key` as a list of strings: submitted when bound,
+        else initial. Yes / No toggles give "Yes" / "No"."""
+        field_ = self.fields[key]
+        if self.is_bound:
+            raw = field_.widget.value_from_datadict(
+                self.data, self.files, self.add_prefix(key)
+            )
+            try:
+                value = field_.to_python(raw)
+            except ValidationError:
+                value = raw
+        else:
+            value = self.get_initial_for_field(field_, key)
+        values = value if isinstance(value, (list, tuple)) else [value]
+        return [str(v) for v in values if v not in (None, "")]
+
+    def is_shown(self, key: str) -> bool:
+        """Whether field `key` is asked: its conditions hold, all or any of them.
+        A condition holds when its field is asked and has one of the values."""
+        rule = self.rules.get(key)
+        if rule is None:
+            return True
+        holds = (
+            self.is_shown(c.question)
+            and bool(set(self.answer_values(c.question)) & set(c.values))
+            for c in rule.conditions
+        )
+        return all(holds) if rule.match == "all" else any(holds)
+
+    def clean(self) -> dict:
+        """Clear the answers of fields that are not asked, so a stale answer never
+        reaches a platform."""
+        cleaned_data = super().clean()
+        for key in self.rules:
+            if key in cleaned_data and not self.is_shown(key):
+                cleaned_data[key] = self.fields[key].to_python(None)
+        return cleaned_data
+
+    def _dependents(self) -> dict[str, DependentField]:
+        """The show_when state of each field that has a rule, by field name."""
+        return {
+            key: DependentField(
+                field=self[key],
+                rule=rule,
+                shown=self.is_shown(key),
+                required=self.required_when_shown[key],
+                when_hidden=getattr(self.questions[key], "when_hidden", ""),
+            )
+            for key, rule in self.rules.items()
+        }
+
+    def not_asked(self) -> dict[str, str]:
+        """The fields their show_when rule hides now, each with what platforms
+        receive for it instead (DSAQuestion.when_hidden; "" for nothing)."""
+        return {
+            key: getattr(self.questions[key], "when_hidden", "") or ""
+            for key in self.rules
+            if not self.is_shown(key)
+        }
 
     @cached_property
     def sections(self) -> list[FormSection]:
@@ -375,6 +563,8 @@ class QuestionsForm(forms.Form):
                 category = QuestionCategory.GENERAL
             fields[category].append(bound_field)
 
+        dependents = self._dependents()
+
         sections = []
         for category in SECTION_META:
             if not fields[category]:
@@ -387,6 +577,11 @@ class QuestionsForm(forms.Form):
                     icon=meta.icon,
                     description=meta.description,
                     fields=fields[category],
+                    dependents={
+                        f.name: dependents[f.name]
+                        for f in fields[category]
+                        if f.name in dependents
+                    },
                 )
             )
         for previous, following in itertools.pairwise(sections):

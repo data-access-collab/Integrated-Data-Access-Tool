@@ -47,16 +47,30 @@ def to_mapping_input_value(value: Any, input_type: str | None) -> str | None:  #
 
 @deprecated("Pretty useless, maps all unanswered to None using to_mapping_input_value")
 def build_mapping_input(
-    state_answers: dict[str, Any], input_types: dict[str, str]
+    state_answers: dict[str, Any],
+    input_types: dict[str, str],
+    not_asked: dict[str, str] | None = None,
 ) -> dict[str, MappingInput]:
     """The wizard state's DSA answers ({DSA question key: value}) as input for the
-    mapping engine (AnswerTransformer), converted per question input type."""
+    mapping engine (AnswerTransformer), by question key, converted per question
+    input type.
+
+    `not_asked` ({key: when_hidden}, QuestionsForm.not_asked) marks the questions
+    their show_when rule hid: the mapping fills in when_hidden (or a platform's
+    override) for them; "" means nothing.
+    """
+    not_asked = not_asked or {}
+    answers = {**dict.fromkeys(not_asked), **state_answers}
     return {
         key: MappingInput(
             question_id=key,
-            value=to_mapping_input_value(value, {}),
+            value=None
+            if key in not_asked
+            else to_mapping_input_value(value, input_types.get(key)),
+            hidden=key in not_asked,
+            when_hidden=not_asked.get(key) or None,
         )
-        for key, value in state_answers.items()
+        for key, value in answers.items()
     }
 
 
@@ -129,11 +143,12 @@ def build_application_previews(
     vlopse_ids: list[int],
     state_answers: dict[str, Any],
     input_types: dict[str, str],
+    not_asked: dict[str, str] | None = None,
 ) -> list[VlopseApplicationPreview]:
     """One preview per selected VLOPSE, in state["vlopses"] order;
-    unknown ids are skipped.
+    unknown ids are skipped. `not_asked`: see build_mapping_input.
     """
-    mapping_input = build_mapping_input(state_answers, input_types)
+    mapping_input = build_mapping_input(state_answers, input_types, not_asked)
     vlopses = Vlopse.objects.in_bulk(vlopse_ids)
     return [
         build_application_preview(vlopses[vlopse_id], mapping_input)
