@@ -8,6 +8,8 @@
 
   Select placeholder: widget attrs["placeholder"], default "Select an option".
   Plain file upload: accept from widget attrs["accept"] (file types).
+  List (dsa40_wizard.lists.ListField): <c-forms.item-block>, its entries' fields render
+  through this template again.
 {% endcomment %}
 
 {% load i18n %}
@@ -38,6 +40,8 @@
   <c-tile-radio-group :field="field" />
 {% elif field.component == "file" %}
   <c-file-upload :field="field" />
+{% elif field.component == "list" %}
+  <c-forms.item-block :field="field" />
 {% elif field.component == "file-plain" %}
   <c-file-upload :field="field" plain accept="{{ field.field.widget.attrs.accept|default:"" }}" />
 {% else %}

@@ -57,6 +57,9 @@ class Questionaire:
             for unified in self.compute_requirement_dependency()
         ]
 
+    @property
+    def vlopse(self) -> list[str]:
+        return self.mapping.vlopse
 
     @property
     def texts(self) -> dict[str, str]:

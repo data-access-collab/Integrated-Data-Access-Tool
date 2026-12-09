@@ -5,6 +5,11 @@
   Next checks the visible section's answers in the browser first. The form itself is
   novalidate: the browser can't point at a required field in a hidden section, so the
   server validates and the form reopens on the first section with errors.
+  A question with show_when (e.g. collab-list while collab-binary is Yes, org-role-other
+  while org-role is Other; several conditions with AND / OR) stays at its place and shows
+  only while the conditions hold, also when they are on questions of another section
+  (section.rows, shown()); `tick` re-evaluates on every change. The server
+  requires it then and clears it otherwise (QuestionsForm.clean).
   Saves (store the answers without validating them, refresh the draft token, update the
   answered counts) run in the background: on a section switch, a file change
   (wizard-save) and after 30 seconds without typing; "Back to platforms" saves too.
@@ -21,9 +26,35 @@
   novalidate
   data-wizard-save-url="{% url 'dsa40_wizard:wizard_save' current_step %}"
   x-data="{
+    tick: 0,
     show(name) { this.section = name; window.scrollTo({ top: 0 }) },
     isValid(el) { return [...el.closest('section').querySelectorAll('input, select, textarea')].every((c) => c.reportValidity()) },
+    shown(el) {
+      const rule = JSON.parse(el.dataset.showWhen)
+      const answer = { true: 'Yes', false: 'No' }
+      const holds = ({ question, values }) => {
+        const controls = [...el.closest('form').elements].filter((c) => c.name === question)
+        if (!controls.length) return true
+        const outer = controls[0].closest('[data-show-when]')
+        if (outer && !this.shown(outer)) return false
+        return controls.some((c) => (!['checkbox', 'radio'].includes(c.type) || c.checked) && values.includes(answer[c.value] ?? c.value))
+      }
+      return rule.match === 'any' ? rule.conditions.some(holds) : rule.conditions.every(holds)
+    },
+    require(el, on) {
+      el.querySelectorAll('select, textarea, input:not([type=checkbox]):not([type=hidden]):not([type=file])')
+        .forEach((c) => {
+          // the fields of a list's items keep their own `required`, unset while the list is hidden
+          if (c.closest('[data-item-block]')) {
+            if (!on) { c.dataset.wasRequired ??= c.required; c.required = false }
+            else if ('wasRequired' in c.dataset) { c.required = c.dataset.wasRequired === 'true'; delete c.dataset.wasRequired }
+            return
+          }
+          c.required = on && el.hasAttribute('data-required')
+        })
+    },
   }"
+  x-on:change="tick++"
   x-init="section = '{{ form.initial_section }}'; $watch('section', () => { $dispatch('wizard-save'); $dispatch('help-question', { question: '' }) })"
   {# the help panel shows the focused question's tips; a question without tips, or a new section: the general tips #}
   x-on:focusin="$dispatch('help-question', { question: $event.target.closest('[data-help-tip]')?.dataset.helpTip ?? '' })"
@@ -50,15 +81,27 @@
 
       {# Card: one row per question, the focused one marked by the active bar #}
       <div class="flex flex-col gap-lg rounded-lg border border-default bg-surface p-lg">
-        {% for field in section.fields %}
-          {% if not forloop.first %}<hr class="border-default" />{% endif %}
-          <div class="group/question flex gap-md">
-            <span
-              class="w-0.75 shrink-0 self-stretch rounded-full group-focus-within/question:bg-accent"
-              aria-hidden="true"
-            ></span>
-            <div class="min-w-0 flex-1">
-              {{ field.as_field_group }}
+        {% for field, dependent in section.rows %}
+          {# A question with show_when stays here and is asked only while its conditions hold #}
+          <div
+            class="flex flex-col gap-lg"
+            {% if dependent %}
+              data-show-when="{{ dependent.rule_json }}"
+              {% if dependent.required %}data-required{% endif %}
+              x-show="shown($el, tick)"
+              {% if not dependent.shown %}x-cloak{% endif %}
+              x-effect="require($el, shown($el, tick))"
+            {% endif %}
+          >
+            {% if not forloop.first %}<hr class="border-default" />{% endif %}
+            <div class="group/question flex gap-md">
+              <span
+                class="w-0.75 shrink-0 self-stretch rounded-full group-focus-within/question:bg-accent"
+                aria-hidden="true"
+              ></span>
+              <div class="min-w-0 flex-1">
+                {{ field.as_field_group }}
+              </div>
             </div>
           </div>
         {% endfor %}

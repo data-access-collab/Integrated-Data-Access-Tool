@@ -14,11 +14,11 @@
   <div class="grid gap-md {% if not wide %}xl:grid-cols-2{% endif %}">
     <div class="rounded-lg border border-default bg-canvas p-lg text-primary">
       <p class="mb-sm type-overline text-tertiary">Light</p>
-      {% include demo with theme="light" form=forms.light.form form_errors=forms.light.form_errors modal_form=forms.light.modal_form %}
+      {% include demo with theme="light" form=forms.light.form form_errors=forms.light.form_errors modal_form=forms.light.modal_form lists_form=forms.light.lists_form lists_errors_form=forms.light.lists_errors_form %}
     </div>
     <div class="dark rounded-lg border border-default bg-canvas p-lg text-primary">
       <p class="mb-sm type-overline text-tertiary">Dark</p>
-      {% include demo with theme="dark" form=forms.dark.form form_errors=forms.dark.form_errors modal_form=forms.dark.modal_form %}
+      {% include demo with theme="dark" form=forms.dark.form form_errors=forms.dark.form_errors modal_form=forms.dark.modal_form lists_form=forms.dark.lists_form lists_errors_form=forms.dark.lists_errors_form %}
     </div>
   </div>
 </section>

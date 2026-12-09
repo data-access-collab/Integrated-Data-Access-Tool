@@ -1,4 +1,65 @@
 {
-  "mappings": {},
+  "mappings": {
+    "L1": {
+      "src": "first-name",
+      "operation": "join-space"
+    },
+    "L2": "last-name",
+    "L3": "email-inst",
+    "L5": {
+      "src": [
+        "first-name",
+        "middle-name",
+        "last-name"
+      ],
+      "operation": "join-space"
+    },
+    "L6": "email-inst",
+    "L7": "org-name",
+    "L8": {
+      "src": [
+        "org-addr-street",
+        "org-addr-city",
+        "org-addr-postcode"
+      ],
+      "operation": "join-comma"
+    },
+    "L9": "org-addr-country",
+    "L10": "org-website",
+    "L11": "profile-inst",
+    "L12": "profile-platform",
+    "L14": "org-department",
+    "L15": "collab-list",
+    "L16": {
+      "src": "funding-source-name",
+      "operation": "join-comma"
+    },
+    "L17": "prev-application",
+    "L18": "research-title",
+    "L19": "research-abstract",
+    "L20": "research-sysrisk",
+    "L21": {
+      "src": [
+        "data-acc-start",
+        "data-acc-end"
+      ],
+      "operation": "make-duration"
+    },
+    "L22": "accmod-api",
+    "L23": "research-publication-binary",
+    "L24": "commercial-purpose-binary",
+    "L25": {
+      "src": [
+        "tom-storage-start",
+        "tom-storage-end"
+      ],
+      "operation": "make-duration"
+    },
+    "L26": "tom-storagelocation",
+    "L27": "collab-share-binary",
+    "L28": "collab-list",
+    "L29": "tom-general",
+    "L30": "tom-responsible"
+  },
   "conditions": {}
 }

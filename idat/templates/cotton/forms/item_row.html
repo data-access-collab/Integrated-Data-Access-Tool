@@ -1,0 +1,83 @@
+{% comment %}
+  Form / Item Row
+  Header of one item in a Form / Item Block (one entry of a list question, e.g. a
+  collaborator). The whole header is the accordion trigger: a <button> with
+  aria-expanded and aria-controls pointing at the item's questions.
+  - Number = position. Name comes from the item's answers (list config name_from, e.g.
+    first + last name), "New researcher" until a name is given, so collapsed items
+    still show who or what they are. Name only, no summary line (the Review / Item List
+    shows the details).
+  - Status: complete (check), incomplete ("n of m answered", required questions only),
+    error ("n to fix", danger; wins over the others).
+  - Expanded: accent badge (danger when error), chevron up, divider under the header;
+    the item's questions follow in the same card. The look follows aria-expanded, so
+    Alpine can toggle it (x-bind:aria-expanded="….toString()").
+
+  Props:
+    number       position, 1-based
+    name         the item's name
+    status       complete (default) · incomplete · error
+    status-text  "Complete" (default for complete), "4 of 5 answered", "1 to fix"
+    expanded     boolean: initially expanded
+    controls     id of the item's questions (aria-controls)
+    live         boolean: number, name and status follow the Alpine state of the
+                 enclosing item (itemEntry and itemBlock, item_block.js): position(id),
+                 name || placeholder, errors, done, total
+    {{ attrs }}  on the <button> (x-on:click, x-bind:aria-expanded …)
+
+  Usage:
+    <c-forms.item-row number="2" name="Jonas Berg" status="incomplete" status-text="4 of 5 answered" />
+    <c-forms.item-row number="1" name="Ana Ruiz" expanded controls="collab-list-0-questions" />
+{% endcomment %}
+
+{% load i18n %}
+<c-vars number="" name="" status="complete" status-text="" :expanded="False" controls="" :live="False" class="" />
+{% if status == "error" %}
+  {% define "border border-danger bg-danger-subtle text-danger" as badge_class %}
+{% else %}
+  {% define "border border-strong bg-surface text-secondary group-aria-expanded:border-accent group-aria-expanded:bg-accent group-aria-expanded:text-on-accent" as badge_class %}
+{% endif %}
+<button
+  type="button"
+  class="group flex w-full cursor-pointer items-center gap-sm bg-canvas px-md py-xs text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus aria-expanded:border-b aria-expanded:border-default aria-expanded:bg-surface {{ class }}"
+  aria-expanded="{% if expanded %}true{% else %}false{% endif %}"
+  {% if controls %}aria-controls="{{ controls }}"{% endif %}
+  {{ attrs }}
+>
+  <span
+    class="flex size-5 shrink-0 items-center justify-center rounded-full type-label-md {{ badge_class }}"
+    {% if live %}x-text="position(id)"{% endif %}
+  >{{ number }}</span>
+  <span
+    class="min-w-0 flex-1 truncate type-label-lg text-secondary group-aria-expanded:text-primary"
+    {% if live %}x-text="name || placeholder"{% endif %}
+  >{{ name }}</span>
+
+  {% if live %}
+    <span class="flex shrink-0 items-center gap-xs type-body-sm">
+      <span class="flex items-center gap-xs text-danger" x-show="errors" {% if status != "error" %}x-cloak{% endif %}>
+        <c-icon name="alert-circle" class="size-4" />
+        <span x-text="errorText"></span>
+      </span>
+      <span class="text-tertiary" x-show="!errors && done < total" {% if status != "incomplete" %}x-cloak{% endif %} x-text="progressText"></span>
+      <span class="flex items-center gap-xs text-secondary" x-show="!errors && done >= total" {% if status != "complete" %}x-cloak{% endif %}>
+        <c-icon name="check" class="size-4 text-success" />
+        {% translate "Complete" %}
+      </span>
+    </span>
+  {% elif status == "error" %}
+    <span class="flex shrink-0 items-center gap-xs type-body-sm text-danger">
+      <c-icon name="alert-circle" class="size-4" />
+      {{ status_text }}
+    </span>
+  {% elif status == "incomplete" %}
+    <span class="shrink-0 type-body-sm text-tertiary">{{ status_text }}</span>
+  {% else %}
+    <span class="flex shrink-0 items-center gap-xs type-body-sm text-secondary">
+      <c-icon name="check" class="size-4 text-success" />
+      {% if status_text %}{{ status_text }}{% else %}{% translate "Complete" %}{% endif %}
+    </span>
+  {% endif %}
+
+  <c-icon name="chevron-down" class="size-4 shrink-0 text-icon-default transition-transform group-aria-expanded:rotate-180" />
+</button>

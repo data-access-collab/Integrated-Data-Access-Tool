@@ -5,6 +5,7 @@ from http import HTTPStatus
 from typing import Any, NamedTuple
 
 from django.core.exceptions import SuspiciousOperation
+from django.db.models import QuerySet
 from django.http import (
     Http404,
     HttpResponse,
@@ -22,12 +23,15 @@ from django.views.generic import TemplateView
 from django_htmx.http import push_url, replace_url
 
 from idat.dsa40_form_handler.services.form_engine import FormService
+from idat.dsa40_form_handler.validation.questionaire import Questionaire
 from idat.dsa40_wizard.forms import (
     FormQuestion,
     QuestionsForm,
     VlopseSelectionForm,
+    add_controlling_questions,
 )
 from idat.dsa40_wizard.help import HelpTips, find_help_tips
+from idat.dsa40_wizard.lists import fold_entry_questions, list_options
 from idat.dsa40_wizard.services.preview import build_application_previews
 from idat.dsa40_wizard.state import (
     DRAFT_UNAVAILABLE_HEADER,
@@ -114,10 +118,13 @@ def build_questionaire(vlopse: QuerySet[Vlopse]) -> Questionaire:
 
 def get_mapped_vlopse_questions(vlopse_ids: list[int]) -> list[FormQuestion]:
     """The DSA questions the selected VLOPSEs map to, each required if at least one
-    of them requires it.
+    of them requires it, plus the questions those depend on (show_when). Entry
+    questions of a list are asked within the list (fold_entry_questions).
     """
     vlopses = Vlopse.objects.filter(id__in=vlopse_ids)
-    return build_questionaire(vlopses).dsa_questions()
+    return add_controlling_questions(
+        fold_entry_questions(build_questionaire(vlopses).dsa_questions())
+    )
 
 
 def has_vlopse_configs(state: WizardState) -> bool:
@@ -358,6 +365,7 @@ class VlopseSelectionStep(WizardFormStep):
         self.state["answers"] = {
             k: v for k, v in self.state["answers"].items() if k in active_qs
         }
+        print(f"AFTER: {self.state}, {active_qs=}")
 
 
 class QuestionsStep(WizardFormStep):
@@ -377,8 +385,10 @@ class QuestionsStep(WizardFormStep):
         return None
 
     def get_form_kwargs(self) -> dict[str, Any]:
+        form_questions = self.form_questions()
         return {
-            "form_questions": self.form_questions(),
+            "form_questions": form_questions,
+            "list_options": list_options(self.state["vlopses"], form_questions),
             "initial": self.state["answers"],
         }
 
@@ -475,12 +485,15 @@ class GenerateStep(ReviewStep):
     template_name = "dsa40_wizard/_generate.html"
 
     def get_step_context(self) -> dict[str, list[VlopseApplicationPreview]]:
-        input_types = {
-            fq.question.key: fq.question.input_type for fq in self.form_questions()
-        }
+        form_questions = self.form_questions()
+        input_types = {fq.question.key: fq.question.input_type for fq in form_questions}
+        # the questions show_when hid, with what platforms receive for them
+        not_asked = QuestionsForm(
+            initial=self.state["answers"], form_questions=form_questions
+        ).not_asked()
         return {
             "application_previews": build_application_previews(
-                self.state["vlopses"], self.state["answers"],input_types
+                self.state["vlopses"], self.state["answers"], input_types, not_asked
             )
         }
 

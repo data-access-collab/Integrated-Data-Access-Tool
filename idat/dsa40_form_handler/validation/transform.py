@@ -10,6 +10,7 @@ from idat.dsa40_form_handler.schema import (
 from .mapping import Mapping, QuestionMapping, hydrate_mapping
 from .operator import (
     AbstractOperator,
+    NoopOperator,
     OperatorExecutionError,
     hydrate_operator,
 )
@@ -37,13 +38,59 @@ class TransformationError(Exception):
         )
 
 
+def is_entries(value: object) -> bool:
+    """Whether an answer is a list question's entries (one dict per entry)."""
+    return (
+        isinstance(value, list)
+        and bool(value)
+        and all(isinstance(e, dict) for e in value)
+    )
+
+
+def entry_lines(entries: list[dict], fields: list[str]) -> list[str]:
+    """Each entry as one line: the answers to `fields` (all its answers when
+    empty), in that order, joined by " · " ("Ada Lovelace · Uni Example")."""
+    lines = []
+    for entry in entries:
+        keys = fields or list(entry)
+        parts = [str(entry[k]).strip() for k in keys if str(entry.get(k) or "").strip()]
+        if parts:
+            lines.append(" · ".join(parts))
+    return lines
+
+
 class Transformation:
     mapping: Mapping
     operator: AbstractOperator
+    # DSA key -> what this platform question receives when show_when hid that
+    # question; overrides DSAQuestion.when_hidden (see fill_hidden)
+    when_hidden: dict[str, str]
+    # the entry questions the rule takes from a list source (MappingRule.item_fields)
+    item_fields: list[str]
 
-    def __init__(self, mapping: Mapping, operator: AbstractOperator) -> None:
+    def __init__(
+        self,
+        mapping: Mapping,
+        operator: AbstractOperator,
+        when_hidden: dict[str, str] | None = None,
+        item_fields: list[str] | None = None,
+    ) -> None:
         self.mapping = mapping
         self.operator = operator
+        self.when_hidden = when_hidden or {}
+        self.item_fields = item_fields or []
+
+    @classmethod
+    def from_raw(cls, key: str, tgt: PlatformMapping) -> Transformation:
+        operator = hydrate_operator(tgt)
+        mapping = hydrate_mapping(key, tgt)
+        when_hidden = {} if isinstance(tgt, str) else tgt.when_hidden
+        item_fields = [] if isinstance(tgt, str) else tgt.item_fields
+        return cls(mapping, operator, when_hidden, item_fields)
+
+    @property
+    def vlopse_id(self) -> str:
+        return self.mapping.vlopse_id
 
     @classmethod
     def from_raw(cls, key: str, tgt: PlatformMapping) -> Transformation:
@@ -70,12 +117,27 @@ class Transformation:
             msg = "missing arguments for {vlopse_question_id}"
             raise ValidationErrors(msg, es)
 
+    def operator_input(self, value: object, *, alone: bool) -> object:
+        """A list answer as the operator takes it: its entries for operators that
+        read them, else one line per entry (entry_lines): a list of lines for an
+        operator that joins them, the lines joined by line breaks otherwise."""
+        if self.operator.takes_entries or not is_entries(value):
+            return value
+        lines = entry_lines(value, self.item_fields)
+        if alone and not isinstance(self.operator, NoopOperator):
+            return lines
+        return "\n".join(lines)
+
     def transform(self, args: list[Answer]) -> str:
         try:
             if len(args) == 1:
-                result = self.operator.apply(args[0].value)
+                result = self.operator.apply(
+                    self.operator_input(args[0].value, alone=True)
+                )
             else:
-                result = self.operator.apply([a.value for a in args])
+                result = self.operator.apply(
+                    [self.operator_input(a.value, alone=False) for a in args]
+                )
         except OperatorExecutionError as e:
             cause = e.args[0]
             loc = tuple([a.question_id for a in args])
@@ -86,6 +148,17 @@ class Transformation:
                 cause=cause["message"],
             ) from e
         return result
+
+
+def fill_hidden(answer: Answer, overrides: dict[str, str]) -> Answer:
+    """What a platform question receives for an answer its show_when rule hid: the
+    mapping's override for that question, else the question's when_hidden, else
+    nothing (the answer unchanged). Answers that were asked stay as they are, also
+    when empty."""
+    if not answer.hidden:
+        return answer
+    value = overrides.get(answer.question_id, answer.when_hidden)
+    return answer if value is None else answer.model_copy(update={"value": value})
 
 
 class AnswerTransformer:
@@ -131,10 +204,14 @@ class AnswerTransformer:
     ) -> MappingError | MappedAnswer:
         question_id = transformation.vlopse_id
 
+        # in the rule's src order: operators get positional values, and the mapping
+        # defines their slots by position (make-duration: start, end). Answers that
+        # show_when hid get their when_hidden value (or the mapping's override)
+        # before they are checked and transformed
         args = [
-            answer
-            for q_id, answer in answers.items()
-            if q_id in transformation.mapping.dsa_ids
+            fill_hidden(answers[q_id], transformation.when_hidden)
+            for q_id in transformation.mapping.dsa_ids
+            if q_id in answers
         ]
         try:
             self.check_required_are_present(transformation.mapping, args)

@@ -1,7 +1,13 @@
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import BooleanField, CharField, JSONField, QuerySet, TextField
 
-from idat.dsa40_form_handler.form_field_types import ConstraintConfig, config_adapter
+from idat.dsa40_form_handler.form_field_types import (
+    ConstraintConfig,
+    ShowWhen,
+    config_adapter,
+)
+from idat.dsa40_form_handler.validation.operator import get_operator_by_identifier
 from idat.vlopse.models import Vlopse
 
 
@@ -12,6 +18,8 @@ class InputType(models.TextChoices):
     SELECTION = "selection"
     MULTI_SELECT = "multi_select"
     ISO_3166_1 = "iso-3166-1"
+    AMOUNT = "amount"  # a money amount, optionally with a currency (amounts.py)
+    LIST = "list"  # answered in entries (config: form_field_types.ListConfig)
 
 
 class QuestionCategory(models.TextChoices):
@@ -45,7 +53,7 @@ class VLOPSEQuestion(models.Model):
         default=InputType.TEXT,
     )
     details = TextField(blank=True)
-    config = JSONField(null=True, blank=True)
+    config = JSONField(default=dict, blank=True)
     category = CharField(max_length=200, blank=True)
 
     class Meta:
@@ -69,6 +77,12 @@ class DSAQuestion(models.Model):
         default=InputType.TEXT,
     )
     config = JSONField(default=dict, blank=True)
+    # asked only while other questions have given values: {"question": key,
+    # "values": [...]}, or {"all" | "any": [those]} (form_field_types.ShowWhen)
+    show_when = JSONField(null=True, blank=True)
+    # what platforms receive when show_when hid the question (e.g. "No collaborations
+    # are planned"); a platform mapping can override it. Empty: nothing.
+    when_hidden = TextField(blank=True, default="")
     category = CharField(
         max_length=32,
         choices=QuestionCategory,
@@ -80,6 +94,10 @@ class DSAQuestion(models.Model):
 
     def __str__(self) -> str:
         return f"Q[{self.key}]('{self.text}')"
+
+    @property
+    def parsed_show_when(self) -> ShowWhen | None:
+        return None if self.show_when is None else ShowWhen.from_json(self.show_when)
 
     @property
     def parsed_config(self) -> ConstraintConfig | None:
@@ -131,6 +149,68 @@ class MappingRule(models.Model):
     target = CharField(max_length=256)
     operation = models.CharField(max_length=64, default="id")
     args = models.JSONField(default=list, blank=True)
+    # what this platform question receives for a source its show_when rule hid:
+    # {DSA question key: text}; overrides DSAQuestion.when_hidden
+    when_hidden = models.JSONField(default=dict, blank=True)
+    # the form asks this question once per entry of its source's list (e.g. one
+    # field per collaborator), not once for all entries joined
+    per_item = BooleanField(default=False)
+    # for a source whose options come from each platform's form (the mapper's
+    # options_from "platform", e.g. accmod): this form's own type and options
+    input_type = CharField(max_length=16, choices=InputType, blank=True, default="")
+    options = models.JSONField(default=list, blank=True)
+    # map-options: our option -> the platform's ("*": anything else)
+    value_map = models.JSONField(default=dict, blank=True)
+    # set-value: the text this question always gets
+    value = models.TextField(blank=True, default="")
+    # the entry questions this rule takes from a list source (Google G44: the
+    # collaborators' names); the wizard requires them in each entry
+    item_fields = models.JSONField(default=list, blank=True)
+    # the most entries the platform accepts from its list source (Google: 9
+    # researchers); the wizard allows the lowest of the selected platforms
+    max_items = models.PositiveSmallIntegerField(null=True, blank=True)
 
     def __str__(self) -> str:
         return f"{self.operation}({self.args}) -> {self.target}"
+
+    def clean(self) -> None:
+        # not keyed by field: the admin's rule form has one JSON field for all of
+        # them, and a ModelForm rejects errors for fields it doesn't have
+        super().clean()
+        errors: list[str] = []
+        sources = {a for a in self.args if isinstance(a, str)}
+        if not isinstance(self.when_hidden, dict) or not all(
+            isinstance(k, str) and isinstance(v, str)
+            for k, v in self.when_hidden.items()
+        ):
+            errors.append('"when_hidden" must map question keys to texts.')
+        elif unknown := sorted(set(self.when_hidden) - sources):
+            keys = ", ".join(unknown)
+            errors.append(f'"when_hidden": not a source of this rule: {keys}')
+        if not isinstance(self.options, list) or not all(
+            isinstance(o, str) for o in self.options
+        ):
+            errors.append('"options" must be a list of texts.')
+        if not isinstance(self.item_fields, list) or not all(
+            isinstance(f, str) for f in self.item_fields
+        ):
+            errors.append('"item_fields" must be a list of question keys.')
+        if not isinstance(self.value_map, dict) or not all(
+            isinstance(k, str) and isinstance(v, str)
+            for k, v in self.value_map.items()
+        ):
+            errors.append('"value_map" must map options to texts.')
+        else:
+            # only operations idat implements, with what they need (value_map,
+            # value): a rule that loads also runs
+            try:
+                get_operator_by_identifier(
+                    self.operation,
+                    value_map=self.value_map,
+                    value=self.value,
+                    item_fields=self.item_fields,
+                )
+            except ValueError as e:
+                errors.append(str(e))
+        if errors:
+            raise ValidationError(errors)

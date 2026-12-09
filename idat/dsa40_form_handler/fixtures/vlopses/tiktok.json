@@ -1,12 +1,56 @@
 {
   "mappings": {
     "T1": {
-      "src": ["first-name", "last-name"],
+      "src": [
+        "first-name",
+        "last-name"
+      ],
       "operation": "join-space"
     },
-    "T2": "commercial-purpose",
-    "T8": "org-role",
-    "T15": "commercial-purpose",
+    "T2": {
+      "src": "org-type",
+      "operation": "map-options",
+      "value_map": {
+        "Academic (universities, colleges)": "Academic institution",
+        "Nonprofit /NGO": "Not-for-profit body, organization or association (based in the EU 27 Member States only)",
+        "Independent research institute": "Not-for-profit body, organization or association (based in the EU 27 Member States only)",
+        "Independent research lab": "Not-for-profit body, organization or association (based in the EU 27 Member States only)",
+        "Government research body": "Not-for-profit body, organization or association (based in the EU 27 Member States only)",
+        "Government agency": "Not-for-profit body, organization or association (based in the EU 27 Member States only)",
+        "Intergovernmental agency": "Not-for-profit body, organization or association (based in the EU 27 Member States only)",
+        "Other": "Not-for-profit body, organization or association (based in the EU 27 Member States only)",
+        "*": ""
+      }
+    },
+    "T3": "org-addr-country",
+    "T5": "org-addr-country",
+    "T6": "org-addr-country",
+    "T7": "data-requested-U18",
+    "T8": {
+      "src": "org-role",
+      "operation": "map-options",
+      "value_map": {
+        "Professor": "Faculty member / Postdoc",
+        "Associate Professor": "Faculty member / Postdoc",
+        "Assistant Professor": "Faculty member / Postdoc",
+        "Lecturer": "Faculty member / Postdoc",
+        "Postdoc": "Faculty member / Postdoc",
+        "Staff Researcher": "Faculty member / Postdoc",
+        "Independent / Non-academic Researcher": "Non-academic researcher",
+        "PhD Student": "Research student",
+        "Master's Student": "Research student",
+        "Undergraduate Student": "Research student",
+        "Developer / Engineer": "Other",
+        "Other": "Other"
+      }
+    },
+    "T9": "endorsement",
+    "T10": "org-role-other",
+    "T12": "research-ethics",
+    "T13": "research-ethics",
+    "T14": "org-id",
+    "T15": "funding-binary",
+    "T16": "funding-sources",
     "T17": "email-inst",
     "T18": "profile-inst",
     "T19": "org-name",
@@ -18,35 +62,68 @@
         "org-addr-state",
         "org-addr-country"
       ],
-      "operation": "join-comma"
+      "operation": "make-address"
     },
     "T21": "org-website",
-    "T22": "org-website",
+    "T22": "research-website",
     "T23": "org-id",
-    "T24": "cv",
+    "T24": {
+      "src": [
+        "discipline",
+        "discipline-other"
+      ],
+      "operation": "or-other"
+    },
     "T25": "org-department",
     "T26": "collab-binary",
-    "T28": "cv",
-    "T29": "research-keywords",
+    "T27": "collab-list",
+    "T28": "publications-conferences",
+    "T29": {
+      "src": "research-keywords",
+      "input_type": "multi_select",
+      "options": [
+        "Consumer trends",
+        "behavioral science",
+        "community and culture",
+        "education",
+        "Radicalization, misinformation, disinformation, hate speech, violent extremism, influence operations",
+        "Human rights",
+        "Civic engagement and activism",
+        "Algorithm",
+        "Mental health",
+        "Safety & well-being",
+        "Other (please specify)"
+      ]
+    },
+    "T30": "research-keywords-other",
     "T31": {
-      "src": ["research-summary", "research-sysrisk"],
-      "operation": "join-comma"
+      "src": "research-abstract",
+      "operation": "make-report"
     },
     "T32": "research-method",
     "T33": "data-acc-start",
     "T34": "data-acc-end",
-    "T35": "data-expl",
+    "T35": "data-necprop",
     "T36": "collab-share-binary",
     "T37": "collab-share",
-    "T39": "tom-general",
+    "T38": "collab-share-datause",
+    "T39": {
+      "src": [
+        "tom-security",
+        "tom-data-privacy"
+      ],
+      "operation": "make-report"
+    },
     "T40": "research-question",
-    "T41": "research-publications",
+    "T41": {
+      "src": [
+        "research-outcomes",
+        "research-publication"
+      ],
+      "operation": "make-report"
+    },
     "T42": "research-summary-litreview",
-    "T43": "research-citations",
-    "T44": "legal-consent",
-    "T45": "legal-consent",
-    "T46": "legal-consent",
-    "T47": "legal-consent"
+    "T43": "research-citations"
   },
   "conditions": {
     "org-addr-country": [
@@ -54,6 +131,16 @@
         "question_id": "T2",
         "operator": "eq",
         "value": "Academic Institute"
+      },
+      {
+        "question_id": "T3",
+        "operator": "eq",
+        "value": "EEA"
+      },
+      {
+        "question_id": "T2",
+        "operator": "eq",
+        "value": "Not-for-profit body"
       }
     ],
     "data-requested-U18": [
@@ -63,7 +150,14 @@
         "value": "Not-for-profit body"
       }
     ],
-    "org-role": [
+    "endorsement": [
+      {
+        "question_id": "T8",
+        "operator": "eq",
+        "value": "Student"
+      }
+    ],
+    "org-role-other": [
       {
         "question_id": "T8",
         "operator": "eq",
@@ -74,12 +168,17 @@
       {
         "question_id": "T2",
         "operator": "eq",
+        "value": "Not-for-profit body"
+      },
+      {
+        "question_id": "T2",
+        "operator": "eq",
         "value": "Academic Institute"
       },
       {
         "question_id": "T3",
         "operator": "eq",
-        "value": "US"
+        "value": "EEA"
       }
     ],
     "org-id": [
@@ -96,7 +195,14 @@
         "value": "Yes"
       }
     ],
-    "research-keywords": [
+    "collab-list": [
+      {
+        "question_id": "T26",
+        "operator": "eq",
+        "value": "Yes"
+      }
+    ],
+    "research-keywords-other": [
       {
         "question_id": "T29",
         "operator": "eq",

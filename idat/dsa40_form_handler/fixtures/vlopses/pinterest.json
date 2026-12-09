@@ -1,4 +1,45 @@
 {
-  "mappings": {},
+  "mappings": {
+    "P1": {
+      "src": [
+        "first-name",
+        "middle-name",
+        "last-name"
+      ],
+      "operation": "join-space"
+    },
+    "P2": "phone",
+    "P3": "email-inst",
+    "P4": "commercial-purpose-binary",
+    "P5": "org-name",
+    "P6": "org-phone",
+    "P7": "org-addr-street",
+    "P8": "org-addr-city",
+    "P9": "org-addr-postcode",
+    "P10": "org-addr-country",
+    "P11": "org-addr-street",
+    "P12": "org-addr-city",
+    "P13": "org-addr-postcode",
+    "P14": "org-addr-country",
+    "P16": "commercial-interests-binary",
+    "P17": "funding-sources",
+    "P18": "research-sysrisk-binary",
+    "P19": {
+      "src": [
+        "research-summary",
+        "data-necprop",
+        "research-sysrisk"
+      ],
+      "operation": "make-report"
+    },
+    "P20": {
+      "src": [
+        "tom-security",
+        "tom-confidentiality",
+        "tom-data-privacy"
+      ],
+      "operation": "make-report"
+    }
+  },
   "conditions": {}
 }

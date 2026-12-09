@@ -1,4 +1,94 @@
 {
-  "mappings": {},
+  "mappings": {
+    "A1": {
+      "src": [
+        "first-name",
+        "middle-name",
+        "last-name"
+      ],
+      "operation": "join-space"
+    },
+    "A2": "email-inst",
+    "A3": {
+      "src": "collab-binary",
+      "operation": "map-options",
+      "value_map": {
+        "Yes": "I am making this application as part of a team of researchers.",
+        "No": "I am making this application as an individual researcher."
+      }
+    },
+    "A4": "collab-list",
+    "A5": "commercial-purpose-text",
+    "A6": "research-summary",
+    "A7": "research-sysrisk",
+    "A8": {
+      "src": [
+        "research-start",
+        "research-end"
+      ],
+      "operation": "make-duration"
+    },
+    "A9": {
+      "src": [
+        "research-publication",
+        "research-publication-binary"
+      ],
+      "operation": "make-report"
+    },
+    "A10": "data-requested",
+    "A11": "data-timescope",
+    "A12": "data-necprop",
+    "A13": {
+      "src": [
+        "tom-data-privacy",
+        "tom-platform-rights"
+      ],
+      "operation": "make-report"
+    },
+    "A14": {
+      "src": "data-purposelimit",
+      "operation": "map-options",
+      "value_map": {
+        "Yes": "I confirm that there is no other intended use of the data outside of this research."
+      }
+    },
+    "A15": "commercial-interests-text",
+    "A16": "funding-sources",
+    "A17": "funding-sources",
+    "A18": {
+      "src": "funding-sources",
+      "operation": "APPLE-funding-calc",
+      "item_fields": [
+        "funding-source-name",
+        "funding-amount",
+        "funding-currency"
+      ]
+    },
+    "A19": {
+      "src": [
+        "tom-security",
+        "tom-confidentiality",
+        "tom-data-privacy",
+        "data-combination",
+        "collab-list"
+      ],
+      "operation": "make-report",
+      "item_fields": [
+        "collab-first-name",
+        "collab-last-name",
+        "collab-organisation",
+        "collab-role"
+      ]
+    },
+    "A20": "tom-evidence",
+    "A21": {
+      "src": [
+        "tom-storage-start",
+        "tom-storage-end"
+      ],
+      "operation": "make-duration"
+    },
+    "A22": "tom-purposelimit"
+  },
   "conditions": {}
 }
