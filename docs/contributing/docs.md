@@ -54,8 +54,8 @@ API reference pages are generated from docstrings with
 [mkdocstrings](https://mkdocstrings.github.io/python/). Put a `:::` line with the dotted
 module, class or function path on a page in `../reference/code`:
 
-Google-style docstrings are expected (`Args:`, `Returns:`, `Raises:` sections) to 
-render properly. However, we currently only include models in the code reference 
+Google-style docstrings are expected (`Args:`, `Returns:`, `Raises:` sections) to
+render properly. However, we currently only include models in the code reference
 with:
 
 ```markdown

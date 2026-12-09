@@ -45,11 +45,11 @@ Migrations also load the seed data: VLOPSEs and the DSA and VLOPSE questions (se
 - **Superuser:**
 
     === "just"
-    
+
         ```bash
         just manage createsuperuser
         ```
-    
+
     === "Docker Compose"
 
         ```bash
