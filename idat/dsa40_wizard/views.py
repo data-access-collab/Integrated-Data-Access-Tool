@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 import typing
 from http import HTTPStatus
 from typing import Any, NamedTuple
@@ -11,7 +12,9 @@ from django.http import (
     HttpResponse,
     HttpResponseBadRequest,
     HttpResponseBase,
+    HttpResponseForbidden,
     HttpResponseNotAllowed,
+    HttpResponseRedirect,
 )
 from django.shortcuts import render
 from django.urls import reverse
@@ -22,6 +25,10 @@ from django.views.decorators.vary import vary_on_headers
 from django.views.generic import TemplateView
 from django_htmx.http import push_url, replace_url
 
+from idat.dsa40_applications.service import (
+    ApplicationFilesError,
+    create_research_project,
+)
 from idat.dsa40_form_handler.services.form_engine import FormService
 from idat.dsa40_form_handler.validation.questionaire import Questionaire
 from idat.dsa40_wizard.forms import (
@@ -34,10 +41,12 @@ from idat.dsa40_wizard.services.preview import build_application_previews
 from idat.dsa40_wizard.state import (
     DRAFT_UNAVAILABLE_HEADER,
     FILE_KEY_HEADER,
+    FILE_POST_FIELD_PREFIX,
     MAX_STATE_AGE,
     MAX_STATE_AGE_HEADER,
     STATE_POST_FIELD,
     STATE_REQUEST_HEADER,
+    WIZARD_DONE_HEADER,
     WIZARD_ID_HEADER,
     WizardState,
     WizardStateExpiredError,
@@ -55,6 +64,8 @@ if typing.TYPE_CHECKING:
     from django.http.request import HttpRequest
 
     from idat.dsa40_wizard.services.preview import VlopseApplicationPreview
+
+logger = logging.getLogger(__name__)
 
 
 def is_submit(request: HttpRequest) -> bool:
@@ -110,14 +121,6 @@ def get_steps_context(current_step: WizardStep) -> dict[str, Any]:
 def build_questionaire(vlopse: QuerySet[Vlopse]) -> Questionaire:
     """The questionaire of the selected VLOPSEs."""
     return FormService().build_questionaire(vlopse)
-
-
-def get_mapped_vlopse_questions(vlopse_ids: list[int]) -> list[FormQuestion]:
-    """The DSA questions the selected VLOPSEs map to, each required if at least one
-    of them requires it.
-    """
-    vlopses = Vlopse.objects.filter(id__in=vlopse_ids)
-    return build_questionaire(vlopses).dsa_questions()
 
 
 def has_vlopse_configs(state: WizardState) -> bool:
@@ -185,7 +188,7 @@ class WizardFormStep(View):
 
     def form_questions(self) -> list[FormQuestion]:
         """The DSA questions of the stored VLOPSE selection."""
-        return get_mapped_vlopse_questions(self.state["vlopses"])
+        return self.questionaire().dsa_questions()
 
     def dispatch(self, request: HttpRequest, *args, **kwargs) -> HttpResponseBase:
         if is_save(request) and not self.can_save:
@@ -349,7 +352,8 @@ class VlopseSelectionStep(WizardFormStep):
         return super().get_form(data)
 
     def update_state(self, form: forms.Form) -> None:
-        """Update state in place and drop answers for deselected Vlopses."""
+        """Update state in place and drop answers and overrides no selected VLOPSE
+        needs anymore."""
         vlopse_ids = [v.id for v in form.cleaned_data["vlopses"]]
         active_qs = {str(dsa_q.key) for dsa_q in self.questionaire().sources.values()}
         print(f"BEFORE: {self.state=}, {active_qs=}")
@@ -360,7 +364,6 @@ class VlopseSelectionStep(WizardFormStep):
         self.state["answers"] = {
             k: v for k, v in self.state["answers"].items() if k in active_qs
         }
-        print(f"AFTER: {self.state}, {active_qs=}")
 
 
 class QuestionsStep(WizardFormStep):
@@ -478,19 +481,61 @@ class GenerateStep(ReviewStep):
     template_name = "dsa40_wizard/_generate.html"
 
     def get_step_context(self) -> dict[str, list[VlopseApplicationPreview]]:
-        input_types = {
-            fq.question.key: fq.question.input_type for fq in self.form_questions()
-        }
+        dsa_questions = {fq.question.key: fq.question for fq in self.form_questions()}
         return {
             "application_previews": build_application_previews(
-                self.state["vlopses"], self.state["answers"],input_types
+                self.state["vlopses"], self.state["answers"], dsa_questions
             )
         }
+
+
+class SubmitStep(GenerateStep):
+    step = WizardStep.SUBMIT
+    template_name = "dsa40_wizard/_submit.html"
 
     def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
         # TODO: Allow application creation if logged in
         # TODO: Validate uploaded files against their content (type, size, SHA-256)
         #  before storing;
+
+        """Save the draft as an AccessApplication of the logged-in user, with the
+        files the browser uploads (file-<question key>), and tell wizard.js to
+        discard the draft and show the submit step (WIZARD_DONE_HEADER)."""
+        if not request.user.is_authenticated:
+            # the page offers sign-in instead: files only go to the server then
+            return HttpResponseForbidden()
+        form = self.get_answers_form()
+        if form.errors:
+            return self.go_to(QuestionsStep)
+        files = {
+            name.removeprefix(FILE_POST_FIELD_PREFIX): upload
+            for name, upload in request.FILES.items()
+            if name.startswith(FILE_POST_FIELD_PREFIX)
+        }
+        print(f"ALL FILES: {files=}")
+        try:
+            application = create_research_project(request.user, self.state, files)
+            print(f"Created {application=}")
+        except ApplicationFilesError as err:
+            msg = "Unable to create application."
+            logger.exception(msg)
+            return self.render_step(
+                form,
+                {
+                    "file_errors": {
+                        form.fields[key].label if key in form.fields else key: msg
+                        for key, msg in err.errors.items()
+                    }
+                },
+            )
+        response = HttpResponse(status=HTTPStatus.NO_CONTENT)
+        response[WIZARD_DONE_HEADER] = reverse(
+            "dsa40_wizard:submit", args=[application.pk]
+        )
+        url = reverse("dsa40_applications:case_overview", args=[application.pk])
+        return response
+        print(f"Alright going to {url=}")
+        return HttpResponseRedirect(f"{url}")
         raise NotImplementedError
 
 
@@ -502,11 +547,18 @@ class WizardDraftUnavailableView(TemplateView):
 VlopseSelectionStep.next_step = QuestionsStep
 QuestionsStep.next_step = ReviewStep
 ReviewStep.next_step = GenerateStep
+GenerateStep.next_step = SubmitStep
 
 
 STEP_VIEWS: dict[WizardStep, Callable[..., HttpResponseBase]] = {
     view.step: view.as_view()
-    for view in (VlopseSelectionStep, QuestionsStep, ReviewStep, GenerateStep)
+    for view in (
+        VlopseSelectionStep,
+        QuestionsStep,
+        ReviewStep,
+        GenerateStep,
+        SubmitStep,
+    )
 }
 
 

@@ -1,0 +1,83 @@
+{% comment %}
+  Review: the shared answers, read-only. With several platforms, each answer a platform
+  asks for can be replaced for that platform ("Answer differently for …", stored as
+  overrides when the form is submitted). An override with a value or an error opens
+  expanded.
+{% endcomment %}
+
+{% load i18n %}
+
+<h1 class="type-headline-lg">
+  {% translate "Almost there — check your answers before we generate the application" %}
+</h1>
+
+{# TODO: Maybe render meta-level issue hints as in the Figma mockups #}
+
+<form
+  hx-post="{% url 'dsa40_wizard:wizard_submit' current_step %}"
+  hx-target="#application-wizard-body"
+  hx-swap="innerHTML"
+  novalidate
+>
+  {% csrf_token %}
+  <div class="flex flex-col gap-lg rounded-lg border border-default bg-surface p-lg">
+    <h2 class="type-title-lg">{% translate "Your answers" %}</h2>
+
+    <div class="flex flex-col gap-xl">
+      {% for review_section in review_sections %}
+        {% if not forloop.first %}<hr class="border-default" />{% endif %}
+        <section class="flex flex-col gap-md">
+          <div class="flex items-center gap-sm">
+            <c-icon :name="review_section.section.icon" class="size-5 text-icon-default" />
+            <h3 class="type-label-lg text-primary">{{ review_section.section.label }}</h3>
+          </div>
+
+          <dl class="flex flex-col gap-md">
+            {% for row in review_section.rows %}
+              <div class="flex flex-col gap-xs">
+                <dt class="type-body-md text-secondary">{{ row.field.label }}</dt>
+                {% include "dsa40_wizard/_answer_value.html" with field=row.field %}
+
+                {% for override in row.overrides %}
+                  <dd
+                    class="flex flex-col gap-xs"
+                    x-data="{ open: {{ override.active|yesno:'true,false' }} }"
+                  >
+                    <button
+                      type="button"
+                      class="flex items-center gap-2xs self-start rounded-sm type-label-md text-link hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                      x-on:click="open = !open"
+                      x-bind:aria-expanded="open"
+                      aria-controls="{{ override.field.auto_id }}-override"
+                    >
+                      <c-icon name="chevron-right" class="size-4" x-bind:class="open && 'rotate-90'" />
+                      {% blocktranslate with platform=override.vlopse.name %}Answer differently for {{ platform }}{% endblocktranslate %}
+                    </button>
+                    <div
+                      id="{{ override.field.auto_id }}-override"
+                      x-show="open"
+                      {% if not override.active %}x-cloak{% endif %}
+                    >
+                      {{ override.field.as_field_group }}
+                    </div>
+                  </dd>
+                {% endfor %}
+              </div>
+            {% endfor %}
+          </dl>
+        </section>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="flex justify-between gap-sm">
+    <c-button
+      variant="secondary"
+      leading-icon="arrow-left"
+      label="{% translate "Back" %}"
+      hx-post="{% url 'dsa40_wizard:wizard_step' WizardStep.ENTER_DETAILS %}"
+      hx-target="#application-wizard-body"
+    />
+    <c-button type="submit" icon="arrow-right" label="{% translate "Generate applications" %}" />
+  </div>
+</form>

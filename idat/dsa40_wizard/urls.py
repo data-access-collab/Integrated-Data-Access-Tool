@@ -11,6 +11,8 @@ urlpatterns = [
         name="draft_unavailable",
     ),
     path("create/<slug:step>/", view=views.route_wizard_step, name="wizard_step"),
+    # the submit step belongs to a saved application, not to a draft
+    path("<int:pk>/submit/", view=views.SubmitStep.as_view(), name="submit"),
     path(
         "create/<slug:step>/submit/",
         view=views.route_wizard_step,

@@ -29,6 +29,26 @@ class QuestionCategory(models.TextChoices):
     LEGAL = "legal", "Legal"
 
 
+# answer
+# key = name
+# value = Luis
+# vloppse Q
+# key = name
+#
+# Variante A: vlopse Tabelle mit revisionen
+# Variante B: direkt in den application reinkopieren
+
+
+# answer
+# key = name
+# value = Luis
+# vloppse Q
+# key = name
+#
+# Variante A: vlopse Tabelle mit revisionen
+# Variante B: direkt in den application reinkopieren
+
+
 class VLOPSEQuestion(models.Model):
     """
     Top Level Configuration object for a
@@ -68,7 +88,7 @@ class DSAQuestion(models.Model):
         choices=InputType,
         default=InputType.TEXT,
     )
-    config = JSONField(null=True, blank=True)
+    config = JSONField(default=dict, blank=True)
     category = CharField(
         max_length=32,
         choices=QuestionCategory,

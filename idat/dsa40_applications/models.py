@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING, ClassVar
 
 from django.conf import settings
 from django.db import models, transaction
-from django.db.models import Q
+from django.db.models import Max, Q
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
@@ -323,7 +323,9 @@ class Answer(models.Model):
     in case of file, value returns `VersionedUploadedFile`."""
 
     _value = models.TextField()
-    files: QuerySet[VersionedUploadedFile]
+    file = models.ForeignKey(
+        "VersionedUploadedFile", on_delete=models.PROTECT, blank=True, null=True
+    )
 
     question: DSAQuestion | VLOPSEQuestion
 
@@ -336,8 +338,19 @@ class Answer(models.Model):
     @property
     def value(self) -> str | VersionedUploadedFile | None:
         if self.should_have_file_answer():
-            return self.files.first()
+            return self.file
         return self._value
+
+    @property
+    def is_outdated(self) -> bool:
+        """True if a newer version of the pinned file exists."""
+        return self.file is not None and not self.file.is_latest
+
+    def pin_latest_file(self) -> None:
+        """Opt in to the newest version of the file this answer points at."""
+        if self.file is not None:
+            self.file = self.file.latest
+            self.save(update_fields=["file"])
 
 
 class DSAAnswer(Answer):
@@ -392,7 +405,8 @@ class VLOPSEAnswer(Answer):
 
 class VersionedUploadedFile(models.Model):
     """Provides both access to uploaded files and their version history.
-    Currently linked to a specific answer to either `DSAQuestion` or `VLOPSEQuestion`
+    They are scoped by project and versioned by (project, name). Answers may
+    refer to a specific version in their file attribute.
     """
 
     name = models.CharField(max_length=255, blank=True)
@@ -407,6 +421,8 @@ class VersionedUploadedFile(models.Model):
         on_delete=models.CASCADE,
         related_name="files",
     )
+    # Humans would start counting from 1 I assume
+    version = models.PositiveIntegerField(default=1, editable=False)
 
     class Meta:
         verbose_name = _("Versioned uploaded file")
@@ -432,6 +448,18 @@ class VersionedUploadedFile(models.Model):
     def __str__(self) -> str:
         return f"{self.name} (v{self.version})"
 
+    def save(self, *args, **kwargs) -> None:
+        """A new file with the same name in the project gets appended"""
+        is_new = not self.pk
+        if self._state.adding and self.project_id is not None:
+            with transaction.atomic():
+                if is_new:
+                    ResearchProject.objects.select_for_update().get(pk=self.project_id)
+                    self.version = (
+                        self.versions.aggregate(Max("version"))["version__max"] or 0
+                    ) + 1
+        super().save(*args, **kwargs)
+
     @property
     def metadata(self) -> dict:
         return {
@@ -441,28 +469,8 @@ class VersionedUploadedFile(models.Model):
             "sha256": self.sha256,
         }
 
-    # TODO: Autoincrement on save
-    # TODO: remove link to answer and use project / case
     # TODO: Create super class UploadedFile.
-    dsa_answer = models.ForeignKey(
-        DSAAnswer, null=True, blank=True, on_delete=models.CASCADE, related_name="files"
-    )
-    vlopse_answer = models.ForeignKey(
-        VLOPSEAnswer,
-        null=True,
-        blank=True,
-        on_delete=models.CASCADE,
-        related_name="files",
-    )
-    version = models.PositiveIntegerField(editable=False)
-
     question: DSAQuestion | VLOPSEQuestion
-
-    @property
-    def answer(self) -> DSAAnswer | VLOPSEAnswer:
-        if self.dsa_answer is not None:
-            return self.dsa_answer
-        return self.vlopse_answer
 
     @property
     def size(self) -> int:
@@ -475,20 +483,20 @@ class VersionedUploadedFile(models.Model):
 
     @property
     def sha256(self) -> str:
-
         return hashlib.sha256(self.data).hexdigest()
-
-    def _answer_lookup(self) -> dict[str, int]:
-        if self.dsa_answer_id is not None:
-            return {"dsa_answer_id": self.dsa_answer_id}
-        return {"vlopse_answer_id": self.vlopse_answer_id}
 
     @property
     def versions(self) -> models.QuerySet[VersionedUploadedFile]:
-        return VersionedUploadedFile.objects.filter(**self._answer_lookup())
+        return VersionedUploadedFile.objects.filter(
+            project_id=self.project_id, name=self.name
+        )
 
     @property
-    def most_recent(self) -> VersionedUploadedFile:
+    def is_latest(self) -> bool:
+        return self.pk == self.latest.pk
+
+    @property
+    def latest(self) -> VersionedUploadedFile:
         return self.versions.first()
 
     @property

@@ -56,17 +56,19 @@ def upload_case_file(
             key=key, vlopse=case.vlopse, input_type=InputType.FILE_UPLOAD
         ),
     )
-    return [
-        VersionedUploadedFile.objects.create(
-            vlopse_answer=answer,
+    created = []
+    for version in range(1, versions + 1):
+        file = VersionedUploadedFile.objects.create(
             name=name,
             creator=case.project.owner,
-            version=version,
             project=case.project,
             data=f"%PDF-1.4 v{version}".encode(),
         )
-        for version in range(1, versions + 1)
-    ]
+        answer.file = file
+        answer.save()
+        created.append(file)
+
+    return created
 
 
 def document_download_url() -> tuple[str, object]:

@@ -1,0 +1,192 @@
+"""A submitted DSA 40 access application: what the wizard's draft becomes once a
+logged-in user submits it (see dsa40_wizard.views.GenerateStep.post)."""
+
+from __future__ import annotations
+
+from typing import ClassVar, Iterable
+
+from django.conf import settings
+from django.db import models
+from django.db.models import QuerySet
+from django.utils.translation import gettext_lazy as _
+
+from idat.dsa40_form_handler.models import DSAQuestion, VLOPSEQuestion
+from idat.vlopse.models import Vlopse
+
+"""
+Wizard Output:
+DSA(first-name) = Luis
+DSA(last-name) = Glaser
+
+CF: On cascade delete nimmt man eigentlich never
+
+User story: Herbert will seinen namen beid er Tiktok Applicationm aendern
+
+## DSA PHASE
+wizard:
+vlopse = tiktok, meta
+
+## wizard -> Application
+
+for vlopse in die ich wollte:
+    application.new(answers_from-questionaire..., state=STATE.new, last_modified=now())
+
+Vlopse
+class ApplicationForm():
+
+
+    # key = name, value = Wolfrathhart
+    def change_value(self, key: str, value, force_copy: bool):
+       # NICHT:
+       application = Application.last_one
+       application[key] = value
+       application.save()
+       # SONDERN:
+       last_version = Application.where(...)
+       if last_version.state == ["submitted", "in review""] OR force_copy:
+           APpplication.new(..last_state) = value
+
+
+
+
+application =- ....
+v2_application = Application.new(**application.values())
+Applications.pobjects.where(application_name=...).sort_by(last_modified)enumerated()
+state;modified
+draft;vorgestern
+submitted;gestern;
+rejected;heute
+
+index, application:
+0, rejected
+1, submitted
+2, draft4
+
+TikTok
+Name: Luis Glaser
+Vlopse(tiktok, name) = Luis Glaser
+Name: Luis Eberhard Glaser
+
+
+user
+  dsa_questionaire
+    vlopse_application
+       revision
+"""
+
+
+class AccessApplication(models.Model):
+    """One application case: the answers of a researcher, sent to one or more
+    platforms (PlatformApplication). DSA Question answers are stored here."""
+
+    title = models.TextField(blank=True)
+
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="access_applications",
+    )
+
+    class Meta:
+        verbose_name = "DSA40 Access Application"
+
+    def __str__(self) -> str:
+        return f"{self.title}"
+
+    answers: QuerySet[ApplicationAnswer]
+    platform_applications: QuerySet[PlatformApplication]
+
+
+class PlatformApplication(models.Model):
+    """The application to one platform (VLOPSE) within an AccessApplication."""
+
+    class State(models.TextChoices):
+        DRAFT = "draft", "Draft"
+        READY = "ready", "Ready"
+        SUBMITTED = "submitted", "Submitted"
+
+    application = models.ForeignKey(
+        AccessApplication,
+        on_delete=models.PROTECT,
+        related_name="platform_applications",
+    )
+    state = models.CharField(max_length=20, choices=State.choices, default=State.DRAFT)
+
+    vlopse = models.ForeignKey(
+        Vlopse, on_delete=models.PROTECT, related_name="platform_applications"
+    )
+    copied_from = models.ForeignKey(
+        "self", null=True, blank=True, on_delete=models.SET_NULL, related_name="copies"
+    )
+    submitted_at = models.DateTimeField(null=True, blank=True)
+
+    answers: QuerySet[PlatformSpecificAnswer]
+
+    class Meta:
+        verbose_name = _("Platform application")
+        ordering: ClassVar = ["application", "vlopse__name"]
+        constraints: ClassVar = [
+            models.UniqueConstraint(
+                fields=["application", "vlopse"],
+                name="unique_platform_per_application",
+            )
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.vlopse} ({self.application.title})"
+
+    @property
+    def is_editable_in_place(self) -> bool:
+        return self.state != self.State.SUBMITTED
+
+    def copy_as_draft(self) -> PlatformApplication:
+        # TODO: COPY from Application
+        new = PlatformApplication.objects.create(
+            application=self.application,
+            state=self.State.DRAFT,
+            copied_from=self,
+        )
+        PlatformSpecificAnswer.objects.bulk_create(
+            PlatformSpecificAnswer(application=new, key=a.key, value=a.value)
+            for a in self.answers.all()
+        )
+        return new
+
+
+class BaseAnswer(models.Model):
+    key = models.CharField(max_length=16, db_index=True)
+    value = models.JSONField(null=True, blank=True)
+
+    class Meta:
+        abstract = True
+
+    def __str__(self) -> str:
+        return f"{self.key}={self.value}"
+
+
+class ApplicationAnswer(BaseAnswer):
+    access_application = models.ForeignKey(
+        AccessApplication, on_delete=models.CASCADE, related_name="answers"
+    )
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["access_application", "key"],
+                name="unique_answer_per_questionaire_question",
+            )
+        ]
+
+
+class PlatformSpecificAnswer(BaseAnswer):
+    application = models.ForeignKey(
+        PlatformApplication, on_delete=models.CASCADE, related_name="answers"
+    )
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["application", "key"],
+                name="unique_answer_per_application_question",
+            )
+        ]

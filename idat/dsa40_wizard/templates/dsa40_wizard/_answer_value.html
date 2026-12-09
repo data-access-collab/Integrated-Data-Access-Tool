@@ -1,0 +1,10 @@
+{% comment %}
+  One read-only answer value (`field`: a bound field of a QuestionsForm), "—" if empty.
+{% endcomment %}
+<dd class="rounded-sm bg-surface-muted p-xs type-body-md text-primary">
+  {% if field.widget_type == "clientfile" and field.value %}
+    {{ field.value.name }} ({{ field.value.size|filesizeformat }})
+  {% else %}
+    {{ field.display_value|default:"—" }}
+  {% endif %}
+</dd>

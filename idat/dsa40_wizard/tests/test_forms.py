@@ -5,7 +5,7 @@ import json
 import pytest
 from django import forms
 from django.core.exceptions import ValidationError
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, TestCase
 from django.utils.html import escape
 
 from idat.core.forms.fields import YesNoField
@@ -65,7 +65,7 @@ class QuestionsFormTests(SimpleTestCase):
         self.assertFalse(invalid.is_valid())
 
 
-class ClientFileFieldTests(SimpleTestCase):
+class ClientFileFieldTests(TestCase):  # the widget reads FileUploadSettings
     def file_meta(self, **overrides) -> dict:
         return {
             "name": "cv.pdf",
@@ -138,6 +138,9 @@ class ClientFileFieldTests(SimpleTestCase):
     def test_unknown_types_are_rejected(self):
         with self.assertRaisesMessage(ValueError, ".exe"):
             ClientFileField(types=(".pdf", ".exe"))
+
+    def test_get_data_from_widget(self):
+        field = ClientFileField(types=(".png", ".txt"))
 
 
 def text_question(key: str, category: str):
@@ -259,7 +262,7 @@ class QuestionFieldComponentTests(SimpleTestCase):
     def test_selection_without_options_falls_back_to_text(self):
         for input_type in (InputType.SELECTION, InputType.MULTI_SELECT):
             question = DsaQuestionFactory.build(
-                key="research-keywords", input_type=input_type, config=None
+                key="research-keywords", input_type=input_type
             )
             with (
                 self.subTest(input_type=input_type),

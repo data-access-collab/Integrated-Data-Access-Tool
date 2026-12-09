@@ -3,13 +3,36 @@ from __future__ import annotations
 import datetime
 
 import pytest
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase
 from django.utils import timezone
 
-from idat.dsa40_applications.models import AccessApplication, AccessCase, Communication
-from idat.dsa40_applications.service import create_research_project, log_communication
-from idat.dsa40_applications.tests.factories import AccessCaseFactory
-from idat.dsa40_form_handler.models import DSAQuestion, InputType, VLOPSEQuestion
+from idat.dsa40_applications.models import (
+    AccessApplication,
+    AccessCase,
+    Answer,
+    Communication,
+)
+from idat.dsa40_applications.service import (
+    ApplicationFilesError,
+    FileValidationError,
+    create_research_project,
+    log_communication,
+    validate_uploaded_file,
+)
+from idat.dsa40_applications.states import CaseState
+from idat.dsa40_applications.tests.factories import (
+    PDF_BYTES,
+    AccessCaseFactory,
+    file_metadata,
+)
+from idat.dsa40_form_handler.models import (
+    DSAQuestion,
+    InputType,
+    MappingRule,
+    VLOPSEMappingConfiguration,
+    VLOPSEQuestion,
+)
 from idat.dsa40_form_handler.tests.factories import (
     DsaQuestionFactory,
     VlopseQuestionFactory,
@@ -24,6 +47,11 @@ pytestmark = pytest.mark.django_db
 State = AccessApplication.State
 Received = Communication.ReceivedType
 Sent = Communication.SentType
+
+PLATFORM_CONFIGS = {
+    "mastodon": {"mastodon-email": "email", "mastodon-title": "title"},
+    "tiktok": {"tiktok-email": "email", "tiktok-title": "title", "tiktok-cv": "cv"},
+}
 
 
 @pytest.fixture
@@ -155,6 +183,8 @@ class TestLogCommunication:
 
 
 class CreateAccessApplicationTests(TestCase):
+    fixtures = ["mastodon"]
+
     @classmethod
     def setUpTestData(cls):
         VLOPSEQuestion.objects.all().delete()
@@ -163,50 +193,179 @@ class CreateAccessApplicationTests(TestCase):
         cls.user = UserFactory.create()
         cls.mastodon = VlopseFactory.create(name="Mastodon")
         cls.tiktok = VlopseFactory.create(name="TikTok")
-        DsaQuestionFactory.create(key="email", input_type=InputType.TEXT, config=None)
-        DsaQuestionFactory.create(key="title", input_type=InputType.TEXT, config=None)
-        VlopseQuestionFactory.create(
-            key="mastodon-email",
-            input_type=InputType.TEXT,
-            config=None,
-            vlopse=cls.mastodon,
+        cls.mastodon_config = VLOPSEMappingConfiguration.objects.create(
+            vlopse=cls.mastodon
         )
+        for key, value in PLATFORM_CONFIGS["mastodon"].items():
+            MappingRule.objects.create(
+                configuration=cls.mastodon_config, target=key, args=[value]
+            )
+        config = VLOPSEMappingConfiguration.objects.create(vlopse=cls.tiktok)
+        for key, value in PLATFORM_CONFIGS["tiktok"].items():
+            MappingRule.objects.create(configuration=config, target=key, args=[value])
+        DsaQuestionFactory.create(
+            key="cv",
+            input_type=InputType.FILE_UPLOAD,
+            config={"type": "file_upload", "types": [".pdf"]},
+        )
+        for key, text in [
+            ("email", "Institutional e-mail"),
+            ("title", "Project title"),
+        ]:
+            DsaQuestionFactory.create(key=key, text=text, input_type=InputType.TEXT)
+        VlopseQuestionFactory.create(
+            key="tiktok-cv",
+            vlopse=cls.tiktok,
+            input_type=InputType.FILE_UPLOAD,
+            required=False,
+            config={"type": "file_upload", "types": [".pdf"]},
+        )
+        for key, vlopse, required in [
+            ("mastodon-email", cls.mastodon, True),
+            ("mastodon-title", cls.mastodon, False),
+            ("tiktok-email", cls.tiktok, True),
+            ("tiktok-title", cls.tiktok, True),
+        ]:
+            VlopseQuestionFactory.create(
+                key=key, vlopse=vlopse, required=required, input_type=InputType.TEXT
+            )
 
-    def state(self, **kwargs) -> WizardState:
-        return WizardState(
-            wizard_id="draft-1",
-            vlopses=[self.mastodon.pk, self.tiktok.pk],
-            answers=kwargs.get(
-                "answers",
-                {
+    def state_user_and_files(self, **kwargs) -> dict:
+        return {
+            "state": WizardState(
+                wizard_id="draft-1",
+                vlopses=[self.mastodon.pk, self.tiktok.pk],
+                answers=kwargs.get(
+                    "answers",
+                    {
+                        "email": "a@x.org",
+                        "title": "",
+                        "cv": file_metadata(),
+                        "tiktok-email": "tiktok@x.org",
+                    },
+                ),
+            ),
+            "files": kwargs.get(
+                "files",
+                {"cv": upload()},
+            ),
+            "owner": self.user,
+        }
+
+
+    def test_project_creates_an_application_draft_for_each_vlopse(self):
+        project = create_research_project(**self.state_user_and_files())
+        assert project.owner == self.user
+        assert [
+            (p.vlopse.name, p.case_state)
+            for p in project.access_cases.order_by("vlopse__name")
+        ] == [("Mastodon", CaseState.DRAFT), ("TikTok", CaseState.DRAFT)]
+
+    @pytest.mark.skip(reason="Needs clarification")
+    def test_stores_platforms_answered_questions_overrides(self):
+        project = create_research_project(
+            **self.state_user_and_files(
+                answers={
                     "email": "a@x.org",
                     "title": "wizard",
                     "mastodon-email": "mastodon@x.org",
-                },
-            ),
+                    "cv": file_metadata(),
+                }
+            )
         )
-
-    @pytest.mark.skip(reason="Not implemented yet")
-    def test_stores_platforms_answered_questions_overrides(self):
-        project = create_research_project(
-            self.user,
-            self.state(),
-        )
-        assert project.owner == self.user
-        assert [
-            p.vlopse.name for p in project.access_cases.order_by("vlopse__name")
-        ] == ["Mastodon", "TikTok"]
 
         shared = {a.question.key: a.value for a in project.answers.all()}
-        assert shared == {"email": "a@x.org", "title": "wizard"}
+        assert shared["email"] == "a@x.org"
+        assert shared["title"] == "wizard"
+        assert shared["cv"].name == "cv.pdf"
 
-        mastodon_application = project.access_cases.get(
-            vlopse=self.mastodon
-        ).applications.get()
         mastodon_answers = {
-            answer.question.key: answer.value for answer in mastodon_application.answers
+            answer.question.key: answer.value
+            for answer in project.access_cases.get(vlopse=self.mastodon)
+            .applications.get()
+            .answers.all()
         }
         assert mastodon_answers == {
             "mastodon-email": "mastodon@x.org",
             "mastodon-title": "wizard",
         }
+        tiktok_answers = {
+            answer.question.key: answer.value
+            for answer in project.access_cases.get(vlopse=self.tiktok)
+            .applications.get()
+            .answers.all()
+        }
+        assert tiktok_answers == {
+            "tiktok-email": "a@x.org",
+            "tiktok-title": "wizard",
+        }
+
+    def test_missing_or_rejected_file_stores_nothing(self):
+        for files in ({}, {"cv": upload(data=b"not a pdf")}):
+            with self.subTest(files=list(files)):
+                with self.assertRaises(ApplicationFilesError) as raised:
+                    create_research_project(**self.state_user_and_files(files=files))
+
+                self.assertEqual(list(raised.exception.errors), ["cv"])
+                self.assertFalse(AccessApplication.objects.exists())
+                self.assertFalse(Answer.objects.exists())
+
+    def test_transformed_file_points_to_the_same_object(self):
+        project = create_research_project(**self.state_user_and_files())
+        tiktok_application = project.access_cases.get(
+            vlopse__name="TikTok"
+        ).applications.get()
+        assert project.files.count() == 1
+        cv_upload = project.answers.get(question__key="cv").value
+        tiktok_cv = tiktok_application.answers.get(question__key="tiktok-cv").value
+        assert cv_upload == tiktok_cv
+
+
+PDF_TYPES = (".pdf",)
+
+
+def upload(name: str = "upload", data: bytes = PDF_BYTES) -> SimpleUploadedFile:
+    return SimpleUploadedFile(name, data, content_type="application/octet-stream")
+
+
+class ValidateUploadedFileTests(TestCase):
+    def test_accepts_a_file_matching_its_metadata(self):
+        content = validate_uploaded_file(
+            upload(),
+            allowed_types=PDF_TYPES,
+            max_size=1024,
+            expected=file_metadata(),
+        )
+
+        self.assertEqual(content.metadata, file_metadata())
+        self.assertEqual(content.data, PDF_BYTES)
+
+    def test_rejects_invalid_files(self):
+        cases = {
+            "type not allowed": (upload("cv.docx"), {}, None),
+            "empty": (upload("cv.pdf", b""), {}, None),
+            "too large": (upload("cv.pdf"), {"max_size": 10}, None),
+            "content isn't a PDF": (upload("cv.pdf", b"<html>"), {}, None),
+            "other file than selected": (
+                upload(),
+                {},
+                file_metadata(data=PDF_BYTES + b"changed"),
+            ),
+        }
+        for case, (uploaded, kwargs, expected) in cases.items():
+            with self.subTest(case), self.assertRaises(FileValidationError):
+                validate_uploaded_file(
+                    uploaded,
+                    allowed_types=PDF_TYPES,
+                    max_size=kwargs.get("max_size", 1024),
+                    expected=expected,
+                )
+
+    def test_plain_text_is_accepted_unless_it_is_a_known_binary(self):
+        validate_uploaded_file(
+            upload("notes.txt", b"plain notes"), allowed_types=(".txt",), max_size=1024
+        )
+        with self.assertRaises(FileValidationError):
+            validate_uploaded_file(
+                upload("notes.txt"), allowed_types=(".txt",), max_size=1024
+            )

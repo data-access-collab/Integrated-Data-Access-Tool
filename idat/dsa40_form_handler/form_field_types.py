@@ -53,6 +53,9 @@ class Text(BaseModel):
 
 class FileUpload(BaseModel):
     type: Literal["file_upload"]
+    # accepted file extensions, e.g. [".pdf", ".docx"]; must be known to the
+    # wizard's CLIENT_FILE_TYPES (unknown ones are ignored with a warning)
+    types: list[str] = Field(default_factory=lambda: [".pdf", ".docx"], min_length=1)
 
     def validate_answer(self, value: str) -> str | None:
         try:
@@ -74,7 +77,9 @@ class DateSelect(BaseModel):
     type: Literal["date_select"]
 
 
-ConstraintConfig = Annotated[Selection | Text | ISO_3166_1, Field(discriminator="type")]
+ConstraintConfig = Annotated[
+    Selection | Text | ISO_3166_1 | FileUpload, Field(discriminator="type")
+]
 
 
 config_adapter = TypeAdapter(ConstraintConfig)

@@ -34,6 +34,7 @@ class WizardStateTests(SimpleTestCase):
                 "risks": ["Posts", "Comments"],
                 "start": datetime.date(2026, 1, 31),
             },
+            overrides={"2": {"city": "Bern"}},
         )
 
         dumped_state = dump_wizard_state(state)
@@ -50,8 +51,17 @@ class WizardStateTests(SimpleTestCase):
                     "risks": ["Posts", "Comments"],
                     "start": "2026-01-31",
                 },
+                overrides={"2": {"city": "Bern"}},
             ),
         )
+
+    def test_token_issued_before_overrides_existed_loads_without_overrides(self):
+        # dumped as by an older release: no "overrides" key
+        state = {"wizard_id": "draft-1", "vlopses": [1], "answers": {}}
+
+        loaded = load_wizard_state(request_with_state_token(dump_wizard_state(state)))
+
+        self.assertEqual(loaded["overrides"], {})
 
     def test_token_does_not_contain_answers_in_plain_text(self):
         state = WizardState(

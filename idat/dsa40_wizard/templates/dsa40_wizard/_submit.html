@@ -1,0 +1,37 @@
+{% load i18n %}
+
+<div class="flex flex-col gap-xs">
+  <h1 class="type-headline-lg text-primary">{% translate "Send your application to each platform" %}</h1>
+  <p class="type-body-lg text-secondary">
+    {% blocktranslate trimmed %}
+      There is no shared portal for Art. 40 applications yet. Open each platform’s application next to this page and
+      copy the answers into it, in the order listed.
+    {% endblocktranslate %}
+  </p>
+</div>
+
+{% include "dsa40_wizard/_application_tabs.html" with submit=True %}
+
+<form
+  hx-post="{% url 'dsa40_wizard:wizard_submit' current_step %}"
+  hx-target="#application-wizard-body"
+  hx-swap="innerHTML"
+  hx-encoding="multipart/form-data"
+  data-wizard-send-files
+  class="flex flex-col gap-sm"
+>
+<div class="flex justify-between gap-sm">
+  <c-button
+    variant="secondary"
+    leading-icon="arrow-left"
+    label="{% translate "Back" %}"
+    hx-post="{% url 'dsa40_wizard:wizard_step' WizardStep.GENERATE %}"
+    hx-target="#application-wizard-body"
+  />
+  <c-button
+    type="submit"
+    icon="arrow-right"
+    label="{% translate "Go to Case Tracking" %}"
+  />
+</div>
+</form>

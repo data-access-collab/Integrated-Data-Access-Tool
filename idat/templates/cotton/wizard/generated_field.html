@@ -1,0 +1,75 @@
+{% comment %}
+  Wizard / Generated Field: one question of a generated platform application
+  with its answer and the wizard answers it is built from.
+
+  Copyable (Submit step): a "Copy" button puts the answer on the clipboard, to paste
+  into the platform's own form; only for text answers (not empty, not files). Shows
+  "Copied" or, when the browser refuses, "Copy failed" (copyText, assets/js).
+
+  Props:
+    number    position in the platform's form, e.g. 1
+    label     the platform's question
+    sources   list of (section label, question text) pairs (:sources="item.sources");
+              an empty section label shows the question alone
+    error     why the platform could not use the answer; shown below it
+    copyable  boolean attribute: show the copy button
+    slot      the answer ("—" when empty); line breaks as <br> (|linebreaksbr), so the
+              copied text keeps them
+
+  Usage:
+    <c-wizard.generated-field number="1" label="Project title"
+      :sources="item.sources" copyable>Political ads transparency</c-wizard.generated-field>
+{% endcomment %}
+
+{% load i18n %}
+<c-vars number="" label="" sources="" error="" :copyable="False" class="" />
+<div
+  {% if copyable %}x-data="copyText"{% endif %}
+  class="flex flex-col gap-xs rounded-md border border-default p-md {{ class }}"
+  {{ attrs }}
+>
+  <div class="flex min-h-8 items-center gap-xs">
+    <h2 class="flex-1 type-label-lg text-primary">
+      {% if number %}{{ number }} · {% endif %}{{ label }}
+    </h2>
+    {% if copyable %}
+      <span aria-live="polite" class="flex type-body-sm">
+        <span x-show="status === 'copied'" x-cloak class="flex items-center gap-2xs text-success">
+          <c-icon name="check" class="size-4" />
+          {% translate "Copied" %}
+        </span>
+        <span x-show="status === 'failed'" x-cloak class="flex items-center gap-2xs text-danger">
+          <c-icon name="alert-circle" class="size-4" />
+          {% translate "Copy failed" %}
+        </span>
+      </span>
+      <c-button
+        variant="secondary"
+        size="sm"
+        leading-icon="copy"
+        label="{% translate "Copy" %}"
+        aria-label="{% translate "Copy" %}: {{ label }}"
+        x-on:click="copy($refs.value.innerText)"
+      />
+    {% endif %}
+  </div>
+
+  {% if sources %}
+    <p class="type-body-sm text-tertiary">
+      {% translate "From your answer" %} ·
+      {% for section, question in sources %}{% if not forloop.first %}
+          +
+        {% endif %}{% if section %}{{ section }} ›
+        {% endif %}{{ question }}{% endfor %}
+    </p>
+  {% endif %}
+
+  <p
+    {% if copyable %}x-ref="value"{% endif %}
+    class="break-words rounded-sm bg-surface-muted p-xs type-body-md text-primary"
+  >
+    {{ slot|default:"—" }}
+  </p>
+
+  {% if error %}<c-field-message>{{ error }}</c-field-message>{% endif %}
+</div>

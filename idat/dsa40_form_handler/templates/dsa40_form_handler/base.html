@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load static i18n %}
+{% include "dsa40_wizard/_sidebar.html" %}
+
+{% block main %}
+  <div class="flex flex-1 flex-row" x-data="{ section: '' }">
+    {% include "dsa40_wizard/_sidebar.html" %}
+
+    <div id="application-wizard" class="min-w-0 flex-1">
+      {% block generated_details %}
+        no fucking clue??
+      {% endblock generated_details %}
+    </div>
+  </div>
+{% endblock main %}

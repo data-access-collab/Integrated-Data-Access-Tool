@@ -1,4 +1,7 @@
 from typing import TYPE_CHECKING, Any, NamedTuple
+from warnings import deprecated
+
+from django.db.models import QuerySet
 
 from idat.dsa40_wizard.forms import FormQuestion
 from idat.vlopse.models import Vlopse
@@ -13,6 +16,8 @@ class QuestionIDPlusRequired(NamedTuple):
 
     question: str
     required: bool
+
+
 class Questionaire:
     """The DSA questions to ask for a set of VLOPSEs. Built once per request
     and then queried."""
@@ -20,13 +25,38 @@ class Questionaire:
     # TODO: Could this be merged with the questions form in dsa40_wizard/forms.py?
     def __init__(
         self,
+        vlopse_qs: QuerySet[Vlopse],
         mapping: QuestionMapper,
         sources: dict[str, DSAQuestion],
         targets: dict[str, VLOPSEQuestion],
     ) -> None:
+        self.vlopse_qs = vlopse_qs
         self.mapping = mapping
         self.sources = sources
         self.targets = targets
+
+    @property
+    @deprecated("Use vlopse qs")
+    def vlopse(self) -> list[str]:
+        return self.mapping.vlopse
+
+    # @override
+    # def __getitem__(self, key: VLOPSEQuestion) -> Sequence[DSAQuestion]:
+    #     ...
+
+    # @override
+    # def __getitem__(self, key: DSAQuestion) -> VLOPSEQuestion:
+    #     ...
+
+    # def __getitem__(self, key):
+
+    #     return self.__dict__[key]
+
+    @deprecated("Stuff from wizard refactoring")
+    def source_keys(self) -> dict[str, list[str]]:
+        assert len(self.vlopse) == 1, "Behaviour might differ"
+        mappings = self.mapping.mapping._vlopse2mappings[self.vlopse[0]]
+        return {m.vlopse_id: m.dsa_ids for m in mappings}
 
     def is_required(self, dsa_question: DSAQuestion) -> bool:
         return self.mapping.is_required(dsa_question.key)
@@ -40,16 +70,14 @@ class Questionaire:
         }
 
     def questions_for(self, vlopse: Vlopse) -> list[VLOPSEQuestion]:
-        return [t for t in self.targets if t.vlopse == vlopse]
-
-
-
+        return [t for t in self.targets.values() if t.vlopse == vlopse]
 
     def compute_requirement_dependency(self) -> list[QuestionIDPlusRequired]:
         result: list[QuestionIDPlusRequired] = []
         for dsa_key, required in self.mapping.required.items():
             result.append(QuestionIDPlusRequired(dsa_key, required))
         return result
+
     def dsa_questions(self) -> list[FormQuestion]:
         return [
             FormQuestion(self.sources[unified.question], unified.required)

@@ -8,7 +8,6 @@ from allauth.mfa.utils import is_mfa_enabled
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import logout
-from django.shortcuts import redirect
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
@@ -57,7 +56,6 @@ class StaffSecurityMiddleware:
                 reverse("admin:index"),
             ) and not has_second_factor(user):
                 messages.warning(request, MFA_REQUIRED_MESSAGE)
-                return redirect("mfa_index")
 
         response = self.get_response(request)
 

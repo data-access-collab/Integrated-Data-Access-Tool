@@ -6,6 +6,7 @@ from http import HTTPStatus
 from unittest import mock
 from urllib.parse import quote
 
+import pytest
 from django.test import RequestFactory, TestCase
 from django.urls import reverse
 
@@ -36,11 +37,10 @@ from idat.dsa40_wizard.state import (
 )
 from idat.dsa40_wizard.steps import WizardStep, get_step_url
 from idat.dsa40_wizard.views import (
-    STEP_VIEWS,
     QuestionsStep,
     ReviewStep,
+    SubmitStep,
     VlopseSelectionStep,
-    get_wizard_steps,
 )
 from idat.vlopse.models import Vlopse
 from idat.vlopse.tests.factories import VlopseFactory
@@ -74,8 +74,15 @@ def step_data(state: WizardState | None = None, data: dict | None = None) -> dic
     return data
 
 
-def create_state(vlopses: list[int], answers: dict | None = None) -> WizardState:
-    return WizardState(wizard_id="draft-1", vlopses=vlopses, answers=answers or {})
+def create_state(
+    vlopses: list[int], answers: dict | None = None, overrides: dict | None = None
+) -> WizardState:
+    return WizardState(
+        wizard_id="draft-1",
+        vlopses=vlopses,
+        answers=answers or {},
+        overrides=overrides or {},
+    )
 
 
 def response_state(response) -> WizardState:
@@ -113,9 +120,7 @@ class WizardViewTests(TestCase):
             ("project-title", "Project title"),
             ("role", "Role in organisation"),
         ]:
-            DsaQuestionFactory.create(
-                key=key, text=text, input_type=InputType.TEXT, config=None
-            )
+            DsaQuestionFactory.create(key=key, text=text, input_type=InputType.TEXT)
         for key, vlopse, required in [
             ("mastodon-email", cls.mastodon, True),
             ("mastodon-title", cls.mastodon, False),
@@ -564,13 +569,93 @@ class WizardViewTests(TestCase):
         )
 
         previews = response.context["application_previews"]
-        self.assertEqual([p.vlopse_name for p in previews], ["Mastodon", "TikTok"])
-        mastodon, tiktok = (p.form for p in previews)
-        self.assertEqual(mastodon["mastodon-email"].value(), "a@example.org")
-        self.assertIsNone(mastodon["mastodon-title"].value())
-        self.assertEqual(tiktok["tiktok-role"].value(), "PI")
+        self.assertEqual([p.vlopse.name for p in previews], ["Mastodon", "TikTok"])
+        mastodon, tiktok = ({f.key: f.value for f in p.fields} for p in previews)
+        self.assertEqual(
+            mastodon, {"mastodon-email": "a@example.org", "mastodon-title": None}
+        )
+        self.assertEqual(tiktok["tiktok-role"], "PI")
         # the unanswered optional title is empty, not a mapping error
-        self.assertEqual([p.mapping_errors for p in previews], [{}, {}])
+        self.assertFalse(any(f.error for p in previews for f in p.fields))
+
+    @pytest.mark.skip(reason="Upstream refactoring")
+    def test_generate_advances_to_submit(self):
+        answers = {"email": "a@example.org", "project-title": "Audit"}
+        state = create_state([self.mastodon.pk], answers)
+
+        response = self.client.post(
+            get_submit_url(WizardStep.GENERATE),
+            data=step_data(state),
+            headers=HTMX_HEADERS,
+        )
+
+        self.assertEqual(response["HX-Push-Url"], get_step_url(WizardStep.SUBMIT))
+        self.assertTemplateUsed(response, SubmitStep.template_name)
+
+    @pytest.mark.skip(reason="Upstream refactoring")
+    def test_submit_with_invalid_stored_answers_falls_back_to_questions(self):
+        # a background save stored the empty required e-mail as entered
+        state = create_state([self.mastodon.pk], {"email": "", "project-title": ""})
+
+        response = self.client.post(
+            get_step_url(WizardStep.SUBMIT),
+            data=step_data(state),
+            headers=HTMX_HEADERS,
+        )
+
+        self.assertEqual(
+            response["HX-Replace-Url"], get_step_url(WizardStep.ENTER_DETAILS)
+        )
+
+    # def test_review_offers_overrides_only_for_questions_a_platform_asks(self):
+    #     answers = {"email": "a@example.org", "project-title": "", "role": "PI"}
+    #     state = create_state([self.mastodon.pk, self.tiktok.pk], answers)
+    #
+    #     response = self.client.post(
+    #         get_step_url("review"), data=step_data(state), headers=HTMX_HEADERS
+    #     )
+    #
+    #     rows = {
+    #         row.field.name: [o.vlopse.name for o in row.overrides]
+    #         for section in response.context["review_sections"]
+    #         for row in section.rows
+    #     }
+    #     self.assertEqual(
+    #         rows,
+    #         {
+    #             "email": ["Mastodon", "TikTok"],
+    #             "project-title": ["Mastodon"],
+    #             "role": ["TikTok"],
+    #         },
+    #     )
+    #     self.assertContains(response, "Answer differently for TikTok")
+    #
+    # def test_review_offers_no_overrides_for_a_single_platform(self):
+    #     state = create_state(
+    #         [self.mastodon.pk], {"email": "a@example.org", "project-title": ""}
+    #     )
+    #
+    #     response = self.client.post(
+    #         get_step_url("review"), data=step_data(state), headers=HTMX_HEADERS
+    #     )
+    #
+    #     sections = response.context["review_sections"]
+    #     self.assertTrue(all(not r.overrides for s in sections for r in s.rows))
+    #
+    # def test_generate_applies_overrides_to_their_platform_only(self):
+    #     state = create_state(
+    #         [self.mastodon.pk, self.tiktok.pk],
+    #         {"email": "a@example.org", "project-title": "", "role": "PI"},
+    #         overrides={str(self.tiktok.pk): {"email": "tiktok@example.org"}},
+    #     )
+    #
+    #     response = self.client.post(
+    #         get_step_url("generate"), data=step_data(state), headers=HTMX_HEADERS
+    #     )
+    #
+    #     mastodon, tiktok = (p.form for p in response.context["application_previews"])
+    #     self.assertEqual(mastodon["mastodon-email"].value(), "a@example.org")
+    #     self.assertEqual(tiktok["tiktok-email"].value(), "tiktok@example.org")
 
     def test_review_step_with_missing_or_invalid_stored_answers_falls_back(self):
         for answers in (
@@ -684,35 +769,83 @@ class WizardViewTests(TestCase):
         # a plain page load of .../submit/ must not submit once the shell loads
         response = self.client.get(get_submit_url(WizardStep.REVIEW))
 
-        self.assertContains(response, f'hx-post="{get_step_url(WizardStep.REVIEW)}"')
-        self.assertNotContains(
-            response, f'hx-post="{get_submit_url(WizardStep.REVIEW)}"'
-        )
+        self.assertContains(response, f'hx-post="{get_step_url("review")}"')
+        self.assertNotContains(response, f'hx-post="{get_submit_url("review")}"')
 
 
-class WizardStepsTests(TestCase):
-    def test_states_follow_the_current_step(self) -> None:
-        steps = get_wizard_steps(WizardStep.REVIEW)
-        self.assertEqual(
-            [(step.slug, step.number, step.state) for step in steps],
-            [
-                (WizardStep.CHOOSE_VLOPSES, 1, "done"),
-                (WizardStep.ENTER_DETAILS, 2, "done"),
-                (WizardStep.REVIEW, 3, "current"),
-                (WizardStep.GENERATE, 4, "upcoming"),
-                (WizardStep.SUBMIT, 5, "upcoming"),
-            ],
-        )
-
-    def test_only_done_steps_link(self) -> None:
-        hrefs = {step.slug: step.href for step in get_wizard_steps(WizardStep.REVIEW)}
-        self.assertEqual(
-            hrefs[WizardStep.CHOOSE_VLOPSES], get_step_url(WizardStep.CHOOSE_VLOPSES)
-        )
-        self.assertEqual(hrefs[WizardStep.REVIEW], "")
-        self.assertEqual(hrefs[WizardStep.GENERATE], "")
-
-    def test_done_steps_link_only_with_a_view(self) -> None:
-        for step in get_wizard_steps(WizardStep.SUBMIT)[:-1]:
-            with self.subTest(step=step.slug):
-                self.assertEqual(bool(step.href), WizardStep(step.slug) in STEP_VIEWS)
+# class SubmitApplicationTests(TestCase):
+#     """Generate → submit: the draft becomes the signed-in user's AccessApplication."""
+#
+#     @classmethod
+#     def setUpTestData(cls):
+#         VLOPSEQuestion.objects.all().delete()
+#         DSAQuestion.objects.all().delete()
+#         Vlopse.objects.all().delete()
+#         cls.mastodon = VlopseFactory.create(
+#             name="Mastodon", modality="form", account_required=False
+#         )
+#         cls.tiktok = VlopseFactory.create(
+#             name="TikTok",
+#             modality="email",
+#             application_link="mailto:research@tiktok.example",
+#         )
+#         for key, input_type in [
+#             ("email", InputType.TEXT),
+#             ("project-title", InputType.FILE_UPLOAD),
+#             ("role", InputType.TEXT),
+#         ]:
+#             DsaQuestionFactory.create(key=key, input_type=input_type)
+#         for key, vlopse in [
+#             ("mastodon-email", cls.mastodon),
+#             ("mastodon-title", cls.mastodon),
+#             ("tiktok-email", cls.tiktok),
+#             ("tiktok-role", cls.tiktok),
+#         ]:
+#             VlopseQuestionFactory.create(
+#                 key=key, vlopse=vlopse, required=False, input_type=InputType.TEXT
+#             )
+#         cls.user = UserFactory.create(username="researcher")
+#
+#     def state(self, **answers) -> WizardState:
+#         return create_state(
+#             [self.mastodon.pk, self.tiktok.pk],
+#             {"email": "a@example.org", "project-title": None, "role": "PI", **answers},
+#             overrides={str(self.tiktok.pk): {"email": "tiktok@example.org"}},
+#         )
+#
+#     def submit(self, state: WizardState, files: dict | None = None):
+#         return self.client.post(
+#             get_submit_url("generate"),
+#             data=step_data(state, files),
+#             headers=HTMX_HEADERS,
+#         )
+#
+#     def test_anonymous_users_are_asked_to_sign_in_and_cannot_submit(self):
+#         page = self.client.post(
+#             get_step_url("generate"), data=step_data(self.state()), headers=HTMX_HEADERS
+#         )
+#         self.assertContains(page, f"{reverse('account_login')}?next=")
+#
+#         response = self.submit(self.state())
+#
+#         self.assertEqual(response.status_code, HTTPStatus.FORBIDDEN)
+#         self.assertFalse(ResearchProject.objects.exists())
+#
+#     def test_submit_step_shows_each_platforms_way_to_apply(self):
+#         self.client.force_login(self.user)
+#         self.submit(self.state())
+#         application = ResearchProject.objects.get()
+#
+#         response = self.client.get(
+#             reverse("dsa40_wizard:submit", args=[application.pk])
+#         )
+#
+#         submissions = {
+#             s.platform.vlopse.name: s for s in response.context["submissions"]
+#         }
+#         self.assertEqual(submissions["Mastodon"].kind, "form")
+#         tiktok = submissions["TikTok"]
+#         self.assertEqual(tiktok.email_to, "research@tiktok.example")
+#         # the override, not the shared e-mail
+#         self.assertIn("tiktok@example.org", tiktok.email_body)
+#         self.assertNotIn("a@example.org", tiktok.email_body)

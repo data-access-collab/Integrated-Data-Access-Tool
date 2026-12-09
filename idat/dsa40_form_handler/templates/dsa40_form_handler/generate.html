@@ -1,0 +1,26 @@
+{% extends "dsa40_form_handler/base.html" %}
+{% load static i18n %}
+
+{% block generated_details %}
+  <section class="flex flex-col gap-lg rounded-lg border border-default bg-surface p-lg">
+    <h2 class="type-title-lg">
+      {% blocktranslate with name=vlopse.name %}{{ name }} application{% endblocktranslate %}
+    </h2>
+
+    {% if mapping_errors %}
+      <ul class="flex flex-col gap-2xs">
+        {% for question, message in mapping_errors.items %}
+          <li><c-field-message>{{ question }}: {{ message }}</c-field-message></li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    {% for answer in answers_form %}
+      id: {{ answer.id }}
+      val: {{ answer.value }}
+      {% include "dsa40_wizard/_answer_value.html" with field=answer %}
+    {% endfor %}
+  </section>
+  {{ vlopse.name }}
+  {% include "dsa40_wizard/_answers.html" with answers_form=form %}
+{% endblock generated_details %}
