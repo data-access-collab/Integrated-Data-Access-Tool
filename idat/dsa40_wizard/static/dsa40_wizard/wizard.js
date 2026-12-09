@@ -22,6 +22,8 @@ const WIZARD_ID_HEADER = "X-Wizard-Id";
 const FILE_KEY_HEADER = "X-Wizard-File-Key";
 const MAX_STATE_AGE_HEADER = "X-Wizard-Max-Age";
 const DRAFT_UNAVAILABLE_HEADER = "X-Wizard-Draft-Unavailable";
+const WIZARD_DONE_HEADER = "X-Wizard-Done";
+const FILE_POST_FIELD_PREFIX = "file-";
 
 /*
  * Draft state of this tab
@@ -43,6 +45,7 @@ const WIZARD_ID_KEY = "dsa40-wizard-id";
 let wizardId = readSession(WIZARD_ID_KEY);
 let fileKey = null;
 let maxAgeMs = 0;
+let pendingFiles = null;
 
 function readSession(key) {
   try {
@@ -67,7 +70,7 @@ function forgetDraft() {
   try {
     sessionStorage.removeItem(STATE_KEY);
     sessionStorage.removeItem(WIZARD_ID_KEY);
-  } catch {}
+  } catch { }
   wizardId = null;
   fileKey = null;
 }
@@ -154,25 +157,25 @@ async function sha256(buffer) {
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-async function storeFile(question, buffer) {
+async function storeFile(question, buffer, { name, type }) {
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const ciphertext = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await fileKey, buffer);
   await withStore("readwrite", (store) =>
-    store.put({ id: storedFileId(question), wizardId, lastSeen: Date.now(), iv, ciphertext }),
+    store.put({ id: storedFileId(question), wizardId, lastSeen: Date.now(), iv, ciphertext, name, type }),
   );
 }
-
-/** Decrypted files of the current draft, keyed by question (for saving the application). */
 export async function getDecryptedFiles() {
   const storedFiles = await withStore("readonly", (store) => store.getAll());
   const files = {};
-  for (const { id, wizardId: storedFileWizardId, iv, ciphertext } of storedFiles) {
-    if (storedFileWizardId !== wizardId) continue;
-    const question = id.slice(wizardId.length + 1);  // cut of wizardId + :
-    files[question] = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, await fileKey, ciphertext);
+  for (const { id, wizardId: storedWizardId, iv, ciphertext, name, type } of storedFiles) {
+    if (storedWizardId !== wizardId) continue;
+    const question = id.slice(wizardId.length + 1);
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, await fileKey, ciphertext);
+    files[question] = new File([plain], name, { type });
   }
   return files;
 }
+
 
 /* Validation */
 
@@ -210,19 +213,39 @@ async function discardDraft() {
  * - htmx:beforeSwap: take the draft id, file key and TTL from step responses and
  *   refresh/expire stored files
  * - htmx:afterRequest: keep the re-issued state token in sessionStorage; if the
- *   draft can't be loaded (X-Wizard-Draft-Unavailable), discard it and go to that URL
- * - wizard-done: discard the draft (once saved; not dispatched yet)
+ *   draft can't be loaded (X-Wizard-Draft-Unavailable) or was saved as an application
+ *   (X-Wizard-Done), discard it and go to that URL
+ * - submit of form[data-wizard-upload] (hx-trigger="wizard-upload"): decrypt the
+ *   draft's files, then send the form with them (file-<question>)
  * - wizard-discard: discard the draft and go to event.detail.href ("Discard draft")
  * - click on a sidebar step link while the questions form is shown: save the answers
  *   and show that step (the save URL's ?next=), instead of loading the page and
  *   losing what wasn't saved yet
  */
 function registerListeners() {
+  document.body.addEventListener("htmx:confirm", async (e) => {
+    if (!e.detail.elt.hasAttribute("data-wizard-send-files")) return;
+    e.preventDefault();
+    try {
+      pendingFiles = await getDecryptedFiles();
+    } catch (err) {
+      console.error(err);
+      return;
+    }
+    e.detail.issueRequest();
+  });
+
   document.body.addEventListener("htmx:configRequest", (e) => {
     const token = sessionStorage.getItem(STATE_KEY);
     if (token && e.detail.verb !== "get") e.detail.parameters[STATE_POST_FIELD] = token;
-  });
+    if (pendingFiles) {
+      for (const [question, file] of Object.entries(pendingFiles)) {
+        e.detail.parameters[FILE_POST_FIELD_PREFIX + question] = file;
+      }
+      pendingFiles = null;
 
+    }
+  });
   // before the swap, so file widgets in the new content find the key
   document.body.addEventListener("htmx:beforeSwap", (e) => {
     const xhr = e.detail.xhr;
@@ -237,6 +260,13 @@ function registerListeners() {
 
   document.body.addEventListener("htmx:afterRequest", async (e) => {
     const xhr = e.detail.xhr;
+
+    const doneUrl = xhr.getResponseHeader(WIZARD_DONE_HEADER);
+    if (doneUrl && xhr.status < 400) {
+      await discardDraft().catch(console.error);
+      window.location.assign(doneUrl);
+      return;
+    }
     const unavailableUrl = xhr.getResponseHeader(DRAFT_UNAVAILABLE_HEADER);
     if (unavailableUrl) {
       maxAgeMs = Number(xhr.getResponseHeader(MAX_STATE_AGE_HEADER)) * 1000;
@@ -250,8 +280,6 @@ function registerListeners() {
     const token = xhr.getResponseHeader(STATE_REQUEST_HEADER);
     if (token) sessionStorage.setItem(STATE_KEY, token);
   });
-
-  document.body.addEventListener("wizard-done", () => discardDraft().catch(console.error));
 
   document.body.addEventListener("wizard-discard", async (e) => {
     await discardDraft().catch(console.error);
@@ -327,7 +355,7 @@ function clientFile() {
           types: JSON.parse(this.$root.dataset.types),
         });
         if (!fileKey) throw new Error("Please reload the page and try again.");
-        await storeFile(this.question, buffer);
+        await storeFile(this.question, buffer, metadata);
         this.metadata = metadata;
         this.missing = false;
         this.$refs.metadataInput.value = JSON.stringify(metadata);
