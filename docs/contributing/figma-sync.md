@@ -15,5 +15,5 @@ slots, variants, icons) are in `CLAUDE.md` under "UI library rules"; review a sy
 output in the [component gallery](../setup/local.md#useful-urls-debug-only).
 
 !!! warning
-    Never change Figma from the repo side. Report problems in the Figma file and 
+    Never change Figma from the repo side. Report problems in the Figma file and
     the Figma maintainer will fix it.

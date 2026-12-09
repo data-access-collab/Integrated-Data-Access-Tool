@@ -6,7 +6,7 @@
 
 | Branch                               | Purpose                                             |
 |--------------------------------------|-----------------------------------------------------|
-| `main`                               | Default branch, always deployable                   | 
+| `main`                               | Default branch, always deployable                   |
 | `dev`                                | Integration branch; merged into `main` for releases |
 | `feat/…`, `fix/…`, `refactor/…` etc. | Short-lived branches off `dev`, merged back via PR  |
 
@@ -21,7 +21,7 @@
     * At least **one review from the other developer** before merging
     * CI must pass (lint, tests, build) before merge
     * Squash-merge to `dev` to keep a clean, readable history + delete the branch after merge
-  
+
 - Keep branches short-lived (days, not weeks) — split large WPs (like T1) into smaller PRs
   where possible rather than one giant branch.
 
