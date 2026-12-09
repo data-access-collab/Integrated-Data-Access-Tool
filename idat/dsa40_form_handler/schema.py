@@ -1,7 +1,10 @@
+from datetime import date  # noqa: TC003 (pydantic needs it at runtime)
 from enum import StrEnum
-from typing import Any, Literal, TypedDict
+from typing import Any, Literal, Self, TypedDict
 
-from pydantic import BaseModel, model_validator
+from django.utils.formats import date_format
+from django.utils.translation import ngettext
+from pydantic import BaseModel, computed_field, model_validator
 
 
 class PlatformMappingComplex(BaseModel):
@@ -36,6 +39,51 @@ class FileUpload(TypedDict):
     sha256: str
 
 
+class Duration(BaseModel):
+    """A period (make-duration): its start, and its end as a date or, when the answer
+    wasn't one, as written (end_text, e.g. "until publication"). Exactly one of end
+    and end_text is set.
+
+    A value, not text: str() renders it in the active language, e.g.
+    "15 January 2026 – 15 July 2027 (18 months)".
+    """
+
+    start: date
+    end: date | None
+    end_text: str | None
+
+    @model_validator(mode="after")
+    def _one_end(self) -> Self:
+        if (self.end is None) == (self.end_text is None):
+            msg = "Give either an end date or an end text."
+            raise ValueError(msg)
+        if self.end is not None and self.end < self.start:
+            msg = f"End {self.end} is before start {self.start}"
+            raise ValueError(msg)
+        return self
+
+    @computed_field
+    @property
+    def months(self) -> int | None:
+        """The length in whole months (an unfinished month is not counted); None
+        without an end date."""
+        if self.end is None:
+            return None
+        months = (
+            (self.end.year - self.start.year) * 12 + self.end.month - self.start.month
+        )
+        return months - 1 if self.end.day < self.start.day else months
+
+    def __str__(self) -> str:
+        start = date_format(self.start, "j F Y")
+        if self.end is None:
+            return f"{start} – {self.end_text}"
+        length = ngettext("%(count)d month", "%(count)d months", self.months) % {
+            "count": self.months
+        }
+        return f"{start} – {date_format(self.end, 'j F Y')} ({length})"
+
+
 class Answer(BaseModel):
     question_id: str
     value: str | FileUpload | Any | None
@@ -48,7 +96,7 @@ class MappingResult(BaseModel):
 
 class MappedAnswer(MappingResult):
     type: Literal["result"] = "result"
-    value: str | FileUpload | None
+    value: str | Duration | FileUpload | None
 
 
 class ErrorDetails(BaseModel):

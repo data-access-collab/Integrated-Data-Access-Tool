@@ -1,5 +1,9 @@
-import pytest
+from datetime import date
 
+import pytest
+from django.utils import translation
+
+from idat.dsa40_form_handler.schema import Duration
 from idat.dsa40_form_handler.validation.operator import (
     OperatorExecutionError,
     get_operator_by_identifier,
@@ -39,19 +43,38 @@ class TestReport:
 class TestDuration:
     def test_dates_with_length_in_months(self):
         out = apply("make-duration", ["2026-01-15", "2027-07-15"])
-        assert out == "15 January 2026 – 15 July 2027 (18 months)"
+        assert out == Duration(
+            start=date(2026, 1, 15), end=date(2027, 7, 15), end_text=None
+        )
+        assert out.months == 18
+
+    def test_renders_in_the_active_language(self):
+        out = apply("make-duration", ["2026-01-15", "2027-07-15"])
+        with translation.override("en"):
+            assert str(out) == "15 January 2026 – 15 July 2027 (18 months)"
+        with translation.override("de"):
+            assert str(out) == "15 Januar 2026 – 15 Juli 2027 (18 months)"
 
     def test_unfinished_month_is_not_counted(self):
-        assert apply("make-duration", ["2026-01-15", "2026-02-14"]).endswith(
-            "(0 months)"
-        )
-        assert apply("make-duration", ["2026-01-15", "2026-02-15"]).endswith(
-            "(1 month)"
-        )
+        assert apply("make-duration", ["2026-01-15", "2026-02-14"]).months == 0
+        one = apply("make-duration", ["2026-01-15", "2026-02-15"])
+        assert one.months == 1
+        assert str(one).endswith("(1 month)")
 
     def test_text_end_is_kept(self):
         out = apply("make-duration", ["2026-01-15", "until publication"])
-        assert out == "15 January 2026 – until publication"
+        assert out.end_text == "until publication"
+        assert out.months is None
+        assert str(out) == "15 January 2026 – until publication"
+
+    def test_serializes_as_a_value(self):
+        out = apply("make-duration", ["2026-01-15", "2027-07-15"])
+        assert out.model_dump(mode="json") == {
+            "start": "2026-01-15",
+            "end": "2027-07-15",
+            "end_text": None,
+            "months": 18,
+        }
 
     @pytest.mark.parametrize(
         "inputs",

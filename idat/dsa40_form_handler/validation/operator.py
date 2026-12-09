@@ -6,11 +6,14 @@ from typing import TYPE_CHECKING
 from pycountry import countries
 
 from idat.dsa40_form_handler.amounts import parse_amount
+from idat.dsa40_form_handler.schema import Duration
 
 if TYPE_CHECKING:
     from idat.dsa40_form_handler.schema import PlatformMapping
 
 Inputs = str | list[str | None] | None
+# what an operator gives: text, or a value rendered where it is shown (Duration)
+Output = str | Duration
 
 
 class OperatorExecutionError(Exception):
@@ -28,8 +31,9 @@ class OperatorExecutionError(Exception):
 
 class AbstractOperator(ABC):
     @abstractmethod
-    def _apply(self, inputs: Inputs) -> str:
-        """Transform *inputs* into a single output string.
+    def _apply(self, inputs: Inputs) -> Output:
+        """Transform *inputs* into a single output: a string, or a value that is
+        rendered where it is shown (Duration).
 
         Raise ``TypeError`` when the input shape is wrong (e.g. a list where a
         string is expected). Raise ``ValueError`` when the value itself is
@@ -37,7 +41,7 @@ class AbstractOperator(ABC):
         """
         ...
 
-    def apply(self, inputs: Inputs) -> str:
+    def apply(self, inputs: Inputs) -> Output:
         """Public entry point; delegates to ``_apply`` with uniform error handling."""
         try:
             return self._apply(inputs)
@@ -208,15 +212,17 @@ class ReportOperator(AbstractOperator):
 
 class DurationOperator(AbstractOperator):
     """A period from two dates ``[start, end]`` (``YYYY-MM-DD``, as the wizard
-    stores them), with its length in whole months:
+    stores them), as a Duration, which is rendered where it is shown, in the
+    active language:
 
-    - ``["2026-01-15", "2027-07-15"]`` -> ``"15 January 2026 – 15 July 2027 (18 months)"``
+    - ``["2026-01-15", "2027-07-15"]`` -> ``Duration(start=2026-01-15,
+      end=2027-07-15)``, shown as ``"15 January 2026 – 15 July 2027 (18 months)"``
 
     An end that isn't a date (a text answer such as "until publication") is
-    kept as written, without a length.
+    kept as written (``end_text``), without a length.
     """
 
-    def _apply(self, inputs: Inputs) -> str:
+    def _apply(self, inputs: Inputs) -> Duration:
         if not isinstance(inputs, list) or len(inputs) != 2:  # noqa: PLR2004
             msg = "Expected a start and an end date."
             raise TypeError(msg)
@@ -230,15 +236,11 @@ class DurationOperator(AbstractOperator):
             raise ValueError(msg)
         end = self._date(end_raw)
         if end is None:
-            return f"{self._format(start)} – {end_raw.strip()}"
+            return Duration(start=start, end=None, end_text=end_raw.strip())
         if end < start:
             msg = f"End {end_raw} is before start {start_raw}"
             raise ValueError(msg)
-        months = (end.year - start.year) * 12 + end.month - start.month
-        if end.day < start.day:
-            months -= 1
-        unit = "month" if months == 1 else "months"
-        return f"{self._format(start)} – {self._format(end)} ({months} {unit})"
+        return Duration(start=start, end=end, end_text=None)
 
     @staticmethod
     def _date(value: str) -> date | None:
@@ -246,10 +248,6 @@ class DurationOperator(AbstractOperator):
             return date.fromisoformat(value.strip())
         except (AttributeError, ValueError):
             return None
-
-    @staticmethod
-    def _format(d: date) -> str:
-        return f"{d.day} {d:%B %Y}"
 
 
 class AddressOperator(AbstractOperator):

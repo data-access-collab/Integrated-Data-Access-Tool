@@ -11,6 +11,7 @@ from .mapping import Mapping, QuestionMapping, hydrate_mapping
 from .operator import (
     AbstractOperator,
     OperatorExecutionError,
+    Output,
     hydrate_operator,
 )
 
@@ -80,7 +81,7 @@ class Transformation:
             msg = "missing arguments for {vlopse_question_id}"
             raise ValidationErrors(msg, es)
 
-    def transform(self, args: list[Answer]) -> str:
+    def transform(self, args: list[Answer]) -> Output:
         try:
             if len(args) == 1:
                 result = self.operator.apply(args[0].value)

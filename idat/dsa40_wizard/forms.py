@@ -294,16 +294,36 @@ def get_question_field(question: DSAQuestion | VLOPSEQuestion) -> forms.Field:  
             return forms.CharField()
 
 
-@dataclass(eq=False)
+@dataclass(frozen=True, eq=False)
 class DependentField:
     """A field asked only while its conditions hold (DSAQuestion.show_when). It
-    stays at its own place in its section and shows or hides there."""
+    stays at its own place in its section and shows or hides there.
 
-    field: forms.BoundField
-    rule: ShowWhen  # its conditions on fields of the form
-    shown: bool  # the conditions hold now: the field shows on load
-    required: bool  # required while shown
-    when_hidden: str = ""  # what platforms receive while it is hidden
+    It stores nothing but the form and the field name: everything else is read from
+    the form when asked, so it never disagrees with the form's answers."""
+
+    form: QuestionsForm
+    name: str
+
+    @property
+    def rule(self) -> ShowWhen:
+        """Its conditions on fields of the form."""
+        return self.form.rules[self.name]
+
+    @property
+    def shown(self) -> bool:
+        """Whether the conditions hold now: the field shows on load."""
+        return self.form.is_shown(self.name)
+
+    @property
+    def required(self) -> bool:
+        """Whether the field is required while it shows."""
+        return self.form.required_when_shown[self.name]
+
+    @property
+    def when_hidden(self) -> str:
+        """What platforms receive while it is hidden."""
+        return self.form.when_hidden(self.name)
 
     @property
     def rule_json(self) -> str:
@@ -523,24 +543,23 @@ class QuestionsForm(forms.Form):
 
     def _dependents(self) -> dict[str, DependentField]:
         """The show_when state of each field that has a rule, by field name."""
-        return {
-            key: DependentField(
-                field=self[key],
-                rule=rule,
-                shown=self.is_shown(key),
-                required=self.required_when_shown[key],
-                when_hidden=getattr(self.questions[key], "when_hidden", ""),
-            )
-            for key, rule in self.rules.items()
-        }
+        return {key: DependentField(form=self, name=key) for key in self.rules}
+
+    def when_hidden(self, key: str) -> str:
+        """What platforms receive for field `key` while its show_when rule hides it:
+        its DSAQuestion.when_hidden ("" for nothing). Only fields with a rule have
+        one, and only DSAQuestions have rules."""
+        question = self.questions[key]
+        if key not in self.rules or not isinstance(question, DSAQuestion):
+            msg = f"{key} has no show_when rule, so it is never hidden."
+            raise KeyError(msg)
+        return question.when_hidden
 
     def not_asked(self) -> dict[str, str]:
         """The fields their show_when rule hides now, each with what platforms
-        receive for it instead (DSAQuestion.when_hidden; "" for nothing)."""
+        receive for it instead (see when_hidden)."""
         return {
-            key: getattr(self.questions[key], "when_hidden", "") or ""
-            for key in self.rules
-            if not self.is_shown(key)
+            key: self.when_hidden(key) for key in self.rules if not self.is_shown(key)
         }
 
     @cached_property

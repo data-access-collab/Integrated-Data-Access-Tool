@@ -8,8 +8,9 @@
   A question with show_when (e.g. collab-list while collab-binary is Yes, org-role-other
   while org-role is Other; several conditions with AND / OR) stays at its place and shows
   only while the conditions hold, also when they are on questions of another section
-  (section.rows, shown()); `tick` re-evaluates on every change. The server
-  requires it then and clears it otherwise (QuestionsForm.clean).
+  (section.rows; shown() of the questionsForm component in wizard.js); `tick`
+  re-evaluates on every change. The server requires it then and clears it otherwise
+  (QuestionsForm.clean).
   Saves (store the answers without validating them, refresh the draft token, update the
   answered counts) run in the background: on a section switch, a file change
   (wizard-save) and after 30 seconds without typing; "Back to platforms" saves too.
@@ -25,29 +26,9 @@
   hx-sync="this:queue last"
   novalidate
   data-wizard-save-url="{% url 'dsa40_wizard:wizard_save' current_step %}"
-  x-data="{
-    tick: 0,
-    show(name) { this.section = name; window.scrollTo({ top: 0 }) },
-    isValid(el) { return [...el.closest('section').querySelectorAll('input, select, textarea')].every((c) => c.reportValidity()) },
-    shown(el) {
-      const rule = JSON.parse(el.dataset.showWhen)
-      const answer = { true: 'Yes', false: 'No' }
-      const holds = ({ question, values }) => {
-        const controls = [...el.closest('form').elements].filter((c) => c.name === question)
-        if (!controls.length) return true
-        const outer = controls[0].closest('[data-show-when]')
-        if (outer && !this.shown(outer)) return false
-        return controls.some((c) => (!['checkbox', 'radio'].includes(c.type) || c.checked) && values.includes(answer[c.value] ?? c.value))
-      }
-      return rule.match === 'any' ? rule.conditions.some(holds) : rule.conditions.every(holds)
-    },
-    require(el, on) {
-      el.querySelectorAll('select, textarea, input:not([type=checkbox]):not([type=hidden]):not([type=file])')
-        .forEach((c) => { c.required = on && el.hasAttribute('data-required') })
-    },
-  }"
+  data-initial-section="{{ form.initial_section }}"
+  x-data="questionsForm"
   x-on:change="tick++"
-  x-init="section = '{{ form.initial_section }}'; $watch('section', () => { $dispatch('wizard-save'); $dispatch('help-question', { question: '' }) })"
   {# the help panel shows the focused question's tips; a question without tips, or a new section: the general tips #}
   x-on:focusin="$dispatch('help-question', { question: $event.target.closest('[data-help-tip]')?.dataset.helpTip ?? '' })"
 >

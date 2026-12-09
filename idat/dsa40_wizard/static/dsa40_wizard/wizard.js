@@ -352,7 +352,73 @@ function clientFile() {
   };
 }
 
+/**
+ * State and behaviour of the Enter details form (x-data="questionsForm",
+ * _questions_form.html). `section` (the visible section) belongs to the shell
+ * (base.html); the form starts on data-initial-section and saves on every switch.
+ * - tick: bumped on every change, so x-show="shown($el, tick)" re-evaluates
+ * - show(name): switch to section `name`
+ * - isValid(el): whether the answers in el's section pass the browser's checks
+ * - shown(el): whether the show_when rule of a question (data-show-when, the
+ *   ShowWhen JSON) holds: its conditions are on questions of the whole form, and a
+ *   condition on a question that is itself hidden doesn't hold
+ * - require(el, on): make el's controls required while it shows (data-required)
+ */
+const YES_NO = { true: "Yes", false: "No" };
+
+function questionsForm() {
+  return {
+    tick: 0,
+
+    init() {
+      this.section = this.$el.dataset.initialSection;
+      this.$watch("section", () => {
+        this.$dispatch("wizard-save");
+        this.$dispatch("help-question", { question: "" });
+      });
+    },
+
+    show(name) {
+      this.section = name;
+      window.scrollTo({ top: 0 });
+    },
+
+    isValid(el) {
+      return [...el.closest("section").querySelectorAll("input, select, textarea")].every((c) =>
+        c.reportValidity(),
+      );
+    },
+
+    shown(el) {
+      const rule = JSON.parse(el.dataset.showWhen);
+      const holds = ({ question, values }) => {
+        const controls = [...el.closest("form").elements].filter((c) => c.name === question);
+        if (!controls.length) return true;
+        const outer = controls[0].closest("[data-show-when]");
+        if (outer && !this.shown(outer)) return false;
+        return controls.some(
+          (c) =>
+            (!["checkbox", "radio"].includes(c.type) || c.checked) &&
+            values.includes(YES_NO[c.value] ?? c.value),
+        );
+      };
+      return rule.match === "any" ? rule.conditions.some(holds) : rule.conditions.every(holds);
+    },
+
+    require(el, on) {
+      el.querySelectorAll(
+        "select, textarea, input:not([type=checkbox]):not([type=hidden]):not([type=file])",
+      ).forEach((c) => {
+        c.required = on && el.hasAttribute("data-required");
+      });
+    },
+  };
+}
+
 registerListeners();
 
 // fired by Alpine.start() in main.js, which runs after this deferred module
-document.addEventListener("alpine:init", () => window.Alpine.data("clientFile", clientFile));
+document.addEventListener("alpine:init", () => {
+  window.Alpine.data("clientFile", clientFile);
+  window.Alpine.data("questionsForm", questionsForm);
+});
