@@ -47,6 +47,18 @@ class TransformResult:
             for res in self.result
         }
 
+    def ancestors(self, question: VLOPSEQuestion) -> list[DSAQuestion]:
+        dsa_ids = self._ancestors(question)
+        return DSAQuestion.objects.filter(key__in=dsa_ids)
+
+    def _ancestors(self, question: VLOPSEQuestion) -> list[str]:
+        for lss in self.questionaire.mapping.mapping._vlopse2mappings.values():  # noqa: SLF001
+            for mapping in lss:
+                if mapping.vlopse_id == question.key:
+                    return mapping.dsa_ids
+
+        return []
+
     @property
     def results(self) -> dict[str, MappingResult]:
         return {result.question_id: result for result in self.result}

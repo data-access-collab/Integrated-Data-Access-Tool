@@ -116,7 +116,10 @@ class VLOPSEMappingConfiguration(models.Model):
     )
 
     def __str__(self) -> str:
-        return f"VLOPSEMappingConfiguration({self.vlopse.name}, {self.mappings.count()} rule(s), {self.conditions.count()} condition(s))"
+        name = self.vlopse.name
+        n_rules = self.mappings.count()
+        n_conds = self.conditions.count()
+        return f"Config({name}, {n_rules} rule(s), {n_conds} condition(s))"
 
     @property
     def mappings(self) -> QuerySet[MappingRule]:

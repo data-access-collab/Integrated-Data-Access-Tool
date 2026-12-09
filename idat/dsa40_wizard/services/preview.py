@@ -168,6 +168,27 @@ def build_application_previews_new(
 def build_application_previews(
     vlopse_ids: list[int],
     state_answers: dict[str, Any],
+) -> list[VlopseApplicationPreview]:
+    """One preview per selected VLOPSE, in state["vlopses"] order;
+    unknown ids are skipped.
+    """
+
+    questionaire = form_service.build_questionaire(
+        Vlopse.objects.filter(pk__in=vlopse_ids)
+    )
+    mapping_input = build_mapping_input(state_answers, {})
+    # TODO: transform handles list anyhow so we don't need seperation
+    results = form_service.transform(questionaire, mapping_input)
+    # TODO: turn this into a dict once we want tabbed previews
+    return [
+        convert_transform_result_to_preview(result, vlopse)
+        for vlopse, result in results.items()
+    ]
+
+
+def build_application_previews(
+    vlopse_ids: list[int],
+    state_answers: dict[str, Any],
     input_types: dict[str, str],
     not_asked: dict[str, str] | None = None,
 ) -> list[VlopseApplicationPreview]:

@@ -92,6 +92,16 @@ class Transformation:
     def vlopse_id(self) -> str:
         return self.mapping.vlopse_id
 
+    @classmethod
+    def from_raw(cls, key: str, tgt: PlatformMapping) -> Transformation:
+        operator = hydrate_operator(tgt)
+        mapping = hydrate_mapping(key, tgt)
+        return cls(mapping, operator)
+
+    @property
+    def vlopse_id(self) -> str:
+        return self.mapping.vlopse_id
+
     def validate_args(self, args: list[Answer]) -> None:
         missing = [
             dsa_question

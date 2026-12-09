@@ -28,6 +28,9 @@ class Questionaire:
         self.sources = sources
         self.targets = targets
 
+    @property
+    def vlopse(self) -> list[str]:
+        return self.mapping.vlopse
     def is_required(self, dsa_question: DSAQuestion) -> bool:
         return self.mapping.is_required(dsa_question.key)
 
@@ -40,16 +43,14 @@ class Questionaire:
         }
 
     def questions_for(self, vlopse: Vlopse) -> list[VLOPSEQuestion]:
-        return [t for t in self.targets if t.vlopse == vlopse]
-
-
-
+        return [t for t in self.targets.values() if t.vlopse == vlopse]
 
     def compute_requirement_dependency(self) -> list[QuestionIDPlusRequired]:
         result: list[QuestionIDPlusRequired] = []
         for dsa_key, required in self.mapping.required.items():
             result.append(QuestionIDPlusRequired(dsa_key, required))
         return result
+
     def dsa_questions(self) -> list[FormQuestion]:
         return [
             FormQuestion(self.sources[unified.question], unified.required)

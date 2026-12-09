@@ -31,6 +31,10 @@ FILE_KEY_HEADER = "X-Wizard-File-Key"
 MAX_STATE_AGE_HEADER = "X-Wizard-Max-Age"
 # the draft can't be loaded: the browser discards it and goes to this URL
 DRAFT_UNAVAILABLE_HEADER = "X-Wizard-Draft-Unavailable"
+# the draft was saved as an application: the browser discards it and goes to this URL
+WIZARD_DONE_HEADER = "X-Wizard-Done"
+# POST field of an uploaded draft file: prefix + question key
+FILE_POST_FIELD_PREFIX = "file-"
 
 # Encryption domain separation.
 # Don't change - invalidates all existing tokens and client-side stored files

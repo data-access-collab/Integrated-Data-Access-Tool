@@ -54,8 +54,10 @@ if typing.TYPE_CHECKING:
     from collections.abc import Callable
 
     from django import forms
+    from django.db.models import QuerySet
     from django.http.request import HttpRequest
 
+    from idat.dsa40_form_handler.validation.questionaire import Questionaire
     from idat.dsa40_wizard.services.preview import VlopseApplicationPreview
 
 
@@ -185,7 +187,6 @@ class WizardFormStep(View):
 
     def questionaire(self) -> Questionaire:
         """The questionaire of the stored VLOPSE selection."""
-        print(f"ACTIVE VLOPSES: {self.vlopses()=}")
         return build_questionaire(self.vlopses())
 
     def form_questions(self) -> list[FormQuestion]:
@@ -355,12 +356,11 @@ class VlopseSelectionStep(WizardFormStep):
 
     def update_state(self, form: forms.Form) -> None:
         """Update state in place and drop answers for deselected Vlopses."""
+        # FIXME
         vlopse_ids = [v.id for v in form.cleaned_data["vlopses"]]
-        active_qs = {str(dsa_q.key) for dsa_q in self.questionaire().sources.values()}
-        print(f"BEFORE: {self.state=}, {active_qs=}")
         self.state["vlopses"] = vlopse_ids
         active_qs = {
-            str(dsa_q) for dsa_q in self.questionaire().dsa_questions_dict().keys()
+            str(dsa_q) for dsa_q in self.questionaire().dsa_questions_dict()
         }
         self.state["answers"] = {
             k: v for k, v in self.state["answers"].items() if k in active_qs

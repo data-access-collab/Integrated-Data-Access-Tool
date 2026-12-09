@@ -11,15 +11,17 @@ from django.urls import reverse
 from django.views import View
 from django.views.generic.detail import DetailView, SingleObjectMixin
 
+from idat.core.audit import log_foreign_access
 from idat.dsa40_applications.forms import CommunicationForm
 from idat.dsa40_applications.models import (
     AccessCase,
     ResearchProject,
     VersionedUploadedFile,
+    VLOPSEAnswer,
 )
 
 if TYPE_CHECKING:
-    from django.db.models import QuerySet
+    from django.db.models import Model, QuerySet
     from django.http import HttpRequest, HttpResponse
 
 
@@ -33,6 +35,9 @@ class ProjectOwnerRequiredMixin(LoginRequiredMixin):
     Set ``project_owner_lookup`` to the ORM path from the view's model to the
     project owner, e.g. ``"owner"`` on ResearchProject, ``"project__owner"`` on
     AccessCase, ``"access_case__project__owner"`` on AccessApplication.
+
+    A superuser opening an object of someone else's project is written to the audit
+    log (see idat.core.audit.log_foreign_access).
     """
 
     project_owner_lookup: ClassVar[str] = "project__owner"
@@ -42,6 +47,12 @@ class ProjectOwnerRequiredMixin(LoginRequiredMixin):
         if self.request.user.is_superuser:
             return queryset
         return queryset.filter(**{self.project_owner_lookup: self.request.user})
+
+    def get_object(self, queryset: QuerySet | None = None) -> Model:
+        obj = super().get_object(queryset)
+        if self.request.user.is_superuser:
+            log_foreign_access(self.request, obj, self.project_owner_lookup)
+        return obj
 
 
 class ProjectOverview(ProjectOwnerRequiredMixin, DetailView):
@@ -109,22 +120,31 @@ class AccessCaseOverview(ProjectOwnerRequiredMixin, DetailView):
     def case_files(self) -> list[VersionedUploadedFile]:
         """The newest version of each file uploaded to the case's applications, by
         name; ``document.history`` holds all its versions, newest first."""
-        files = (
+        # Consider only checking most recent application for relevant names
+        case = self.object
+        used_names = VLOPSEAnswer.objects.filter(
+            application__access_case=case, file__isnull=False
+        ).values("file__name")
+
+        versions = (
             VersionedUploadedFile.objects.filter(
-                vlopse_answer__application__access_case=self.object
+                project_id=case.project_id, name__in=used_names
             )
             .select_related("creator")
-            .order_by("-version")
+            # Sorting in query
+            .order_by("name", "-version")
         )
-        history: defaultdict[int, list[VersionedUploadedFile]] = defaultdict(list)
-        for file in files:
-            history[file.vlopse_answer_id].append(file)
-        file_documents = []
-        for versions in history.values():
-            newest = versions[0]
-            newest.history = versions
-            file_documents.append(newest)
-        return sorted(file_documents, key=lambda document: document.name)
+
+        history = defaultdict(list)
+        for version in versions:
+            history[version.name].append(version)
+
+        files = []
+        for series in history.values():
+            newest = series[0]
+            newest.history = series  # newest first
+            files.append(newest)
+        return files
 
 
 class DocumentDownload(ProjectOwnerRequiredMixin, SingleObjectMixin, View):

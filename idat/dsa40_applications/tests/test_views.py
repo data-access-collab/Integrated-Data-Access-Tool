@@ -5,6 +5,7 @@ from http import HTTPStatus
 from typing import ClassVar
 
 import pytest
+from auditlog.models import LogEntry
 from django.test import RequestFactory
 from django.urls import reverse
 from django.utils import timezone
@@ -56,17 +57,19 @@ def upload_case_file(
             key=key, vlopse=case.vlopse, input_type=InputType.FILE_UPLOAD
         ),
     )
-    return [
-        VersionedUploadedFile.objects.create(
-            vlopse_answer=answer,
+    created = []
+    for version in range(1, versions + 1):
+        file = VersionedUploadedFile.objects.create(
             name=name,
             creator=case.project.owner,
-            version=version,
             project=case.project,
             data=f"%PDF-1.4 v{version}".encode(),
         )
-        for version in range(1, versions + 1)
-    ]
+        answer.file = file
+        answer.save()
+        created.append(file)
+
+    return created
 
 
 def document_download_url() -> tuple[str, object]:
@@ -82,7 +85,8 @@ def document_download_url() -> tuple[str, object]:
     "make_url", [project_overview_url, case_overview_url, document_download_url]
 )
 class TestProjectOwnerRequired:
-    """Each view builds its URL and returns (url, project owner)."""
+    """Each view builds its URL and returns (url, project owner). A superuser opening
+    someone else's project is written to the audit log."""
 
     def test_owner_gets_the_page(self, client, make_url) -> None:
         url, owner = make_url()
@@ -109,6 +113,35 @@ class TestProjectOwnerRequired:
 
         assert response.status_code == HTTPStatus.FOUND
         assert response.url.startswith(reverse("account_login"))
+
+    # Audit log (idat.core.audit.log_foreign_access)
+
+    def access_entries(self) -> list[LogEntry]:
+        return list(LogEntry.objects.filter(action=LogEntry.Action.ACCESS))
+
+    def test_superuser_on_another_users_project_is_logged(
+        self, client, make_url
+    ) -> None:
+        url, owner = make_url()
+        superuser = UserFactory.create(is_superuser=True)
+        client.force_login(superuser)
+
+        client.get(url)
+
+        (entry,) = self.access_entries()
+        assert entry.actor == superuser
+        assert entry.additional_data["owner"] == owner.pk
+        assert entry.remote_addr is None  # Ensures AUDITLOG_DISABLE_REMOTE_ADDR is off
+
+    def test_superuser_on_own_project_is_not_logged(self, client, make_url) -> None:
+        url, owner = make_url()
+        owner.is_superuser = True
+        owner.save()
+        client.force_login(owner)
+
+        client.get(url)
+
+        assert self.access_entries() == []
 
 
 class TestProjectOverview:

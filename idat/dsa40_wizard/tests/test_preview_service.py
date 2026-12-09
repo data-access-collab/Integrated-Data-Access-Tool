@@ -19,7 +19,6 @@ from idat.dsa40_form_handler.tests.factories import (
 from idat.dsa40_wizard.services.preview import (
     build_application_preview,
     build_mapping_input,
-    to_mapping_input_value,
 )
 from idat.vlopse.models import Vlopse
 from idat.vlopse.tests.factories import VlopseFactory

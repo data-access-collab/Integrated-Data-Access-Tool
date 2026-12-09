@@ -260,7 +260,7 @@ class QuestionFieldComponentTests(SimpleTestCase):
     def test_selection_without_options_falls_back_to_text(self):
         for input_type in (InputType.SELECTION, InputType.MULTI_SELECT):
             question = DsaQuestionFactory.build(
-                key="research-keywords", input_type=input_type, config=None
+                key="research-keywords", input_type=input_type
             )
             with (
                 self.subTest(input_type=input_type),
