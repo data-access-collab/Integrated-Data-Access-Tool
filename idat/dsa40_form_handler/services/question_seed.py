@@ -42,7 +42,7 @@ def question_fields(entry: dict[str, Any]) -> dict[str, Any]:
         "help_text": entry.get("help_text", ""),
         "category": entry["category"],
         "input_type": input_type,
-        "config": config,
+        "config": config or {},
         "show_when": show_when or None,
         "when_hidden": entry.get("when_hidden", "") if show_when else "",
     }

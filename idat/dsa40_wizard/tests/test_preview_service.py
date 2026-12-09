@@ -18,7 +18,7 @@ from idat.dsa40_form_handler.tests.factories import (
 )
 from idat.dsa40_wizard.services.preview import (
     build_application_preview,
-    build_mapping_input,
+    build_mapping_input, to_mapping_input_value,
 )
 from idat.vlopse.models import Vlopse
 from idat.vlopse.tests.factories import VlopseFactory
@@ -86,7 +86,7 @@ class BuildApplicationPreviewTests(TestCase):
             ("country", "Name of residency", InputType.ISO_3166_1),
         ]:
             DsaQuestionFactory.create(
-                key=key, text=text, input_type=input_type, config=None
+                key=key, text=text, input_type=input_type
             )
         form = AdminConfigForm(
             {

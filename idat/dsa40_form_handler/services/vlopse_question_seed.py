@@ -74,11 +74,11 @@ def input_fields(entry: dict[str, Any]) -> dict[str, Any]:
         raise ValueError(msg)
     input_type = TYPES[kind]
     if input_type not in {"selection", "multi_select"}:
-        return {"input_type": input_type, "config": None}
+        return {"input_type": input_type, "config": {}}
 
     options = (entry.get("Options") or "").strip()
     if options == "[Date]":
-        return {"input_type": "date_select", "config": None}
+        return {"input_type": "date_select", "config": {}}
     if is_country_list(options):
         return {"input_type": "iso-3166-1", "config": {"type": "iso-3166-1"}}
     choices = split_options(options)
@@ -86,7 +86,7 @@ def input_fields(entry: dict[str, Any]) -> dict[str, Any]:
         choices = ["Yes", "No"]
     if len(choices) < 2:  # noqa: PLR2004
         logger.info("%s: selection without options, asked as text", entry["id"])
-        return {"input_type": "text", "config": None}
+        return {"input_type": "text", "config": {}}
     config = {
         "type": "selection",
         "options": choices,

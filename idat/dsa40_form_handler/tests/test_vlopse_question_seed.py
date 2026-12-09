@@ -70,17 +70,17 @@ class InputFieldsTests(SimpleTestCase):
             with self.subTest(options=options):
                 self.assertEqual(
                     input_fields(entry(kind="selection", options=options)),
-                    {"input_type": "text", "config": None},
+                    {"input_type": "text", "config": {}},
                 )
 
     def test_other_types_ignore_options(self):
         self.assertEqual(
             input_fields(entry(kind="file upload", options="Yes; No")),
-            {"input_type": "file_upload", "config": None},
+            {"input_type": "file_upload", "config": {}},
         )
         self.assertEqual(
             input_fields(entry(kind="selection", options="[Date]")),
-            {"input_type": "date_select", "config": None},
+            {"input_type": "date_select", "config": {}},
         )
 
     def test_unknown_type_raises(self):
