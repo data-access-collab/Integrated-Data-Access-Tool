@@ -79,7 +79,10 @@ class UserSignupForm(SignupForm):
         help_text=_("Optional · speeds up verification with most platforms."),
     )
     terms = forms.BooleanField(
-        label=_("I accept the Terms of Use"),
+        label=_(
+            "I accept the Terms of Use, thereby acknowledging that I can be "
+            "banned if abusive use of the Integrated Data Access Tool is detected."
+        ),
     )
     # The terms version the page showed (rendered by hand from `shown_terms`, so it's
     # the current one again after an error); acceptance is recorded for this one.
