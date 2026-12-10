@@ -4,21 +4,14 @@ from idat.dsa40_form_handler.schema import (
     Answer,
     MappedAnswer,
     MappingError,
-    MappingResult,
     PlatformMapping,
-    PlatformMappingComplex,
 )
 
-from .config import get_vlopse_configuration_for
-from .mapping import Mapping, hydrate_mapping
-from .operator import (
-    AbstractOperator,
-    OperatorExecutionError,
-    hydrate_operator,
-)
+from .mapping import Mapping, QuestionMapping, hydrate_mapping
+from .operator import AbstractOperator, OperatorExecutionError, hydrate_operator
 
 if TYPE_CHECKING:
-    from collections.abc import Sequence
+    from collections.abc import Iterable, Sequence
 
 
 class OperatorValidationError(Exception):
@@ -48,11 +41,21 @@ class Transformation:
         self.mapping = mapping
         self.operator = operator
 
+    @classmethod
+    def from_raw(cls, key: str, tgt: PlatformMapping) -> Transformation:
+        operator = hydrate_operator(tgt)
+        mapping = hydrate_mapping(key, tgt)
+        return cls(mapping, operator)
+
+    @property
+    def vlopse_id(self) -> str:
+        return self.mapping.vlopse_id
+
     def validate_args(self, args: list[Answer]) -> None:
         missing = [
             dsa_question
             for dsa_question in self.mapping.dsa_ids
-            if dsa_question not in [a.question_id for a in args]
+            if dsa_question not in [a.question_id for a in args] and self.mapping
         ]
 
         if missing:
@@ -82,38 +85,56 @@ class Transformation:
 
 
 class AnswerTransformer:
-    _mapping: dict[str, PlatformMapping]
+    """Functional object grouping functions to get from a DSAAnswer
+    to a VLOPSE Answer based on a Mapping."""
 
-    @classmethod
-    def from_vlopse_name(cls, vlopse: str) -> AnswerTransformer:
-        mapping = get_vlopse_configuration_for(vlopse).mappings
-        return cls(mapping)
+    mapping: QuestionMapping
+    transformations: Iterable[Transformation]
 
-    def __init__(self, mapping: dict[str, PlatformMapping]) -> None:
-        self._mapping = mapping
+    def __init__(
+        self, mapping: QuestionMapping, transformations: Iterable[Transformation]
+    ) -> None:
+        self.mapping = mapping
+        self.transformations = transformations
 
-    def _get_mapping_operator(
-        self, question_id: str
-    ) -> str | PlatformMappingComplex | None:
-        return self._mapping.get(question_id)
+    def check_required_are_present(self, mapping: Mapping, args: list[Answer]) -> None:
+
+        missing = [
+            dsa_question
+            for dsa_question in mapping.dsa_ids
+            if dsa_question not in [a.question_id for a in args]
+        ]
+
+        if missing:
+            es = [
+                OperatorValidationError(message="missing required argument", loc=(m,))
+                for m in missing
+            ]
+            msg = "missing arguments for {vlopse_question_id}"
+            raise ValidationErrors(msg, es)
 
     def transform(
         self, answers: list[Answer], mapper: Mapping, op: AbstractOperator
-    ) -> MappingResult:
+    ) -> MappedAnswer:
         transformation = Transformation(mapper, op)
+        self.check_required_are_present(mapper, answers)
 
-        transformation.validate_args(answers)
         output = transformation.transform(answers)
         return MappedAnswer(question_id=mapper.vlopse_id, value=output)
 
     def transform_safe(
-        self, answers: list[Answer], mapper: Mapping, op: AbstractOperator
-    ) -> MappingError | MappingResult:
-        transformation = Transformation(mapper, op)
-        question_id = mapper.vlopse_id
+        self, answers: dict[str, Answer], transformation: Transformation
+    ) -> MappingError | MappedAnswer:
+        question_id = transformation.vlopse_id
+
+        args = [
+            answer
+            for q_id, answer in answers.items()
+            if q_id in transformation.mapping.dsa_ids
+        ]
         try:
-            transformation.validate_args(answers)
-            output = transformation.transform(answers)
+            self.check_required_are_present(transformation.mapping, args)
+            output = transformation.transform(args)
             answer = MappedAnswer(question_id=question_id, value=output)
         except ValidationErrors as e:
             errors = [
@@ -127,35 +148,28 @@ class AnswerTransformer:
             answer = MappingError(question_id=question_id, errors=errors)
         except TransformationError as e:
             e = e.args[0]
-            loc = (*e["loc"], question_id)
+            loc = e["loc"]
             errors = [
                 {
                     "type": "type_error",  # TODO: this could be more specific?
                     "loc": loc,
                     "message": e["message"],
                     "input": e["inputs"],
-                }
+                },
+                {
+                    "type": "transformation_error",
+                    "loc": (question_id,),
+                    "message": e["cause"],
+                },
             ]
             return MappingError(question_id=question_id, errors=errors)
 
         return answer
 
-    def map(self, answers: list[Answer]) -> list[MappingResult]:
-        answer_map = {a.question_id: a for a in answers}
-        result: list[MappingResult] = []
-        for vlopse_question, operator in self._mapping.items():
-            mapper = hydrate_mapping(vlopse_question, operator)
-            op = hydrate_operator(operator)
-            if isinstance(operator, str):
-                inputs = [answer_map[operator]]
-            elif isinstance(operator.src, list):
-                inputs = [a for a in answers if a.question_id in operator.src]
-            elif isinstance(operator.src, str):
-                inputs = [answer_map[operator.src]]
-            else:
-                msg = f"Unknown operation {operator}"
-                raise TypeError(msg)
-            output = self.transform_safe(inputs, mapper, op)
-            result.append(output)
-
+    def map(self, answers: dict[str, Answer]) -> list[MappedAnswer | MappingError]:
+        result = []
+        for transformation in self.transformations:
+            res = self.transform_safe(answers, transformation)
+            # Todo, separate errors and successes and return separately
+            result.append(res)
         return result
