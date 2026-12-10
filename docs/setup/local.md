@@ -45,16 +45,23 @@ Migrations also load the seed data: VLOPSEs and the DSA and VLOPSE questions (se
 - **Superuser:**
 
     === "just"
-    
+
         ```bash
         just manage createsuperuser
         ```
-    
+
     === "Docker Compose"
 
         ```bash
         docker compose -f docker-compose.local.yml run --rm django python manage.py createsuperuser
         ```
+
+## Test Configurations
+
+We currently provide two _fake VLOPSE_ (Mastodon and MySpace) that you may use during development.
+They're separate from migrated data.
+Loading the mappings is done via `manage.py load_mappings mastodon|myspace`.
+Loading the relevant VLOPSEQuestions via `manage.py loaddata mastodon|myspace`
 
 ## Useful URLs (DEBUG only)
 
