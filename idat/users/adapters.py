@@ -13,6 +13,7 @@ from django.shortcuts import redirect
 from django.template.loader import render_to_string
 from django.utils.translation import gettext_lazy as _
 
+from idat.legal.services import accept_terms
 from idat.users.middleware import MFA_REQUIRED_MESSAGE, has_second_factor
 
 if typing.TYPE_CHECKING:
@@ -136,11 +137,16 @@ class AccountAdapter(DefaultAccountAdapter):
         form: BaseForm,
         commit: bool = True,  # noqa: FBT002
     ) -> User:
-        """allauth stores email, names and the password; adds the ORCID iD."""
+        """allauth stores email, names and the password; adds the ORCID iD and, when
+        the box was ticked, records the terms version the sign-up page showed (the form
+        requires both)."""
         user = super().save_user(request, user, form, commit=False)
         user.orcid = form.cleaned_data.get("orcid") or None
         if commit:
             user.save()
+            version = form.cleaned_data.get("terms_version")
+            if form.cleaned_data.get("terms") and version is not None:
+                accept_terms(user, version)
         return user
 
     def add_message(  # noqa: PLR0913, PLR0917 (allauth's signature)

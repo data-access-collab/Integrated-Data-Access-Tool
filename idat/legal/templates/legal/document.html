@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% comment %}
+  A version of a legal document.
+
+  Context: document, version, page, current, state.
+  A draft (staff preview), an old or an upcoming version gets a callout under the header.
+{% endcomment %}
+
+{% load i18n %}
+
+{% block title %}{{ document.title }} · {{ block.super }}{% endblock title %}
+
+{% block main %}
+  <div class="flex-1 bg-canvas" x-data="legalScrollSpy">
+    <div class="mx-auto flex w-full max-w-7xl gap-3xl px-md py-xl sm:px-2xl lg:py-3xl">
+      {# On this page: sticky, wide screens only #}
+      <aside class="hidden w-68 shrink-0 lg:block">
+        <nav aria-label="{% translate 'On this page' %}" class="sticky top-xl flex flex-col gap-xs">
+          <p class="type-overline text-tertiary">{% translate "On this page" %}</p>
+          <ol class="flex flex-col gap-xs">
+            {% for section in page.sections %}
+              <c-legal.toc-item
+                :label="section.title"
+                href="#{{ section.anchor }}"
+                :spy="section.anchor"
+              />
+            {% endfor %}
+          </ol>
+        </nav>
+      </aside>
+
+      <article class="flex min-w-0 max-w-190 flex-1 flex-col gap-xl">
+        <header class="flex flex-col gap-sm">
+          <p class="type-overline text-accent">{% translate "Legal" %}</p>
+          <h1 class="type-headline-lg text-primary">{{ document.title }}</h1>
+          <p class="type-body-sm text-tertiary">
+            {% if version.effective_date %}
+              {% blocktranslate with date=version.effective_date|date:"j F Y" %}Effective {{ date }}{% endblocktranslate %}
+              ·
+            {% endif %}
+            {% blocktranslate with number=version.number %}Version {{ number }}{% endblocktranslate %} ·
+            <a
+              href="{% url 'legal:history' document.kind %}"
+              class="rounded-sm text-link hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            >{% translate "Version history" %}</a>
+          </p>
+          <p class="type-body-lg text-secondary">{{ version.lead }}</p>
+        </header>
+
+        {% url 'legal:document' document.kind as current_url %}
+
+        {% if state == "draft" %}
+          <c-help.insight-card tone="warning">
+            {% blocktranslate trimmed %}
+              Draft: not published yet. Only staff can see this preview.
+            {% endblocktranslate %}
+          </c-help.insight-card>
+        {% elif state == "superseded" %}
+          <c-help.insight-card tone="info">
+            {% blocktranslate trimmed %}
+              This version is no longer in effect. <a href="{{ current_url }}" class="text-link underline">Read the
+                current version</a>.
+            {% endblocktranslate %}
+          </c-help.insight-card>
+        {% elif state == "upcoming" %}
+          <c-help.insight-card tone="info">
+            {% blocktranslate trimmed with date=version.effective_date|date:"j F Y" %}
+              This version takes effect on {{ date }}.
+            {% endblocktranslate %}
+            {% if current %}
+              <a
+                href="{{ current_url }}"
+                class="text-link underline"
+              >{% translate "Read the version in effect now" %}</a>.
+            {% endif %}
+          </c-help.insight-card>
+        {% endif %}
+
+        {% if page.intro %}
+          <div class="prose-legal type-body-md text-primary">{{ page.intro }}</div>
+        {% endif %}
+
+        {% for section in page.sections %}
+          <section
+            id="{{ section.anchor }}"
+            data-spy-section
+            class="flex scroll-mt-lg flex-col gap-lg border-t border-default pt-xl"
+          >
+            <h2 class="type-headline-sm text-primary">{{ section.title }}</h2>
+            {% if section.intro %}
+              <div class="prose-legal type-body-md text-primary">{{ section.intro }}</div>
+            {% endif %}
+            {% for subsection in section.subsections %}
+              <div id="{{ subsection.anchor }}" class="flex scroll-mt-lg flex-col gap-xs text-primary">
+                <h3 class="type-title-md">{{ subsection.title }}</h3>
+                <div class="prose-legal type-body-md">{{ subsection.text }}</div>
+              </div>
+            {% endfor %}
+          </section>
+        {% endfor %}
+      </article>
+    </div>
+  </div>
+{% endblock main %}

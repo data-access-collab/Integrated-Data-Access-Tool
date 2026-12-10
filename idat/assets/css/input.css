@@ -293,6 +293,28 @@
            focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
            disabled:pointer-events-none disabled:opacity-50;
   }
+
+  /* HTML from Markdown in legal pages (legal/document.html): flat paragraphs, lists and
+     tables, which can't carry classes, so spacing is by margin here. */
+  .prose-legal {
+    & > * + * { margin-top: var(--spacing-xs); }
+    & ul { list-style-type: disc; padding-left: var(--spacing-md); }
+    & ol { list-style-type: decimal; padding-left: var(--spacing-md); }
+    & li + li { margin-top: var(--spacing-2xs); }
+    & strong { font-weight: 600; }
+    & a {
+      @apply rounded-sm text-link underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+    }
+    & table {
+      @apply block max-w-full overflow-x-auto rounded-md border border-default;
+      border-collapse: collapse;
+    }
+    & th, & td {
+      @apply border-b border-default px-sm py-xs text-left align-top;
+    }
+    & th { @apply bg-surface-muted type-label-lg text-primary; }
+    & tbody tr:last-child td { border-bottom-width: 0; }
+  }
 }
 
 /* ------------------------------------------------------------------

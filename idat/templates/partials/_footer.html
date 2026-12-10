@@ -1,9 +1,8 @@
 {% load i18n %}
 
 <div class="container flex flex-wrap gap-x-6 gap-y-2 py-6 text-sm">
-  <span>© {% now "Y" %} Data Access Collaboratory</span>
-  <a href="">{% translate "Imprint" %} (TODO)</a>
-  {# TODO: Add imprint #}
-  <a href="">{% translate "Cookie Policy" %} (TODO)</a>
-  {# TODO: Link to cookie tool/policy #}
+  <span>© {% now "Y" %} DSA40 Data Access Collaboratory</span>
+  <a href="{% url 'legal:document' 'imprint' %}">{% translate "Imprint" %}</a>
+  <a href="{% url 'legal:document' 'privacy-policy' %}">{% translate "Privacy policy" %}</a>
+  <a href="{% url 'legal:document' 'terms-of-use' %}">{% translate "Terms of use" %}</a>
 </div>

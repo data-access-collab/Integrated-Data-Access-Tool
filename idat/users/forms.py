@@ -18,6 +18,8 @@ from django.contrib.auth.password_validation import (
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import ngettext
 
+from idat.legal.models import LegalDocumentVersion
+from idat.legal.services import current_terms
 from idat.users.models import User
 from idat.users.validators import validate_orcid
 
@@ -77,7 +79,17 @@ class UserSignupForm(SignupForm):
         help_text=_("Optional · speeds up verification with most platforms."),
     )
     terms = forms.BooleanField(
-        label=_("I accept the Terms of Use"),
+        label=_(
+            "I accept the Terms of Use, thereby acknowledging that I can be "
+            "banned if abusive use of the Integrated Data Access Tool is detected."
+        ),
+    )
+    # The terms version the page showed (rendered by hand from `shown_terms`, so it's
+    # the current one again after an error); acceptance is recorded for this one.
+    terms_version = forms.ModelChoiceField(
+        queryset=LegalDocumentVersion.objects.published(),
+        widget=forms.HiddenInput,
+        required=False,
     )
 
     field_order = [
@@ -88,10 +100,12 @@ class UserSignupForm(SignupForm):
         "password1",
         "password2",
         "terms",
+        "terms_version",
     ]
 
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
+        self.linked_terms = current_terms()
         self.fields["email"].label = _("Institutional e-mail")
         self.fields["email"].help_text = _(
             "Platforms use this to verify your affiliation.",
@@ -103,6 +117,24 @@ class UserSignupForm(SignupForm):
         if orcid and User.objects.filter(orcid=orcid).exists():
             raise forms.ValidationError(_("This ORCID iD is already registered."))
         return orcid
+
+    def clean(self) -> dict:
+        """The accepted terms must be the ones in effect: none yet blocks sign-up, and
+        a version that changed while the page was open has to be read again."""
+        cleaned_data = super().clean()
+        if self.linked_terms is None:
+            self.add_error(
+                "terms",
+                _("Sign-up opens once the Terms of Use are published."),
+            )
+        elif cleaned_data.get("terms") and (
+            cleaned_data.get("terms_version") != self.linked_terms
+        ):
+            self.add_error(
+                "terms",
+                _("The Terms of Use have changed. Please read them and accept again."),
+            )
+        return cleaned_data
 
 
 class UserLoginForm(LoginForm):

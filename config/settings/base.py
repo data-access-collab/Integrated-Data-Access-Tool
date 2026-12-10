@@ -102,6 +102,7 @@ LOCAL_APPS = [
     "idat.vlopse",
     "idat.dsa40_form_handler",
     "idat.dsa40_applications",
+    "idat.legal",
 ]
 # https://docs.djangoproject.com/en/dev/ref/settings/#installed-apps
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
@@ -383,6 +384,10 @@ AUDITLOG_INCLUDE_TRACKING_MODELS = (
     "dsa40_applications.VLOPSEAnswer",
     # data is the file itself
     {"model": "dsa40_applications.VersionedUploadedFile", "exclude_fields": ["data"]},
+    # legal
+    "legal.LegalDocument",
+    "legal.LegalDocumentVersion",
+    "legal.TermsAcceptance",
 )
 # Models of the idat apps that are deliberately not audited. Every other idat model
 # must be in AUDITLOG_INCLUDE_TRACKING_MODELS (system check idat.core.checks).

@@ -1,0 +1,42 @@
+{% comment %}
+  Legal / TOC Item
+
+  Entry of the "On this page" table of contents: a link to a section, in a
+  <nav aria-label="On this page"><ol>. Current = the section in view (scroll-spy) with
+  aria-current="true"; without JS all items are Default. Sticky in the left column on wide
+  screens, hidden below lg (the page does that).
+
+  Props:
+    label    section title, e.g. "Your account"
+    href     the section's anchor, e.g. "#section-2"
+    spy      id of the section; the item is current while a parent's Alpine `active`
+             equals it (scroll-spy, see legal/document.html)
+    current  boolean attribute: always current (gallery, no scroll-spy)
+
+  Renders an <li>.
+
+  Usage:
+    <nav aria-label="On this page" x-data="legalScrollSpy">
+      <ol>
+        <c-legal.toc-item label="1. At a glance" href="#section-1" icon="layout-grid" spy="section-1" />
+      </ol>
+    </nav>
+{% endcomment %}
+
+<c-vars label="" href="" icon="" spy="" :current="False" class="" />
+<li class="list-none {{ class }}" {{ attrs }}>
+  {# data-current switches the Current styles: set here, or by Alpine from `active` #}
+  <a
+    href="{{ href }}"
+    {% if current %}data-current aria-current="true"{% endif %}
+    {% if spy %}
+      :data-current="active === '{{ spy }}'"
+      :aria-current="active === '{{ spy }}' ? 'true' : null"
+    {% endif %}
+    class="group flex items-center gap-xs border-l border-default px-sm py-xs data-current:border-l-3 data-current:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+  >
+    <span
+      class="min-w-0 flex-1 type-body-md text-secondary group-hover:text-primary group-data-current:type-label-lg group-data-current:text-primary"
+    >{{ label }}</span>
+  </a>
+</li>

@@ -30,11 +30,12 @@
     {{ form.email.as_field_group }}
     {{ form.orcid.as_field_group }}
     {{ form.password1.as_field_group }}
-    {# Legal pages don't exist yet (404); open in a new tab so the form keeps its input #}
+
     {% with link_class="text-link underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus" %}
       <div class="flex flex-col gap-sm">
+        <input type="hidden" name="{{ form.terms_version.html_name }}" value="{{ form.shown_terms.pk|default:'' }}" />
         <c-checkbox :field="form.terms">
-          {% url 'terms-of-service' as terms_url %}
+          {% url 'legal:document' 'terms-of-use' as terms_url %}
           {% blocktranslate trimmed %}
             I accept the <a
               href="{{ terms_url }}"
@@ -44,7 +45,7 @@
           {% endblocktranslate %}
         </c-checkbox>
         <p class="type-body-md text-secondary">
-          {% url 'privacy-policy' as privacy_policy_url %}
+          {% url 'legal:document' 'privacy-policy' as privacy_policy_url %}
           {% blocktranslate trimmed %}
             Read how we handle your data in our <a
               href="{{ privacy_policy_url }}"
@@ -55,6 +56,7 @@
         </p>
       </div>
     {% endwith %}
+
     <c-button type="submit" label="{% translate 'Create account' %}" class="w-full" />
   </form>
 

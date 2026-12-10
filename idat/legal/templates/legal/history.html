@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% comment %}
+  The published versions of a legal document, newest first.
+
+  Context: document, rows ((version, state) per published version), current (the version in effect, or None).
+{% endcomment %}
+
+{% load i18n %}
+
+{% block title %}{% translate "Version history" %} · {{ document.title }} · {{ block.super }}{% endblock title %}
+
+{% block main %}
+  <div class="flex-1 bg-canvas">
+    <div class="mx-auto flex w-full max-w-190 flex-col gap-xl px-md py-xl sm:px-2xl lg:py-3xl">
+      <header class="flex flex-col gap-sm">
+        <p class="type-overline text-accent">{% translate "Legal" %}</p>
+        <h1 class="type-headline-lg text-primary">
+          {% blocktranslate with title=document.title %}{{ title }}: version history{% endblocktranslate %}
+        </h1>
+        {% if current %}
+          <p class="type-body-lg text-secondary">
+            <a
+              href="{% url 'legal:document' document.kind %}"
+              class="rounded-sm text-link hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            >{% blocktranslate with number=current.number %}Read the version in effect (version {{ number }}){% endblocktranslate %}</a>
+          </p>
+        {% endif %}
+      </header>
+
+      <ul class="flex flex-col divide-y divide-default border-t border-default">
+        {% for version, state in rows %}
+          {% blocktranslate asvar meta with date=version.effective_date|date:"j F Y" %}Effective {{ date }}{% endblocktranslate %}
+
+          {# row states: tag and badge colours of <c-document-version-row> #}
+          {% if state == "current" %}
+            {% translate "In effect" as status %}
+            {% define "sent" as row_state %}
+          {% elif state == "upcoming" %}
+            {% translate "Upcoming" as status %}
+            {% define "draft" as row_state %}
+          {% else %}
+            {% translate "Superseded" as status %}
+            {% define "superseded" as row_state %}
+          {% endif %}
+
+          <c-document-version-row
+            :state="row_state"
+            version="v{{ version.number }}"
+            title="{% if version.change_summary %}{{ version.change_summary }}{% else %}{% blocktranslate with number=version.number %}Version {{ number }}{% endblocktranslate %}{% endif %}"
+            href="{{ version.get_absolute_url }}"
+            :meta="meta"
+            :status="status"
+          />
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+{% endblock main %}

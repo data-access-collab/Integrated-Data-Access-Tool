@@ -30,6 +30,7 @@ nav = [
     { "VLOPSE" = "apps/vlopse.md" },
     { "Form handler" = "apps/form-handler.md" },
     { "Application Wizard" = "apps/wizard.md" },
+    { "Legal" = "apps/legal.md" },
     { "Applications" = "apps/applications.md" },
   ] },
   { "Reference" = [

@@ -6,6 +6,7 @@
                    tone unless status-tone is set
     version        version tag, e.g. "v2"
     title          e.g. "Reply to clarification"
+    href           makes the title a link (e.g. to the version's page); plain text when empty
     meta           e.g. "Edited by Jana Doe · 3 Nov 2026"
     status         badge label, e.g. "Draft · not sent"; omitted when empty
     status-tone    badge tone (see <c-badge>); default from state: draft → warning,
@@ -30,13 +31,18 @@
 {% endcomment %}
 
 {% load i18n %}
-<c-vars state="draft" version="" title="" meta="" status="" status-tone="" download-href="" class="" />
+<c-vars state="draft" version="" title="" href="" meta="" status="" status-tone="" download-href="" class="" />
 <li class="flex list-none items-start gap-sm py-sm {{ class }}" {{ attrs }}>
   <span
     class="shrink-0 rounded-sm px-xs py-2xs type-label-md text-primary {% if state == "draft" %}bg-warning-subtle{% else %}bg-surface-muted{% endif %}"
   >{{ version }}</span>
   <div class="flex min-w-0 flex-1 flex-col items-start gap-2xs">
-    <p class="type-label-lg text-primary">{{ title }}</p>
+    <p class="type-label-lg text-primary">
+      {% if href %}<a
+          href="{{ href }}"
+          class="rounded-sm text-link hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        >{{ title }}</a>{% else %}{{ title }}{% endif %}
+    </p>
     {% if meta %}<p class="type-body-sm text-tertiary">{{ meta }}</p>{% endif %}
     {% if status or badges %}
       <div class="flex flex-wrap gap-xs">
