@@ -16,7 +16,6 @@ from idat.dsa40_form_handler.schema import (
     MappingResult,
 )
 from idat.dsa40_form_handler.services.config_store import ConfigService
-from idat.dsa40_form_handler.services.questions import QuestionService
 from idat.dsa40_form_handler.validation.mapping import QuestionMapper
 from idat.dsa40_form_handler.validation.questionaire import Questionaire
 from idat.dsa40_form_handler.validation.transform import (
@@ -101,7 +100,6 @@ class TransformResult:
 
 class FormService:
     def __init__(self) -> None:
-        self.question_service = QuestionService()
         self.config_service = ConfigService()
 
     @deprecated("Use the django form and its fields instead")
@@ -115,7 +113,10 @@ class FormService:
         return options
 
     def build_questionaire(self, vlopse_qs: QuerySet[Vlopse]) -> Questionaire:
-        targets = self.question_service.vlopse_questions_by_key(vlopse_qs)
+        targets = {
+            question.key: question
+            for question in VLOPSEQuestion.objects.filter(vlopse__in=vlopse_qs)
+        }
         mapper = QuestionMapper(
             self.config_service.read_mappings(vlopse_qs),
             {key: question.required for key, question in targets.items()},
@@ -123,7 +124,7 @@ class FormService:
         return Questionaire(
             vlopse_qs,
             mapper,
-            self.question_service.unified_by_key(),
+            {question.key: question for question in DSAQuestion.objects.all()},
             targets,
         )
 
@@ -154,8 +155,9 @@ class FormService:
                 questionaire,
                 transformed,
                 answers,
-                self.question_service.vlopse_questions_by_key(
-                    Vlopse.objects.filter(pk=vlopse.pk)
-                ),
+                {
+                    question.key: question
+                    for question in VLOPSEQuestion.objects.filter(vlopse=vlopse)
+                },
             )
         return result
