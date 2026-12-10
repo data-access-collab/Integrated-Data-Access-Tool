@@ -1,15 +1,46 @@
 <ol>
   <c-timeline-event title="Submitted to TikTok" date="2 Oct 2026" datetime="2026-10-02"
   >Via TikTok Research API web form · application v1.</c-timeline-event>
-  <c-timeline-event state="action-needed" title="Clarification requested" date="31 Oct 2026" datetime="2026-10-31"
+  <c-timeline-event
+    icon="alert-triangle"
+    icon-label="Action needed"
+    tone="warning"
+    title="Clarification requested"
+    date="31 Oct 2026"
+    datetime="2026-10-31"
   >“Please describe where the data will be stored and who has access.” Reply by 10 Nov.</c-timeline-event>
-  <c-timeline-event state="rejected" title="Application rejected" date="14 Oct 2026" datetime="2026-10-14"
+  <c-timeline-event
+    icon="x"
+    icon-label="Rejected"
+    tone="danger"
+    title="Application rejected"
+    date="14 Oct 2026"
+    datetime="2026-10-14"
   >“Research purpose not sufficiently linked to systemic risks.” You can raise a <a
       class="text-link underline"
       href="#timeline-event"
     >community issue</a> or involve the Digital Services Coordinator.</c-timeline-event>
-  <c-timeline-event state="withdrawn" title="Application withdrawn" date="—"
+  <c-timeline-event icon="circle" icon-label="Withdrawn" tone="neutral" title="Application withdrawn" date="—"
   >You withdrew this application. Answers and documents stay in the case.</c-timeline-event>
+  <c-timeline-event
+    icon="pencil"
+    icon-label="Draft"
+    tone="info"
+    title="Case created"
+    date="1 Oct 2026"
+    datetime="2026-10-01"
+  >Custom marker: icon and tone instead of a state.</c-timeline-event>
+  <c-timeline-event
+    icon="send"
+    icon-label="Sent to the platform"
+    title="With details (dialog prop)"
+    date="3 Nov 2026"
+    datetime="2026-11-03"
+    dialog="timeline-event-demo-{{ theme }}"
+  >The title opens a dialog with the event's details.</c-timeline-event>
   <c-timeline-event state="upcoming" title="Decision" date="expected ~ Dec 2026"
   >Community median for TikTok: 9 weeks after submission (n = 23).</c-timeline-event>
 </ol>
+<c-dialog id="timeline-event-demo-{{ theme }}" title="With details (dialog prop)" description="3 Nov 2026">
+  <p class="type-body-md text-secondary">The event's details go here.</p>
+</c-dialog>

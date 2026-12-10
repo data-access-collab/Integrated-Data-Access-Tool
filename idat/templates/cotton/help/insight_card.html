@@ -10,6 +10,7 @@
     body     text (or use the slot)
     icon     icon name; defaults per tone: target · info · alert-triangle · alert-circle ·
              info
+    actions  named slot under the text, for controls (e.g. a checkbox); not in Figma
 
   Usage:
     <c-help.insight-card eyebrow="Community insight"
@@ -51,5 +52,6 @@
   <div class="flex min-w-0 flex-1 flex-col gap-1">
     {% if eyebrow %}<p class="type-overline {{ accent_class }}">{{ eyebrow }}</p>{% endif %}
     <p class="type-body-md text-primary">{% if body %}{{ body }}{% else %}{{ slot }}{% endif %}</p>
+    {% if actions %}<div class="pt-xs">{{ actions }}</div>{% endif %}
   </div>
 </div>

@@ -5,10 +5,12 @@ from django.core.exceptions import ValidationError
 from django.forms.renderers import get_default_renderer
 from django.test import SimpleTestCase
 from django.utils.formats import date_format
+from django.utils.safestring import SafeString
 
 from idat.core.forms.boundfield import IdatBoundField, widget_component
 from idat.core.forms.fields import TOP_COUNTRIES, YesNoField, country_field
 from idat.core.forms.renderers import IdatFormRenderer
+from idat.core.forms.widgets import TileRadioSelect
 
 
 class _AllFieldsForm(forms.Form):
@@ -208,3 +210,46 @@ class YesNoFieldTests(SimpleTestCase):
         self.assertEqual(field.clean("Yes"), "Yes")
         with self.assertRaises(ValidationError):
             field.clean("maybe")
+
+
+class TileRadioSelectTests(SimpleTestCase):
+    class _Form(forms.Form):
+        pick = forms.ChoiceField(
+            choices=[("a", "Plain <b>A</b>"), ("b", "Plain B")],
+            widget=TileRadioSelect(
+                icons={"a": "inbox"}, descriptions={"b": "Only B has one"}
+            ),
+        )
+        html = forms.ChoiceField(
+            choices=[("a", "Pick <b>A</b>")],
+            widget=TileRadioSelect(html_labels=True),
+        )
+
+    def tiles(self, field: str = "pick", **data: str) -> dict[str, dict]:
+        form = self._Form(data=data or None)
+        return {radio.data["value"]: radio.data for radio in form[field]}
+
+    def test_options_get_their_tile_data(self):
+        tiles = self.tiles()
+
+        assert tiles["a"]["icon"] == "inbox"
+        assert tiles["b"]["description"] == "Only B has one"
+
+    def test_choices_without_entries_get_no_icon_or_description(self):
+        tiles = self.tiles()
+
+        assert tiles["a"]["description"] == ""
+        assert tiles["b"]["icon"] == ""
+
+    def test_labels_are_escaped_unless_html_labels(self):
+        plain = self.tiles()["a"]
+        html = self.tiles("html")["a"]
+
+        assert not isinstance(plain["label"], SafeString)
+        assert isinstance(html["label"], SafeString)
+
+    def test_the_bound_value_is_selected(self):
+        tiles = self.tiles(pick="b")
+
+        assert tiles["b"]["selected"]
+        assert not tiles["a"]["selected"]

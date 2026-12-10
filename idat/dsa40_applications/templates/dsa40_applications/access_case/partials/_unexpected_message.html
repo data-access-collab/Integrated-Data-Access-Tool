@@ -1,0 +1,17 @@
+{% comment %}
+  Warning in the log dialog (_log_event_dialog.html) while the chosen message type isn't
+  expected in the chosen version's state (logMessageDialog.unexpected). It never blocks
+  saving: the timeline records what really happened.
+{% endcomment %}
+
+{% load i18n %}
+<div x-show="unexpected" x-cloak>
+  <c-help.insight-card tone="warning">
+    {% blocktranslate trimmed %}
+      This type of message isn't usually expected for application
+      <span x-text="version?.label"></span> in state <span x-text="version?.state"></span>. Doublecheck if you chose
+      the correct message type and make sure that you did not forget to log an earlier event. If you feel everything is
+      correct, you can still continue.
+    {% endblocktranslate %}
+  </c-help.insight-card>
+</div>
