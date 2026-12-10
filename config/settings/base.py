@@ -384,6 +384,10 @@ AUDITLOG_INCLUDE_TRACKING_MODELS = (
     "dsa40_applications.VLOPSEAnswer",
     # data is the file itself
     {"model": "dsa40_applications.VersionedUploadedFile", "exclude_fields": ["data"]},
+    # legal
+    "legal.LegalDocument",
+    "legal.LegalDocumentVersion",
+    "legal.TermsAcceptance",
 )
 # Models of the idat apps that are deliberately not audited. Every other idat model
 # must be in AUDITLOG_INCLUDE_TRACKING_MODELS (system check idat.core.checks).
