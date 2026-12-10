@@ -19,7 +19,7 @@
       {
         "question_id": "data-acc-start",
         "operator": "eq",
-        "value": "01-07-1992"
+        "value": "1992-07-01"
       }
     ]
   }
