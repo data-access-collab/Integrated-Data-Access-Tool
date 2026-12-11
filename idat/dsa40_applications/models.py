@@ -49,7 +49,7 @@ class ResearchProject(models.Model):
     created_on = models.DateTimeField(auto_now_add=True)
 
     files: QuerySet[VersionedUploadedFile]
-    answers: QuerySet[DSAAnswer]
+    dsa_answers: QuerySet[DSAAnswer]
     access_cases: QuerySet[AccessCase]
 
     class Meta:

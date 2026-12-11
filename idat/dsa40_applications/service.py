@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 from typing import TYPE_CHECKING
 
 from django.db import transaction
@@ -9,11 +10,28 @@ from idat.dsa40_applications.models import (
     AccessCase,
     CaseEvent,
     Communication,
+    DSAAnswer,
+    ResearchProject,
+    VLOPSEAnswer,
 )
 from idat.dsa40_applications.states import Sent, State, changes_state, next_state
+from idat.dsa40_form_handler.models import DSAQuestion, VLOPSEQuestion
+from idat.dsa40_form_handler.schema import Answer as MappingInput
+from idat.dsa40_form_handler.services.form_engine import FormService
+from idat.dsa40_wizard.forms import is_unanswered
+from idat.vlopse.models import Vlopse
 
 if TYPE_CHECKING:
     import datetime
+
+    from django.contrib.auth.models import AbstractBaseUser
+
+    from idat.dsa40_wizard.state import WizardState
+
+DEFAULT_MAX_FILE_SIZE = 10 * 1024 * 1024  # 10MB
+logger = logging.getLogger(__name__)
+
+form_service = FormService()
 
 
 def default_application(
@@ -101,3 +119,75 @@ def log_communication(  # noqa: PLR0913 — keyword-only fields of the message
             application.state = state
             application.save(update_fields=["state"])
     return event
+
+
+@transaction.atomic
+def create_research_project(
+    owner: AbstractBaseUser,
+    state: WizardState,
+) -> ResearchProject:
+    """Persist a draft: one AccessApplication per selected VLOPSE with answered
+    question
+
+    Expects a draft the review step accepts (every mapped question stored, answers
+    valid).
+    """
+    # TODO: Both store work flows are so similar right now, adjust to smallen this func
+
+    answers = {
+        key: MappingInput(question_id=key, value=value)
+        for key, value in state["answers"].items()
+    }
+
+    vlopses = Vlopse.objects.filter(pk__in=state["vlopses"])
+    # TODO(refactor): build questionaire in wizard view, then send it with it
+    questionaire = form_service.build_questionaire(vlopses)
+    keys = set(state["answers"])
+    dsa_questions = DSAQuestion.objects.in_bulk(keys, field_name="key")
+    logger.info("%s relevant dsa questions..", len(dsa_questions))
+
+    # First we create the project + dsa answers
+    project = ResearchProject.objects.create(owner=owner)
+    logger.info("Created %s project", project.title)
+    for key, value in state["answers"].items():
+        if key not in dsa_questions or is_unanswered(value):
+            continue
+        question = dsa_questions[key]
+        dsa_answer = {"project": project, "question": question}
+        dsa_answer["_value"] = value
+
+        DSAAnswer.objects.create(**dsa_answer)
+
+    # Then, we transform the question to the targets and start storing them
+    results = form_service.transform(questionaire, answers)
+
+    for vlopse, result in results.items():
+        if len(result.errors) > 0:
+            logger.error(
+                "Can't create application for errorenous transformation: %s.",
+                result.errors,
+            )
+        case = AccessCase.objects.create(project=project, vlopse=vlopse)
+
+        application = AccessApplication.objects.create(access_case=case)
+        result_answers = result.form
+        vlopse_questions = VLOPSEQuestion.objects.in_bulk(
+            result_answers.keys(), field_name="key"
+        )
+        for key, data in result_answers.items():
+            question = vlopse_questions[key]
+            value = data.value
+            dsa_answer = {
+                "application": application,
+                "question": question,
+            }
+
+            dsa_answer["_value"] = value
+            logger.info(
+                "Answer to %s question %s was %s.", application.vlopse.name, key, value
+            )
+            logger.info("Creating vlopse from %s", dsa_answer)
+
+            VLOPSEAnswer.objects.create(**dsa_answer)
+
+    return project
