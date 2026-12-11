@@ -463,14 +463,17 @@ class GenerateStep(ReviewStep):
     template_name = "dsa40_wizard/_generate.html"
 
     def get_step_context(self) -> dict[str, list[VlopseApplicationPreview]]:
-        input_types = {
-            fq.question.key: fq.question.input_type for fq in self.form_questions()
-        }
+        dsa_questions = {fq.question.key: fq.question for fq in self.form_questions()}
         return {
             "application_previews": build_application_previews(
-                self.state["vlopses"], self.state["answers"], input_types
+                self.state["vlopses"], self.state["answers"], dsa_questions
             )
         }
+
+
+class SubmitStep(GenerateStep):
+    step = WizardStep.SUBMIT
+    template_name = "dsa40_wizard/_submit.html"
 
     def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
         # TODO: Allow application creation if logged in
@@ -487,11 +490,18 @@ class WizardDraftUnavailableView(TemplateView):
 VlopseSelectionStep.next_step = QuestionsStep
 QuestionsStep.next_step = ReviewStep
 ReviewStep.next_step = GenerateStep
+GenerateStep.next_step = SubmitStep
 
 
 STEP_VIEWS: dict[WizardStep, Callable[..., HttpResponseBase]] = {
     view.step: view.as_view()
-    for view in (VlopseSelectionStep, QuestionsStep, ReviewStep, GenerateStep)
+    for view in (
+        VlopseSelectionStep,
+        QuestionsStep,
+        ReviewStep,
+        GenerateStep,
+        SubmitStep,
+    )
 }
 
 

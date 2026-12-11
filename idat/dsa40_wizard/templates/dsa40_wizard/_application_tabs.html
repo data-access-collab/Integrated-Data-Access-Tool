@@ -1,0 +1,81 @@
+{% comment %}
+  The generated applications (`application_previews`), one tab per platform.
+
+  Generate and Submit include it; `submit=True` adds the copy buttons and the
+  link to the platform's application. Arrow keys move between tabs.
+{% endcomment %}
+
+{% load i18n %}
+{% with total=application_previews|length %}
+  <div x-data="{ active: 0 }" x-id="['application']" class="flex flex-col gap-lg">
+    <div
+      role="tablist"
+      aria-label="{% translate "Applications" %}"
+      class="flex gap-2xs overflow-x-auto rounded-md bg-surface-muted p-2xs"
+      x-on:keydown.right.prevent="active = (active + 1) % {{ total }}; $nextTick(() => $el.children[active].focus())"
+      x-on:keydown.left.prevent="active = (active + {{ total }} - 1) % {{ total }}; $nextTick(() => $el.children[active].focus())"
+    >
+      {% for preview in application_previews %}
+        <button
+          type="button"
+          role="tab"
+          x-bind:id="$id('application', 'tab-{{ forloop.counter0 }}')"
+          x-bind:aria-controls="$id('application', 'panel-{{ forloop.counter0 }}')"
+          aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+          x-bind:aria-selected="(active === {{ forloop.counter0 }}).toString()"
+          {% if not forloop.first %}tabindex="-1"{% endif %}
+          x-bind:tabindex="active === {{ forloop.counter0 }} ? 0 : -1"
+          x-on:click="active = {{ forloop.counter0 }}"
+          x-bind:class="{ 'border-default bg-surface': active === {{ forloop.counter0 }}, 'border-transparent hover:bg-surface': active !== {{ forloop.counter0 }} }"
+          class="
+            flex min-w-max flex-1 cursor-pointer items-center justify-center gap-xs rounded-sm border px-sm py-xs focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus
+            {% if forloop.first %}border-default bg-surface{% else %}border-transparent{% endif %}
+          "
+        >
+          <c-platform-chip :name="preview.vlopse.name" :logo="preview.vlopse.logo" />
+          <span class="type-body-sm text-tertiary">
+            {% blocktranslate count counter=preview.fields|length %}{{ counter }} field{% plural %}{{ counter }} fields{% endblocktranslate %}
+          </span>
+        </button>
+      {% endfor %}
+    </div>
+
+    {% for preview in application_previews %}
+      <div
+        role="tabpanel"
+        x-bind:id="$id('application', 'panel-{{ forloop.counter0 }}')"
+        x-bind:aria-labelledby="$id('application', 'tab-{{ forloop.counter0 }}')"
+        {% if not forloop.first %}hidden{% endif %}
+        x-bind:hidden="active !== {{ forloop.counter0 }}"
+        class="flex flex-col gap-md rounded-lg border border-default bg-surface p-lg"
+      >
+        {% if submit and preview.vlopse.application_link %}
+          {% blocktranslate asvar open_label with name=preview.vlopse.name %}Open {{ name }} application{% endblocktranslate %}
+          <c-button
+            variant="secondary"
+            icon="external-link"
+            :label="open_label"
+            :href="preview.vlopse.application_link"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="self-start"
+          />
+        {% endif %}
+
+        {% for item in preview.fields %}
+          <c-wizard.generated-field
+            :number="forloop.counter"
+            :label="item.label"
+            :sources="item.sources"
+            :error="item.error"
+            copyable="{% if submit and item.value and not item.is_file %}true{% endif %}"
+          >{{ item.value|linebreaksbr }}</c-wizard.generated-field>
+        {% empty %}
+          <p class="type-body-md text-secondary">
+            {% translate "We can’t generate this application yet: none of its questions are linked to your answers." %}
+          </p>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+{% endwith %}

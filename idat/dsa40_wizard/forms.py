@@ -25,7 +25,7 @@ from idat.dsa40_form_handler.validation.mapping import (
     MappingValidationError,
     QuestionMapper,
 )
-from idat.dsa40_wizard.sections import SECTION_META
+from idat.dsa40_wizard.sections import SECTION_META, section_label
 from idat.vlopse.models import Vlopse
 
 if TYPE_CHECKING:
@@ -366,8 +366,7 @@ class QuestionsForm(forms.Form):
         Categories without questions are left out. Within a section, fields keep
         the order of form_questions.
 
-        Applies to DSAQuestions (Enter Details & Review) and VLOPSEQuestions
-        (previews in Generate).
+        Applies to DSAQuestions (Enter Details & Review).
         """
         # TODO: Order fields within a section explicitly (e.g. first name before
         #  email). Currently, they just follow form_questions, which follow the
@@ -389,7 +388,7 @@ class QuestionsForm(forms.Form):
             sections.append(
                 FormSection(
                     category=category,
-                    label=meta.label or QuestionCategory(category).label,
+                    label=section_label(category),
                     icon=meta.icon,
                     description=meta.description,
                     fields=fields[category],

@@ -5,12 +5,18 @@ from unittest import mock
 
 from django.test import SimpleTestCase, TestCase
 
-from idat.dsa40_form_handler.models import InputType, VLOPSEQuestion
+from idat.dsa40_form_handler.models import (
+    DSAQuestion,
+    InputType,
+    QuestionCategory,
+    VLOPSEQuestion,
+)
 from idat.dsa40_form_handler.tests.factories import VlopseQuestionFactory
 from idat.dsa40_form_handler.validation.config import VLOPSEConfiguration
 from idat.dsa40_wizard.services.preview import (
     build_application_preview,
     build_mapping_input,
+    describe_file,
     to_mapping_input_value,
 )
 from idat.vlopse.models import Vlopse
@@ -37,6 +43,13 @@ class MappingInputTests(SimpleTestCase):
         self.assertEqual(
             json.loads(to_mapping_input_value(meta, InputType.FILE_UPLOAD)), meta
         )
+
+    def test_file_answer_shows_its_name_and_size(self):
+        meta = {"name": "cv.pdf", "size": 2048, "type": "application/pdf"}
+        self.assertEqual(describe_file(json.dumps(meta)), "cv.pdf (2.0\xa0KB)")
+
+    def test_unreadable_file_answer_is_shown_as_is(self):
+        self.assertEqual(describe_file("not json"), "not json")
 
     def test_build_mapping_input_uses_each_questions_input_type(self):
         mapping_input = build_mapping_input(
@@ -84,29 +97,57 @@ class BuildApplicationPreviewTests(TestCase):
 
     def build(self, answers: dict):
         types = {"country": InputType.ISO_3166_1}
+        dsa_questions = {
+            "first-name": DSAQuestion(
+                key="first-name", text="First name", category=QuestionCategory.CONTACT
+            ),
+            "last-name": DSAQuestion(
+                key="last-name", text="Last name", category=QuestionCategory.CONTACT
+            ),
+            # "country" is unknown: its key stands in for it
+        }
         return build_application_preview(
-            self.vlopse, build_mapping_input(answers, types)
+            self.vlopse, build_mapping_input(answers, types), dsa_questions
         )
+
+    def values(self, preview) -> dict[str, str]:
+        return {f.key: f.value for f in preview.fields}
+
+    def errors(self, preview) -> dict[str, str]:
+        return {f.key: f.error for f in preview.fields if f.error}
 
     def test_answers_are_transformed_into_the_platforms_questions(self):
         preview = self.build(
             {"first-name": "Pirmin", "last-name": "Passugg", "country": "DE"}
         )
 
-        self.assertEqual(preview.form["m-name"].value(), "Pirmin Passugg")
-        self.assertEqual(preview.form["m-country"].value(), "DEU")
-        self.assertEqual(preview.mapping_errors, {})
+        self.assertEqual(
+            self.values(preview), {"m-name": "Pirmin Passugg", "m-country": "DEU"}
+        )
+        self.assertEqual(self.errors(preview), {})
 
     def test_unusable_answer_is_reported_with_the_question_text(self):
         preview = self.build(
             {"first-name": "Pirmin", "last-name": "Passugg", "country": "XX"}
         )
 
-        self.assertIsNone(preview.form["m-country"].value())
-        self.assertEqual(list(preview.mapping_errors), ["Country (ISO)"])
+        self.assertEqual(self.values(preview)["m-country"], "")
+        self.assertEqual(list(self.errors(preview)), ["m-country"])
 
     def test_unanswered_questions_are_empty_not_errors(self):
         preview = self.build({"first-name": None, "last-name": None, "country": None})
 
-        self.assertIsNone(preview.form["m-name"].value())
-        self.assertEqual(preview.mapping_errors, {})
+        self.assertEqual(self.values(preview), {"m-name": "", "m-country": ""})
+        self.assertEqual(self.errors(preview), {})
+
+    def test_fields_follow_the_mapping_order_and_name_their_sources(self):
+        preview = self.build({"first-name": "A", "last-name": "B", "country": "DE"})
+
+        contact = QuestionCategory.CONTACT.label
+        self.assertEqual(
+            [(f.key, f.sources) for f in preview.fields],
+            [
+                ("m-name", [(contact, "First name"), (contact, "Last name")]),
+                ("m-country", [("", "country")]),
+            ],
+        )
