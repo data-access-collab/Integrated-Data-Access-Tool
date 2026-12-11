@@ -4,6 +4,7 @@ import json
 from typing import TYPE_CHECKING
 
 import pytest
+from django.core.management import call_command
 from django.test import TestCase
 
 from idat.conftest import api_prefix
@@ -26,6 +27,10 @@ VALID_ANSWERS = {
 
 class FormTests(TestCase):
     fixtures = ["mastodon"]
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command("load_mappings", "mastodon")
 
     @pytest.mark.django_db
     def test_applicable_questions_for_known_vlopse(self):

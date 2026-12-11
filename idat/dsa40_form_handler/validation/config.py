@@ -1,10 +1,19 @@
+import json
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from pydantic import BaseModel
 
 from idat.dsa40_form_handler.schema import Condition, PlatformMapping  # noqa: TC001
 
+if TYPE_CHECKING:
+    from collections.abc import Iterable
+
 _VLOPSE_CONFIG_DIR = Path(__file__).parent.parent / "fixtures" / "vlopses"
+
+# Configs in the fixture directory that only exist for tests: skipped when loading
+# all configs, but can still be loaded by name (load_mappings mastodon).
+TEST_VLOPSES = ["mastodon", "myspace"]
 
 
 class VLOPSEConfiguration(BaseModel):
@@ -12,43 +21,26 @@ class VLOPSEConfiguration(BaseModel):
     conditions: dict[str, list[Condition]]
 
 
-# parsed configs by file name, with the file's modification time when parsed
-_loaded: dict[str, tuple[int, VLOPSEConfiguration]] = {}
+class FileConfigSource:
+    """The VLOPSE mapping configs as JSON files, one per VLOPSE: tiktok.json.
+    Currently without caching as it's only run on startup or during testing"""
 
+    def __init__(self, config_directory: Path | None = None) -> None:
+        self.directory = config_directory or _VLOPSE_CONFIG_DIR
 
-def _load_json(filename: str) -> VLOPSEConfiguration:
-    """The parsed config file. Parsed once and reused until the file changes
-    (modification time), so callers share it and must not modify it. Raises
-    FileNotFoundError if the file doesn't exist."""
-    path = _VLOPSE_CONFIG_DIR / filename
-    modified = path.stat().st_mtime_ns
-    if (loaded := _loaded.get(filename)) and loaded[0] == modified:
-        return loaded[1]
-    config = VLOPSEConfiguration.model_validate_json(path.read_text())
-    _loaded[filename] = (modified, config)
-    return config
+    def load(self, platform_name: str) -> dict[str, object]:
+        path = self.directory / _config_filename(platform_name)
+        with path.open() as f:
+            return json.load(f)
 
+    def ls(self) -> list[str]:
+        return [p.stem for p in self._files() if p.stem not in TEST_VLOPSES]
 
-def _write_json(filename: str, value: VLOPSEConfiguration) -> None:
-    _loaded.pop(filename, None)
-    path = _VLOPSE_CONFIG_DIR / filename
-    serialized = value.model_dump_json()
-    with path.open("w") as f:
-        f.write(serialized)
+    def _files(self) -> Iterable[Path]:
+        return sorted(self.directory.glob("*.json"))
 
 
 def _config_filename(platform_name: str) -> str:
     """The config file of a VLOPSE: its name in lowercase ("TikTok" -> tiktok.json),
     as the files are named, so the lookup also works on case-sensitive filesystems."""
     return f"{platform_name.lower()}.json"
-
-
-def get_vlopse_configuration_for(platform_name: str) -> VLOPSEConfiguration:
-    return _load_json(_config_filename(platform_name))
-
-
-def write_vlopse_configuration_for(
-    platform_name: str,
-    config: VLOPSEConfiguration,
-) -> None:
-    return _write_json(_config_filename(platform_name), config)
