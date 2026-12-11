@@ -5,7 +5,8 @@
       "operation": "join-space"
     },
     "Z2": "email-inst",
-    "Z3": "prev-experience"
+    "Z3": "prev-experience",
+    "Z4": "cv"
   },
   "conditions": {
     "email-inst": [

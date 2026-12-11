@@ -1,0 +1,44 @@
+- model: vlopse.Vlopse
+  pk: 2
+  fields:
+    name: myspace
+    platform_information: https://whatever.org/
+    account_required: False
+    modality: email
+- model: dsa40_form_handler.VLOPSEMappingConfiguration
+  pk: 2
+  fields:
+    vlopse: 2
+- model: dsa40_form_handler.VLOPSEQuestion
+  fields:
+    key: Z1
+    text: "Full name"
+    input_type: text
+    required: True
+    vlopse: 2
+- model: dsa40_form_handler.VLOPSEQuestion
+  fields:
+    key: Z2
+    text: eMail in your institution
+    input_type: text
+    required: False
+    vlopse: 2
+- model: dsa40_form_handler.VLOPSEQuestion
+  fields:
+    key: Z3
+    text: "Is this your first rodeo?"
+    input_type: selection
+    required: True
+    vlopse: 2
+    config:
+      type: selection
+      options:
+        - "Yes"
+        - "No"
+- model: dsa40_form_handler.VLOPSEQuestion
+  fields:
+    key: Z4
+    text: "Please upload your most recent cv"
+    input_type: file_upload
+    required: False
+    vlopse: 2

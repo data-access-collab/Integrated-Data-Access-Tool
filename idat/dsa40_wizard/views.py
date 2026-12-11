@@ -21,8 +21,7 @@ from django.views.decorators.vary import vary_on_headers
 from django.views.generic import TemplateView
 from django_htmx.http import push_url, replace_url
 
-from idat.dsa40_form_handler.services.questions import QuestionService
-from idat.dsa40_form_handler.validation.mapping import QuestionMapper
+from idat.dsa40_form_handler.services.form_engine import FormService
 from idat.dsa40_wizard.forms import (
     FormQuestion,
     QuestionsForm,
@@ -51,8 +50,10 @@ if typing.TYPE_CHECKING:
     from collections.abc import Callable
 
     from django import forms
+    from django.db.models import QuerySet
     from django.http.request import HttpRequest
 
+    from idat.dsa40_form_handler.validation.questionaire import Questionaire
     from idat.dsa40_wizard.services.preview import VlopseApplicationPreview
 
 
@@ -106,16 +107,17 @@ def get_steps_context(current_step: WizardStep) -> dict[str, Any]:
     }
 
 
+def build_questionaire(vlopse: QuerySet[Vlopse]) -> Questionaire:
+    """The questionaire of the selected VLOPSEs."""
+    return FormService().build_questionaire(vlopse)
+
+
 def get_mapped_vlopse_questions(vlopse_ids: list[int]) -> list[FormQuestion]:
     """The DSA questions the selected VLOPSEs map to, each required if at least one
     of them requires it.
     """
-    vlopses = Vlopse.objects.filter(id__in=vlopse_ids).values_list("name", flat=True)
-    mapper = QuestionMapper.from_vlopse_names(list(vlopses), QuestionService())
-    return [
-        FormQuestion(question, required)
-        for required, question in mapper.map_vlopse_to_unified()
-    ]
+    vlopses = Vlopse.objects.filter(id__in=vlopse_ids)
+    return build_questionaire(vlopses).form_questions()
 
 
 def has_vlopse_configs(state: WizardState) -> bool:
@@ -171,9 +173,18 @@ class WizardFormStep(View):
     state: WizardState
     can_save: bool = False
 
+    def vlopses(self) -> QuerySet[Vlopse]:
+        """The single selected VLOPSE, or None if multiple are selected."""
+
+        return Vlopse.objects.filter(pk__in=self.state["vlopses"])
+
+    def questionaire(self) -> Questionaire:
+        """The questionaire of the stored VLOPSE selection."""
+        return build_questionaire(self.vlopses())
+
     def form_questions(self) -> list[FormQuestion]:
         """The DSA questions of the stored VLOPSE selection."""
-        return get_mapped_vlopse_questions(self.state["vlopses"])
+        return self.questionaire().form_questions()
 
     def dispatch(self, request: HttpRequest, *args, **kwargs) -> HttpResponseBase:
         if is_save(request) and not self.can_save:
@@ -339,6 +350,7 @@ class VlopseSelectionStep(WizardFormStep):
     def update_state(self, form: forms.Form) -> None:
         """Update state in place and drop answers for deselected Vlopses."""
         vlopse_ids = [v.id for v in form.cleaned_data["vlopses"]]
+
         active_qs = {
             str(fq.question.key) for fq in get_mapped_vlopse_questions(vlopse_ids)
         }
@@ -463,12 +475,9 @@ class GenerateStep(ReviewStep):
     template_name = "dsa40_wizard/_generate.html"
 
     def get_step_context(self) -> dict[str, list[VlopseApplicationPreview]]:
-        input_types = {
-            fq.question.key: fq.question.input_type for fq in self.form_questions()
-        }
         return {
             "application_previews": build_application_previews(
-                self.state["vlopses"], self.state["answers"], input_types
+                self.questionaire(), self.state["answers"]
             )
         }
 

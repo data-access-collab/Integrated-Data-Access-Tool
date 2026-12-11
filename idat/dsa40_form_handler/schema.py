@@ -14,7 +14,7 @@ PlatformMapping = str | PlatformMappingComplex
 
 class Answer(BaseModel):
     question_id: str
-    value: str | None
+    value: str | list[str] | None
 
 
 class MappingResult(BaseModel):
@@ -23,12 +23,12 @@ class MappingResult(BaseModel):
 
 class MappedAnswer(MappingResult):
     type: Literal["result"] = "result"
-    value: str
+    value: str | None
 
 
 class ErrorDetails(BaseModel):
-    type: Literal["type_error", "value_error"]
-    loc: list[str]
+    type: Literal["type_error", "value_error", "transformation_error"]
+    loc: tuple[str, ...]
     message: str
 
 
