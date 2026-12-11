@@ -19,7 +19,7 @@ versions, documents and a timeline of what happened with the platform.
 
 Details: [code reference](../reference/code/applications.md).
 
-### States
+## States
 
 `states.py` describes the case's lifecycle as a state machine: the states (the nodes),
 the message types and case actions that move between them (the edges), and how a case's
@@ -136,7 +136,8 @@ On the case page, "Log message" opens the log dialog
 #### Backend
 
 - `service.log_communication()` is the only place that logs a message.
-- The log dialog POSTs to the case page (`AccessCaseOverview.post`)
+- The log dialog POSTs to `CaseLogMessage`, which returns to the Timeline (also
+  after an error, with the dialog open).
 
 ### Display
 
@@ -152,21 +153,54 @@ pages show:
 | `case_tone`         | `<c-badge>` tone of a case's state; a decided case is green while access stands (also after a rejected modification), red if refused |
 | `chip_status`       | `<c-platform-status-chip>` status of a case: its active application's state                                                          |
 
+## Sharing settings
+
+Each case has three flags, all off by default:
+
+- `allow_in_stats`: the case counts towards anonymised community statistics.
+- `allow_citation`: the collaboratory may cite the case, anonymised, in reports and
+  policy papers.
+- `allow_research`: the answers and the platform's correspondence may be used in
+  DSA40 research.
+
+Switching a flag off stops future use; it does not withdraw reports that are already
+published.
+
+The researcher sets the flags on the Sharing tab. "Apply these settings to all …"
+copies the saved flags to the other cases in the project.
+
+### Change history
+
+Every change to the flags is recorded in the audit log. In the admin, the access case
+list has an *Audit log* column; its *View* link lists the case's changes, newest
+first, with who changed which flag and when. *Only sharing settings* narrows the list
+to the entries that changed a flag, and *Download CSV* exports the entries shown, one
+row per changed field. Copying the settings to the project's other cases adds an entry
+to each of them. See [Audit log](core.md#audit-log).
+
 ## Routes
 
 Every view is limited to the project's owner
 (`ProjectOwnerRequiredMixin`, superusers see everything, others get 404):
 
-| URL                      | Name                | View                  | Shows                                                                                            |
-|--------------------------|---------------------|-----------------------|--------------------------------------------------------------------------------------------------|
-| `project/<pk>`           | `project_overview`  | `ProjectOverview`     | The project with a card per access case; shared answers, documents and reminders are scaffolding |
-| `case/<pk>`              | `case_overview`     | `AccessCaseOverview`  | One case; POST logs a message                                                                    |
-| `document/<pk>/download` | `document_download` | `DocumentDownload`    | One file version, as an attachment                                                               |
+| URL                       | Name                 | View               | Shows                                                                                            |
+|---------------------------|----------------------|--------------------|--------------------------------------------------------------------------------------------------|
+| `project/<pk>`            | `project_overview`   | `ProjectOverview`  | The project with a card per access case; shared answers, documents and reminders are scaffolding |
+| `case/<pk>`               | `case_overview`      | `CaseTimeline`     | One case, Timeline tab                                                                           |
+| `case/<pk>/documents`     | `case_documents`     | `CaseDocuments`    | Documents tab                                                                                    |
+| `case/<pk>/sharing`       | `case_sharing`       | `CaseSharing`      | Sharing tab; POST saves the sharing settings                                                     |
+| `case/<pk>/sharing/apply` | `case_sharing_apply` | `CaseSharingApply` | POST only: copies the settings to the project's other cases                                      |
+| `case/<pk>/reminders`     | `case_reminders`     | `CaseReminders`    | Reminders tab                                                                                    |
+| `case/<pk>/messages/log`  | `case_log_message`   | `CaseLogMessage`   | POST only: logs a message from the log dialog                                                    |
+| `document/<pk>/download`  | `document_download`  | `DocumentDownload` | One file version, as an attachment                                                               |
 
-The case page has four tabs, picked by `?tab=`:
+The case page has four tabs. Each is its own URL, view and template
+(`access_case/<tab>.html`, extending `access_case/base.html`) and loads only its own
+data; `CaseTabMixin` adds what the header, the tab bar and the log dialog need:
 
-| Tab                 | Shows                                                                                                                                      |
-|---------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
-| Timeline (default)  | The events, oldest first, and the expected decision; the project context card                                                              |
-| Documents           | The newest version of each uploaded file and of the application; with several versions, a dialog lists them all, each downloadable (files) |
-| Sharing, Reminders  | Scaffolding                                                                                                                                |
+| Tab                | Shows                                                                                                                                      |
+|--------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
+| Timeline (default) | The events, oldest first, and the expected decision; the project context card                                                              |
+| Documents          | The newest version of each uploaded file and of the application; with several versions, a dialog lists them all, each downloadable (files) |
+| Sharing            | The sharing settings (see Sharing settings), the staff review request (scaffolding) and a tip                                              |
+| Reminders          | Scaffolding                                                                                                                                |

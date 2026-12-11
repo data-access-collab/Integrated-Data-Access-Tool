@@ -1,7 +1,54 @@
+from __future__ import annotations
+
+from typing import ClassVar
+
 from django.contrib import admin
 
-from idat.core.audit import OwnerAccessLogMixin
-from idat.dsa40_applications.models import CaseEvent, Communication
+from idat.core.audit import IdatAuditlogMixin, OwnerAccessLogMixin
+from idat.dsa40_applications.models import (
+    AccessApplication,
+    AccessCase,
+    CaseEvent,
+    Communication,
+)
+
+
+class AccessApplicationInline(admin.TabularInline):
+    model = AccessApplication
+    extra = 0
+    readonly_fields = ["created_at"]
+
+    def has_add_permission(self, request, obj=None) -> bool:  # noqa: ANN001
+        return False
+
+    def has_change_permission(self, request, obj=None) -> bool:  # noqa: ANN001
+        return False
+
+    def has_delete_permission(self, request, obj=None) -> bool:  # noqa: ANN001
+        return False
+
+
+@admin.register(AccessCase)
+class AccessCaseAdmin(OwnerAccessLogMixin, IdatAuditlogMixin, admin.ModelAdmin):
+    owner_lookup = "project__owner"
+    auditlog_field_filters: ClassVar = {
+        "sharing": ("Only sharing settings", AccessCase.SHARING_FIELDS)
+    }
+
+    list_display = ["case", "project", "vlopse", "case_state"]
+    list_filter = ["vlopse"]
+    list_select_related = ["project", "vlopse"]
+    search_fields = ["project__title"]
+    readonly_fields = ["created_at", "updated_at"]
+    inlines = [AccessApplicationInline]
+
+    @admin.display(description="Case", ordering="pk")
+    def case(self, obj: AccessCase) -> str:
+        return f"Case {obj.pk}"
+
+    @admin.display(description="Case state")
+    def case_state(self, obj: AccessCase) -> str:
+        return obj.case_state.label
 
 
 class CommunicationInline(admin.StackedInline):

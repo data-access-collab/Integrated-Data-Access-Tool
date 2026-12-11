@@ -120,6 +120,7 @@
         <li><a class="text-link hover:underline" href="#link-row">Link Row</a></li>
         <li><a class="text-link hover:underline" href="#action-row">Action Row</a></li>
         <li><a class="text-link hover:underline" href="#empty-state">Empty State</a></li>
+        <li><a class="text-link hover:underline" href="#toast">Toast</a></li>
         <li class="mt-sm type-overline text-tertiary">Community, profile &amp; submission</li>
         <li><a class="text-link hover:underline" href="#vote-button">Vote Button</a></li>
         <li><a class="text-link hover:underline" href="#comment">Comment</a></li>
@@ -209,6 +210,7 @@
       {% include "dev/_section.html" with slug="link-row" title="Link Row" node="" tag="c-link-row" demo="dev/components/_link_row.html" %}
       {% include "dev/_section.html" with slug="action-row" title="Action Row" node="" tag="c-action-row" demo="dev/components/_action_row.html" %}
       {% include "dev/_section.html" with slug="empty-state" title="Empty State" node="41:1357" tag="c-empty-state" demo="dev/components/_empty_state.html" %}
+      {% include "dev/_section.html" with slug="toast" title="Toast" node="244:7656" tag="c-toast" demo="dev/components/_toast.html" %}
 
       {# Community, profile & submission #}
       {% include "dev/_section.html" with slug="vote-button" title="Vote Button" node="41:1229" tag="c-vote-button" demo="dev/components/_vote_button.html" %}
@@ -227,4 +229,6 @@
       {% include "dev/_section.html" with slug="legal-toc-item" title="Legal / TOC Item" node="314:1281" tag="c-legal.toc-item" demo="dev/components/_legal_toc_item.html" %}
     </main>
   </div>
+  {# toast region for the $toast demo (the app layout has its own) #}
+  {% include "partials/_toasts.html" %}
 {% endblock body %}

@@ -101,3 +101,20 @@ def log_communication(  # noqa: PLR0913 — keyword-only fields of the message
             application.state = state
             application.save(update_fields=["state"])
     return event
+
+
+def apply_sharing_settings_to_project(case: AccessCase) -> int:
+    """Copies the given case's sharing settings to all other project cases.
+
+    Returns:
+        The number of other cases updated.
+    """
+    values = {field: getattr(case, field) for field in AccessCase.SHARING_FIELDS}
+    other_cases = case.project.access_cases.exclude(pk=case.pk)
+    with transaction.atomic():
+        for c in other_cases:
+            for field, value in values.items():
+                setattr(c, field, value)
+            # Each case is saved on its own, so auditlog records the change.
+            c.save(update_fields=AccessCase.SHARING_FIELDS)
+    return len(other_cases)

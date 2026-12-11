@@ -1,0 +1,14 @@
+{% load i18n %}
+{# TODO: staff review request flow (no model yet) #}
+<section
+  class="flex w-full flex-col gap-1 rounded-lg border border-default bg-surface p-lg"
+  aria-labelledby="staff-review-heading"
+>
+  <h2 id="staff-review-heading" class="type-title-lg text-primary">{% translate "Staff review" %}</h2>
+  <p class="type-body-md text-secondary">
+    {% translate "Stuck or unsure how to answer the platform? Ask DSA40 staff to look at this case. They can open it and comment, but never change your answers or the status." %}
+  </p>
+  <div class="pt-sm">
+    <c-button variant="secondary" label="{% translate 'Request staff review' %}" disabled />
+  </div>
+</section>

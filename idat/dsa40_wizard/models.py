@@ -20,6 +20,8 @@ class WizardInfo(models.Model):
 
         INFO = "info", "Info (blue)"
         INSIGHT = "insight", "Insight (yellow)"
+        TIP = "tip", "Tip (green)"
+        WARNING = "warning", "Warning (amber)"
         DANGER = "danger", "Danger (red)"
         NEUTRAL = "neutral", "Neutral (grey)"
 

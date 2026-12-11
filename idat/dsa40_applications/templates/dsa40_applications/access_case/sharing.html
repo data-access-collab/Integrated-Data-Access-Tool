@@ -1,0 +1,27 @@
+{% extends "dsa40_applications/access_case/base.html" %}
+
+{% comment %}
+  Sharing tab of the access case (CaseSharing).
+  Context: case, project, form (CaseSettingsForm)
+{% endcomment %}
+
+{% load i18n %}
+
+{% block tab %}
+  <div class="flex flex-col items-start gap-lg lg:flex-row">
+    <div class="flex w-full min-w-0 flex-1 flex-col gap-lg">
+      {% include "dsa40_applications/access_case/partials/_sharing_card.html" %}
+
+      {# Staff review not yet added #}
+      {# include "dsa40_applications/access_case/partials/_staff_review_card.html" #}
+    </div>
+
+    <div class="flex w-full shrink-0 flex-col gap-md lg:w-85">
+      <c-help.insight-card
+        tone="tip"
+        eyebrow="{% translate 'Tip' %}"
+        body="{% translate 'Anonymised reply times and reasons show how platforms really handle Art. 40 requests — and help spot unfair rejections.' %}"
+      />
+    </div>
+  </div>
+{% endblock tab %}

@@ -27,6 +27,25 @@ changed or deleted what. Entries are in the admin under *Auditlog*.
 - **Access:** opening an object someone else owns writes an `access` entry
   (`audit.log_foreign_access`), e.g. a superuser viewing another user's project.
 
+### Reading an object's history
+
+The *Auditlog* admin lists all entries and can filter them by model. An admin view
+that adds `IdatAuditlogMixin` (`audit.py`) also gets an *Audit log* column and an
+*Audit log* button next to *History* on the change form. Both open one object's
+entries, newest first, with a *Download CSV* link (one row per changed field).
+`auditlog_field_filters` adds links/filters that keep only the entries that
+changed certain fields, e.g. on `AccessCaseAdmin`:
+
+```python
+auditlog_field_filters = {
+    "sharing": ("Only sharing settings", AccessCase.SHARING_FIELDS)
+}
+```
+
+This differs from the admin's own *History* button, which only shows edits made in the
+admin. With `OwnerAccessLogMixin`, opening someone else's object history is logged as
+access too.
+
 ### Wiring up
 
 - **A new model:** add it to `AUDITLOG_INCLUDE_TRACKING_MODELS`, excluding or
