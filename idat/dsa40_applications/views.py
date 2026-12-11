@@ -17,6 +17,7 @@ from idat.dsa40_applications.models import (
     AccessCase,
     ResearchProject,
     VersionedUploadedFile,
+    VLOPSEAnswer,
 )
 
 if TYPE_CHECKING:
@@ -119,22 +120,31 @@ class AccessCaseOverview(ProjectOwnerRequiredMixin, DetailView):
     def case_files(self) -> list[VersionedUploadedFile]:
         """The newest version of each file uploaded to the case's applications, by
         name; ``document.history`` holds all its versions, newest first."""
-        files = (
+        # Consider only checking most recent application for relevant names
+        case = self.object
+        used_names = VLOPSEAnswer.objects.filter(
+            application__access_case=case, file__isnull=False
+        ).values("file__name")
+
+        versions = (
             VersionedUploadedFile.objects.filter(
-                vlopse_answer__application__access_case=self.object
+                project_id=case.project_id, name__in=used_names
             )
             .select_related("creator")
-            .order_by("-version")
+            # Sorting in query
+            .order_by("name", "-version")
         )
-        history: defaultdict[int, list[VersionedUploadedFile]] = defaultdict(list)
-        for file in files:
-            history[file.vlopse_answer_id].append(file)
-        file_documents = []
-        for versions in history.values():
-            newest = versions[0]
-            newest.history = versions
-            file_documents.append(newest)
-        return sorted(file_documents, key=lambda document: document.name)
+
+        history = defaultdict(list)
+        for version in versions:
+            history[version.name].append(version)
+
+        files = []
+        for series in history.values():
+            newest = series[0]
+            newest.history = series  # newest first
+            files.append(newest)
+        return files
 
 
 class DocumentDownload(ProjectOwnerRequiredMixin, SingleObjectMixin, View):
