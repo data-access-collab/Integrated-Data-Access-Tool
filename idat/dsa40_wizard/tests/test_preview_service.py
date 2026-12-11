@@ -68,6 +68,7 @@ class BuildApplicationPreviewTests(TestCase):
         assert model.mappings.count() == 2
 
     def build(self, answers: dict):
+        # TODO: das anpassen
         types = {"country": InputType.ISO_3166_1}
         mapping_input = build_mapping_input(answers, types)
 
