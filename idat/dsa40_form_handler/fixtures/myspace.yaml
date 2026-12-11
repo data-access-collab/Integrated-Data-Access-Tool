@@ -5,6 +5,10 @@
     platform_information: https://whatever.org/
     account_required: False
     modality: email
+- model: dsa40_form_handler.VLOPSEMappingConfiguration
+  pk: 2
+  fields:
+    vlopse: 2
 - model: dsa40_form_handler.VLOPSEQuestion
   fields:
     key: Z1

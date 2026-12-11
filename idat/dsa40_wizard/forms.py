@@ -57,14 +57,11 @@ config_service = ConfigService()
 
 
 def has_mapping(vlopse: Vlopse) -> bool:
-    """Whether the VLOPSE's questions can be mapped. One without logs a warning, so
-    its configuration gets fixed."""
-    try:
-        config_service.read_from_file(vlopse.name)
-    except FileNotFoundError:
-        logger.warning("VLOPSE %s has no question mapping.", vlopse.name)
-        return False
-    return True
+    """Whether the VLOPSE's questions can be mapped, i.e. it has a mapping
+    configuration in the database. Configurations are loaded from the JSON files
+    with `manage.py load_mappings` (in dev also `load_mappings mastodon`, which
+    is skipped by default)."""
+    return hasattr(vlopse, "configuration")
 
 
 class PlatformGroup(NamedTuple):
