@@ -22,10 +22,11 @@ from idat.dsa40_form_handler.validation.transform import (
     AnswerTransformer,
 )
 from idat.dsa40_wizard.forms import FormQuestion
-from idat.vlopse.models import Vlopse
 
 if TYPE_CHECKING:
     from django.db.models import QuerySet
+
+    from idat.vlopse.models import Vlopse
 
 
 @dataclass(frozen=True, slots=True)
@@ -120,7 +121,7 @@ class FormService:
             for question in VLOPSEQuestion.objects.filter(vlopse__in=vlopse_qs)
         }
         mapper = QuestionMapper(
-            self.config_service.read_mappings(vlopse_qs),
+            self.config_service.load_mapping(vlopse_qs),
             {key: question.required for key, question in targets.items()},
         )
         return Questionnaire(
@@ -140,6 +141,7 @@ class FormService:
         # questions. Partially answered questions are passed through so transformer can
         #  then fail.
         answered = answers
+        configs = self.config_service.load(questionaire.vlopse)
         result = {}
         for vlopse_name in questionnaire.vlopse:
             vlopse = Vlopse.objects.get(name=vlopse_name)
