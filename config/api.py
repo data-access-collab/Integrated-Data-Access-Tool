@@ -43,7 +43,7 @@ def retrieve_health(request: HttpRequest) -> HealthOut:
     # TODO: readd validation when loading from db
     vlopses = Vlopse.objects.all()
     config_service = ConfigService()
-    config_service.read_mappings(vlopses)
+    config_service.load_mapping(vlopses)
     mapping_status = Status.OK
 
     return HealthOut(
