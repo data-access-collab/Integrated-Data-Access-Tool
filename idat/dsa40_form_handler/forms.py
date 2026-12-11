@@ -4,9 +4,9 @@ from django.db import transaction
 from django.forms import JSONField, ModelForm, ValidationError
 
 from idat.dsa40_form_handler.models import (
-    Condition,
-    MappingRule,
-    VLOPSEMappingConfiguration,
+        Condition,
+        MappingRule,
+        VLOPSEMappingConfiguration
 )
 
 RULE_FORMAT = '{"tgt": "src", "tgt2": {"operation": "...", "src": "..." | [...]}}'
