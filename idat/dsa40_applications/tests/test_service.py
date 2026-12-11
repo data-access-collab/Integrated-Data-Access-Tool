@@ -3,11 +3,24 @@ from __future__ import annotations
 import datetime
 
 import pytest
+from django.core.management import call_command
+from django.test import TestCase
 from django.utils import timezone
 
-from idat.dsa40_applications.models import AccessApplication, AccessCase, Communication
-from idat.dsa40_applications.service import log_communication
+from idat.dsa40_applications.models import (
+    AccessApplication,
+    AccessCase,
+    Communication,
+)
+from idat.dsa40_applications.service import (
+    create_research_project,
+    log_communication,
+)
+from idat.dsa40_applications.states import CaseState
 from idat.dsa40_applications.tests.factories import AccessCaseFactory
+from idat.dsa40_wizard.state import WizardState
+from idat.users.tests.factories import UserFactory
+from idat.vlopse.models import Vlopse
 
 pytestmark = pytest.mark.django_db
 
@@ -142,3 +155,79 @@ class TestLogCommunication:
             log(case, Received.GRANT)
 
         assert not case.events.exists()
+
+
+class CreateAccessApplicationTests(TestCase):
+    fixtures = ["mastodon", "myspace"]
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command("load_mappings", "mastodon")
+        call_command("load_mappings", "myspace")
+        cls.user = UserFactory.create()
+        cls.mastodon = Vlopse.objects.get(name="mastodon")
+        cls.myspace = Vlopse.objects.get(name="myspace")
+
+    def state_and_user(self, **kwargs) -> dict:
+        return {
+            "state": WizardState(
+                wizard_id="draft-1",
+                vlopses=[self.mastodon.pk, self.myspace.pk],
+                answers=kwargs.get(
+                    "answers",
+                    {
+                        "email-inst": "a@x.org",
+                        "first-name": "Pirmin",
+                        "last-name": "Passugg",
+                        "prev-experience": "",
+                        "org-addr-country": "CH",
+                        "data-acc-start": "1999-01-01",
+                        "data-acc-end": "2022-01-01",
+                        "cv": None,
+                    },
+                ),
+            ),
+            "owner": self.user,
+        }
+
+    @pytest.mark.skip(reason="Not implemented yet")
+    def test_project_creates_an_application_draft_for_each_vlopse(self):
+        project = create_research_project(**self.state_and_user())
+        assert project.owner == self.user
+        assert [
+            (p.vlopse.name, p.case_state)
+            for p in project.access_cases.order_by("vlopse__name")
+        ] == [("mastodon", CaseState.DRAFT), ("myspace", CaseState.DRAFT)]
+
+    @pytest.mark.skip(reason="Not implemented yet")
+    def test_store_shared_answers(self):
+        project = create_research_project(**self.state_and_user())
+
+        shared = {a.question.key: a.value for a in project.dsa_answers.all()}
+        assert shared["email-inst"] == "a@x.org"
+        assert shared["first-name"] == "Pirmin"
+        assert shared["last-name"] == "Passugg"
+
+    @pytest.mark.skip(reason="Not implemented yet")
+    def test_store_transformed_answers_for_each(self):
+
+        project = create_research_project(**self.state_and_user())
+
+        mastodon_answers = {
+            answer.question.key: answer.value
+            for answer in project.access_cases.get(vlopse=self.mastodon)
+            .applications.get()
+            .answers.all()
+        }
+        assert mastodon_answers == {
+            "test1": "Pirmin Passugg",
+            "test2": "a@x.org",
+            "test7": "",
+        }
+        myspace_answers = {
+            answer.question.key: answer.value
+            for answer in project.access_cases.get(vlopse=self.myspace)
+            .applications.get()
+            .answers.all()
+        }
+        assert myspace_answers == {"Z1": "Pirmin Passugg", "Z2": "a@x.org", "test7": ""}
