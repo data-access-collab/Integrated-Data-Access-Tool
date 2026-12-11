@@ -1,9 +1,14 @@
+from typing import TYPE_CHECKING
+
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import BooleanField, CharField, TextField, URLField
 from django.utils.translation import gettext_lazy as _
 
 from idat.core.icons import icons
+
+if TYPE_CHECKING:
+    from idat.dsa40_form_handler.models import VLOPSEMappingConfiguration
 
 
 def validate_icon_name(name: str) -> None:
@@ -22,6 +27,8 @@ class Vlopse(models.Model):
     Top Level Configuration object for a
     Very Large Online Platforms and Search Engines (VLOPSE)
     """
+
+    configuration: VLOPSEMappingConfiguration
 
     class ApplicationModality(models.TextChoices):
         UNKNOWN = "unknown", _("Unknown")

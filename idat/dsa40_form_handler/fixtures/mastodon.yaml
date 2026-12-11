@@ -6,6 +6,10 @@
     account_required: False
     application_link: https://joinmastodon.org/hosting
     modality: form
+- model: dsa40_form_handler.VLOPSEMappingConfiguration
+  pk: 1
+  fields:
+    vlopse: 1
 - model: dsa40_form_handler.VLOPSEQuestion
   fields:
     key: test1
