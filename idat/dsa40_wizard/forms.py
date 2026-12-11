@@ -20,11 +20,7 @@ from idat.dsa40_form_handler.models import (
     QuestionCategory,
     VLOPSEQuestion,
 )
-from idat.dsa40_form_handler.services.questions import QuestionService
-from idat.dsa40_form_handler.validation.mapping import (
-    MappingValidationError,
-    QuestionMapper,
-)
+from idat.dsa40_form_handler.services.config_store import ConfigService
 from idat.dsa40_wizard.sections import SECTION_META
 from idat.vlopse.models import Vlopse
 
@@ -57,14 +53,15 @@ CLIENT_FILE_TYPES = {
 }
 DEFAULT_CLIENT_FILE_TYPES = (".pdf", ".docx")
 SHA256_RE = re.compile(r"[0-9a-f]{64}")
+config_service = ConfigService()
 
 
 def has_mapping(vlopse: Vlopse) -> bool:
     """Whether the VLOPSE's questions can be mapped. One without logs a warning, so
     its configuration gets fixed."""
     try:
-        QuestionMapper.from_vlopse_names([vlopse.name], QuestionService())
-    except MappingValidationError:
+        config_service.read_from_file(vlopse.name)
+    except FileNotFoundError:
         logger.warning("VLOPSE %s has no question mapping.", vlopse.name)
         return False
     return True

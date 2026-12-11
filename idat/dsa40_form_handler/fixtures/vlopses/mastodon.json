@@ -1,25 +1,25 @@
 {
   "mappings": {
-    "X1": {
+    "test1": {
       "src": ["first-name", "last-name"],
       "operation": "join-space"
     },
-    "X2": "email-inst",
-    "X3": {
+    "test2": "email-inst",
+    "test3": {
       "src": "org-addr-country",
       "operation": "make-iso"
     },
-    "X4": "data-acc-start",
-    "X5": "data-acc-end",
-    "X6": "cv",
-    "X7": "prev-experience"
+    "test4": "data-acc-start",
+    "test5": "data-acc-end",
+    "test6": "cv",
+    "test7": "prev-experience"
   },
   "conditions": {
     "data-acc-end": [
       {
         "question_id": "data-acc-start",
         "operator": "eq",
-        "value": "01-07-1992"
+        "value": "1992-07-01"
       }
     ]
   }

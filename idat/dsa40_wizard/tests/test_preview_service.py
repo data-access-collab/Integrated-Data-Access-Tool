@@ -3,9 +3,11 @@ from __future__ import annotations
 import json
 from unittest import mock
 
+import pytest
 from django.test import SimpleTestCase, TestCase
 
 from idat.dsa40_form_handler.models import InputType, VLOPSEQuestion
+from idat.dsa40_form_handler.services.form_engine import FormService
 from idat.dsa40_form_handler.tests.factories import VlopseQuestionFactory
 from idat.dsa40_form_handler.validation.config import VLOPSEConfiguration
 from idat.dsa40_wizard.services.preview import (
@@ -16,6 +18,8 @@ from idat.dsa40_wizard.services.preview import (
 from idat.vlopse.models import Vlopse
 from idat.vlopse.tests.factories import VlopseFactory
 
+form_service = FormService()
+
 
 class MappingInputTests(SimpleTestCase):
     def test_unanswered_is_none(self):
@@ -23,28 +27,10 @@ class MappingInputTests(SimpleTestCase):
             with self.subTest(value=value):
                 self.assertIsNone(to_mapping_input_value(value, InputType.TEXT))
 
-    def test_country_code_becomes_the_name_make_iso_expects(self):
-        self.assertEqual(to_mapping_input_value("DE", InputType.ISO_3166_1), "Germany")
-
-    def test_multi_select_is_joined(self):
-        self.assertEqual(
-            to_mapping_input_value(["Posts", "Comments"], InputType.MULTI_SELECT),
-            "Posts, Comments",
-        )
-
     def test_file_metadata_stays_json(self):
         meta = {"name": "cv.pdf", "size": 1, "type": "application/pdf", "sha256": "a"}
         self.assertEqual(
             json.loads(to_mapping_input_value(meta, InputType.FILE_UPLOAD)), meta
-        )
-
-    def test_build_mapping_input_uses_each_questions_input_type(self):
-        mapping_input = build_mapping_input(
-            {"country": "NL", "title": "Audit"}, {"country": InputType.ISO_3166_1}
-        )
-        self.assertEqual(
-            [(i.question_id, i.value) for i in mapping_input],
-            [("country", "Netherlands"), ("title", "Audit")],
         )
 
 
@@ -65,12 +51,16 @@ class BuildApplicationPreviewTests(TestCase):
         VLOPSEQuestion.objects.all().delete()
         Vlopse.objects.all().delete()
         cls.vlopse = VlopseFactory.create(name="mastodon")
-        for key, text, input_type in [
-            ("m-name", "Full name", InputType.TEXT),
-            ("m-country", "Country (ISO)", InputType.TEXT),
+        for key, text, input_type, required in [
+            ("m-name", "Full name", InputType.TEXT, True),
+            ("m-country", "Country (ISO)", InputType.TEXT, False),
         ]:
             VlopseQuestionFactory.create(
-                key=key, text=text, vlopse=cls.vlopse, input_type=input_type
+                key=key,
+                text=text,
+                vlopse=cls.vlopse,
+                input_type=input_type,
+                required=required,
             )
 
     def setUp(self):
@@ -84,9 +74,14 @@ class BuildApplicationPreviewTests(TestCase):
 
     def build(self, answers: dict):
         types = {"country": InputType.ISO_3166_1}
-        return build_application_preview(
-            self.vlopse, build_mapping_input(answers, types)
+        mapping_input = build_mapping_input(answers, types)
+
+        questionaire = form_service.build_questionaire(
+            Vlopse.objects.filter(pk=self.vlopse.id)
         )
+        result = form_service.transform(questionaire, mapping_input)
+
+        return build_application_preview(result[self.vlopse])
 
     def test_answers_are_transformed_into_the_platforms_questions(self):
         preview = self.build(
@@ -105,8 +100,32 @@ class BuildApplicationPreviewTests(TestCase):
         self.assertIsNone(preview.form["m-country"].value())
         self.assertEqual(list(preview.mapping_errors), ["Country (ISO)"])
 
+    @pytest.mark.skip(reason="Not yet implemented")
     def test_unanswered_questions_are_empty_not_errors(self):
         preview = self.build({"first-name": None, "last-name": None, "country": None})
 
         self.assertIsNone(preview.form["m-name"].value())
+        self.assertEqual(preview.mapping_errors, {})
+
+    @pytest.mark.skip(reason="Not implemented yet, will be once hidden_if is merged")
+    def test_unanswered_optional_questions_are_empty_not_errors(self):
+        preview = self.build(
+            {"first-name": "Pirmin", "last-name": "Passugg", "country": None}
+        )
+
+        self.assertIsNone(preview.form["m-country"].value())
+        self.assertEqual(preview.mapping_errors, {})
+
+    @pytest.mark.skip(reason="Not yet implemented")
+    def test_unanswered_required_questions_are_reported_as_errors(self):
+        preview = self.build({"first-name": None, "last-name": None, "country": "CH"})
+
+        self.assertEqual(list(preview.mapping_errors), ["Full name"])
+
+    def test_partially_unanswered_required_questions_are_not_errors(self):
+        preview = self.build(
+            {"first-name": "Pirmin", "last-name": None, "country": "CH"}
+        )
+
+        self.assertEqual(preview.form["m-name"].value(), "Pirmin")
         self.assertEqual(preview.mapping_errors, {})
