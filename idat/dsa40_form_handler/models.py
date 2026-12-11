@@ -1,5 +1,5 @@
 from django.db import models
-from django.db.models import BooleanField, CharField, JSONField, TextField
+from django.db.models import BooleanField, CharField, JSONField, QuerySet, TextField
 
 from idat.dsa40_form_handler.form_field_types import ConstraintConfig, config_adapter
 from idat.vlopse.models import Vlopse
@@ -87,3 +87,50 @@ class DSAQuestion(models.Model):
             return None
         c = self.config
         return config_adapter.validate_python(c)
+
+
+class VLOPSEMappingConfiguration(models.Model):
+    vlopse = models.OneToOneField(
+        Vlopse,
+        on_delete=models.CASCADE,
+        primary_key=True,
+        related_name="configuration",
+    )
+
+    def __str__(self) -> str:
+        name = self.vlopse.name
+        n_rules = self.mappings.count()
+        n_conds = self.conditions.count()
+        return f"Config({name}, {n_rules} rule(s), {n_conds} condition(s))"
+
+    @property
+    def mappings(self) -> QuerySet[MappingRule]:
+        return self.mappingrule_set.all()
+
+    @property
+    def conditions(self) -> QuerySet[Condition]:
+        return self.condition_set.all()
+
+
+class Condition(models.Model):
+    configuration = models.ForeignKey(
+        VLOPSEMappingConfiguration, on_delete=models.CASCADE
+    )
+    applies_if = models.JSONField(default=dict, blank=True)
+    target = CharField(max_length=256)
+
+    def __str__(self) -> str:
+        return "Condition"
+
+
+class MappingRule(models.Model):
+    configuration = models.ForeignKey(
+        VLOPSEMappingConfiguration,
+        on_delete=models.CASCADE,
+    )
+    target = CharField(max_length=256)
+    operation = models.CharField(max_length=64, default="id")
+    args = models.JSONField(default=list, blank=True)
+
+    def __str__(self) -> str:
+        return f"{self.operation}({self.args}) -> {self.target}"
