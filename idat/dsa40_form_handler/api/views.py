@@ -247,4 +247,4 @@ def get_conditions(
     vlopse: list[str] = Query(...),  # noqa: B008
 ) -> Mapping[str, list[Condition]]:
     selected_vlopses = get_vlopse_or_322(vlopse)
-    return config_service.read_conditions(selected_vlopses)
+    return config_service.load_conditions(selected_vlopses)
