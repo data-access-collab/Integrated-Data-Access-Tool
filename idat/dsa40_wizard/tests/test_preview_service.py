@@ -103,6 +103,19 @@ class BuildApplicationPreviewTests(TestCase):
         self.assertEqual(preview.form["m-name"].value(), "Pirmin Passugg")
         self.assertEqual(preview.form["m-country"].value(), "DEU")
 
+    def test_question_show_when_hid_sends_its_when_hidden_value(self):
+        # not asked: the platform receives the question's when_hidden ("CH"),
+        # transformed like an answer
+        mapping_input = build_mapping_input(
+            {"first-name": "Pirmin", "last-name": "Passugg", "country": "DE"},
+            {"country": InputType.ISO_3166_1},
+            {"country": "CH"},
+        )
+        preview = build_application_preview(self.vlopse, mapping_input)
+
+        self.assertEqual(preview.mapping_errors, {})
+        self.assertEqual(preview.form["m-country"].value(), "CHE")
+
     def test_unusable_answer_is_reported_with_the_question_text(self):
         preview = self.build(
             {"first-name": "Pirmin", "last-name": "Passugg", "country": "XX"}

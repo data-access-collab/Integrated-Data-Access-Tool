@@ -1,4 +1,396 @@
 {
-  "mappings": {},
-  "conditions": {}
+  "mappings": {
+    "G2": {
+      "src": [],
+      "operation": "set-value",
+      "value": "New Research Program Application"
+    },
+    "G3": {
+      "src": [
+        "first-name",
+        "middle-name",
+        "last-name"
+      ],
+      "operation": "join-space"
+    },
+    "G4": "org-name",
+    "G5": {
+      "src": "org-type",
+      "operation": "map-options",
+      "value_map": {
+        "Academic (universities, colleges)": "Academic Institution",
+        "Independent research institute": "Independent Research Organization",
+        "Independent research lab": "Independent Research Organization",
+        "Government research body": "Government Affiliated Research Organization",
+        "Government agency": "Government Affiliated Research Organization",
+        "Intergovernmental agency": "Other [free form]",
+        "Nonprofit /NGO": "Non-Profit Organization / Charity / NGO",
+        "Other": "Other [free form]"
+      }
+    },
+    "G6": "org-website",
+    "G7": {
+      "src": [
+        "org-addr-street",
+        "org-addr-city",
+        "org-addr-postcode",
+        "org-addr-state",
+        "org-addr-country"
+      ],
+      "operation": "join-comma"
+    },
+    "G8": "email-inst",
+    "G9": "org-evidence",
+    "G10": {
+      "src": "org-addr-country",
+      "operation": "map-options",
+      "value_map": {
+        "AT": "Austria",
+        "BE": "Belgium",
+        "BG": "Bulgaria",
+        "HR": "Croatia",
+        "CY": "Cyprus",
+        "CZ": "Czechia",
+        "DK": "Denmark",
+        "EE": "Estonia",
+        "FI": "Finland",
+        "FR": "France",
+        "DE": "Germany",
+        "GR": "Greece",
+        "HU": "Hungary",
+        "IE": "Ireland",
+        "IT": "Italy",
+        "LV": "Latvia",
+        "LT": "Lithuania",
+        "LU": "Luxembourg",
+        "MT": "Malta",
+        "NL": "Netherlands",
+        "PL": "Poland",
+        "PT": "Portugal",
+        "RO": "Romania",
+        "SK": "Slovakia",
+        "SI": "Slovenia",
+        "ES": "Spain",
+        "SE": "Sweden",
+        "IS": "Iceland",
+        "LI": "Liechtenstein",
+        "NO": "Norway",
+        "*": "* None of the below *"
+      }
+    },
+    "G11": {
+      "src": [
+        "org-role",
+        "org-role-other"
+      ],
+      "operation": "or-other"
+    },
+    "G12": "research-title",
+    "G13": "research-start",
+    "G14": "research-end",
+    "G15": "research-publication-date",
+    "G16": "collab-binary",
+    "G17": {
+      "src": "collab-list",
+      "operation": "join-semicolon",
+      "item_fields": [
+        "collab-organisation"
+      ]
+    },
+    "G18": {
+      "src": [
+        "research-question",
+        "research-method",
+        "research-timeline",
+        "data-requested"
+      ],
+      "operation": "make-report"
+    },
+    "G19": "research-summary-file",
+    "G20": {
+      "src": [
+        "data-requested",
+        "data-necprop"
+      ],
+      "operation": "make-report"
+    },
+    "G21": {
+      "src": "research-sysrisk-selection",
+      "operation": "map-options",
+      "value_map": {
+        "Illegal content": "Illegal content: dissemination of illegal content such as child sexual abuse material or illegal hate speech or other types of misuse of services for criminal offences, and the conduct of illegal activities, such as the sale of products or services prohibited by law, including dangerous or counterfeit products, or illegally-traded animals.",
+        "↳ Illegal or unsafe products": "Illegal content: dissemination of illegal content such as child sexual abuse material or illegal hate speech or other types of misuse of services for criminal offences, and the conduct of illegal activities, such as the sale of products or services prohibited by law, including dangerous or counterfeit products, or illegally-traded animals.",
+        "Fundamental rights": "Fundamental rights: actual or foreseeable impact on the exercise of fundamental rights, including but not limited to human dignity, freedom of expression and of information, including media freedom and pluralism, the right to private life, data protection, the right to non-discrimination, the rights of the child and consumer protection.",
+        "↳ Discrimination\tDiscrimination": "Fundamental rights: actual or foreseeable impact on the exercise of fundamental rights, including but not limited to human dignity, freedom of expression and of information, including media freedom and pluralism, the right to private life, data protection, the right to non-discrimination, the rights of the child and consumer protection.",
+        "↳ Consumer protection": "Fundamental rights: actual or foreseeable impact on the exercise of fundamental rights, including but not limited to human dignity, freedom of expression and of information, including media freedom and pluralism, the right to private life, data protection, the right to non-discrimination, the rights of the child and consumer protection.",
+        "↳ Market distortion": "Fundamental rights: actual or foreseeable impact on the exercise of fundamental rights, including but not limited to human dignity, freedom of expression and of information, including media freedom and pluralism, the right to private life, data protection, the right to non-discrimination, the rights of the child and consumer protection.",
+        "Public health": "Public health: concerns relating to the design, functioning or use, including through manipulation, of very large online platforms and of very large online search engines with an actual or foreseeable negative effect on the protection of public health, minors and serious negative consequences to a person's physical and mental well-being, or on gender-based violence.",
+        "↳ Health misinformation": "Public health: concerns relating to the design, functioning or use, including through manipulation, of very large online platforms and of very large online search engines with an actual or foreseeable negative effect on the protection of public health, minors and serious negative consequences to a person's physical and mental well-being, or on gender-based violence.",
+        "Political processes": "Political processes: actual or foreseeable negative effects on democratic processes, civic discourse and electoral processes, as well as public security.",
+        "↳ Electoral / civic misinformation": "Political processes: actual or foreseeable negative effects on democratic processes, civic discourse and electoral processes, as well as public security.",
+        "Other": ""
+      }
+    },
+    "G22": "research-sysrisk",
+    "G23": {
+      "src": "funding-type",
+      "operation": "map-options",
+      "value_map": {
+        "Self-funded (i.e., by you or your organization),": "Self-funded (i.e., by your organization)",
+        "Academic Institutions": "Other third parties (besides your own organization)",
+        "Research institutions": "Other third parties (besides your own organization)",
+        "Governmental Institutions": "Government agencies",
+        "Commercial interests": "Private sector organizations",
+        "Non-profit entities": "Other third parties (besides your own organization)",
+        "Philanthropies": "Other third parties (besides your own organization)",
+        "Other third parties": "Other third parties (besides your own organization)"
+      }
+    },
+    "G24a": {
+      "src": "funding-sources",
+      "operation": "GOOGLE-gov-funding",
+      "value_map": {
+        "Self-funded (i.e., by you or your organization),": "Self-funded (i.e., by your organization)",
+        "Academic Institutions": "Other third parties (besides your own organization)",
+        "Research institutions": "Other third parties (besides your own organization)",
+        "Governmental Institutions": "Government agencies",
+        "Commercial interests": "Private sector organizations",
+        "Non-profit entities": "Other third parties (besides your own organization)",
+        "Philanthropies": "Other third parties (besides your own organization)",
+        "Other third parties": "Other third parties (besides your own organization)"
+      },
+      "item_fields": [
+        "funding-type",
+        "funding-source-name"
+      ]
+    },
+    "G24b": {
+      "src": "funding-sources",
+      "operation": "GOOGLE-priv-funding",
+      "value_map": {
+        "Self-funded (i.e., by you or your organization),": "Self-funded (i.e., by your organization)",
+        "Academic Institutions": "Other third parties (besides your own organization)",
+        "Research institutions": "Other third parties (besides your own organization)",
+        "Governmental Institutions": "Government agencies",
+        "Commercial interests": "Private sector organizations",
+        "Non-profit entities": "Other third parties (besides your own organization)",
+        "Philanthropies": "Other third parties (besides your own organization)",
+        "Other third parties": "Other third parties (besides your own organization)"
+      },
+      "item_fields": [
+        "funding-type",
+        "funding-source-name"
+      ]
+    },
+    "G24c": {
+      "src": "funding-sources",
+      "operation": "join-comma",
+      "item_fields": [
+        "funding-type",
+        "funding-source-name"
+      ]
+    },
+    "G25": "commercial-purpose-evidence-type",
+    "G25a": "commercial-purpose-evidence-type-other",
+    "G26": "commercial-purpose-evidence",
+    "G27": {
+      "src": "funding-sources",
+      "operation": "make-report",
+      "when_hidden": {
+        "funding-sources": "No funding to disclose."
+      },
+      "item_fields": [
+        "funding-source-name",
+        "funding-year",
+        "funding-amount",
+        "funding-start",
+        "funding-end"
+      ]
+    },
+    "G28": "funding-evidence",
+    "G29": "tom-binary",
+    "G30": "tom-evidence",
+    "G31": "tom-measures-selection",
+    "G31a": "tom-measures-selection-other",
+    "G32": {
+      "src": [
+        "tom-security",
+        "tom-confidentiality",
+        "tom-data-privacy",
+        "tom-data-storage",
+        "tom-breach-protocols"
+      ],
+      "operation": "make-report"
+    },
+    "G33": "tom-evidence",
+    "G34": "collab-lead",
+    "G35": {
+      "src": [
+        "collab-binary",
+        "collab-list",
+        "org-name"
+      ],
+      "operation": "GOOGLE-extract-same-org-collab-binary",
+      "item_fields": [
+        "collab-organisation"
+      ]
+    },
+    "G44": {
+      "src": [
+        "collab-list",
+        "org-name"
+      ],
+      "per_item": true,
+      "operation": "GOOGLE-extract-same-org-collab",
+      "item_fields": [
+        "collab-first-name",
+        "collab-last-name",
+        "collab-organisation"
+      ]
+    },
+    "G45": {
+      "src": [
+        "collab-list",
+        "org-name"
+      ],
+      "per_item": true,
+      "operation": "GOOGLE-extract-same-org-collab",
+      "item_fields": [
+        "collab-email",
+        "collab-organisation"
+      ]
+    },
+    "G46": "email-inst-google-binary",
+    "G46a": "email-inst-google",
+    "G37": "email-inst-google",
+    "G39": "accmod-scraping-prev",
+    "G40": {
+      "src": [
+        "accmod-scraping-type",
+        "accmod-scraping-type-other"
+      ],
+      "operation": "or-other"
+    },
+    "G41": "tech-client-ip-type",
+    "G42": "tech-client-ip"
+  },
+  "conditions": {
+    "org-name": [
+      {
+        "question_id": "G1",
+        "operator": "eq",
+        "value": "Search"
+      },
+      {
+        "question_id": "G35",
+        "operator": "eq",
+        "value": "Yes"
+      }
+    ],
+    "collab-binary": [
+      {
+        "question_id": "G1",
+        "operator": "eq",
+        "value": "Search"
+      }
+    ],
+    "collab-list": [
+      {
+        "question_id": "G16",
+        "operator": "eq",
+        "value": "Yes"
+      },
+      {
+        "question_id": "G1",
+        "operator": "eq",
+        "value": "Search"
+      },
+      {
+        "question_id": "G35",
+        "operator": "eq",
+        "value": "Yes"
+      }
+    ],
+    "funding-sources": [
+      {
+        "question_id": "G23",
+        "operator": "contains",
+        "value": "Government agencies"
+      },
+      {
+        "question_id": "G23",
+        "operator": "contains",
+        "value": "Private sector organizations"
+      },
+      {
+        "question_id": "G23",
+        "operator": "contains",
+        "value": "Other third parties (besides your own organization)"
+      }
+    ],
+    "commercial-purpose-evidence-type-other": [
+      {
+        "question_id": "G25",
+        "operator": "eq",
+        "value": "Other [free form]"
+      }
+    ],
+    "tom-evidence": [
+      {
+        "question_id": "G29",
+        "operator": "neq",
+        "value": "No"
+      }
+    ],
+    "tom-measures-selection-other": [
+      {
+        "question_id": "G31",
+        "operator": "eq",
+        "value": "Other [free form]"
+      }
+    ],
+    "collab-lead": [
+      {
+        "question_id": "G1",
+        "operator": "eq",
+        "value": "Search"
+      }
+    ],
+    "email-inst-google-binary": [
+      {
+        "question_id": "G35",
+        "operator": "eq",
+        "value": "Yes"
+      },
+      {
+        "question_id": "G1",
+        "operator": "eq",
+        "value": "Search"
+      }
+    ],
+    "email-inst-google": [
+      {
+        "question_id": "G35",
+        "operator": "eq",
+        "value": "Yes"
+      },
+      {
+        "question_id": "G46",
+        "operator": "eq",
+        "value": "No"
+      },
+      {
+        "question_id": "G1",
+        "operator": "eq",
+        "value": "Maps"
+      }
+    ],
+    "tech-client-ip": [
+      {
+        "question_id": "G41",
+        "operator": "neq",
+        "value": "None"
+      }
+    ]
+  }
 }

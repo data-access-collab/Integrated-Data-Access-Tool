@@ -1,4 +1,93 @@
 {
-  "mappings": {},
-  "conditions": {}
+  "mappings": {
+    "B2": {
+      "src": [
+        "first-name",
+        "middle-name",
+        "last-name"
+      ],
+      "operation": "join-space"
+    },
+    "B3": "email-inst",
+    "B4": "org-name",
+    "B5": {
+      "src": [
+        "org-addr-street",
+        "org-addr-city",
+        "org-addr-postcode",
+        "org-addr-state"
+      ],
+      "operation": "join-comma"
+    },
+    "B6": "org-addr-country",
+    "B7": "org-website",
+    "B8": "profile-inst",
+    "B9": "profile-platform",
+    "B11": "org-department",
+    "B12": "funding-sources",
+    "B13": "prev-application",
+    "B14": "prev-application-text",
+    "B15": "org-affil-binary",
+    "B16": "org-name",
+    "B17": "commercial-interests-binary",
+    "B18": "research-title",
+    "B19": "research-summary",
+    "B20": "research-sysrisk",
+    "B21": {
+      "src": [
+        "data-acc-start",
+        "data-acc-end"
+      ],
+      "operation": "make-duration"
+    },
+    "B22": "research-publication-binary",
+    "B23": "commercial-purpose-binary",
+    "B24": {
+      "src": [
+        "tom-storage-start",
+        "tom-storage-end"
+      ],
+      "operation": "make-duration"
+    },
+    "B26": "collab-share-binary",
+    "B27": "collab-list",
+    "B28": "tom-responsible"
+  },
+  "conditions": {
+    "org-name": [
+      {
+        "question_id": "B13",
+        "operator": "eq",
+        "value": "Yes"
+      }
+    ],
+    "prev-application-text": [
+      {
+        "question_id": "B13",
+        "operator": "eq",
+        "value": "Yes"
+      }
+    ],
+    "org-affil-binary": [
+      {
+        "question_id": "B13",
+        "operator": "eq",
+        "value": "Yes"
+      }
+    ],
+    "commercial-interests-binary": [
+      {
+        "question_id": "B13",
+        "operator": "eq",
+        "value": "Yes"
+      }
+    ],
+    "collab-list": [
+      {
+        "question_id": "B26",
+        "operator": "eq",
+        "value": "Yes"
+      }
+    ]
+  }
 }

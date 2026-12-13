@@ -16,6 +16,7 @@ from idat.dsa40_wizard.forms import (
     FormQuestion,
     QuestionsForm,
     VlopseSelectionForm,
+    add_controlling_questions,
     get_question_field,
 )
 from idat.dsa40_wizard.sections import SECTION_META
@@ -357,3 +358,329 @@ def test_platform_groups_open_the_only_group():
 
     Vlopse.objects.filter(name="Wikipedia").delete()
     assert [g.open for g in VlopseSelectionForm().platform_groups] == [True]
+
+
+class ShowWhenTests(SimpleTestCase):
+    """Questions asked only while another one has given values (show_when)."""
+
+    def question(
+        self,
+        key,
+        input_type=InputType.TEXT,
+        options=None,
+        show_when=None,
+        category="collaboration",
+    ):
+        config = {"type": "selection", "options": options} if options else None
+        return DsaQuestionFactory.build(
+            key=key,
+            input_type=input_type,
+            config=config,
+            show_when=show_when,
+            category=category,
+        )
+
+    def collab(self):
+        binary = self.question("collab-binary", InputType.SELECTION, ["Yes", "No"])
+        when_yes = {"question": "collab-binary", "values": ["Yes"]}
+        listing = self.question("collab-list", show_when=when_yes)
+        lead = self.question(
+            "collab-lead", InputType.SELECTION, ["Yes", "No"], show_when=when_yes
+        )
+        name = self.question("org-name")
+        return [
+            FormQuestion(listing, True),
+            FormQuestion(name, True),
+            FormQuestion(binary, True),
+            FormQuestion(lead, True),
+        ]
+
+    def role(self, input_type=InputType.SELECTION):
+        role = self.question(
+            "org-role", input_type, ["Professor", "Other"], category="affiliation"
+        )
+        # in another section on purpose: it shows under org-role anyway
+        other = self.question(
+            "org-role-other",
+            show_when={"question": "org-role", "values": ["Other"]},
+            category="general",
+        )
+        return [FormQuestion(other, True), FormQuestion(role, True)]
+
+    def test_dependents_are_required_only_while_shown(self):
+        yes = QuestionsForm(
+            data={"collab-binary": "true", "collab-list": "", "org-name": "X"},
+            form_questions=self.collab(),
+        )
+        no = QuestionsForm(
+            data={"collab-binary": "false", "collab-list": "", "org-name": "X"},
+            form_questions=self.collab(),
+        )
+
+        self.assertFalse(yes.is_valid())
+        self.assertIn("collab-list", yes.errors)
+        self.assertIn("collab-lead", yes.errors)
+        self.assertTrue(no.is_valid(), no.errors)
+
+    def test_hidden_answers_are_cleared(self):
+        form = QuestionsForm(
+            data={
+                "collab-binary": "false",
+                "collab-list": "Ada, TU Berlin",
+                "collab-lead": "true",
+                "org-name": "X",
+            },
+            form_questions=self.collab(),
+        )
+
+        self.assertTrue(form.is_valid(), form.errors)
+        self.assertEqual(form.cleaned_data["collab-list"], "")
+        self.assertEqual(form.cleaned_data["collab-lead"], "")
+
+    def test_other_text(self):
+        chosen = QuestionsForm(
+            data={"org-role": "Other", "org-role-other": ""}, form_questions=self.role()
+        )
+        stale = QuestionsForm(
+            data={"org-role": "Professor", "org-role-other": "Data journalist"},
+            form_questions=self.role(),
+        )
+
+        self.assertIn("org-role-other", chosen.errors)
+        self.assertTrue(stale.is_valid(), stale.errors)
+        self.assertEqual(stale.cleaned_data["org-role-other"], "")
+
+    def test_multi_select_other(self):
+        form = QuestionsForm(
+            data={"org-role": ["Professor", "Other"], "org-role-other": ""},
+            form_questions=self.role(InputType.MULTI_SELECT),
+        )
+
+        self.assertIn("org-role-other", form.errors)
+
+    def test_dependents_stay_where_they_are_defined(self):
+        form = QuestionsForm(
+            initial={"collab-binary": "Yes"}, form_questions=self.collab()
+        )
+        [section] = form.sections
+
+        rows = [(f.name, d and d.shown) for f, d in section.rows]
+        self.assertEqual(
+            rows,
+            [
+                ("collab-list", True),
+                ("org-name", None),
+                ("collab-binary", None),
+                ("collab-lead", True),
+            ],
+        )
+        self.assertEqual(section.total, 4)
+
+    def test_not_asked_lists_hidden_questions_with_their_default(self):
+        questions = self.collab()
+        questions[0].question.when_hidden = "No collaborations are planned"
+        form = QuestionsForm(initial={"collab-binary": "No"}, form_questions=questions)
+
+        self.assertEqual(
+            form.not_asked(),
+            {"collab-list": "No collaborations are planned", "collab-lead": ""},
+        )
+        self.assertEqual(
+            form.sections[0].dependents["collab-list"].when_hidden,
+            "No collaborations are planned",
+        )
+
+    def test_hidden_dependents_are_not_counted_or_reviewed(self):
+        form = QuestionsForm(
+            initial={"collab-binary": "No"}, form_questions=self.collab()
+        )
+        [section] = form.sections
+
+        self.assertEqual(
+            [f.name for f in section.review_fields], ["org-name", "collab-binary"]
+        )
+        self.assertEqual(section.total, 2)
+
+    def test_dependent_in_another_section_stays_there(self):
+        form = QuestionsForm(initial={"org-role": "Other"}, form_questions=self.role())
+        affiliation, general = form.sections
+
+        self.assertEqual([f.name for f, _d in affiliation.rows], ["org-role"])
+        [(field, dependent)] = general.rows
+        self.assertEqual(field.name, "org-role-other")
+        self.assertTrue(dependent.shown)
+
+    def test_chains_hide_with_their_question(self):
+        ask = self.question("prev-application", InputType.SELECTION, ["Yes", "No"])
+        affil = self.question(
+            "org-affil-binary",
+            InputType.SELECTION,
+            ["Yes", "No"],
+            show_when={"question": "prev-application", "values": ["Yes"]},
+        )
+        org = self.question(
+            "org-type", show_when={"question": "org-affil-binary", "values": ["Yes"]}
+        )
+        questions = [FormQuestion(q, True) for q in (ask, affil, org)]
+        form = QuestionsForm(
+            data={"prev-application": "false", "org-affil-binary": "true"},
+            form_questions=questions,
+        )
+
+        self.assertTrue(form.is_valid(), form.errors)
+        self.assertFalse(form.is_shown("org-type"))
+        self.assertEqual([f.name for f in form.sections[0].asked], ["prev-application"])
+
+    def test_rule_without_its_question_in_the_form_does_not_apply(self):
+        listing = self.collab()[0]
+        form = QuestionsForm(data={"collab-list": ""}, form_questions=[listing])
+
+        self.assertEqual(form.rules, {})
+        self.assertIn("collab-list", form.errors)
+
+    def test_loops_are_ignored(self):
+        a = self.question("a", show_when={"question": "b", "values": ["x"]})
+        b = self.question("b", show_when={"question": "a", "values": ["x"]})
+        with self.assertLogs("idat.dsa40_wizard.forms", "WARNING"):
+            form = QuestionsForm(
+                form_questions=[FormQuestion(a, True), FormQuestion(b, True)]
+            )
+
+        self.assertTrue(form.is_shown("a") or form.is_shown("b"))
+
+
+class ShowWhenAndOrTests(SimpleTestCase):
+    """show_when with several conditions: {"all": [...]} (AND), {"any": [...]} (OR)."""
+
+    def questions(self, match):
+        def q(key, options=None, show_when=None):
+            config = {"type": "selection", "options": options} if options else None
+            return DsaQuestionFactory.build(
+                key=key,
+                input_type=InputType.SELECTION if options else InputType.TEXT,
+                config=config,
+                show_when=show_when,
+                category="collaboration",
+            )
+
+        binary = q("collab-binary", ["Yes", "No"])
+        kind = q("org-type", ["Academic", "Nonprofit /NGO", "Other"])
+        rule = {
+            match: [
+                {"question": "collab-binary", "values": ["Yes"]},
+                {"question": "org-type", "values": ["Nonprofit /NGO", "Other"]},
+            ]
+        }
+        listing = q("collab-list", show_when=rule)
+        return [FormQuestion(x, True) for x in (binary, kind, listing)]
+
+    def shown(self, match, binary, kind):
+        form = QuestionsForm(
+            initial={"collab-binary": binary, "org-type": kind},
+            form_questions=self.questions(match),
+        )
+        return form.is_shown("collab-list")
+
+    def test_all(self):
+        self.assertTrue(self.shown("all", "Yes", "Other"))
+        self.assertFalse(self.shown("all", "Yes", "Academic"))
+        self.assertFalse(self.shown("all", "No", "Other"))
+
+    def test_any(self):
+        self.assertTrue(self.shown("any", "Yes", "Academic"))
+        self.assertTrue(self.shown("any", "No", "Nonprofit /NGO"))
+        self.assertFalse(self.shown("any", "No", "Academic"))
+
+    def test_rule_json_has_every_condition(self):
+        form = QuestionsForm(
+            initial={"collab-binary": "Yes", "org-type": "Other"},
+            form_questions=self.questions("all"),
+        )
+        dependent = form.sections[0].dependents["collab-list"]
+
+        self.assertTrue(dependent.shown)
+        self.assertEqual(
+            json.loads(dependent.rule_json),
+            {
+                "match": "all",
+                "conditions": [
+                    {"question": "collab-binary", "values": ["Yes"]},
+                    {"question": "org-type", "values": ["Nonprofit /NGO", "Other"]},
+                ],
+            },
+        )
+
+    def test_conditions_on_questions_outside_the_form_are_dropped(self):
+        binary, _kind, listing = self.questions("any")
+        form = QuestionsForm(
+            initial={"collab-binary": "No"}, form_questions=[binary, listing]
+        )
+
+        self.assertEqual(form.rules["collab-list"].questions, ["collab-binary"])
+        self.assertFalse(form.is_shown("collab-list"))
+
+    def test_bound_and_cleared(self):
+        form = QuestionsForm(
+            data={"collab-binary": "true", "org-type": "Academic", "collab-list": "x"},
+            form_questions=self.questions("all"),
+        )
+
+        self.assertTrue(form.is_valid(), form.errors)
+        self.assertEqual(form.cleaned_data["collab-list"], "")
+
+    def test_every_conditions_question_is_added(self):
+        binary, kind, listing = (fq.question for fq in self.questions("all"))
+        service = AddControllingQuestionsTests.Service([binary, kind])
+
+        result = add_controlling_questions([FormQuestion(listing, True)], service)
+
+        self.assertEqual(
+            [fq.question.key for fq in result],
+            ["collab-binary", "org-type", "collab-list"],
+        )
+
+
+class AddControllingQuestionsTests(SimpleTestCase):
+    class Service:
+        def __init__(self, questions):
+            self.questions = {q.key: q for q in questions}
+
+        def get_all_unified_for(self, keys):
+            return [self.questions[k] for k in keys if k in self.questions]
+
+    def test_adds_the_question_a_dependent_needs(self):
+        binary = DsaQuestionFactory.build(key="collab-binary")
+        affil = DsaQuestionFactory.build(key="prev-application")
+        binary.show_when = {"question": "prev-application", "values": ["Yes"]}
+        listing = DsaQuestionFactory.build(
+            key="collab-list",
+            show_when={"question": "collab-binary", "values": ["Yes"]},
+        )
+        name = DsaQuestionFactory.build(key="org-name")
+        service = self.Service([binary, affil])
+
+        result = add_controlling_questions(
+            [FormQuestion(name, False), FormQuestion(listing, True)], service
+        )
+
+        self.assertEqual(
+            [(fq.question.key, fq.required) for fq in result],
+            [
+                ("org-name", False),
+                ("prev-application", True),
+                ("collab-binary", True),
+                ("collab-list", True),
+            ],
+        )
+
+    def test_keeps_questions_already_asked(self):
+        binary = DsaQuestionFactory.build(key="collab-binary")
+        listing = DsaQuestionFactory.build(
+            key="collab-list",
+            show_when={"question": "collab-binary", "values": ["Yes"]},
+        )
+        questions = [FormQuestion(binary, False), FormQuestion(listing, True)]
+
+        self.assertEqual(
+            add_controlling_questions(questions, self.Service([])), questions
+        )
