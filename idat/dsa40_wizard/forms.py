@@ -377,16 +377,13 @@ class FormQuestion(NamedTuple):
     required: bool
 
 
-def add_controlling_questions(
-    form_questions: list[FormQuestion], service: QuestionService | None = None
-) -> list[FormQuestion]:
+def add_controlling_questions(form_questions: list[FormQuestion]) -> list[FormQuestion]:
     """Add the questions that form questions depend on (show_when) when no selected
     platform asks them, e.g. collab-binary for collab-list: the researcher still
     says whether the dependent question applies. Each added question comes right
     before the first question that needs it, and is required if a required
     question depends on it. Repeats for questions that depend on added ones.
     """
-    service = service or QuestionService()
     result = list(form_questions)
     keys = {fq.question.key for fq in result}
     pending = result
@@ -401,7 +398,7 @@ def add_controlling_questions(
                 needed[key] = (required or fq.required, first)
         keys |= needed.keys()  # unknown keys too, so the loop ends
         pending = []
-        for question in service.get_all_unified_for(list(needed)):
+        for question in DSAQuestion.objects.filter(pk__in=list(needed)):
             required, first = needed[question.key]
             added = FormQuestion(question, required)
             at = next(i for i, fq in enumerate(result) if fq.question.key == first)
