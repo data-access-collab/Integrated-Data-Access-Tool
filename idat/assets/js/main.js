@@ -4,6 +4,7 @@ import countrySelect from "./components/country_select";
 import dateField from "./components/date_field";
 import helpRegion from "./components/help_region";
 import legalScrollSpy from "./components/legal_scroll_spy";
+import itemBlock, { itemEntry } from "./components/item_block";
 import logMessageDialog from "./components/log_message_dialog";
 import plainFile from "./components/plain_file";
 
@@ -12,6 +13,8 @@ Alpine.data("countrySelect", countrySelect);
 Alpine.data("dateField", dateField);
 Alpine.data("helpRegion", helpRegion);
 Alpine.data("legalScrollSpy", legalScrollSpy);
+Alpine.data("itemBlock", itemBlock);
+Alpine.data("itemEntry", itemEntry);
 Alpine.data("logMessageDialog", logMessageDialog);
 Alpine.data("plainFile", plainFile);
 Alpine.start();

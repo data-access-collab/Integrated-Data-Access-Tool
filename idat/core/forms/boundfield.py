@@ -1,3 +1,5 @@
+from functools import cached_property
+
 from django import forms
 from django.forms.widgets import Input
 from django.utils.choices import flatten_choices
@@ -45,6 +47,21 @@ class IdatBoundField(forms.BoundField):
     def component(self) -> str:
         """Which field component renders this field (see templates/forms/field.html)."""
         return widget_component(self.field.widget)
+
+    @cached_property
+    def entry_forms(self) -> list:
+        """A list question's entries, one form each (dsa40_wizard.lists.ListField);
+        [] for other fields."""
+        if not hasattr(self.field, "entry_forms"):
+            return []
+        return self.field.entry_forms(self)
+
+    @cached_property
+    def blank_entry_form(self) -> object:
+        """The empty entry a list question's "Add" copies, or None."""
+        if not hasattr(self.field, "blank_form"):
+            return None
+        return self.field.blank_form(self)
 
     @property
     def help_tip(self) -> str:

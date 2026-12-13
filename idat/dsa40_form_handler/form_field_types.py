@@ -15,6 +15,43 @@ class ISO_3166_1(BaseModel):  # noqa: N801
         return None
 
 
+class ShowCondition(BaseModel):
+    """One condition of a ShowWhen: the question `question` (a key) has one of
+    `values`."""
+
+    question: str
+    values: list[str] = Field(min_length=1)
+
+
+class ShowWhen(BaseModel):
+    """When a DSAQuestion is asked (DSAQuestion.show_when): only while its
+    conditions hold, all of them (match="all", AND) or any (match="any", OR), e.g.
+    collab-list while collab-binary is "Yes", or org-role-other while org-role is
+    "Other".
+
+    Stored as one condition, {"question": key, "values": [...]}, or as
+    {"all": [condition, ...]} / {"any": [condition, ...]}; read it with from_json.
+    The wizard shows the question right under the question of the first condition,
+    requires it while the conditions hold (if it is required) and clears it
+    otherwise.
+    """
+
+    match: Literal["all", "any"] = "all"
+    conditions: list[ShowCondition] = Field(min_length=1)
+
+    @classmethod
+    def from_json(cls, raw: object) -> ShowWhen:
+        """Parse the stored form; raises pydantic.ValidationError when invalid."""
+        if isinstance(raw, dict) and len(raw) == 1 and ("all" in raw or "any" in raw):
+            [(match, conditions)] = raw.items()
+            return cls(match=match, conditions=conditions)
+        return cls(conditions=[raw])
+
+    @property
+    def questions(self) -> list[str]:
+        return [c.question for c in self.conditions]
+
+
 class Selection(BaseModel):
     # TODO: rename property name
     type: Literal["selection"]
@@ -74,7 +111,60 @@ class DateSelect(BaseModel):
     type: Literal["date_select"]
 
 
-ConstraintConfig = Annotated[Selection | Text | ISO_3166_1, Field(discriminator="type")]
+class ListEntryQuestion(BaseModel):
+    """One question of each entry of a list, and its width in the entry's layout:
+    "half"-width questions next to each other share a row."""
+
+    key: str
+    width: Literal["full", "half"] = "full"
+
+
+class ListConfig(BaseModel):
+    """A list question (input_type "list", e.g. collab-list, funding-sources),
+    answered in entries (Figma: Form / Item Block). Each entry asks the entry
+    questions, DSAQuestions of their own; the answer is a list of entries
+    ({entry question key: value}). From the mapper's card.
+
+    - noun / add_label: "researcher" / "Add researcher"
+    - name_from: the entry questions that name an entry in its header ("Ada
+      Lovelace"); "New {noun}" until they are answered
+    - min / max: how many entries (max: also the lowest of the selected
+      platforms, MappingRule.max_items)
+    - link_by: the entry question that identifies a registered researcher
+      (collab-email); not used yet
+    """
+
+    type: Literal["list"]
+    entries: list[ListEntryQuestion] = Field(min_length=1)
+    noun: str = "entry"
+    add_label: str = ""
+    name_from: list[str] = []
+    min: int = Field(default=0, ge=0)
+    max: int | None = Field(default=None, ge=1)
+    link_by: str = ""
+
+    @property
+    def keys(self) -> list[str]:
+        return [e.key for e in self.entries]
+
+    @property
+    def nouns(self) -> str:
+        """The noun in the plural ("researchers", "funding sources")."""
+        return f"{self.noun}s"
+
+    def validate_answer(self, value: object) -> str | None:
+        if not isinstance(value, list) or not all(isinstance(e, dict) for e in value):
+            return "Expected a list of entries"
+        if len(value) < self.min:
+            return f"At least {self.min} {self.noun}(s) needed"
+        if self.max is not None and len(value) > self.max:
+            return f"At most {self.max} {self.noun}(s) allowed"
+        return None
+
+
+ConstraintConfig = Annotated[
+    Selection | Text | ISO_3166_1 | ListConfig, Field(discriminator="type")
+]
 
 
 config_adapter = TypeAdapter(ConstraintConfig)

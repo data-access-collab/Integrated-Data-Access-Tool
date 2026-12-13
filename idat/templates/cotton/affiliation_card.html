@@ -36,7 +36,7 @@
       {% elif kind == "secondary" %}
         <c-badge tone="success" label="{% translate "Verified" %}" :dot="False" />
       {% else %}
-        <c-badge tone="accent" label="{% translate "Primary · used in applications" %}" :dot="False" />
+        <c-badge tone="info" label="{% translate "Primary · used in applications" %}" :dot="False" />
       {% endif %}
     </div>
     {% if affiliation_role %}<p class="type-body-md text-secondary">{{ affiliation_role }}</p>{% endif %}

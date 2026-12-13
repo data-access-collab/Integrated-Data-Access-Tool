@@ -1,4 +1,30 @@
 {
-  "mappings": {},
+  "mappings": {
+    "S1": {
+      "src": [
+        "first-name",
+        "last-name"
+      ],
+      "operation": "join-space"
+    },
+    "S2": "org-name",
+    "S3": "data-requested",
+    "S4": {
+      "src": [
+        "research-sysrisk",
+        "research-summary"
+      ],
+      "operation": "make-report"
+    },
+    "S5": {
+      "src": [
+        "research-question",
+        "research-method"
+      ],
+      "operation": "make-report"
+    },
+    "S6": "funding-sources",
+    "S7": "commercial-purpose-binary"
+  },
   "conditions": {}
 }

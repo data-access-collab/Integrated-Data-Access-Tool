@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, TYPE_CHECKING
 from warnings import deprecated
 
 from idat.dsa40_form_handler.schema import Answer as MappingInput
@@ -49,17 +49,59 @@ def to_mapping_input_value(value: Any, input_type: str | None) -> str | None:  #
 
 @deprecated("Pretty useless, maps all unanswered to None using to_mapping_input_value")
 def build_mapping_input(
-    state_answers: dict[str, Any], input_types: dict[str, str]
+    state_answers: dict[str, Any],
+    input_types: dict[str, str],
+    not_asked: dict[str, str] | None = None,
 ) -> dict[str, MappingInput]:
     """The wizard state's DSA answers ({DSA question key: value}) as input for the
-    mapping engine (AnswerTransformer), converted per question input type."""
-    return {
+    mapping engine (AnswerTransformer), by question key, converted per question
+    input type.
+
+    `not_asked` ({key: when_hidden}, QuestionsForm.not_asked) marks the questions
+    their show_when rule hid: the mapping fills in when_hidden (or a platform's
+    override) for them; "" means nothing.
+    """
+    not_asked = not_asked or {}
+    answers = {**dict.fromkeys(not_asked), **state_answers}
+    result = {
         key: MappingInput(
             question_id=key,
-            value=to_mapping_input_value(value, {}),
+            value=None
+            if key in not_asked
+            else to_mapping_input_value(value, input_types.get(key)),
+            hidden=key in not_asked,
+            when_hidden=not_asked.get(key) or None,
         )
-        for key, value in state_answers.items()
+        for key, value in answers.items()
     }
+    # a platform question can take an entry question of a list directly (Google
+    # G23: funding-type): it gets the answers of all entries
+    for key, value in entry_question_answers(answers, not_asked).items():
+        result.setdefault(key, MappingInput(question_id=key, value=value))
+    return result
+
+
+def entry_question_answers(
+    answers: dict[str, Any], not_asked: dict[str, str]
+) -> dict[str, list[str] | None]:
+    """{entry question key: its answers in all entries} for the list answers
+    (entries: one dict per entry), without repeats and empty answers; None when
+    no entry answers it."""
+    found: dict[str, list[str]] = {}
+    for key, value in answers.items():
+        if key in not_asked or not isinstance(value, list):
+            continue
+        for entry in value:
+            if not isinstance(entry, dict):
+                break
+            for entry_key, entry_value in entry.items():
+                values = found.setdefault(entry_key, [])
+                for v in (
+                    entry_value if isinstance(entry_value, list) else [entry_value]
+                ):
+                    if not is_unanswered(v) and str(v) not in values:
+                        values.append(str(v))
+    return {k: v or None for k, v in found.items()}
 
 
 def build_application_preview(result: TransformResult) -> VlopseApplicationPreview:
@@ -94,8 +136,8 @@ def build_application_preview(result: TransformResult) -> VlopseApplicationPrevi
     )
 
 
-def build_application_previews_new(
-    vlopse_ids: list[int],
+def build_application_previews(
+    questionaire: Questionaire,
     state_answers: dict[str, Any],
 ) -> list[VlopseApplicationPreview]:
     """One preview per selected VLOPSE, in state["vlopses"] order;
@@ -118,9 +160,11 @@ def build_application_previews_new(
 def build_application_previews(
     questionnaire: Questionnaire,
     state_answers: dict[str, Any],
+    input_types: dict[str, str],
+    not_asked: dict[str, str] | None = None,
 ) -> list[VlopseApplicationPreview]:
     """One preview per selected VLOPSE, in state["vlopses"] order;
-    unknown ids are skipped.
+    unknown ids are skipped. `not_asked`: see build_mapping_input.
     """
     mapping_input = build_mapping_input(state_answers, {})
     result = form_service.transform_answers(questionnaire, mapping_input)
