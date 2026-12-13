@@ -566,7 +566,7 @@ class WizardViewTests(TestCase):
         self.assertEqual([p.vlopse.name for p in previews], ["Mastodon", "TikTok"])
         mastodon, tiktok = ({f.key: f.value for f in p.fields} for p in previews)
         self.assertEqual(
-            mastodon, {"mastodon-email": "a@example.org", "mastodon-title": ""}
+            mastodon, {"mastodon-email": "a@example.org", "mastodon-title": None}
         )
         self.assertEqual(tiktok["tiktok-role"], "PI")
         # the unanswered optional title is empty, not a mapping error

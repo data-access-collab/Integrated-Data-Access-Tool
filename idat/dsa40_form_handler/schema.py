@@ -52,7 +52,7 @@ class MappingResult(BaseModel):
 
 class MappedAnswer(MappingResult):
     type: Literal["result"] = "result"
-    value: str | FileUpload | None
+    value: str | FileUpload | tuple[str | FileUpload | None, ...] | None
 
 
 class ErrorDetails(BaseModel):
