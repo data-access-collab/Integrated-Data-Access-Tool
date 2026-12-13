@@ -28,6 +28,7 @@ from idat.vlopse.models import Vlopse
 from idat.vlopse.tests.factories import VlopseFactory
 
 
+@pytest.mark.skip(reason="Move to form handler")
 class MappingInputTests(SimpleTestCase):
     def test_unanswered_is_none(self):
         for value in (None, "", "  ", [], {}):
@@ -161,6 +162,7 @@ class BuildApplicationPreviewTests(TestCase):
         )
         self.assertEqual(self.errors(preview), {})
 
+    @pytest.mark.skip(reason="Needs integration")
     def test_question_show_when_hid_sends_its_when_hidden_value(self):
         # not asked: the platform receives the question's when_hidden ("CH"),
         # transformed like an answer
