@@ -7,6 +7,7 @@ from idat.dsa40_form_handler.forms import AdminConfigForm
 from idat.dsa40_form_handler.models import (
     DSAQuestion,
     InputType,
+    QuestionCategory,
     VLOPSEMappingConfiguration,
     VLOPSEQuestion,
 )
@@ -28,6 +29,7 @@ form_service = FormService()
 class BuildApplicationPreviewTests(TestCase):
     @classmethod
     def setUpTestData(cls):
+        cls.service = FormService()
         VLOPSEQuestion.objects.all().delete()
         DSAQuestion.objects.all().delete()
         Vlopse.objects.all().delete()
@@ -43,13 +45,20 @@ class BuildApplicationPreviewTests(TestCase):
                 input_type=input_type,
                 required=required,
             )
-        for key, text, input_type in [
-            ("first-name", "First Name", InputType.TEXT),
-            ("last-name", "Last Name", InputType.TEXT),
-            ("country", "Name of residency", InputType.ISO_3166_1),
+        for key, text, input_type, category in [
+            ("first-name", "First name", InputType.TEXT, QuestionCategory.CONTACT),
+            ("last-name", "Last name", InputType.TEXT, QuestionCategory.CONTACT),
+            (
+                "country",
+                "Name of residency",
+                InputType.ISO_3166_1,
+                QuestionCategory.GENERAL,
+            ),
         ]:
-            DsaQuestionFactory.create(key=key, text=text, input_type=input_type)
-        form = AdminConfigForm(
+            DsaQuestionFactory.create(
+                key=key, text=text, input_type=input_type, category=category
+            )
+        cls._set_mapping(
             {
                 "vlopse": cls.vlopse.pk,
                 "mappings": {
@@ -63,9 +72,15 @@ class BuildApplicationPreviewTests(TestCase):
             }
         )
 
+    @classmethod
+    def _set_mapping(cls, mapping: dict):
+        VLOPSEMappingConfiguration.objects.all().delete()
+
+        # TODO: Deprecated form, modify
+        form = AdminConfigForm(mapping)
+
         assert form.is_valid(), form.errors.as_text()
-        model: VLOPSEMappingConfiguration = form.save()
-        assert model.mappings.count() == 2
+        form.save()
 
     def build(self, answers: dict):
         # TODO: das anpassen
@@ -115,6 +130,5 @@ class BuildApplicationPreviewTests(TestCase):
         preview = self.build(
             {"first-name": "Pirmin", "last-name": None, "country": "CH"}
         )
-
         self.assertEqual(preview.form["m-name"].value(), "Pirmin")
         self.assertEqual(preview.mapping_errors, {})

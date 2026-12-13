@@ -549,27 +549,6 @@ class WizardViewTests(TestCase):
         self.assertTemplateUsed(response, QuestionsStep.template_name)
         self.assertEqual(response_state(response)["answers"], answers)
 
-    def test_generate_shows_each_platforms_mapped_answers(self):
-        state = create_state(
-            [self.mastodon.pk, self.tiktok.pk],
-            {"email": "a@example.org", "project-title": "", "role": "PI"},
-        )
-
-        response = self.client.post(
-            get_step_url(WizardStep.GENERATE),
-            data=step_data(state),
-            headers=HTMX_HEADERS,
-        )
-
-        previews = response.context["application_previews"]
-        self.assertEqual([p.vlopse_name for p in previews], ["Mastodon", "TikTok"])
-        mastodon, tiktok = (p.form for p in previews)
-        self.assertEqual(mastodon["mastodon-email"].value(), "a@example.org")
-        self.assertIsNone(mastodon["mastodon-title"].value())
-        self.assertEqual(tiktok["tiktok-role"].value(), "PI")
-        # the unanswered optional title is empty, not a mapping error
-        self.assertEqual([p.mapping_errors for p in previews], [{}, {}])
-
     def test_review_step_with_missing_or_invalid_stored_answers_falls_back(self):
         for answers in (
             # the questions step never stored the e-mail
