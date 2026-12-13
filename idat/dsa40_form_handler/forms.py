@@ -1,4 +1,4 @@
-from typing import Any, override
+from typing import Any
 
 from django.core.exceptions import NON_FIELD_ERRORS
 from django.db import transaction
@@ -29,7 +29,6 @@ RULE_EXTRAS: dict[str, Any] = {
     "value_map": {},
     "value": "",
     "item_fields": [],
-    "max_items": None,
 }
 RULE_EXTRA_TYPES: dict[str, type] = {
     "when_hidden": dict,
@@ -39,16 +38,16 @@ RULE_EXTRA_TYPES: dict[str, type] = {
     "value_map": dict,
     "value": str,
     "item_fields": list,
-    "max_items": (int, type(None)),
 }
-RULE_EXTRA_TYPE_NAMES = {"max_items": "number"}
 
 
-def parse_rule(spec: object) -> tuple[str, list[Any]]:
-    """Return (operation, src) for one rule value, short or long form."""
+def parse_rule(spec: object) -> dict[str, Any]:
+    """The MappingRule fields of one rule value, short or long form: operation,
+    args, and the extras (RULE_EXTRAS) with their defaults."""
     if isinstance(spec, str):
         # Short form: "X2": "email-inst"
         return {"operation": "id", "args": [spec], **RULE_EXTRAS}
+    if not isinstance(spec, dict):
         msg = "Rule must be a string or an object."
         raise ValidationError(msg)
 
@@ -67,23 +66,11 @@ def parse_rule(spec: object) -> tuple[str, list[Any]]:
     if not isinstance(src, list):
         msg = '"src" must be a string or a list.'
         raise ValidationError(msg)
-
-
-def serialize_rule(rule: MappingRule) -> dict[str, Any]:
-    args = rule.args
-    if rule.operation == "id" and len(args) == 1 and isinstance(args[0], str):
-        return {rule.target: args[0]}
-    src = args[0] if len(args) == 1 and isinstance(args[0], str) else args
-    return {rule.target: {"operation": rule.operation, "src": src}}
-
-
-def parse_condition_list(checks: object) -> list[dict[str, Any]]:
     fields = {"operation": operation, "args": src}
     for key, default in RULE_EXTRAS.items():
         value = spec.get(key, default)
         if not isinstance(value, RULE_EXTRA_TYPES[key]):
-            name = RULE_EXTRA_TYPE_NAMES.get(key) or RULE_EXTRA_TYPES[key].__name__
-            msg = f'"{key}" must be a {name}.'
+            msg = f'"{key}" must be a {RULE_EXTRA_TYPES[key].__name__}.'
             raise ValidationError(msg)
         fields[key] = value
     return fields
@@ -121,7 +108,7 @@ def error_messages(e: ValidationError) -> list[str]:
     ]
 
 
-def parse_condition_list(checks: Any) -> list[dict[str, Any]]:
+def parse_condition_list(checks: object) -> list[dict[str, Any]]:
     if not isinstance(checks, list):
         msg = "Expected a list of checks."
         raise ValidationError(msg)
@@ -173,11 +160,12 @@ class ConfigForm(ModelForm):
         errors: list[ValidationError] = []
         for target, spec in self._get_object("mappings").items():
             try:
-                operation, src = parse_rule(spec)
-                rule = MappingRule(target=target, operation=operation, args=src)
+                rule = MappingRule(target=target, **parse_rule(spec))
                 rule.full_clean(exclude=["configuration"])
             except ValidationError as e:
-                errors.extend(ValidationError(f"{target}: {m}") for m in e.messages)
+                errors.extend(
+                    ValidationError(f"{target}: {m}") for m in error_messages(e)
+                )
             else:
                 rules.append(rule)
         if errors:
@@ -199,7 +187,6 @@ class ConfigForm(ModelForm):
             raise ValidationError(errors)
         return conditions
 
-    @override
     def save(self, commit: bool = True) -> VLOPSEMappingConfiguration:
         """Save the configuration to the database. This will _replace_ the current
         mapping configuration for the VLOPSE."""
