@@ -15,7 +15,7 @@ from idat.dsa40_applications.models import (
     VLOPSEAnswer,
 )
 from idat.dsa40_applications.states import Sent, State, changes_state, next_state
-from idat.dsa40_form_handler.models import DSAQuestion, VLOPSEQuestion
+from idat.dsa40_form_handler.models import DSAQuestion, InputType, VLOPSEQuestion
 from idat.dsa40_form_handler.schema import Answer as MappingInput
 from idat.dsa40_form_handler.services.form_engine import FormService
 from idat.dsa40_wizard.forms import is_unanswered
@@ -186,6 +186,11 @@ def create_research_project(
                 "Answer to %s question %s was %s.", application.vlopse.name, key, value
             )
             logger.info("Creating vlopse from %s", dsa_answer)
+            if question.input_type == InputType.FILE_UPLOAD:
+                logger.warning(
+                    "SYKE, not yet implemented. skipping %s for now.", dsa_answer
+                )
+                continue
 
             VLOPSEAnswer.objects.create(**dsa_answer)
 
