@@ -6,8 +6,7 @@ from django.db import migrations
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("dsa40_form_handler", "0004_dsaquestion_show_when_when_hidden"),
-        ("dsa40_form_handler", "0004_vlopsemappingconfiguration_mappingrule_condition"),
+        ("dsa40_form_handler", "0005_vlopsemappingconfiguration_mappingrule_condition"),
     ]
 
     operations = []

@@ -7,7 +7,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('dsa40_form_handler', '0004_alter_dsaquestion_config'),
+        ('dsa40_form_handler', '0004_dsaquestion_show_when_when_hidden'),
         ('vlopse', '0003_platform_metadata'),
     ]
 

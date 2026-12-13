@@ -17,7 +17,7 @@ def load_questions(apps, schema_editor):
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("dsa40_form_handler", "0009_list_input_type"),
+        ("dsa40_form_handler", "0010_list_input_type"),
     ]
 
     operations = [migrations.RunPython(load_questions, migrations.RunPython.noop)]
