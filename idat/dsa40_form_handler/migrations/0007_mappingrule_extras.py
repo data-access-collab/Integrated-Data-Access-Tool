@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('dsa40_form_handler', '0005_merge_show_when_and_mapping_configuration'),
+        ('dsa40_form_handler', '0006_merge_show_when_and_mapping_configuration'),
     ]
 
     operations = [

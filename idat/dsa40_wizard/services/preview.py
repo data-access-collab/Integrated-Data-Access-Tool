@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass, field
-from typing import Any, TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 from warnings import deprecated
 
 from idat.dsa40_form_handler.schema import Answer as MappingInput
@@ -47,6 +47,29 @@ def to_mapping_input_value(value: Any, input_type: str | None) -> str | None:  #
     return value
 
 
+def entry_question_answers(
+    answers: dict[str, Any], not_asked: dict[str, str]
+) -> dict[str, list[str] | None]:
+    """{entry question key: its answers in all entries} for the list answers
+    (entries: one dict per entry), without repeats and empty answers; None when
+    no entry answers it."""
+    found: dict[str, list[str]] = {}
+    for key, value in answers.items():
+        if key in not_asked or not isinstance(value, list):
+            continue
+        for entry in value:
+            if not isinstance(entry, dict):
+                break
+            for entry_key, entry_value in entry.items():
+                values = found.setdefault(entry_key, [])
+                for v in (
+                    entry_value if isinstance(entry_value, list) else [entry_value]
+                ):
+                    if not is_unanswered(v) and str(v) not in values:
+                        values.append(str(v))
+    return {k: v or None for k, v in found.items()}
+
+
 @deprecated("Pretty useless, maps all unanswered to None using to_mapping_input_value")
 def build_mapping_input(
     state_answers: dict[str, Any],
@@ -79,29 +102,6 @@ def build_mapping_input(
     for key, value in entry_question_answers(answers, not_asked).items():
         result.setdefault(key, MappingInput(question_id=key, value=value))
     return result
-
-
-def entry_question_answers(
-    answers: dict[str, Any], not_asked: dict[str, str]
-) -> dict[str, list[str] | None]:
-    """{entry question key: its answers in all entries} for the list answers
-    (entries: one dict per entry), without repeats and empty answers; None when
-    no entry answers it."""
-    found: dict[str, list[str]] = {}
-    for key, value in answers.items():
-        if key in not_asked or not isinstance(value, list):
-            continue
-        for entry in value:
-            if not isinstance(entry, dict):
-                break
-            for entry_key, entry_value in entry.items():
-                values = found.setdefault(entry_key, [])
-                for v in (
-                    entry_value if isinstance(entry_value, list) else [entry_value]
-                ):
-                    if not is_unanswered(v) and str(v) not in values:
-                        values.append(str(v))
-    return {k: v or None for k, v in found.items()}
 
 
 def build_application_preview(result: TransformResult) -> VlopseApplicationPreview:

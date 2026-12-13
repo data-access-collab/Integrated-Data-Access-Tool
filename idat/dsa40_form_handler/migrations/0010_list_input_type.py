@@ -17,7 +17,7 @@ INPUT_TYPES = [
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("dsa40_form_handler", "0008_item_fields_amount_input"),
+        ("dsa40_form_handler", "0009_item_fields_amount_input"),
     ]
 
     operations = [

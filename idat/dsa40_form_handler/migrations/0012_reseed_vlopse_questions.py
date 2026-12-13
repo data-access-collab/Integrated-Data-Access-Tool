@@ -24,7 +24,7 @@ def reseed(apps, schema_editor) -> None:  # noqa: ANN001
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("dsa40_form_handler", "0010_dsa_questions"),
+        ("dsa40_form_handler", "0011_dsa_questions"),
         ("dsa40_applications", "0001_initial"),
         ("vlopse", "0002_initial_data"),
     ]
