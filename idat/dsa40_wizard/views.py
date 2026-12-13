@@ -11,7 +11,9 @@ from django.http import (
     HttpResponse,
     HttpResponseBadRequest,
     HttpResponseBase,
+    HttpResponseForbidden,
     HttpResponseNotAllowed,
+    HttpResponseRedirect,
 )
 from django.shortcuts import render
 from django.urls import reverse
@@ -22,6 +24,7 @@ from django.views.decorators.vary import vary_on_headers
 from django.views.generic import TemplateView
 from django_htmx.http import push_url, replace_url
 
+from idat.dsa40_applications.service import create_research_project
 from idat.dsa40_form_handler.services.form_engine import FormService
 from idat.dsa40_form_handler.validation.questionaire import Questionaire
 from idat.dsa40_wizard.forms import (
@@ -502,10 +505,19 @@ class SubmitStep(GenerateStep):
     template_name = "dsa40_wizard/_submit.html"
 
     def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
-        # TODO: Allow application creation if logged in
+        if not request.user.is_authenticated:
+            # TODO: Validate, that its impossible to reach this anyhow "normally"
+            # as the buttons is greyed out. Wait, we already have auth restriction in a step before right?
+            return HttpResponseForbidden()
+
         # TODO: Validate uploaded files against their content (type, size, SHA-256)
         #  before storing;
-        raise NotImplementedError
+        application = create_research_project(request.user, self.state)
+        # TODO: Clear out the wizard state now!
+        url = reverse("dsa40_applications:project_overview", args=[application.pk])
+        return HttpResponseRedirect(
+            f"{url}"
+        )  # FIXME: is this prone to attacks, if not remove f string
 
 
 class WizardDraftUnavailableView(TemplateView):
