@@ -53,7 +53,7 @@ class VLOPSEQuestion(models.Model):
         default=InputType.TEXT,
     )
     details = TextField(blank=True)
-    config = JSONField(null=True, blank=True)
+    config = JSONField(default=dict, blank=True)
     category = CharField(max_length=200, blank=True)
 
     class Meta:
@@ -76,7 +76,7 @@ class DSAQuestion(models.Model):
         choices=InputType,
         default=InputType.TEXT,
     )
-    config = JSONField(null=True, blank=True)
+    config = JSONField(default=dict, blank=True)
     # asked only while other questions have given values: {"question": key,
     # "values": [...]}, or {"all" | "any": [those]} (form_field_types.ShowWhen)
     show_when = JSONField(null=True, blank=True)
