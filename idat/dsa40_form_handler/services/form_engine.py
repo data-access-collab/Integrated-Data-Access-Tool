@@ -49,6 +49,9 @@ class TransformResult:
             for res in self.result
         }
 
+    def zip(self) -> list[tuple[VLOPSEQuestion, MappingResult]]:
+        return [(self.targets[key], res) for key, res in self.results.items()]
+
     def ancestors(self, question: VLOPSEQuestion) -> list[DSAQuestion]:
         dsa_ids = self._ancestors(question)
         return DSAQuestion.objects.filter(key__in=dsa_ids)
@@ -86,8 +89,26 @@ class TransformResult:
             for r in self.result
         ]
 
-    def state(self) -> dict[FormQuestion, Any]:
-        return {t: self.results.get(key, None) for key, t in self.targets.items()}
+    def _state(self, question: VLOPSEQuestion) -> MappedAnswer | None:
+        result = self.results.get(question.key)
+        if isinstance(result, MappedAnswer):
+            return result
+        if isinstance(result, MappingError):
+            return MappedAnswer(question_id=result.question_id, value=None)
+        return None
+
+    def state(self) -> dict[VLOPSEQuestion, MappedAnswer | None]:
+        """Reflects the current state of the questionaire in respect to the vlopse.
+        This means:
+          unanswered question -> ""
+          error in transformation -> None
+          answered question with successful transformation -> $value
+        #TODO: Its still unclear on what level "platform specific questions" are solved.
+        """
+        return {t: self._state(t) for key, t in self.targets.items()}
+
+    def zipped_state(self) -> list[tuple[VLOPSEQuestion, MappedAnswer | None]]:
+        return [(key, res) for key, res in self.state().items()]
 
     def values(self) -> dict[str, Any]:
         # FIXME: json.dump is hack to make other thingy happy
