@@ -123,7 +123,7 @@ def get_mapped_vlopse_questions(vlopse_ids: list[int]) -> list[FormQuestion]:
     """
     vlopses = Vlopse.objects.filter(id__in=vlopse_ids)
     return add_controlling_questions(
-        fold_entry_questions(build_questionaire(vlopses).dsa_questions())
+        fold_entry_questions(build_questionaire(vlopses).form_questions())
     )
 
 
@@ -362,13 +362,9 @@ class VlopseSelectionStep(WizardFormStep):
             str(fq.question.key) for fq in get_mapped_vlopse_questions(vlopse_ids)
         }
         self.state["vlopses"] = vlopse_ids
-        active_qs = {
-            str(dsa_q) for dsa_q in self.questionaire().dsa_questions_dict().keys()
-        }
         self.state["answers"] = {
             k: v for k, v in self.state["answers"].items() if k in active_qs
         }
-        print(f"AFTER: {self.state}, {active_qs=}")
 
 
 class QuestionsStep(WizardFormStep):
@@ -496,7 +492,7 @@ class GenerateStep(ReviewStep):
         ).not_asked()
         return {
             "application_previews": build_application_previews(
-                self.state["vlopses"], self.state["answers"], input_types, not_asked
+                self.questionaire(), self.state["answers"], input_types, not_asked
             )
         }
 

@@ -8,9 +8,17 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 from warnings import deprecated
 
+from django.template.defaultfilters import filesizeformat
+
+from idat.dsa40_form_handler.models import DSAQuestion, InputType, VLOPSEQuestion
 from idat.dsa40_form_handler.schema import Answer as MappingInput
+from idat.dsa40_form_handler.schema import PlatformMapping
 from idat.dsa40_form_handler.services.form_engine import FormService, TransformResult
+from idat.dsa40_form_handler.validation.mapping import hydrate_mapping
+from idat.dsa40_form_handler.validation.transform import AnswerTransformer
 from idat.dsa40_wizard.forms import FormQuestion, QuestionsForm, is_unanswered
+from idat.dsa40_wizard.sections import section_label
+from idat.vlopse.models import Vlopse
 
 if TYPE_CHECKING:
     from idat.dsa40_form_handler.validation.questionnaire import Questionnaire
@@ -118,9 +126,6 @@ def build_mapping_input(
     return result
 
 
-def build_application_preview(result: TransformResult) -> VlopseApplicationPreview:
-    """Map the DSAQuestion answers to the VLOPSEQuestions and bind them to a
-    read-only form.
 def describe_source(key: str, dsa_questions: dict[str, DSAQuestion]) -> tuple[str, str]:
     """(section label, question text) of a DSA question key; ("", key) if the
     mapping names a DSA question that doesn't exist (a config error)."""
@@ -139,11 +144,11 @@ def describe_file(value: str) -> str:
         return value
 
 
-def get_source_keys(mappings: dict[str, PlatformMapping]) -> dict[str, list[str]]:
+def get_source_keys(questionaire: Questionaire, vlopse: Vlopse) -> dict[str, list[str]]:
     """The DSA question keys each VLOPSE question's answer is built from."""
     return {
-        key: hydrate_mapping(key, definition).dsa_ids
-        for key, definition in mappings.items()
+        m.vlopse_id: m.dsa_ids
+        for m in questionaire.mapping.mapping._vlopse2mappings[vlopse.name]
     }
 
 
@@ -182,9 +187,9 @@ def get_mapped_questions(
 
 
 def build_application_preview(
-    vlopse: Vlopse,
-    mapping_input: list[MappingInput],
-    dsa_questions: dict[str, DSAQuestion],
+    result: TransformResult,
+    mapping_input: dict[str, MappingInput],
+    not_asked: dict[str, str] | None = None,
 ) -> VlopseApplicationPreview:
     """Map the DSA answers to the VLOPSE's questions.
 
@@ -193,15 +198,16 @@ def build_application_preview(
     Assumes that all required questions are answered when this stage is reached.
     """
     # TODO: Update the form_handler site to not read files from disk on every call
-    mappings = get_vlopse_configuration_for(vlopse.name).mappings
-    source_keys = get_source_keys(mappings)
-    values, errors = map_answers(mappings, mapping_input, source_keys)
-    questions = get_mapped_questions(vlopse, mappings)
+    source_keys = get_source_keys(result.questionaire, result.vlopse)
+    vlopse = result.vlopse
+    errors = result.errors
 
     fields = []
-    for question in questions:
+    for question, value in result.zipped_state():
         is_file = question.input_type == InputType.FILE_UPLOAD
-        value = values.get(question.key, "")
+        if value is None:
+            continue
+        value = value and value.value
         fields.append(
             GeneratedField(
                 key=question.key,
@@ -209,7 +215,7 @@ def build_application_preview(
                 value=describe_file(value) if is_file and value else value,
                 is_file=is_file,
                 sources=[
-                    describe_source(key, dsa_questions)
+                    describe_source(key, result.questionaire.sources)
                     for key in source_keys[question.key]
                 ],
                 error=errors.get(question.key, ""),
@@ -246,11 +252,9 @@ def build_application_previews(
     not_asked: dict[str, str] | None = None,
 ) -> list[VlopseApplicationPreview]:
     """One preview per selected VLOPSE, in state["vlopses"] order;
-    unknown ids are skipped. `not_asked`: see build_mapping_input.
-    dsa_questions: dict[str, DSAQuestion],
-) -> list[VlopseApplicationPreview]:
-    """One preview per selected VLOPSE, in state["vlopses"] order;
-    unknown ids are skipped. `dsa_questions` ({key: DSAQuestion}) gives each
+    unknown ids are skipped.
+    `not_asked`: see build_mapping_input.
+    `dsa_questions` ({key: DSAQuestion}) gives each
     answer's input type and names its sources.
     """
     mapping_input = build_mapping_input(state_answers, {})
