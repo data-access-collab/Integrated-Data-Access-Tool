@@ -12,12 +12,21 @@
 
 {% include "dsa40_wizard/_application_tabs.html" with submit=True %}
 
-<div class="flex justify-between gap-sm">
-  <c-button
-    variant="secondary"
-    leading-icon="arrow-left"
-    label="{% translate "Back" %}"
-    hx-post="{% url 'dsa40_wizard:wizard_step' WizardStep.GENERATE %}"
-    hx-target="#application-wizard-body"
-  />
-</div>
+<form
+  hx-post="{% url 'dsa40_wizard:wizard_submit' current_step %}"
+  hx-target="#application-wizard-body"
+  hx-swap="innerHTML"
+  class="flex flex-col gap-sm"
+>
+  {% csrf_token %}
+  <div class="flex justify-between gap-sm">
+    <c-button
+      variant="secondary"
+      leading-icon="arrow-left"
+      label="{% translate "Back" %}"
+      hx-post="{% url 'dsa40_wizard:wizard_step' WizardStep.GENERATE %}"
+      hx-target="#application-wizard-body"
+    />
+    <c-button type="submit" icon="arrow-right" label="{% translate "Go to Case Tracking" %}" />
+  </div>
+</form>
