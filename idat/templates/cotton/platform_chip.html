@@ -1,19 +1,27 @@
 {% comment %}
   Props:
-    name     platform name, e.g. "TikTok"
-    logo     icon name of the platform logo (Vlopse.logo), e.g. "logo-tiktok"; without it,
-             or when the icon file no longer exists, the circle shows a letter
-    initial  letter in the circle; defaults to the first letter of name
+    name       platform name, e.g. "TikTok"
+    logo       icon name of the platform logo (Vlopse.logo), e.g. "logo-tiktok"; without it,
+               or when the icon no longer exists, the circle shows a letter
+    initial    letter in the circle; defaults to the first letter of name
+    logo-only  boolean attribute (Figma "Show name" = false): only the logo, the name is
+               kept for screen readers and as a tooltip. Use it where the text around it
+               already names the platform, e.g. a platform-scoped help card.
 
   Usage:
     <c-platform-chip name="TikTok" logo="logo-tiktok" />
     <c-platform-chip :name="vlopse.name" :logo="vlopse.logo" />
     <c-platform-chip name="X (Twitter)" initial="X" />
+    <c-platform-chip name="LinkedIn" logo-only />
 {% endcomment %}
 
-<c-vars name="" logo="" initial="" class="" />
+<c-vars name="" logo="" initial="" :logo-only="False" class="" />
 <span
-  class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-default bg-surface py-0.75 pl-1 pr-2.5 type-label-md text-secondary {{ class }}"
+  class="
+    inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-default bg-surface py-0.75 type-label-md text-secondary {{ class }}
+    {% if logo_only %}px-0.75{% else %}pl-1 pr-2.5{% endif %}
+  "
+  {% if logo_only %}title="{{ name }}"{% endif %}
   {{ attrs }}
 >
   {% if logo|has_icon %}
@@ -26,5 +34,5 @@
       aria-hidden="true"
     >{{ initial|default:name|slice:":1" }}</span>
   {% endif %}
-  {{ name }}
+  {% if logo_only %}<span class="sr-only">{{ name }}</span>{% else %}{{ name }}{% endif %}
 </span>

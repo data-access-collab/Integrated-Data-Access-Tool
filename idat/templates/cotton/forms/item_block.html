@@ -1,0 +1,102 @@
+{% comment %}
+  Form / Item Block
+  A list question answered in items (input type "list", e.g. collab-list,
+  funding-sources; dsa40_wizard.lists.ListField). Each item is a Form / Item Row that
+  expands to its questions, like an accordion: only one item is open at a time; opening
+  one closes the other. Collapsed rows keep the overview: number, name from the item's
+  answers, and a status.
+  - "Add researcher" (Primary button, plus icon, under the last item next to the limit
+    hint) appends an item and opens it. It is disabled at the lowest maximum of the
+    selected platforms (MappingRule.max_items, or the list config's max), and the limit
+    hint names that platform: "n of max {noun}s · {Platform} accepts at most max.", at
+    the maximum: "max of max: … Remove one to add another."
+  - "Remove" inside the open item deletes it; with one item it is "Clear this …" and
+    empties it instead, because the block always shows at least one.
+  - A question inside an item can depend on another answer of the SAME item; the
+    follow-up is indented under its trigger and says why it appears.
+  - An item with answers to fix gets a danger border and status; a collapsed one shows
+    "n to fix" in its row. It opens first; so does the item of an invalid answer when
+    the browser checks the section (Next).
+  - The item's name comes from its name_from answers, "New researcher" until given.
+    Collaborators start with the institutional e-mail (list config link_by), other lists
+    with their name.
+  Use the Platform Answer Group instead when the entries are fixed by the selected
+  platforms.
+
+  Props:
+    field   BoundField of a ListField: label, help text, errors and its entries
+            (field.entry_forms, field.blank_entry_form)
+
+  Usage (templates/forms/field.html wires list fields to it):
+    <c-forms.item-block :field="field" />
+{% endcomment %}
+
+{% load i18n %}
+<c-vars field="" class="" />
+{% with config=field.field.config max=field.field.max_entries platform=field.field.options.max_platform entries=field.entry_forms %}
+  {% with noun=config.noun nouns=config.nouns count=entries|length %}
+    {% if max and platform %}
+      {% blocktranslate asvar under_max %}{count} of {{ max }} {{ nouns }} · {{ platform }} accepts at most {{ max }}.{% endblocktranslate %}
+      {% blocktranslate asvar at_max %}{{ max }} of {{ max }}: {{ platform }} accepts at most {{ max }} {{ nouns }}. Remove one to add another.{% endblocktranslate %}
+    {% elif max %}
+      {% blocktranslate asvar under_max %}{count} of {{ max }} {{ nouns }}{% endblocktranslate %}
+      {% blocktranslate asvar at_max %}{{ max }} of {{ max }}: at most {{ max }} {{ nouns }}. Remove one to add another.{% endblocktranslate %}
+    {% else %}
+      {% blocktranslate asvar under_max %}{count} {{ nouns }}{% endblocktranslate %}
+      {% define "" as at_max %}
+    {% endif %}
+    <div
+      class="flex flex-col gap-md rounded-lg border border-default bg-surface p-lg {{ class }}"
+      data-item-block
+      {% if field.help_tip %}data-help-tip="{{ field.help_tip }}"{% endif %}
+      x-data="itemBlock({ open: '{% for entry in entries %}{% if entry.open %}{{ entry.number }}{% endif %}{% endfor %}', max: {{ max|default:'null' }}, under: '{{ under_max|escapejs }}', at: '{{ at_max|escapejs }}' })"
+      x-on:change="tick++"
+      x-on:invalid.capture="reveal($event.target)"
+      {{ attrs }}
+    >
+      <div class="flex flex-col gap-2xs">
+        <div class="flex items-center gap-xs">
+          <h3 class="type-title-md text-primary">{{ field.label }}</h3>
+          {% if field.field.required %}<span class="type-title-md text-danger" aria-hidden="true">*</span>{% endif %}
+          {% if field.help_tip %}
+            <button
+              type="button"
+              class="cursor-pointer rounded-full text-tertiary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              aria-label="{% translate "Help" %}: {{ field.label }}"
+              x-on:click="$dispatch('help-tip', { tip: '{{ field.help_tip|escapejs }}' })"
+            >
+              <c-icon name="help-circle" class="size-4" />
+            </button>
+          {% endif %}
+        </div>
+        {% if field.help_text %}<p class="type-body-sm text-secondary">{{ field.help_text }}</p>{% endif %}
+        {% for error in field.errors %}
+          <p id="{{ field.id_for_label }}-error" class="flex items-center gap-xs type-body-sm text-danger">
+            <c-icon name="alert-circle" class="size-4" />
+            {{ error }}
+          </p>
+        {% endfor %}
+      </div>
+
+      <div class="flex flex-col gap-xs" x-ref="items">
+        {% for entry in entries %}
+          <c-forms.item :entry="entry" noun="{{ noun }}" :open="entry.open" />
+        {% endfor %}
+      </div>
+
+      <template x-ref="blank">
+        <c-forms.item :entry="field.blank_entry_form" noun="{{ noun }}" :open="True" />
+      </template>
+
+      <div class="flex items-center gap-sm">
+        <c-button
+          leading-icon="plus"
+          label="{% if config.add_label %}{{ config.add_label }}{% else %}{% blocktranslate %}Add {{ noun }}{% endblocktranslate %}{% endif %}"
+          x-on:click="add()"
+          x-bind:disabled="full"
+        />
+        <p class="min-w-0 flex-1 type-body-sm text-tertiary" aria-live="polite" x-text="hint"></p>
+      </div>
+    </div>
+  {% endwith %}
+{% endwith %}

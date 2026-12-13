@@ -15,6 +15,8 @@ class QuestionIDPlusRequired(NamedTuple):
 
     question: str
     required: bool
+
+
 class Questionaire:
     """The DSA questions to ask for a set of VLOPSEs. Built once per request
     and then queried."""

@@ -99,7 +99,7 @@ class QuestionMapping:
         return result
 
     def possible_paths(self, vlopse_key: str, question_key: str) -> list[Mapping]:
-        tmp =  self._vlopse2mappings[vlopse_key]
+        tmp = self._vlopse2mappings[vlopse_key]
         return [m for m in tmp if m.vlopse_id == question_key]
 
 

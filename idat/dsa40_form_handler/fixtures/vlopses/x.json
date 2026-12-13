@@ -1,4 +1,40 @@
 {
-  "mappings": {},
+  "mappings": {
+    "X1": {
+      "src": [
+        "first-name",
+        "last-name"
+      ],
+      "operation": "join-space"
+    },
+    "X2": "email-inst",
+    "X3": "org-name",
+    "X5": "funding-sources",
+    "X7": {
+      "src": [
+        "tom-security",
+        "tom-confidentiality",
+        "tom-data-privacy",
+        "tom-evidence"
+      ],
+      "operation": "make-report"
+    },
+    "X8": "research-summary",
+    "X9": {
+      "src": [
+        "data-requested",
+        "data-geoscope",
+        "data-necprop"
+      ],
+      "operation": "make-report"
+    },
+    "X10": {
+      "src": [
+        "data-acc-start",
+        "data-acc-end"
+      ],
+      "operation": "make-duration"
+    }
+  },
   "conditions": {}
 }

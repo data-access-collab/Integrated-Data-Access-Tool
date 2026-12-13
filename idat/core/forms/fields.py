@@ -1,7 +1,9 @@
 import pycountry
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
 from idat.core.forms.widgets import CountrySelect, YesNoWidget
+from idat.dsa40_form_handler.amounts import parse_amount
 
 # COUNTRY FIELD ----------------------------------------------------------------
 
@@ -54,3 +56,37 @@ class YesNoField(forms.ChoiceField):
     def to_python(self, value: object) -> str:
         value = super().to_python(value)
         return {"true": "Yes", "false": "No"}.get(value, value)
+
+
+# AMOUNT FIELD -----------------------------------------------------------------
+
+
+class AmountField(forms.CharField):
+    """A money amount: a number ("40,000", "40.000", "40000,50"). Cleans to the
+    normalised form "40000" (idat.dsa40_form_handler.amounts), which mapping
+    operations read back. The currency is a question of its own beside it.
+    A text field (<c-text-field>) with a decimal keyboard: "40.000" and "40,5"
+    aren't valid in a number input."""
+
+    default_error_messages = {  # noqa: RUF012
+        "invalid": _("Enter an amount as a number, e.g. 40000."),
+        "currency": _("Enter only the number: choose the currency beside it."),
+    }
+
+    def __init__(self, **kwargs) -> None:
+        super().__init__(**kwargs)
+        self.widget.attrs.setdefault("inputmode", "decimal")
+        self.widget.attrs.setdefault("placeholder", _("e.g. 40000"))
+
+    def clean(self, value: str) -> str:
+        value = super().clean(value)
+        if value in self.empty_values:
+            return value
+        amount = parse_amount(value)
+        if amount is None:
+            raise forms.ValidationError(self.error_messages["invalid"], code="invalid")
+        if amount.currency:
+            raise forms.ValidationError(
+                self.error_messages["currency"], code="currency"
+            )
+        return str(amount)
