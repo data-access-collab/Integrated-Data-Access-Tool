@@ -23,7 +23,7 @@ from idat.dsa40_form_handler.models import (
     VLOPSEQuestion,
 )
 from idat.dsa40_form_handler.services.config_store import ConfigService
-from idat.dsa40_wizard.sections import SECTION_META
+from idat.dsa40_wizard.sections import SECTION_META, section_label
 from idat.vlopse.models import Vlopse
 
 if TYPE_CHECKING:

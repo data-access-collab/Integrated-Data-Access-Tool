@@ -1,10 +1,11 @@
 from __future__ import annotations
 
-import pytest
-from django.test import TestCase
+import json
 
+import pytest
 from django.test import SimpleTestCase, TestCase
 
+from idat.dsa40_form_handler.forms import AdminConfigForm
 from idat.dsa40_form_handler.models import (
     DSAQuestion,
     InputType,
@@ -12,7 +13,11 @@ from idat.dsa40_form_handler.models import (
     VLOPSEMappingConfiguration,
     VLOPSEQuestion,
 )
-from idat.dsa40_form_handler.tests.factories import VlopseQuestionFactory
+from idat.dsa40_form_handler.services.form_engine import FormService
+from idat.dsa40_form_handler.tests.factories import (
+    DsaQuestionFactory,
+    VlopseQuestionFactory,
+)
 from idat.dsa40_form_handler.validation.config import VLOPSEConfiguration
 from idat.dsa40_wizard.services.preview import (
     build_application_preview,
@@ -175,7 +180,7 @@ class BuildApplicationPreviewTests(TestCase):
             {"first-name": "Pirmin", "last-name": "Passugg", "country": "XX"}
         )
 
-        self.assertEqual(self.values(preview)["m-country"], "")
+        self.assertEqual(self.values(preview)["m-country"], None)
         self.assertEqual(list(self.errors(preview)), ["m-country"])
 
     @pytest.mark.skip(reason="Not implemented yet, will be once hidden_if is merged")
@@ -188,6 +193,19 @@ class BuildApplicationPreviewTests(TestCase):
         self.assertEqual(self.errors(preview), {})
 
     def test_fields_follow_the_mapping_order_and_name_their_sources(self):
+        self._set_mapping(
+            {
+                "vlopse": self.vlopse.pk,
+                "mappings": {
+                    "m-name": {
+                        "src": ["first-name", "last-name"],
+                        "operation": "join-space",
+                    },
+                    "m-country": {"src": "unknown", "operation": "make-iso"},
+                },
+                "conditions": {},
+            }
+        )
         preview = self.build({"first-name": "A", "last-name": "B", "country": "DE"})
 
         contact = QuestionCategory.CONTACT.label
@@ -195,7 +213,7 @@ class BuildApplicationPreviewTests(TestCase):
             [(f.key, f.sources) for f in preview.fields],
             [
                 ("m-name", [(contact, "First name"), (contact, "Last name")]),
-                ("m-country", [("", "country")]),
+                ("m-country", [("", "unknown")]),
             ],
         )
         self.assertEqual(preview.form["m-name"].value(), "Pirmin")
