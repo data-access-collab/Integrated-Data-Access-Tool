@@ -68,7 +68,7 @@ class DSAQuestion(models.Model):
         choices=InputType,
         default=InputType.TEXT,
     )
-    config = JSONField(null=True, blank=True)
+    config = JSONField(default=dict, blank=True)
     category = CharField(
         max_length=32,
         choices=QuestionCategory,

@@ -350,7 +350,7 @@ class DSAAnswer(Answer):
 
 class VLOPSEAnswer(Answer):
     """Answers specific to a VLOPSE application. May stem from Wizardphase
-    or be created in VLOPSE specific questionaires later on.
+    or be created in VLOPSE specific questionnaires later on.
     _reply related_ functionality is defined in superclass `Answer`"""
 
     question = models.ForeignKey(

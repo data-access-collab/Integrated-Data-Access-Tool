@@ -1,6 +1,6 @@
-from ninja import Field, ModelSchema
+from ninja import Field, ModelSchema, Schema
 
-from idat.dsa40_form_handler.models import DSAQuestion, VLOPSEQuestion
+from idat.dsa40_form_handler.models import DSAQuestion, InputType, VLOPSEQuestion
 
 
 class VlopseQuestionOut(ModelSchema):
@@ -24,6 +24,15 @@ class DSAQuestionOut(ModelSchema):
     class Meta:
         model = DSAQuestion
         exclude = ["id"]
+
+
+class ApplicationFieldOut(Schema):
+    key: str
+    options: list[str]
+    required: bool
+    text: str
+    category: str
+    input_type: InputType
 
 
 class CreateDSAQuestionSchema(ModelSchema):
