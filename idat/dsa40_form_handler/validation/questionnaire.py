@@ -17,7 +17,7 @@ class QuestionIDPlusRequired(NamedTuple):
     required: bool
 
 
-class Questionaire:
+class Questionnaire:
     """The DSA questions to ask for a set of VLOPSEs. Built once per request
     and then queried."""
 
@@ -72,7 +72,7 @@ class Questionaire:
         return str(self)
 
     def __str__(self) -> str:
-        return f"Questionaire {self.mapping}"
+        return f"Questionnaire {self.mapping}"
 
     def validate_dsa_questions(self, answers: dict[str, Any]) -> dict[str, str]:
         # TODO: this should be called be the fields

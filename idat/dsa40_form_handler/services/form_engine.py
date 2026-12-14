@@ -17,7 +17,7 @@ from idat.dsa40_form_handler.schema import (
 )
 from idat.dsa40_form_handler.services.config_store import ConfigService
 from idat.dsa40_form_handler.validation.mapping import QuestionMapper
-from idat.dsa40_form_handler.validation.questionaire import Questionaire
+from idat.dsa40_form_handler.validation.questionnaire import Questionnaire
 from idat.dsa40_form_handler.validation.transform import (
     AnswerTransformer,
 )
@@ -33,7 +33,7 @@ class TransformResult:
     """Represent the result of a transformation"""
 
     vlopse: Vlopse
-    questionaire: Questionaire
+    questionnaire: Questionnaire
     result: list[MappingResult]
     answers: dict[str, Any]
     targets: dict[str, VLOPSEQuestion]
@@ -55,7 +55,7 @@ class TransformResult:
         return DSAQuestion.objects.filter(key__in=dsa_ids)
 
     def _ancestors(self, question: VLOPSEQuestion) -> list[str]:
-        for lss in self.questionaire.mapping.mapping._vlopse2mappings.values():  # noqa: SLF001
+        for lss in self.questionnaire.mapping.mapping._vlopse2mappings.values():  # noqa: SLF001
             for mapping in lss:
                 if mapping.vlopse_id == question.key:
                     return mapping.dsa_ids
@@ -114,7 +114,7 @@ class FormService:
             return question.config["options"]
         return options
 
-    def build_questionaire(self, vlopse_qs: QuerySet[Vlopse]) -> Questionaire:
+    def build_questionnaire(self, vlopse_qs: QuerySet[Vlopse]) -> Questionnaire:
         targets = {
             question.key: question
             for question in VLOPSEQuestion.objects.filter(vlopse__in=vlopse_qs)
@@ -123,7 +123,7 @@ class FormService:
             self.config_service.read_mappings(vlopse_qs),
             {key: question.required for key, question in targets.items()},
         )
-        return Questionaire(
+        return Questionnaire(
             vlopse_qs,
             mapper,
             {question.key: question for question in DSAQuestion.objects.all()},
@@ -131,9 +131,9 @@ class FormService:
         )
 
     def transform_answers(
-        self, questionaire: Questionaire, answers: dict[str, Answer]
+        self, questionnaire: Questionnaire, answers: dict[str, Answer]
     ) -> dict[Vlopse, TransformResult]:
-        """Transforms the questionaire _greedily_ by applying all transformations
+        """Transforms the questionnaire _greedily_ by applying all transformations
         defined for this VLOPSE."""
         # FIXME: To allow partially required answered question we only skip "completely"
         #  unanswered
@@ -141,12 +141,12 @@ class FormService:
         #  then fail.
         answered = answers
         result = {}
-        for vlopse_name in questionaire.vlopse:
+        for vlopse_name in questionnaire.vlopse:
             vlopse = Vlopse.objects.get(name=vlopse_name)
 
             config = self.config_service.read_from_file(vlopse.name)
             transformer = AnswerTransformer(
-                questionaire.mapping.mapping,
+                questionnaire.mapping.mapping,
                 self.config_service.load_transformations(config),
             )
             transformed = [
@@ -154,7 +154,7 @@ class FormService:
             ]
             result[vlopse] = TransformResult(
                 vlopse,
-                questionaire,
+                questionnaire,
                 transformed,
                 answers,
                 {

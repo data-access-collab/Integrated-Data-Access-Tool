@@ -12,7 +12,7 @@ from idat.dsa40_form_handler.services.form_engine import FormService, TransformR
 from idat.dsa40_wizard.forms import FormQuestion, QuestionsForm, is_unanswered
 
 if TYPE_CHECKING:
-    from idat.dsa40_form_handler.validation.questionaire import Questionaire
+    from idat.dsa40_form_handler.validation.questionnaire import Questionnaire
 
 form_service = FormService()
 
@@ -67,9 +67,9 @@ def build_application_preview(result: TransformResult) -> VlopseApplicationPrevi
     Lists every question the VLOPSE maps, answered or not.
     Assumes that all required questions are answered when this stage is reached.
     """
-    questionaire = result.questionaire
+    questionnaire = result.questionnaire
     vlopse = result.vlopse
-    texts = questionaire.texts
+    texts = questionnaire.texts
     errors = result.errors
 
     answered = {
@@ -93,12 +93,12 @@ def build_application_preview(result: TransformResult) -> VlopseApplicationPrevi
 
 
 def build_application_previews(
-    questionaire: Questionaire,
+    questionnaire: Questionnaire,
     state_answers: dict[str, Any],
 ) -> list[VlopseApplicationPreview]:
     """One preview per selected VLOPSE, in state["vlopses"] order;
     unknown ids are skipped.
     """
     mapping_input = build_mapping_input(state_answers, {})
-    result = form_service.transform_answers(questionaire, mapping_input)
+    result = form_service.transform_answers(questionnaire, mapping_input)
     return [build_application_preview(res) for res in result.values()]

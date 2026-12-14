@@ -53,7 +53,7 @@ if typing.TYPE_CHECKING:
     from django.db.models import QuerySet
     from django.http.request import HttpRequest
 
-    from idat.dsa40_form_handler.validation.questionaire import Questionaire
+    from idat.dsa40_form_handler.validation.questionnaire import Questionnaire
     from idat.dsa40_wizard.services.preview import VlopseApplicationPreview
 
 
@@ -107,9 +107,9 @@ def get_steps_context(current_step: WizardStep) -> dict[str, Any]:
     }
 
 
-def build_questionaire(vlopse: QuerySet[Vlopse]) -> Questionaire:
-    """The questionaire of the selected VLOPSEs."""
-    return FormService().build_questionaire(vlopse)
+def build_questionnaire(vlopse: QuerySet[Vlopse]) -> Questionnaire:
+    """The questionnaire of the selected VLOPSEs."""
+    return FormService().build_questionnaire(vlopse)
 
 
 def get_mapped_vlopse_questions(vlopse_ids: list[int]) -> list[FormQuestion]:
@@ -117,7 +117,7 @@ def get_mapped_vlopse_questions(vlopse_ids: list[int]) -> list[FormQuestion]:
     of them requires it.
     """
     vlopses = Vlopse.objects.filter(id__in=vlopse_ids)
-    return build_questionaire(vlopses).form_questions()
+    return build_questionnaire(vlopses).form_questions()
 
 
 def has_vlopse_configs(state: WizardState) -> bool:
@@ -178,13 +178,13 @@ class WizardFormStep(View):
 
         return Vlopse.objects.filter(pk__in=self.state["vlopses"])
 
-    def questionaire(self) -> Questionaire:
-        """The questionaire of the stored VLOPSE selection."""
-        return build_questionaire(self.vlopses())
+    def questionnaire(self) -> Questionnaire:
+        """The questionnaire of the stored VLOPSE selection."""
+        return build_questionnaire(self.vlopses())
 
     def form_questions(self) -> list[FormQuestion]:
         """The DSA questions of the stored VLOPSE selection."""
-        return self.questionaire().form_questions()
+        return self.questionnaire().form_questions()
 
     def dispatch(self, request: HttpRequest, *args, **kwargs) -> HttpResponseBase:
         if is_save(request) and not self.can_save:
@@ -477,7 +477,7 @@ class GenerateStep(ReviewStep):
     def get_step_context(self) -> dict[str, list[VlopseApplicationPreview]]:
         return {
             "application_previews": build_application_previews(
-                self.questionaire(), self.state["answers"]
+                self.questionnaire(), self.state["answers"]
             )
         }
 

@@ -130,10 +130,10 @@ def applicable_questions(
     vlopse: list[str] = Query(...),  # noqa: B008
 ) -> list[ApplicationFieldOut]:
     vlopse_qs = get_vlopse_or_322(vlopse)
-    questionaire = form_service.build_questionaire(vlopse_qs)
+    questionnaire = form_service.build_questionnaire(vlopse_qs)
 
     response: list[ApplicationFieldOut] = []
-    for q, req in questionaire.form_questions():
+    for q, req in questionnaire.form_questions():
         opts = form_service.compute_options(q)
         out = ApplicationFieldOut(
             key=q.key,
@@ -186,9 +186,9 @@ def validate_answers(
     vlopse: list[str] = Query(...),  # noqa: B008
 ) -> dict:
     vlopse_qs = get_vlopse_or_322(vlopse)
-    questionaire = form_service.build_questionaire(vlopse_qs)
+    questionnaire = form_service.build_questionnaire(vlopse_qs)
     form = QuestionsForm(
-        data=data.answers, form_questions=questionaire.form_questions()
+        data=data.answers, form_questions=questionnaire.form_questions()
     )
     if not form.is_valid():
         return {"errors": form.errors.get_json_data(), "ok": False}
@@ -208,9 +208,9 @@ def transform_answers(
     vlopse: list[str] = Query(...),  # noqa: B008
 ) -> TransformResponse:
     selected_vlopses = get_vlopse_or_322(vlopse)
-    questionaire = form_service.build_questionaire(selected_vlopses)
+    questionnaire = form_service.build_questionnaire(selected_vlopses)
     results = form_service.transform_answers(
-        questionaire, compat_conversion(data.answers)
+        questionnaire, compat_conversion(data.answers)
     )
 
     def with_text(

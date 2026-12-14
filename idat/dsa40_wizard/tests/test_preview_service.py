@@ -76,10 +76,10 @@ class BuildApplicationPreviewTests(TestCase):
         types = {"country": InputType.ISO_3166_1}
         mapping_input = build_mapping_input(answers, types)
 
-        questionaire = form_service.build_questionaire(
+        questionnaire = form_service.build_questionnaire(
             Vlopse.objects.filter(pk=self.vlopse.id)
         )
-        result = form_service.transform_answers(questionaire, mapping_input)
+        result = form_service.transform_answers(questionnaire, mapping_input)
 
         return build_application_preview(result[self.vlopse])
 
