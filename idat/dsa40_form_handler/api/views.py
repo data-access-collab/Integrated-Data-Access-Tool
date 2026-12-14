@@ -209,7 +209,9 @@ def transform_answers(
 ) -> TransformResponse:
     selected_vlopses = get_vlopse_or_322(vlopse)
     questionaire = form_service.build_questionaire(selected_vlopses)
-    results = form_service.transform(questionaire, compat_conversion(data.answers))
+    results = form_service.transform_answers(
+        questionaire, compat_conversion(data.answers)
+    )
 
     def with_text(
         q: VLOPSEQuestion, mapping_result: MappingResult

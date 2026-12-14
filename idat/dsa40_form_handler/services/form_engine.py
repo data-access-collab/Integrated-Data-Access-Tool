@@ -128,7 +128,7 @@ class FormService:
             targets,
         )
 
-    def transform(
+    def transform_answers(
         self, questionaire: Questionaire, answers: dict[str, Answer]
     ) -> dict[Vlopse, TransformResult]:
         """Transforms the questionaire _greedily_ by applying all transformations

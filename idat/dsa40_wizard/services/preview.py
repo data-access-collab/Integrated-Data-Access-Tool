@@ -100,5 +100,5 @@ def build_application_previews(
     unknown ids are skipped.
     """
     mapping_input = build_mapping_input(state_answers, {})
-    result = form_service.transform(questionaire, mapping_input)
+    result = form_service.transform_answers(questionaire, mapping_input)
     return [build_application_preview(res) for res in result.values()]

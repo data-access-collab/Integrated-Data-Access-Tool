@@ -79,7 +79,7 @@ class BuildApplicationPreviewTests(TestCase):
         questionaire = form_service.build_questionaire(
             Vlopse.objects.filter(pk=self.vlopse.id)
         )
-        result = form_service.transform(questionaire, mapping_input)
+        result = form_service.transform_answers(questionaire, mapping_input)
 
         return build_application_preview(result[self.vlopse])
 
