@@ -74,7 +74,7 @@ def build_application_preview(result: TransformResult) -> VlopseApplicationPrevi
 
     answered = {
         key: mapped.value
-        for key, mapped in result.form.items()
+        for key, mapped in result.form_initials.items()
         if not is_unanswered(mapped.value)
     }
     return VlopseApplicationPreview(

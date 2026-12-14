@@ -39,8 +39,10 @@ class TransformResult:
     targets: dict[str, VLOPSEQuestion]
 
     @property
-    def form(self) -> dict[str, MappedAnswer]:
-        # TODO: Errors should be none here..
+    def form_initials(self) -> dict[str, MappedAnswer]:
+        """Create a dict vlopse_question_id => MappedAnswer based on
+        the current state. All failures are shadowed with `None`"""
+
         return {
             res.question_id: res
             if isinstance(res, MappedAnswer)
