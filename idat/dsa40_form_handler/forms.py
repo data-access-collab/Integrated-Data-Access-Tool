@@ -3,7 +3,11 @@ from typing import Any, override
 from django.db import transaction
 from django.forms import JSONField, ModelForm, ValidationError
 
-from .models import Condition, MappingRule, VLOPSEMappingConfiguration
+from idat.dsa40_form_handler.models import (
+    Condition,
+    MappingRule,
+    VLOPSEMappingConfiguration,
+)
 
 RULE_FORMAT = '{"tgt": "src", "tgt2": {"operation": "...", "src": "..." | [...]}}'
 CONDITION_FORMAT = (
@@ -58,7 +62,12 @@ def parse_condition_list(checks: object) -> list[dict[str, Any]]:
     return checks
 
 
-class AdminConfigForm(ModelForm):
+class ConfigForm(ModelForm):
+    """_Form_ to create `VLOPSEMappingConfiguration` objects that specify how
+    the VLOPSE's application form can be answered using DSA Questions
+    Meant for use as a deserializer to read the json based config files
+    """
+
     mappings = JSONField(required=False, help_text=f"Rules: {RULE_FORMAT}")
     conditions = JSONField(required=False, help_text=f"Conditions: {CONDITION_FORMAT}")
 
@@ -151,7 +160,11 @@ class AdminConfigForm(ModelForm):
         Condition.objects.bulk_create(conditions)
 
 
-class AdminMappingRuleForm(ModelForm):
+class MappingRuleForm(ModelForm):
+    """_Form_ to create `MappingRule` objects. Meant for use as a deserializer
+    to read json based config files for different VLOPSE
+    """
+
     rule = JSONField(
         help_text='{"tgt": "src"} or {"tgt": {"operation": "...", "src": ...}}'
     )
@@ -183,7 +196,11 @@ class AdminMappingRuleForm(ModelForm):
         return self.cleaned_data
 
 
-class AdminConditionForm(ModelForm):
+class ConditionForm(ModelForm):
+    """_Form_ to create `Condition` objects. Meant for use as a deserializer
+    to read json based config files for different VLOPSE
+    """
+
     condition = JSONField(help_text=f"{CONDITION_FORMAT}")
 
     class Meta:

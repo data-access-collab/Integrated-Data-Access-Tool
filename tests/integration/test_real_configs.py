@@ -1,7 +1,7 @@
 import pytest
 
-from idat.dsa40_form_handler.forms import AdminConfigForm
-from idat.dsa40_form_handler.validation.config import FileConfigSource
+from idat.dsa40_form_handler.forms import ConfigForm
+from idat.dsa40_form_handler.management.commands.load_mappings import FileConfigSource
 from idat.vlopse.models import Vlopse
 
 
@@ -13,5 +13,5 @@ def test_fixture_configs_load():
     for vlopse in Vlopse.objects.all():
         raw = config_source.load(vlopse.name)
         raw["vlopse"] = vlopse
-        f = AdminConfigForm(raw)
+        f = ConfigForm(raw)
         assert f.is_valid(), f"{vlopse}: {f.errors.as_text()}"
