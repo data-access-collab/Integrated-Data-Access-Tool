@@ -42,7 +42,7 @@ class Operator(StrEnum):
     neq = "neq"
 
 
-class Condition(BaseModel):
+class AppliesIf(BaseModel):
     question_id: str
     operator: Operator
     value: str

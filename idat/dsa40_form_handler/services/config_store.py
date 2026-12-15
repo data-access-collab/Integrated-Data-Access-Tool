@@ -8,7 +8,7 @@ from idat.dsa40_form_handler.models import (
     MappingRule,
     VLOPSEMappingConfiguration,
 )
-from idat.dsa40_form_handler.schema import Condition as ConditionSchema
+from idat.dsa40_form_handler.schema import AppliesIf as ConditionSchema
 from idat.dsa40_form_handler.validation.mapping import Mapping, QuestionMapping
 from idat.dsa40_form_handler.validation.operator import get_operator_by_identifier
 from idat.dsa40_form_handler.validation.transform import Transformation
