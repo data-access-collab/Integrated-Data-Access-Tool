@@ -1,0 +1,40 @@
+{% comment %}
+  Wizard / Rail: the minimised Wizard / Sidebar, a column on the left of the wizard.
+
+  - The first button dispatches a bubbling "steps-panel" event with { open: true };
+    <c-wizard.step-region> listens and opens the sidebar.
+
+  Props:
+    steps  as on <c-wizard.sidebar> (:steps="wizard_steps")
+
+  Usage:
+    <c-wizard.rail :steps="wizard_steps" class="h-full" />
+{% endcomment %}
+
+{% load i18n %}
+<c-vars steps="" class="" />
+<div class="flex w-16 flex-col items-center gap-sm bg-nav pt-md {{ class }}" {{ attrs }}>
+  <button
+    type="button"
+    x-data
+    x-on:click="$dispatch('steps-panel', { open: true })"
+    aria-label="{% translate 'Show steps' %}"
+    class="flex size-11 cursor-pointer items-center justify-center rounded-md text-icon-on-nav hover:bg-nav-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+  >
+    <c-icon name="panel-left" class="size-5" />
+  </button>
+  <nav aria-label="{% translate 'Application steps' %}">
+    <ol class="flex flex-col gap-2xs">
+      {% for step in steps %}
+        <c-wizard.step-item
+          compact
+          :number="step.number"
+          :label="step.label"
+          :state="step.state"
+          :href="step.href"
+          data-wizard-step="{{ step.slug }}"
+        />
+      {% endfor %}
+    </ol>
+  </nav>
+</div>

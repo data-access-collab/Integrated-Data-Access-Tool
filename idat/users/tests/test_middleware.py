@@ -8,6 +8,7 @@ import pytest
 from allauth.mfa.models import Authenticator
 from django.conf import settings
 from django.contrib.messages import get_messages
+from django.test import override_settings
 from django.urls import reverse
 from pytest_django.asserts import assertRedirects
 
@@ -15,6 +16,7 @@ from idat.users.middleware import (
     LAST_ACTIVITY_KEY,
     MFA_REQUIRED_MESSAGE,
     has_second_factor,
+    needs_second_factor,
 )
 from idat.users.tests.factories import UserFactory
 
@@ -65,6 +67,21 @@ class TestHasSecondFactor:
         assert has_second_factor(user) is expected
 
 
+class TestNeedsSecondFactor:
+    def test_true_for_staff_without_second_factor(self, staff: User):
+        assert needs_second_factor(staff) is True
+
+    def test_false_for_staff_with_second_factor(self, staff_with_mfa: User):
+        assert needs_second_factor(staff_with_mfa) is False
+
+    def test_false_for_regular_user(self, user: User):
+        assert needs_second_factor(user) is False
+
+    @override_settings(STAFF_REQUIRE_MFA=False)
+    def test_false_when_set_to_not_required(self, staff: User):
+        assert needs_second_factor(staff) is False
+
+
 class TestAdminRequiresMfa:
     def test_staff_without_mfa_is_sent_to_mfa_page(self, client: Client, staff: User):
         client.force_login(staff)
@@ -74,6 +91,17 @@ class TestAdminRequiresMfa:
         assert [m.message for m in get_messages(response.wsgi_request)] == [
             MFA_REQUIRED_MESSAGE,
         ]
+
+    @override_settings(STAFF_REQUIRE_MFA=False)
+    def test_staff_without_mfa_can_open_admin_when_not_required(
+        self,
+        client: Client,
+        staff: User,
+    ):
+        client.force_login(staff)
+        response = client.get(reverse("admin:index"))
+
+        assert response.status_code == HTTPStatus.OK
 
     def test_staff_with_mfa_can_open_admin(
         self,

@@ -13,6 +13,8 @@
     href    makes the step a link (e.g. done steps); omit for plain text
     slot    optional <c-wizard.section-item> elements, listed under the step (the current
             step's sections in the Wizard / Sidebar)
+    compact the number or check only, in a 44px square (Wizard / Rail); the label stays
+            for screen readers and as a tooltip
 
   Renders an <li>: put the steps in an <ol> inside a <nav>. The current step gets
   aria-current="step".
@@ -28,11 +30,12 @@
 {% endcomment %}
 
 {% load i18n %}
-<c-vars state="upcoming" number="" label="" href="" class="" />
+<c-vars state="upcoming" number="" label="" href="" compact="" class="" />
 <li class="flex list-none flex-col gap-2xs {{ class }}" {{ attrs }}>
   <{% if href %}a href="{{ href }}"{% else %}div{% endif %}
     {% if state == "current" %}aria-current="step"{% endif %}
-    class="flex items-center gap-sm rounded-md px-md py-sm
+    {% if compact %}title="{{ label }}"{% endif %}
+    class="flex items-center rounded-md {% if compact %}size-11 justify-center{% else %}gap-sm px-md py-sm{% endif %}
            {% if state == "current" %}bg-nav-active{% endif %}
            {% if href %}transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus {% if state != "current" %}hover:bg-nav-hover{% endif %}{% endif %}"
   >
@@ -45,8 +48,12 @@
     >
       {% if state == "done" %}<c-icon name="check" class="size-4" />{% else %}{{ number }}{% endif %}
     </span>
-    <span class="min-w-0 flex-1 type-label-lg {% if state == "upcoming" %}text-on-nav-muted{% else %}text-on-nav{% endif %}">{{ label }}</span>
-    {% if state == "done" %}<span class="shrink-0 type-body-sm text-on-nav-muted">{% translate "Done" %}</span>{% endif %}
+    {% if compact %}
+      <span class="sr-only">{{ label }}{% if state == "done" %}, {% translate "Done" %}{% endif %}</span>
+    {% else %}
+      <span class="min-w-0 flex-1 type-label-lg {% if state == "upcoming" %}text-on-nav-muted{% else %}text-on-nav{% endif %}">{{ label }}</span>
+      {% if state == "done" %}<span class="shrink-0 type-body-sm text-on-nav-muted">{% translate "Done" %}</span>{% endif %}
+    {% endif %}
   </{% if href %}a{% else %}div{% endif %}>
   {% if slot %}<ol class="flex flex-col gap-2xs">{{ slot }}</ol>{% endif %}
 </li>

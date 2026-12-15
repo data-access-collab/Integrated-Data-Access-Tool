@@ -10,11 +10,15 @@
     steps  all steps in order, from the view (:steps="wizard_steps", see
            get_wizard_steps in dsa40_wizard/views.py): each with slug, number, label,
            state ("done" · "current" · "upcoming") and href (done steps only).
+    search boolean attribute: show the search box. Off until search is built: nothing
+           listens to "wizard-search" yet.
 
   Slot: the Enter details sections (<c-wizard.section-item> with <c-wizard.sub-item>
   inside), shown under the current step; only Enter details passes them.
 
   The search box dispatches "wizard-search" with { query } while typing.
+  The minimise button (top right) dispatches a bubbling "steps-panel" event with
+  { open: false }; <c-wizard.step-region> listens (minimised form: <c-wizard.rail>).
   Each step item carries data-wizard-step="<step slug>", e.g. for scripts that save the
   current step before following a step link.
 
@@ -28,22 +32,35 @@
 {% endcomment %}
 
 {% load i18n %}
-<c-vars steps="" class="" />
+<c-vars steps="" search="" class="" />
 <aside class="flex h-full w-75 shrink-0 flex-col gap-md overflow-y-auto bg-nav px-2.5 py-md {{ class }}" {{ attrs }}>
-  <label
-    x-data
-    class="flex h-10 shrink-0 items-center gap-xs rounded-sm bg-nav-hover px-sm focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus"
-  >
-    <c-icon name="search" class="size-4 shrink-0 text-icon-on-nav" />
-    <span class="sr-only">{% translate "Search questions" %}</span>
-    <input
-      type="search"
-      autocomplete="off"
-      placeholder="{% translate "Search questions…" %}"
-      x-on:input.debounce="$dispatch('wizard-search', { query: $event.target.value })"
-      class="min-w-0 flex-1 border-0 bg-transparent p-0 type-body-md text-on-nav placeholder:text-on-nav-muted focus:ring-0"
-    />
-  </label>
+  <div class="flex shrink-0 items-center justify-end gap-xs">
+    {% if search %}
+      <label
+        x-data
+        class="flex h-10 min-w-0 flex-1 items-center gap-xs rounded-sm bg-nav-hover px-sm focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus"
+      >
+        <c-icon name="search" class="size-4 shrink-0 text-icon-on-nav" />
+        <span class="sr-only">{% translate "Search questions" %}</span>
+        <input
+          type="search"
+          autocomplete="off"
+          placeholder="{% translate "Search questions…" %}"
+          x-on:input.debounce="$dispatch('wizard-search', { query: $event.target.value })"
+          class="min-w-0 flex-1 border-0 bg-transparent p-0 type-body-md text-on-nav placeholder:text-on-nav-muted focus:ring-0"
+        />
+      </label>
+    {% endif %}
+    <button
+      type="button"
+      x-data
+      x-on:click="$dispatch('steps-panel', { open: false })"
+      aria-label="{% translate 'Minimise steps' %}"
+      class="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-sm text-icon-on-nav hover:bg-nav-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+    >
+      <c-icon name="panel-left" class="size-4.5" />
+    </button>
+  </div>
 
   <nav aria-label="{% translate "Application steps" %}">
     <ol class="flex flex-col gap-2xs">

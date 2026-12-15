@@ -31,7 +31,7 @@
   </head>
 
   <body
-    class="flex min-h-screen flex-col"
+    class="flex min-h-screen flex-col {% block body_class %}{% endblock body_class %}"
     hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'
   >
     {% block body %}
@@ -43,7 +43,7 @@
         </div>
       {% endblock header_wrapper %}
 
-      <main id="main" class="flex flex-1 flex-col">
+      <main id="main" class="flex min-h-0 flex-1 flex-col">
         {% block messages %}
           {% include "partials/_messages.html" with class="px-md pt-md" %}
         {% endblock messages %}

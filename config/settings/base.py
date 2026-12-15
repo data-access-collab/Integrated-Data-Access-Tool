@@ -350,6 +350,9 @@ MFA_FORMS = {
 # Staff are logged out after this many seconds without a request
 # (see idat.users.middleware.StaffSecurityMiddleware)
 STAFF_SESSION_IDLE_TIMEOUT = 60 * 60 * 8
+# Staff need a second factor (TOTP or security key) to use the admin
+# (see idat.users.middleware.StaffSecurityMiddleware)
+STAFF_REQUIRE_MFA = env.bool("DJANGO_STAFF_REQUIRE_MFA", default=True)
 
 # AUDITLOG
 # ------------------------------------------------------------------------------

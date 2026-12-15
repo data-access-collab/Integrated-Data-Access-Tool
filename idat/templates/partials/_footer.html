@@ -1,8 +1,17 @@
 {% load i18n %}
 
-<div class="container flex flex-wrap gap-x-6 gap-y-2 py-6 text-sm">
+<div class="container flex flex-wrap gap-x-lg gap-y-xs py-md type-body-sm text-tertiary">
   <span>© {% now "Y" %} DSA40 Data Access Collaboratory</span>
-  <a href="{% url 'legal:document' 'imprint' %}">{% translate "Imprint" %}</a>
-  <a href="{% url 'legal:document' 'privacy-policy' %}">{% translate "Privacy policy" %}</a>
-  <a href="{% url 'legal:document' 'terms-of-use' %}">{% translate "Terms of use" %}</a>
+  <a
+    class="rounded-sm hover:text-secondary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+    href="{% url 'legal:document' 'imprint' %}"
+  >{% translate "Imprint" %}</a>
+  <a
+    class="rounded-sm hover:text-secondary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+    href="{% url 'legal:document' 'privacy-policy' %}"
+  >{% translate "Privacy policy" %}</a>
+  <a
+    class="rounded-sm hover:text-secondary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+    href="{% url 'legal:document' 'terms-of-use' %}"
+  >{% translate "Terms of use" %}</a>
 </div>

@@ -1,0 +1,38 @@
+{% comment %}
+  A collapsible side column of a page: a rail when minimised, the panel when open. Used
+  for the wizard steps (left, <c-wizard.step-region>) and the help (right,
+  <c-help.region>). Place it as the first (left) or last (right) child of a flex row.
+
+  - 1024px and wider (lg): the open panel sits in the flow and replaces the rail.
+  - Narrower: only the rail is in the flow; the open panel overlays the main area, and
+    Esc or a click next to it closes it.
+  - State and behaviour come from the caller's x-data: sideRegion (open/minimised,
+    idat/assets/js/components/side_region.js) or a component built on it. It needs
+    `open` and `dismiss()`, and the refs "rail" and "panel" set here. Open and close it
+    from the caller's event listeners (x-on:… on the tag).
+
+  Props:
+    side  "left" · "right" (default): the edge the open panel overlays from
+    rail  named slot: the minimised column (e.g. <c-help.rail>)
+    slot  the panel, or an element wrapping one that is swapped per page
+
+  Usage:
+    <c-side-region side="left" x-data="sideRegion('idat.stepsOpen')" x-on:steps-panel="open = $event.detail.open">
+      <c-slot name="rail"><c-wizard.rail :steps="steps" /></c-slot>
+      <c-wizard.sidebar :steps="steps" />
+    </c-side-region>
+{% endcomment %}
+
+<c-vars side="right" class="" />
+<div x-on:keydown.escape.window="dismiss()" class="flex shrink-0 {{ class }}" {{ attrs }}>
+  <div x-ref="rail" class="flex" x-bind:class="open && 'lg:hidden'">{{ rail }}</div>
+  <div x-show="open" x-cloak x-on:click="dismiss()" class="fixed inset-0 z-30 lg:hidden"></div>
+  <div
+    x-ref="panel"
+    x-show="open"
+    x-cloak
+    class="fixed inset-y-0 z-40 flex max-w-full shadow-3 lg:static lg:z-auto lg:shadow-none {% if side == "left" %}left-0{% else %}right-0{% endif %}"
+  >
+    {{ slot }}
+  </div>
+</div>

@@ -23,6 +23,11 @@
     signed-out    boolean attribute: show the signed-out state regardless of the user
                   (gallery only)
 
+  Below 1024px (lg) the save status shows only its icon (the text stays for screen readers
+  and as a tooltip), and the nav, actions and sign-in links move into a dropdown behind a
+  menu button (Alpine `menu`; Esc or a click outside closes it), the avatar too: there
+  it is labelled "Your account".
+
   Slots:
     nav      public: text links, e.g. "How it works", "Community insights", "Issues"
              (<a class="type-label-lg text-secondary hover:text-primary" …>)
@@ -57,10 +62,18 @@
 {% endif %}
 {% if not account_href %}{% url "users:detail" as account_href %}{% endif %}
 {% if not next %}{% define request.get_full_path as next %}{% endif %}
-<header class="flex h-17 items-center gap-lg border-b border-default bg-surface px-xl {{ class }}" {{ attrs }}>
+{% if actions or nav and context == "public" or show_avatar or context != "app" %}
+  {% define True as has_menu %}
+{% endif %}
+<header
+  x-data="{ menu: false }"
+  x-on:keydown.escape.window="menu = false"
+  class="relative flex h-17 items-center gap-sm border-b border-default bg-surface px-md lg:gap-lg lg:px-xl {{ class }}"
+  {{ attrs }}
+>
   <a
     href="{{ home_href }}"
-    class="flex min-w-0 shrink-0 items-center gap-2.5 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+    class="flex min-w-0 items-center gap-2.5 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
   >
     <c-logo.dsa40-mark label="" />
     <span class="flex min-w-0 flex-col">
@@ -72,43 +85,74 @@
   <div class="flex-1"></div>
   {% if context == "app" or context == "anonymous" %}
     {% if save_status %}
-      <p class="flex shrink-0 items-center gap-1.5 type-body-sm text-tertiary" aria-live="polite">
+      <p
+        class="flex shrink-0 items-center gap-1.5 type-body-sm text-tertiary"
+        title="{{ save_status }}"
+        aria-live="polite"
+      >
         {% if context == "anonymous" %}
           <c-icon name="clock" class="size-4 shrink-0 text-warning" />
         {% else %}
           <c-icon name="check" class="size-4 shrink-0 text-success" />
         {% endif %}
-        {{ save_status }}
+        <span class="sr-only lg:not-sr-only">{{ save_status }}</span>
       </p>
     {% endif %}
-  {% elif nav %}
-    <nav aria-label="{% translate "Main" %}" class="flex shrink-0 items-center gap-lg">{{ nav }}</nav>
   {% endif %}
 
-  {% if actions %}<div class="flex shrink-0 items-center gap-lg">{{ actions }}</div>{% endif %}
-
-  {% if show_avatar %}
-    <a
-      href="{{ account_href }}"
-      class="shrink-0 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-      aria-label="{% translate "Your account" %}"
+  {% if has_menu %}
+    <button
+      type="button"
+      x-on:click.stop="menu = !menu"
+      aria-expanded="false"
+      x-bind:aria-expanded="menu"
+      aria-controls="top-bar-menu"
+      aria-label="{% translate 'Menu' %}"
+      class="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md text-icon-default hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus lg:hidden"
     >
-      <c-avatar :initials="initials" class="size-9" aria-hidden="true" />
-    </a>
-  {% elif context == "public" %}
-    <c-button
-      variant="secondary"
-      label="{% translate 'Sign in' %}"
-      href="{% url 'account_login' %}?next={{ next|urlencode }}"
-    />
-  {% elif context == "anonymous" %}
-    <c-button
-      label="{% translate 'Create account to save' %}"
-      href="{% url 'account_signup' %}?next={{ next|urlencode }}"
-    />
-    <a
-      class="shrink-0 rounded-sm type-label-lg text-link hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-      href="{% url 'account_login' %}?next={{ next|urlencode }}"
-    >{% translate "Sign in" %}</a>
+      <c-icon name="menu" class="size-5" />
+    </button>
+    {# 1024px and wider: inline in the bar. Narrower: a dropdown under the menu button #}
+    <div
+      id="top-bar-menu"
+      x-on:click.outside="menu = false"
+      x-bind:class="menu && 'flex!'"
+      class="absolute top-full right-md z-40 hidden w-64 flex-col items-stretch gap-xs rounded-md border border-default bg-surface p-sm text-center shadow-2 lg:static lg:z-auto lg:flex lg:shrink-0 lg:w-auto lg:flex-row lg:items-center lg:gap-lg lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none"
+    >
+      {% if context == "public" and nav %}
+        <nav aria-label="{% translate "Main" %}" class="flex flex-col gap-xs lg:flex-row lg:items-center lg:gap-lg">
+          {{ nav }}
+        </nav>
+      {% endif %}
+
+      {% if actions %}
+        <div class="flex flex-col gap-xs lg:flex-row lg:items-center lg:gap-lg">{{ actions }}</div>
+      {% endif %}
+
+      {% if show_avatar %}
+        <a
+          href="{{ account_href }}"
+          class="flex shrink-0 items-center justify-center gap-sm rounded-md type-label-lg text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus lg:rounded-full"
+        >
+          <c-avatar :initials="initials" class="size-9" aria-hidden="true" />
+          <span class="lg:sr-only">{% translate "Your account" %}</span>
+        </a>
+      {% elif context == "public" %}
+        <c-button
+          variant="secondary"
+          label="{% translate 'Sign in' %}"
+          href="{% url 'account_login' %}?next={{ next|urlencode }}"
+        />
+      {% elif context == "anonymous" %}
+        <c-button
+          label="{% translate 'Create account to save' %}"
+          href="{% url 'account_signup' %}?next={{ next|urlencode }}"
+        />
+        <a
+          class="shrink-0 rounded-sm type-label-lg text-link hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          href="{% url 'account_login' %}?next={{ next|urlencode }}"
+        >{% translate "Sign in" %}</a>
+      {% endif %}
+    </div>
   {% endif %}
 </header>

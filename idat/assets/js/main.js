@@ -8,6 +8,7 @@ import legalScrollSpy from "./components/legal_scroll_spy";
 import itemBlock, { itemEntry } from "./components/item_block";
 import logMessageDialog from "./components/log_message_dialog";
 import plainFile from "./components/plain_file";
+import sideRegion from "./components/side_region";
 
 window.Alpine = Alpine;
 Alpine.data("copyText", copyText);
@@ -19,6 +20,7 @@ Alpine.data("itemBlock", itemBlock);
 Alpine.data("itemEntry", itemEntry);
 Alpine.data("logMessageDialog", logMessageDialog);
 Alpine.data("plainFile", plainFile);
+Alpine.data("sideRegion", sideRegion);
 Alpine.start();
 
 /* Messages close button (partials/_messages.html) */

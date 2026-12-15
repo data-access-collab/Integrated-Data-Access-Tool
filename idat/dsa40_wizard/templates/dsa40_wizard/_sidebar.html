@@ -2,7 +2,8 @@
   Wizard sidebar. Rendered in the page shell, and sent again with every step (oob=True:
   out-of-band swap) so the current step and the Enter details sections follow the step.
   The sections switch the `section` Alpine state of the shell (base.html), which shows one
-  section of the questions form at a time.
+  section of the questions form at a time, and close the sidebar where it overlays the
+  questions (dismiss(), <c-wizard.step-region>).
 {% endcomment %}
 
 <div id="wizard-sidebar" {% if oob %}hx-swap-oob="true"{% endif %}>
@@ -16,7 +17,7 @@
           count="{{ section.answered }}/{{ section.total }}"
           href="#section-{{ section.category }}"
           current-when="section === '{{ section.category }}'"
-          x-on:click.prevent="section = '{{ section.category }}'; window.scrollTo({ top: 0 })"
+          x-on:click.prevent="section = '{{ section.category }}'; toTop(); dismiss()"
         />
       {% endfor %}
     {% endif %}
