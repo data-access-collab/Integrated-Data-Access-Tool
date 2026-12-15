@@ -28,6 +28,7 @@ class Vlopse(models.Model):
     Very Large Online Platforms and Search Engines (VLOPSE)
     """
 
+    # 1:1 relationship defined on VLOPSEMappingConfiguration model
     configuration: VLOPSEMappingConfiguration
 
     class ApplicationModality(models.TextChoices):
