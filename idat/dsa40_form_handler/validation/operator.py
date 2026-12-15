@@ -131,7 +131,7 @@ def hydrate_operator(operator: PlatformMapping) -> AbstractOperator:
     - ``"join-comma"``: ``JoinOperator(", ")``: list of strings joined by ``", "
 
     # ISO 3166-1 Conversions
-    - ``"make-iso"``:   ``Alpha2ToAlpha3Operator``: name (en) -> alpha-3
+    - ``"make-iso"``:   ``Alpha2ToAlpha3Operator``: alpha-2 -> alpha-3
     - ``"name-to-iso"``: ``NameToISO``: name (en) ->  alpha-3
     - ``"alpha2-to-alpha3"``: ``Alpha2ToAlpha3Operator``: alpha-2 code -> alpha-3
     ``
