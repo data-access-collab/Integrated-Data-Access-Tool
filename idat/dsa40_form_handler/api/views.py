@@ -20,7 +20,7 @@ from idat.dsa40_form_handler.api.schema import (
 from idat.dsa40_form_handler.models import DSAQuestion, VLOPSEQuestion
 from idat.dsa40_form_handler.schema import (
     Answer,
-    Condition,
+    AppliesIf,
     MappedAnswer,
     MappingError,
     MappingResult,
@@ -243,10 +243,10 @@ def transform_answers(
     return TransformResponse(by_vlopse=by_vlopse)
 
 
-@form_router.get("/condition", response=Mapping[str, list[Condition]], auth=None)
+@form_router.get("/condition", response=Mapping[str, list[AppliesIf]], auth=None)
 def get_conditions(
     request: HttpRequest,
     vlopse: list[str] = Query(...),  # noqa: B008
-) -> Mapping[str, list[Condition]]:
+) -> Mapping[str, list[AppliesIf]]:
     selected_vlopses = get_vlopse_or_322(vlopse)
-    return config_service.read_conditions(selected_vlopses)
+    return config_service.load_conditions(selected_vlopses)

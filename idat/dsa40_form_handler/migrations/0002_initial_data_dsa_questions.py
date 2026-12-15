@@ -27,11 +27,19 @@ def load_data(apps, schema_editor):
         config = None
         assert "config" not in entry, "You're importing old fixtures"
         entry.pop("granularity", None)
+        # the fields are added by 0004, which also loads them from this file
+        entry.pop("show_when", None)
+        entry.pop("when_hidden", None)
         entry["key"] = entry.pop("id")
         entry["text"] = entry.pop("text_en")
         input_type = entry.pop("type")
         if "options" in entry:
-            config = {"type": input_type, "options": entry.pop("options")}
+            # a multi-select is a Selection with multiple=True (form_field_types)
+            config = {
+                "type": "selection",
+                "options": entry.pop("options"),
+                "multiple": input_type == "multi_select",
+            }
             config_adapter.validate_python(config)
         entry["input_type"] = input_type
 

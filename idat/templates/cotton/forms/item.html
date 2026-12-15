@@ -1,0 +1,92 @@
+{% comment %}
+  Form / Item Block › Item
+  One item (entry) of a Form / Item Block: its Form / Item Row, and its questions in the
+  same card while open. Only used inside <c-forms.item-block>, whose Alpine state
+  (itemBlock: open, toggle, remove, count, shown, require) it relies on.
+  - Rows follow the list config: half-width questions next to each other share a row.
+  - A follow-up question (show_when on another answer of the SAME item) is indented
+    under its trigger and says why it appears (EntryForm adds "Asked because …").
+  - Remove deletes the item; with one item left it is "Clear this …" and empties it,
+    because the block always shows at least one.
+  - The open item has a strong border, danger while it has answers to fix (Alpine only:
+    static classes would stay when the binding changes).
+  - A hidden input "<list>-<n>" marks the item, so it is submitted even unanswered.
+
+  Props:
+    entry   lists.EntryForm (prefix "<list>-<n>")
+    noun    the list's noun, e.g. "researcher"
+    open    boolean: initially open
+
+  Usage (inside c-forms.item-block):
+    <c-forms.item :entry="entry" noun="researcher" :open="True" />
+{% endcomment %}
+
+{% load i18n %}
+<c-vars entry="" noun="" :open="False" />
+{% blocktranslate asvar placeholder %}New {{ noun }}{% endblocktranslate %}
+{% blocktranslate asvar remove_label %}Remove this {{ noun }}{% endblocktranslate %}
+{% blocktranslate asvar clear_label %}Clear this {{ noun }}{% endblocktranslate %}
+{% translate "{done} of {total} answered" as progress_text %}
+{% translate "{errors} to fix" as error_text %}
+<div
+  class="flex flex-col overflow-hidden rounded-md border"
+  x-bind:class="open === id ? (errors ? 'bg-surface border-danger' : 'bg-surface border-strong') : 'bg-canvas border-default'"
+  data-entry="{{ entry.number }}"
+  data-name-from="{{ entry.config.name_from|join:' ' }}"
+  x-data="itemEntry({ id: '{{ entry.number }}', prefix: '{{ entry.prefix }}', errors: {{ entry.error_count }}, placeholder: '{{ placeholder|escapejs }}', progress: '{{ progress_text|escapejs }}', fix: '{{ error_text|escapejs }}' })"
+  x-on:input="recount()"
+  x-on:change="recount()"
+>
+  <input type="hidden" name="{{ entry.prefix }}" value="" />
+  <c-forms.item-row
+    live
+    number="{{ entry.number|add:1 }}"
+    name="{{ entry.title|default:placeholder }}"
+    status="{{ entry.status }}"
+    :expanded="open"
+    controls="{{ entry.prefix }}-questions"
+    x-on:click="toggle(id)"
+    x-bind:aria-expanded="(open === id).toString()"
+  />
+
+  <div
+    id="{{ entry.prefix }}-questions"
+    class="flex flex-col gap-md p-md"
+    x-show="open === id"
+    {% if not open %}x-cloak{% endif %}
+  >
+    {% for row in entry.rows %}
+      {% if row.follow_up %}
+        {% with dependent=row.fields.0.1 %}
+          <div
+            class="flex flex-col gap-xs border-l-2 border-strong pl-md"
+            data-show-when="{{ dependent.rule_json }}"
+            {% if dependent.required %}data-required{% endif %}
+            x-show="shown($el, tick)"
+            {% if not dependent.shown %}x-cloak{% endif %}
+            x-effect="require($el, shown($el, tick))"
+          >
+            {{ row.fields.0.0.as_field_group }}
+          </div>
+        {% endwith %}
+      {% else %}
+        <div class="flex gap-md">
+          {% for field, dependent in row.fields %}
+            <div class="min-w-0 flex-1">{{ field.as_field_group }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endfor %}
+
+    <div class="flex justify-end">
+      <button
+        type="button"
+        class="inline-flex h-11 cursor-pointer items-center gap-xs rounded-md px-lg type-label-lg text-danger hover:bg-danger-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        x-on:click="remove(id)"
+      >
+        <c-icon name="x" class="size-4.5" />
+        <span x-text="count > 1 ? '{{ remove_label|escapejs }}' : '{{ clear_label|escapejs }}'">{{ remove_label }}</span>
+      </button>
+    </div>
+  </div>
+</div>

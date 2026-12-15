@@ -22,10 +22,11 @@ from idat.dsa40_form_handler.validation.transform import (
     AnswerTransformer,
 )
 from idat.dsa40_wizard.forms import FormQuestion
-from idat.vlopse.models import Vlopse
 
 if TYPE_CHECKING:
     from django.db.models import QuerySet
+
+    from idat.vlopse.models import Vlopse
 
 
 @dataclass(frozen=True, slots=True)
@@ -49,6 +50,9 @@ class TransformResult:
             else MappedAnswer(question_id=res.question_id, value=None)
             for res in self.result
         }
+
+    def zip(self) -> list[tuple[VLOPSEQuestion, MappingResult]]:
+        return [(self.targets[key], res) for key, res in self.results.items()]
 
     def ancestors(self, question: VLOPSEQuestion) -> list[DSAQuestion]:
         dsa_ids = self._ancestors(question)
@@ -87,8 +91,26 @@ class TransformResult:
             for r in self.result
         ]
 
-    def state(self) -> dict[FormQuestion, Any]:
-        return {t: self.results.get(key, None) for key, t in self.targets.items()}
+    def _state(self, question: VLOPSEQuestion) -> MappedAnswer | None:
+        result = self.results.get(question.key)
+        if isinstance(result, MappedAnswer):
+            return result
+        if isinstance(result, MappingError):
+            return MappedAnswer(question_id=result.question_id, value=None)
+        return None
+
+    def state(self) -> dict[VLOPSEQuestion, MappedAnswer | None]:
+        """Reflects the current state of the questionaire in respect to the vlopse.
+        This means:
+          unanswered question -> ""
+          error in transformation -> None
+          answered question with successful transformation -> $value
+        #TODO: Its still unclear on what level "platform specific questions" are solved.
+        """
+        return {t: self._state(t) for key, t in self.targets.items()}
+
+    def zipped_state(self) -> list[tuple[VLOPSEQuestion, MappedAnswer | None]]:
+        return [(key, res) for key, res in self.state().items()]
 
     def values(self) -> dict[str, Any]:
         # FIXME: json.dump is hack to make other thingy happy
@@ -120,7 +142,7 @@ class FormService:
             for question in VLOPSEQuestion.objects.filter(vlopse__in=vlopse_qs)
         }
         mapper = QuestionMapper(
-            self.config_service.read_mappings(vlopse_qs),
+            self.config_service.load_mapping(vlopse_qs),
             {key: question.required for key, question in targets.items()},
         )
         return Questionnaire(
@@ -129,6 +151,11 @@ class FormService:
             {question.key: question for question in DSAQuestion.objects.all()},
             targets,
         )
+
+    @deprecated("use build_questionnaire")
+    def build_questionaire(self, vlopse_qs: QuerySet[Vlopse]) -> Questionnaire:
+        # TODO(beta): fix call sites
+        return self.build_questionnaire(vlopse_qs)
 
     def transform_answers(
         self, questionnaire: Questionnaire, answers: dict[str, Answer]
@@ -140,11 +167,10 @@ class FormService:
         # questions. Partially answered questions are passed through so transformer can
         #  then fail.
         answered = answers
+        configs = self.config_service.load(questionnaire.vlopse)
         result = {}
-        for vlopse_name in questionnaire.vlopse:
-            vlopse = Vlopse.objects.get(name=vlopse_name)
-
-            config = self.config_service.read_from_file(vlopse.name)
+        for config in configs:
+            vlopse = config.vlopse
             transformer = AnswerTransformer(
                 questionnaire.mapping.mapping,
                 self.config_service.load_transformations(config),
