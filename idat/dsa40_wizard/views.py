@@ -5,12 +5,15 @@ from http import HTTPStatus
 from typing import Any, NamedTuple
 
 from django.core.exceptions import SuspiciousOperation
+from django.db.models import QuerySet
 from django.http import (
     Http404,
     HttpResponse,
     HttpResponseBadRequest,
     HttpResponseBase,
+    HttpResponseForbidden,
     HttpResponseNotAllowed,
+    HttpResponseRedirect,
 )
 from django.shortcuts import render
 from django.urls import reverse
@@ -21,13 +24,16 @@ from django.views.decorators.vary import vary_on_headers
 from django.views.generic import TemplateView
 from django_htmx.http import push_url, replace_url
 
+from idat.dsa40_applications.service import create_research_project
 from idat.dsa40_form_handler.services.form_engine import FormService
 from idat.dsa40_wizard.forms import (
     FormQuestion,
     QuestionsForm,
     VlopseSelectionForm,
+    add_controlling_questions,
 )
 from idat.dsa40_wizard.help import HelpTips, find_help_tips
+from idat.dsa40_wizard.lists import fold_entry_questions, list_options
 from idat.dsa40_wizard.services.preview import build_application_previews
 from idat.dsa40_wizard.state import (
     DRAFT_UNAVAILABLE_HEADER,
@@ -114,10 +120,13 @@ def build_questionnaire(vlopse: QuerySet[Vlopse]) -> Questionnaire:
 
 def get_mapped_vlopse_questions(vlopse_ids: list[int]) -> list[FormQuestion]:
     """The DSA questions the selected VLOPSEs map to, each required if at least one
-    of them requires it.
+    of them requires it, plus the questions those depend on (show_when). Entry
+    questions of a list are asked within the list (fold_entry_questions).
     """
     vlopses = Vlopse.objects.filter(id__in=vlopse_ids)
-    return build_questionnaire(vlopses).form_questions()
+    return add_controlling_questions(
+        fold_entry_questions(build_questionnaire(vlopses).form_questions())
+    )
 
 
 def has_vlopse_configs(state: WizardState) -> bool:
@@ -377,8 +386,10 @@ class QuestionsStep(WizardFormStep):
         return None
 
     def get_form_kwargs(self) -> dict[str, Any]:
+        form_questions = self.form_questions()
         return {
-            "form_questions": self.form_questions(),
+            "form_questions": form_questions,
+            "list_options": list_options(self.state["vlopses"], form_questions),
             "initial": self.state["answers"],
         }
 
@@ -475,17 +486,39 @@ class GenerateStep(ReviewStep):
     template_name = "dsa40_wizard/_generate.html"
 
     def get_step_context(self) -> dict[str, list[VlopseApplicationPreview]]:
+        form_questions = self.form_questions()
+        input_types = {fq.question.key: fq.question.input_type for fq in form_questions}
+        # the questions show_when hid, with what platforms receive for them
+        not_asked = QuestionsForm(
+            initial=self.state["answers"], form_questions=form_questions
+        ).not_asked()
         return {
             "application_previews": build_application_previews(
-                self.questionnaire(), self.state["answers"]
+                self.questionnaire(),
+                self.state["answers"],
+                not_asked,
             )
         }
 
+
+class SubmitStep(GenerateStep):
+    step = WizardStep.SUBMIT
+    template_name = "dsa40_wizard/_submit.html"
+
     def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
-        # TODO: Allow application creation if logged in
+        if not request.user.is_authenticated:
+            # TODO: Validate, that its impossible to reach this anyhow "normally"
+            # as the buttons is greyed out. Wait, we already have auth restriction in a step before right?
+            return HttpResponseForbidden()
+
         # TODO: Validate uploaded files against their content (type, size, SHA-256)
         #  before storing;
-        raise NotImplementedError
+        application = create_research_project(request.user, self.state)
+        # TODO: Clear out the wizard state now!
+        url = reverse("dsa40_applications:project_overview", args=[application.pk])
+        return HttpResponseRedirect(
+            f"{url}"
+        )  # FIXME: is this prone to attacks, if not remove f string
 
 
 class WizardDraftUnavailableView(TemplateView):
@@ -496,11 +529,18 @@ class WizardDraftUnavailableView(TemplateView):
 VlopseSelectionStep.next_step = QuestionsStep
 QuestionsStep.next_step = ReviewStep
 ReviewStep.next_step = GenerateStep
+GenerateStep.next_step = SubmitStep
 
 
 STEP_VIEWS: dict[WizardStep, Callable[..., HttpResponseBase]] = {
     view.step: view.as_view()
-    for view in (VlopseSelectionStep, QuestionsStep, ReviewStep, GenerateStep)
+    for view in (
+        VlopseSelectionStep,
+        QuestionsStep,
+        ReviewStep,
+        GenerateStep,
+        SubmitStep,
+    )
 }
 
 

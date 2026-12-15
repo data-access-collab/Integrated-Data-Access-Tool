@@ -52,6 +52,8 @@ def test_get_single_dsa_question(client: Client, dsa_question: DSAQuestion):
         "options": [],
         "required": True,
         "category": dsa_question.category,
+        "show_when": dsa_question.show_when,
+        "when_hidden": dsa_question.when_hidden,
     }
 
 

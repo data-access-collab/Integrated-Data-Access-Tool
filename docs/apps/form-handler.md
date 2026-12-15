@@ -56,10 +56,13 @@ Each platform has a mapping file, `fixtures/vlopses/<vlopse>.json`, loaded by
 - **`mappings`**: platform field → DSA question key(s). A plain string copies the answer;
   an object combines one or more answers with an operator.
 - **`conditions`**: when a DSA question applies, depending on other answers
-  (`services/condition_service.py`). Use this to express conditional requirement.
-
+  (`services/config_store.py`). Use this to express conditional requirement.
 `QuestionMapper` (`validation/mapping.py`) checks that every mapping points to existing
 questions; the `/api/v1/health` endpoint reports the result as `mapping_status`.
+
+## Configuration
+
+The configurations are loaded to the database via the `load_mappings` django command and queried from there. For each of the three relevant objects `Condition`, `MappingRule` and `VLOPSEMappingConfiguration` (serving as a container for the former, linked to a specific VLOPSE) there are Forms in `dsa40_form_handler/forms.py` used to deserialize them. They (temporarily) contain validation logic for them.
 
 ## Operators
 
@@ -68,11 +71,12 @@ Each takes one or more raw answer strings and produces a single string for a pla
 field. They are created at runtime by `hydrate_operator`, based on the `operation` key
 in the mapping.
 
-| Operator          | Does                                              |
-|-------------------|---------------------------------------------------|
-| `MakeISOOperator` | Country name → ISO 3166-1 alpha-3 code            |
-| `JoinOperator`    | Joins several answers with a fixed delimiter      |
-| `NoopOperator`    | Passes a single answer through unchanged          |
+| Operator                 | Does                                              |
+|--------------------------|---------------------------------------------------|
+| `NameToISO`              | Country name → ISO 3166-1 alpha-3 code            |
+| `Alpha2ToAlpha3Operator` | ISO 3166-1 alpha-2 → ISO 3166-1 alpha-3 code      |
+| `JoinOperator`           | Joins several answers with a fixed delimiter      |
+| `NoopOperator`           | Passes a single answer through unchanged          |
 
 To add an operator:
 

@@ -1,0 +1,43 @@
+{% comment %}
+  Review / Item List
+  How a list (Form / Item Block) appears on the Review step, under "Your answers": one
+  row per item with its answers in one line. An item with an answer to fix is
+  highlighted (the review step itself only opens once all answers are valid, so it
+  rarely shows). Items without any answer are left out.
+
+  Props:
+    field   BoundField of a ListField (dsa40_wizard.lists), bound to the stored answers
+
+  Usage:
+    <c-review.item-list :field="field" />
+{% endcomment %}
+
+{% load i18n %}
+<c-vars field="" icon="users" class="" />
+{% with config=field.field.config %}
+  <div class="flex flex-col gap-xs {{ class }}" {{ attrs }}>
+    <div class="flex items-center gap-sm">
+      <c-icon :name="icon" class="size-5 text-icon-default" />
+      <p class="min-w-0 flex-1 type-body-md text-primary">{{ field.label }}</p>
+    </div>
+    <ol class="flex flex-col pl-xl">
+      {% for entry in field.entry_forms %}
+        {% if not entry.is_blank %}
+          <li class="flex items-center gap-sm rounded-sm px-sm py-xs {% if entry.error_count %}bg-danger-subtle{% elif not forloop.last %}border-b border-default{% endif %}">
+            <span class="flex size-5 shrink-0 items-center justify-center rounded-full border type-label-md {% if entry.error_count %}border-danger bg-danger-subtle text-danger{% else %}border-strong bg-surface text-secondary{% endif %}">{{ forloop.counter }}</span>
+            <div class="flex min-w-0 flex-1 flex-col">
+              <p class="type-label-lg text-primary">
+                {% if entry.title %}{{ entry.title }}{% else %}{% blocktranslate with noun=config.noun %}New {{ noun }}{% endblocktranslate %}{% endif %}
+              </p>
+              {% if entry.summary %}
+                <p class="type-body-sm {% if entry.error_count %}text-danger{% else %}text-secondary{% endif %}">{{ entry.summary }}</p>
+              {% endif %}
+            </div>
+          </li>
+        {% endif %}
+      {% empty %}
+        <li class="type-body-md text-tertiary">—</li>
+      {% endfor %}
+    </ol>
+  </div>
+{% endwith %}

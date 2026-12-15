@@ -4,6 +4,7 @@ import json
 from typing import TYPE_CHECKING
 
 import pytest
+from django.core.management import call_command
 from django.test import TestCase
 
 from idat.conftest import api_prefix
@@ -19,13 +20,22 @@ VALID_ANSWERS = {
     "org-addr-country": "DE",
     "data-acc-start": "1999-07-01",
     "data-acc-end": "2000-07-01",
-    "cv": "cv.pdf",
+    "cv": {
+        "name": "cv.pdf",
+        "size": 12345,
+        "type": "application/pdf",
+        "sha256": "abc123",
+    },
     "prev-experience": "No",
 }
 
 
 class FormTests(TestCase):
     fixtures = ["mastodon"]
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command("load_mappings", "mastodon")
 
     @pytest.mark.django_db
     def test_applicable_questions_for_known_vlopse(self):

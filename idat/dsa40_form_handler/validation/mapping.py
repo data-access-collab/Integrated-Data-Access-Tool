@@ -40,6 +40,14 @@ class QuestionMapping:
     def __repr__(self) -> str:
         return repr(self._vlopse2mappings)
 
+
+class QuestionMapping:
+    _vlopse2mappings: dict[str, list[Mapping]]
+    # TODO: these can be simplified, list basically contains the keys. just make them vlopse independent
+
+    def __repr__(self) -> str:
+        return repr(self._vlopse2mappings)
+
     def __init__(self, vlopse2mappings: dict[str, list[Mapping]]) -> None:
         self._vlopse2mappings = vlopse2mappings
 
@@ -60,11 +68,28 @@ class QuestionMapping:
         }
         return cls(mapping)
 
+    def validate(self) -> None:
+        question_ids = [q.key for q in self.questions.get_all_unified()]
+        invalid: set[Mapping] = set()
+        # TODO: Check if a mapping refers to a question not defined by the vlopse
+        for vlopse, mappings in self._vlopse2mappings.items():
+            for mapping in mappings:
+                for u_id in mapping.dsa_ids:
+                    if u_id not in question_ids:
+                        invalid.add(mapping)
+                        msg = f"[WARN] {mapping} for {vlopse} refers to {u_id}, which is undefined!"  # noqa: E501
+                        print(msg)  # noqa: T201
+
+        if invalid:
+            msg = f"[ERROR] {len(invalid)} invalid mappings found.: {invalid}"
+            raise MappingValidationError(msg)
+
     @property
     def vlopse(self) -> list[str]:
         return sorted(self._vlopse2mappings.keys())
 
     def traces(self) -> dict[str, list[str]]:
+
         result: dict[str, list[str]] = defaultdict(list)
         for mappings in self._vlopse2mappings.values():
             for mapping in mappings:

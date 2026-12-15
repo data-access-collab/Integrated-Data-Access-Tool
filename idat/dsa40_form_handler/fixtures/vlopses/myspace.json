@@ -1,6 +1,6 @@
 {
   "mappings": {
-    "Z1": {
+    "A1": {
       "src": ["first-name", "last-name"],
       "operation": "join-space"
     },
