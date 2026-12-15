@@ -3,7 +3,7 @@ from __future__ import annotations
 import pytest
 from django.test import TestCase
 
-from idat.dsa40_form_handler.forms import AdminConfigForm
+from idat.dsa40_form_handler.forms import ConfigForm
 from idat.dsa40_form_handler.models import (
     DSAQuestion,
     InputType,
@@ -49,7 +49,7 @@ class BuildApplicationPreviewTests(TestCase):
             ("country", "Name of residency", InputType.ISO_3166_1),
         ]:
             DsaQuestionFactory.create(key=key, text=text, input_type=input_type)
-        form = AdminConfigForm(
+        form = ConfigForm(
             {
                 "vlopse": cls.vlopse.pk,
                 "mappings": {
