@@ -26,7 +26,6 @@ from django_htmx.http import push_url, replace_url
 
 from idat.dsa40_applications.service import create_research_project
 from idat.dsa40_form_handler.services.form_engine import FormService
-from idat.dsa40_form_handler.validation.questionaire import Questionaire
 from idat.dsa40_wizard.forms import (
     FormQuestion,
     QuestionsForm,
@@ -126,7 +125,7 @@ def get_mapped_vlopse_questions(vlopse_ids: list[int]) -> list[FormQuestion]:
     """
     vlopses = Vlopse.objects.filter(id__in=vlopse_ids)
     return add_controlling_questions(
-        fold_entry_questions(build_questionaire(vlopses).form_questions())
+        fold_entry_questions(build_questionnaire(vlopses).form_questions())
     )
 
 
@@ -495,7 +494,9 @@ class GenerateStep(ReviewStep):
         ).not_asked()
         return {
             "application_previews": build_application_previews(
-                self.questionaire(), self.state["answers"], input_types, not_asked
+                self.questionnaire(),
+                self.state["answers"],
+                not_asked,
             )
         }
 

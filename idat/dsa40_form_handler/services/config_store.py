@@ -71,7 +71,7 @@ class ConfigService:
     def load_conditions(
         self, vlopses: QuerySet[Vlopse]
     ) -> dict[str, list[ConditionSchema]]:
-        """Conditions of all given VLOPSEs, merged by target question."""
+        """Conditions of all given VLOPSEs, keyed by DSA question."""
         merged: dict[str, list[ConditionSchema]] = defaultdict(list)
         for condition in Condition.objects.filter(configuration__vlopse__in=vlopses):
             merged[condition.target].extend(

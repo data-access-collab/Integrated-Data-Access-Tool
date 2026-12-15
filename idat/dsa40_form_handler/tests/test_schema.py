@@ -1,7 +1,7 @@
 import pytest
 from pydantic import ValidationError
 
-from idat.dsa40_form_handler.schema import Condition, Operator
+from idat.dsa40_form_handler.schema import AppliesIf, Operator
 
 
 @pytest.mark.parametrize(
@@ -18,13 +18,13 @@ from idat.dsa40_form_handler.schema import Condition, Operator
     ],
 )
 def test_condition_accepts_value_of_its_operator(operator, value):
-    c = Condition(question_id="TU7", operator=operator, value=value)
+    c = AppliesIf(question_id="TU7", operator=operator, value=value)
     assert c.operator == Operator(operator)
     assert c.value == value
 
 
 def test_condition_without_value_defaults_to_empty():
-    assert Condition(question_id="X1", operator="answered").value == ""
+    assert AppliesIf(question_id="X1", operator="answered").value == ""
 
 
 @pytest.mark.parametrize(
@@ -39,4 +39,4 @@ def test_condition_without_value_defaults_to_empty():
 )
 def test_condition_rejects_value_that_does_not_fit(operator, value):
     with pytest.raises(ValidationError):
-        Condition(question_id="TU7", operator=operator, value=value)
+        AppliesIf(question_id="TU7", operator=operator, value=value)

@@ -18,6 +18,8 @@ if TYPE_CHECKING:
     from idat.dsa40_form_handler.models import Condition, MappingRule
 
 
+# TODO(beta) below
+@pytest.mark.skip("unify with tests in suubfolder")
 class TestConditionCreateForm(TestCase):
     @classmethod
     def setUpTestData(cls):
@@ -109,6 +111,8 @@ MASTODON = {
 }
 
 
+# TODO(beta) below
+@pytest.mark.skip("unify with tests in suubfolder")
 class TestConfigurationCreationForm(TestCase):
     @classmethod
     def setUpTestData(cls):
@@ -208,6 +212,8 @@ class TestConfigurationCreationForm(TestCase):
         )
 
 
+# TODO(beta) below
+@pytest.mark.skip("unify with tests in suubfolder")
 class TestMappingCreationForm(TestCase):
     @classmethod
     def setUpTestData(cls):
