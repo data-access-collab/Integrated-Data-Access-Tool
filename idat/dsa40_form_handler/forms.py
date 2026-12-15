@@ -291,9 +291,3 @@ class ConditionForm(ModelForm):
             self.instance.target = target
             self.instance.applies_if = checks
         return self.cleaned_data
-
-
-# TODO(beta): rename call sites
-AdminConfigForm = ConfigForm
-AdminConditionForm = ConditionForm
-AdminMappingRuleForm = MappingRuleForm

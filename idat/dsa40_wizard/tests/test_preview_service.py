@@ -5,7 +5,7 @@ import json
 import pytest
 from django.test import SimpleTestCase, TestCase
 
-from idat.dsa40_form_handler.forms import AdminConfigForm
+from idat.dsa40_form_handler.forms import ConfigForm
 from idat.dsa40_form_handler.models import (
     DSAQuestion,
     InputType,
@@ -133,7 +133,7 @@ class BuildApplicationPreviewTests(TestCase):
         VLOPSEMappingConfiguration.objects.all().delete()
 
         # TODO: Deprecated form, modify
-        form = AdminConfigForm(mapping)
+        form = ConfigForm(mapping)
 
         assert form.is_valid(), form.errors.as_text()
         form.save()
