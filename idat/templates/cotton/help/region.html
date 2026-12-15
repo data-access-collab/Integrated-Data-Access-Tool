@@ -2,8 +2,9 @@
   The help column on the right of a page: <c-help.rail> when minimised, <c-help.panel>
   when open. Place it as the last child of a flex row, after the main content.
 
-  - Layout, open/minimised and Esc: <c-side-region side="right">. On 1280px and wider it
-    starts open unless the viewer minimised it before (remembered per browser).
+  - Layout, open/minimised and Esc: <c-side-region side="right">: in the flow from
+    1024px. On 1280px and wider it starts open unless the viewer minimised it before
+    (remembered per browser); between 1024 and 1280px it starts minimised.
   - Opens on "help-panel" { open: true } (rail button) and on a field's help icon
     ("help-tip" on window); "help-panel" { open: false } (panel's minimise) closes it.
   - `question` (Alpine, readable in the slot): the active question's help-tip id, "" for

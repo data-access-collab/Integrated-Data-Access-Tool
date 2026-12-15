@@ -3,7 +3,7 @@
   for the wizard steps (left, <c-wizard.step-region>) and the help (right,
   <c-help.region>). Place it as the first (left) or last (right) child of a flex row.
 
-  - 1280px and wider (xl): the open panel sits in the flow and replaces the rail.
+  - 1024px and wider (lg): the open panel sits in the flow and replaces the rail.
   - Narrower: only the rail is in the flow; the open panel overlays the main area, and
     Esc or a click next to it closes it.
   - State and behaviour come from the caller's x-data: sideRegion (open/minimised,
@@ -25,13 +25,13 @@
 
 <c-vars side="right" class="" />
 <div x-on:keydown.escape.window="dismiss()" class="flex shrink-0 {{ class }}" {{ attrs }}>
-  <div x-ref="rail" class="flex" x-bind:class="open && 'xl:hidden'">{{ rail }}</div>
-  <div x-show="open" x-cloak x-on:click="dismiss()" class="fixed inset-0 z-30 xl:hidden"></div>
+  <div x-ref="rail" class="flex" x-bind:class="open && 'lg:hidden'">{{ rail }}</div>
+  <div x-show="open" x-cloak x-on:click="dismiss()" class="fixed inset-0 z-30 lg:hidden"></div>
   <div
     x-ref="panel"
     x-show="open"
     x-cloak
-    class="fixed inset-y-0 z-40 flex max-w-full shadow-3 xl:static xl:z-auto xl:shadow-none {% if side == "left" %}left-0{% else %}right-0{% endif %}"
+    class="fixed inset-y-0 z-40 flex max-w-full shadow-3 lg:static lg:z-auto lg:shadow-none {% if side == "left" %}left-0{% else %}right-0{% endif %}"
   >
     {{ slot }}
   </div>

@@ -14,7 +14,8 @@ import sideRegion from "./side_region";
 
 export default function helpRegion() {
   return {
-    ...sideRegion("idat.helpOpen"),
+    // in the flow from 1024px like the steps, but opens by itself only from 1280px (xl)
+    ...sideRegion("idat.helpOpen", "(min-width: 80rem)"),
     question: "",
   };
 }

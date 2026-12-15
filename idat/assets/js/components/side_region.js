@@ -3,16 +3,18 @@
  * side panel (the wizard steps on the left, the help on the right) is open, and what
  * open means at the current width.
  *
- * - Wide (Tailwind xl, 1280px and up): the panel sits in the flow and starts open unless
- *   the viewer minimised it before (remembered in localStorage under `storageKey`;
- *   storage may be blocked).
+ * - Wide (Tailwind lg, 1024px and up): the panel sits in the flow.
+ * - From `openFrom` (default: as wide as that) it starts open unless the viewer minimised
+ *   it before there (remembered in localStorage under `storageKey`).
+ *   Between the two widths it starts minimised and the choice isn't
+ *   remembered.
  * - Narrower: the panel starts closed and, when open, overlays the main area. Opening
  *   moves focus into it; closing while focus is inside returns it to the rail.
  *
  * Use it as x-data="sideRegion('idat.someOpen')", or spread it into a component that adds
  * state of its own (helpRegion).
  */
-const WIDE = "(min-width: 80rem)";
+const WIDE = "(min-width: 64rem)";
 
 function readStored(key) {
   try {
@@ -30,7 +32,7 @@ function writeStored(key, open) {
   }
 }
 
-export default function sideRegion(storageKey) {
+export default function sideRegion(storageKey, openFrom = WIDE) {
   return {
     open: false,
 
@@ -38,11 +40,15 @@ export default function sideRegion(storageKey) {
       return window.matchMedia(WIDE).matches;
     },
 
+    startsOpen() {
+      return window.matchMedia(openFrom).matches;
+    },
+
     init() {
-      this.open = this.isWide() && readStored(storageKey) !== "false";
+      this.open = this.startsOpen() && readStored(storageKey) !== "false";
       this.$watch("open", (open) => {
         if (this.isWide()) {
-          writeStored(storageKey, open);
+          if (this.startsOpen()) writeStored(storageKey, open);
         } else if (open) {
           this.$nextTick(() => this.$refs.panel.querySelector("button, a[href], input")?.focus());
         } else if (this.$refs.panel.contains(document.activeElement)) {
