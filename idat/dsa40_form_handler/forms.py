@@ -5,9 +5,9 @@ from django.db import transaction
 from django.forms import JSONField, ModelForm, ValidationError
 
 from idat.dsa40_form_handler.models import (
-        Condition,
-        MappingRule,
-        VLOPSEMappingConfiguration
+    Condition,
+    MappingRule,
+    VLOPSEMappingConfiguration,
 )
 
 RULE_FORMAT = (
@@ -291,3 +291,9 @@ class ConditionForm(ModelForm):
             self.instance.target = target
             self.instance.applies_if = checks
         return self.cleaned_data
+
+
+# TODO(beta): rename call sites
+AdminConfigForm = ConfigForm
+AdminConditionForm = ConditionForm
+AdminMappingRuleForm = MappingRuleForm
