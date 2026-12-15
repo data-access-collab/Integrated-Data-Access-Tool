@@ -36,5 +36,7 @@ and `forms.py`:
 
 For staff, `AccountAdapter.post_login` and `StaffSecurityMiddleware` send them to the
 MFA page until a second factor is set up, and keep them out of the admin until then.
+`STAFF_REQUIRE_MFA` (`DJANGO_STAFF_REQUIRE_MFA`) turns this off; it is off in local
+development and on everywhere else.
 Staff are logged out after `STAFF_SESSION_IDLE_TIMEOUT` (8 hours) without a request.
 The admin login goes through allauth (`DJANGO_ADMIN_FORCE_ALLAUTH`).

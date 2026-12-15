@@ -31,6 +31,11 @@ def has_second_factor(user: AbstractBaseUser | AnonymousUser) -> bool:
     return is_mfa_enabled(user, types=types)
 
 
+def needs_second_factor(user: AbstractBaseUser | AnonymousUser) -> bool:
+    """Staff without a second factor, unless STAFF_REQUIRE_MFA is off (local dev)."""
+    return settings.STAFF_REQUIRE_MFA and user.is_staff and not has_second_factor(user)
+
+
 class StaffSecurityMiddleware:
     """
     For logged-in staff:
@@ -38,7 +43,7 @@ class StaffSecurityMiddleware:
       request. Tracked in the session, so the cookie lifetime stays as allauth's
       "Remember me" set it (browser close, or SESSION_COOKIE_AGE),
     - the admin is only reachable with a second factor; without one they are
-      sent to the MFA page.
+      sent to the MFA page (unless STAFF_REQUIRE_MFA is off).
     Goes after AuthenticationMiddleware and MessageMiddleware.
     """
 
@@ -55,7 +60,7 @@ class StaffSecurityMiddleware:
                 messages.info(request, _("You were logged out after inactivity."))
             elif request.path.startswith(
                 reverse("admin:index"),
-            ) and not has_second_factor(user):
+            ) and needs_second_factor(user):
                 messages.warning(request, MFA_REQUIRED_MESSAGE)
                 return redirect("mfa_index")
 

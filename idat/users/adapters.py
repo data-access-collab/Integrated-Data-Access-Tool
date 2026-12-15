@@ -14,7 +14,7 @@ from django.template.loader import render_to_string
 from django.utils.translation import gettext_lazy as _
 
 from idat.legal.services import accept_terms
-from idat.users.middleware import MFA_REQUIRED_MESSAGE, has_second_factor
+from idat.users.middleware import MFA_REQUIRED_MESSAGE, needs_second_factor
 
 if typing.TYPE_CHECKING:
     from allauth.account.models import EmailConfirmation
@@ -209,7 +209,7 @@ class AccountAdapter(DefaultAccountAdapter):
             signup=signup,
             redirect_url=redirect_url,
         )
-        if user.is_staff and not has_second_factor(user):
+        if needs_second_factor(user):
             messages.warning(request, MFA_REQUIRED_MESSAGE)
             return redirect("mfa_index")
         return response

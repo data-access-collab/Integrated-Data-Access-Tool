@@ -23,6 +23,7 @@ Settings read environment variables with
 | `DJANGO_DEBUG`                                            | Debug mode                                        |
 | `DJANGO_ADMIN_URL`                                        | Path of the Django admin (production)             |
 | `DJANGO_ADMIN_FORCE_ALLAUTH`                              | Route admin login through allauth                 |
+| `DJANGO_STAFF_REQUIRE_MFA`                                | Require staff 2FA (default: true; false locally)  |
 | `DJANGO_ACCOUNT_ALLOW_REGISTRATION`                       | Allow sign-up (default: true)                     |
 | `DJANGO_EMAIL_BACKEND`                                    | E-mail backend (SMTP; console locally)            |
 | `DJANGO_USE_MAILPIT`                                      | Send e-mail to Mailpit (local, DEBUG only)        |
