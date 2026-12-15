@@ -1,6 +1,7 @@
 {% comment %}
   Maps InputType.DATE_SELECT (forms.DateField).
   Typed entry DD / MM / YYYY plus a calendar popover (calendar button or Alt + ↓).
+  The popover follows the field's width between 18rem and 20rem.
 
   Props:
     field        Django BoundField (:field="form.x", DateField): id, name, value, label,
@@ -91,14 +92,15 @@
           <c-icon name="calendar" class="size-5" />
         </button>
 
+        {# A bound hidden, not x-show: htmx settling restores the id'd element's server style over x-show's display (it shows after a swap) and a style attribute breaks under a strict CSP #}
         <div
           id="{{ input_id }}-calendar"
           role="dialog"
           aria-label="{% translate "Choose date" %}"
           x-ref="calendar"
-          x-show="open"
-          x-cloak
-          class="absolute inset-x-0 top-full z-10 mt-xs flex flex-col gap-2xs rounded-md border border-default bg-surface p-xs shadow-2"
+          hidden
+          x-bind:hidden="!open"
+          class="absolute top-full left-0 z-10 mt-xs flex w-full min-w-72 max-w-80 flex-col gap-2xs rounded-md border border-default bg-surface p-xs shadow-2"
         >
           <div class="flex items-center p-2xs">
             <button

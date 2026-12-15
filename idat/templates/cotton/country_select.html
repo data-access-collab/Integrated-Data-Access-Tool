@@ -144,12 +144,13 @@
           </button>
         </div>
 
+        {# A bound hidden, not x-show: htmx settling restores the id'd element's server style over x-show's display (it shows after a swap) #}
         <ul
           id="{{ data_id }}-listbox"
           role="listbox"
           aria-label="{{ label_text }}"
-          x-show="open"
-          x-cloak
+          hidden
+          x-bind:hidden="!open"
           class="absolute inset-x-0 top-full z-10 mt-xs flex max-h-80 flex-col gap-2xs overflow-y-auto rounded-md border border-default bg-surface p-xs shadow-2"
         >
           <template x-for="(option, index) in filtered" x-bind:key="option.value">

@@ -86,7 +86,7 @@ export default function dateField(initial = "") {
       this.month = this.firstOfMonth(this.selected || new Date());
       this.open = true;
       // Focus the selected day (or day 1) so the calendar is keyboard-usable straight away.
-      // x-show reveals the calendar in an animation frame, so focus in the frame after that.
+      // The bound `hidden` updates at $nextTick; the animation frame lets it render first.
       this.$nextTick(() =>
         requestAnimationFrame(() => {
           const cal = this.$refs.calendar;
