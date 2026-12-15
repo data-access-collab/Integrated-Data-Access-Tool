@@ -167,6 +167,7 @@ class BuildApplicationPreviewTests(TestCase):
         self.assertEqual(self.errors(preview), {})
 
     @pytest.mark.skip(reason="Needs integration")
+    # TODO(beta)
     def test_question_show_when_hid_sends_its_when_hidden_value(self):
         # not asked: the platform receives the question's when_hidden ("CH"),
         # transformed like an answer
