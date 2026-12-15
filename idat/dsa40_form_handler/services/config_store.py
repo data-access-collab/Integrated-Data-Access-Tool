@@ -71,21 +71,6 @@ class ConfigService:
     def load_conditions(
         self, vlopses: QuerySet[Vlopse]
     ) -> dict[str, list[ConditionSchema]]:
-        """Conditions of all given VLOPSEs, merged by target question."""
-        vlopse_names = [vlopse.name for vlopse in vlopses]
-        return self.get_merged_conditions(vlopse_names)
-
-    def get_conditions(
-        self, for_vlopses: list[str]
-    ) -> dict[str, dict[str, list[ConditionSchema]]]:
-        return {
-            vlopse: get_vlopse_configuration_for(vlopse).conditions
-            for vlopse in for_vlopses
-        }
-
-    def get_merged_conditions(
-        self, for_vlopses: list[str]
-    ) -> dict[str, list[ConditionSchema]]:
         """Conditions of all given VLOPSEs, keyed by DSA question."""
         merged: dict[str, list[ConditionSchema]] = defaultdict(list)
         for condition in Condition.objects.filter(configuration__vlopse__in=vlopses):

@@ -152,6 +152,11 @@ class FormService:
             targets,
         )
 
+    @deprecated("use build_questionnaire")
+    def build_questionaire(self, vlopse_qs: QuerySet[Vlopse]) -> Questionnaire:
+        # TODO(beta): fix call sites
+        return self.build_questionnaire(vlopse_qs)
+
     def transform_answers(
         self, questionnaire: Questionnaire, answers: dict[str, Answer]
     ) -> dict[Vlopse, TransformResult]:
@@ -162,12 +167,10 @@ class FormService:
         # questions. Partially answered questions are passed through so transformer can
         #  then fail.
         answered = answers
-        configs = self.config_service.load(questionaire.vlopse)
+        configs = self.config_service.load(questionnaire.vlopse)
         result = {}
-        for vlopse_name in questionnaire.vlopse:
-            vlopse = Vlopse.objects.get(name=vlopse_name)
-
-            config = self.config_service.read_from_file(vlopse.name)
+        for config in configs:
+            vlopse = config.vlopse
             transformer = AnswerTransformer(
                 questionnaire.mapping.mapping,
                 self.config_service.load_transformations(config),
