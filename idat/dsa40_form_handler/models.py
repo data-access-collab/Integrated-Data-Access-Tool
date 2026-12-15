@@ -103,18 +103,13 @@ class VLOPSEMappingConfiguration(models.Model):
         n_conds = self.conditions.count()
         return f"Config({name}, {n_rules} rule(s), {n_conds} condition(s))"
 
-    @property
-    def mappings(self) -> QuerySet[MappingRule]:
-        return self.mappingrule_set.all()
-
-    @property
-    def conditions(self) -> QuerySet[Condition]:
-        return self.condition_set.all()
+    mappings: QuerySet[MappingRule]
+    conditions: QuerySet[Condition]
 
 
 class Condition(models.Model):
     configuration = models.ForeignKey(
-        VLOPSEMappingConfiguration, on_delete=models.CASCADE
+        VLOPSEMappingConfiguration, on_delete=models.CASCADE, related_name="conditions"
     )
     applies_if = models.JSONField(default=dict, blank=True)
     target = CharField(max_length=256)
@@ -125,8 +120,7 @@ class Condition(models.Model):
 
 class MappingRule(models.Model):
     configuration = models.ForeignKey(
-        VLOPSEMappingConfiguration,
-        on_delete=models.CASCADE,
+        VLOPSEMappingConfiguration, on_delete=models.CASCADE, related_name="mappings"
     )
     target = CharField(max_length=256)
     operation = models.CharField(max_length=64, default="id")
