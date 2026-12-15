@@ -1,0 +1,8 @@
+{% comment %}
+  Wizard rail (minimised sidebar). Rendered in the page shell, and sent again with every
+  step (oob=True: out-of-band swap), like _sidebar.html, so its steps follow the step.
+{% endcomment %}
+
+<div id="wizard-rail" class="flex" {% if oob %}hx-swap-oob="true"{% endif %}>
+  <c-wizard.rail :steps="wizard_steps" />
+</div>

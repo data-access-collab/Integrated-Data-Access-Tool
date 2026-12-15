@@ -21,7 +21,7 @@
   novalidate
   data-wizard-save-url="{% url 'dsa40_wizard:wizard_save' current_step %}"
   x-data="{
-    show(name) { this.section = name; window.scrollTo({ top: 0 }) },
+    show(name) { this.section = name; this.toTop() },
     isValid(el) { return [...el.closest('section').querySelectorAll('input, select, textarea')].every((c) => c.reportValidity()) },
   }"
   x-init="section = '{{ form.initial_section }}'; $watch('section', () => { $dispatch('wizard-save'); $dispatch('help-question', { question: '' }) })"

@@ -1,0 +1,34 @@
+{% comment %}
+  Wizard / Step Region: the steps column on the left of the wizard. <c-wizard.rail> when
+  minimised, <c-wizard.sidebar> when open. Place it as the first child of a flex row.
+
+  - Layout, open/minimised and Esc: <c-side-region side="left"> with
+    sideRegion('idat.stepsOpen'). On 1280px and wider it starts open unless the viewer
+    minimised it before (remembered per browser); narrower, it starts minimised.
+  - Opens on "steps-panel" { open: true } (rail button), closes on { open: false }
+    (sidebar's minimise button).
+  - `dismiss()` (readable in the slots) closes the overlay on narrow screens, e.g. after
+    picking a section.
+
+  Props:
+    rail  named slot: <c-wizard.rail>, or an element wrapping one that is swapped per page
+    slot  <c-wizard.sidebar>, or an element wrapping one that is swapped per page
+
+  Usage:
+    <c-wizard.step-region>
+      <c-slot name="rail">{% include "dsa40_wizard/_rail.html" %}</c-slot>
+      {% include "dsa40_wizard/_sidebar.html" %}
+    </c-wizard.step-region>
+{% endcomment %}
+
+<c-vars class="" />
+<c-side-region
+  side="left"
+  x-data="sideRegion('idat.stepsOpen')"
+  x-on:steps-panel="open = $event.detail.open"
+  class="{{ class }}"
+  :attrs="attrs"
+>
+  <c-slot name="rail">{{ rail }}</c-slot>
+  {{ slot }}
+</c-side-region>

@@ -259,7 +259,7 @@ function registerListeners() {
   });
 
   document.body.addEventListener("click", (e) => {
-    const link = e.target.closest("#wizard-sidebar [data-wizard-step] > a[href]");
+    const link = e.target.closest(":is(#wizard-sidebar, #wizard-rail) [data-wizard-step] > a[href]");
     const form = document.querySelector("form[data-wizard-save-url]");
     if (!link || !form || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();

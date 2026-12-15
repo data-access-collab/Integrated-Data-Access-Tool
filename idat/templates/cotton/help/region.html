@@ -1,12 +1,9 @@
 {% comment %}
   The help column on the right of a page: <c-help.rail> when minimised, <c-help.panel>
-  when open (Figma 43:3880 open, 43:3942 minimised). Place it as the last child of a
-  flex row, after the main content.
+  when open. Place it as the last child of a flex row, after the main content.
 
-  - 1280px and wider (xl): the open panel sits in the flow and replaces the rail; it
+  - Layout, open/minimised and Esc: <c-side-region side="right">. On 1280px and wider it
     starts open unless the viewer minimised it before (remembered per browser).
-  - Narrower: only the rail is in the flow; the open panel overlays the main area, and
-    Esc or a click next to it closes it.
   - Opens on "help-panel" { open: true } (rail buttons) and on a field's help icon
     ("help-tip" on window); "help-panel" { open: false } (panel's minimise) closes it.
   - `question` (Alpine, readable in the slot): the active question's help-tip id, "" for
@@ -26,23 +23,15 @@
 {% endcomment %}
 
 <c-vars class="" />
-<div
+<c-side-region
+  side="right"
   x-data="helpRegion"
   x-on:help-panel="open = $event.detail.open"
   x-on:help-tip.window="open = true; question = $event.detail.tip"
   x-on:help-question.window="question = $event.detail.question"
-  x-on:keydown.escape.window="dismiss()"
-  class="flex shrink-0 {{ class }}"
-  {{ attrs }}
+  class="{{ class }}"
+  :attrs="attrs"
 >
-  <c-help.rail x-ref="rail" x-bind:class="open && 'xl:hidden'" />
-  <div x-show="open" x-cloak x-on:click="dismiss()" class="fixed inset-0 z-30 xl:hidden"></div>
-  <div
-    x-ref="panel"
-    x-show="open"
-    x-cloak
-    class="fixed inset-y-0 right-0 z-40 flex max-w-full shadow-3 xl:static xl:z-auto xl:shadow-none"
-  >
-    {{ slot }}
-  </div>
-</div>
+  <c-slot name="rail"><c-help.rail /></c-slot>
+  {{ slot }}
+</c-side-region>

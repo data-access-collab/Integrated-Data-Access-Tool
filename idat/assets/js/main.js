@@ -6,6 +6,7 @@ import helpRegion from "./components/help_region";
 import legalScrollSpy from "./components/legal_scroll_spy";
 import logMessageDialog from "./components/log_message_dialog";
 import plainFile from "./components/plain_file";
+import sideRegion from "./components/side_region";
 
 window.Alpine = Alpine;
 Alpine.data("countrySelect", countrySelect);
@@ -14,6 +15,7 @@ Alpine.data("helpRegion", helpRegion);
 Alpine.data("legalScrollSpy", legalScrollSpy);
 Alpine.data("logMessageDialog", logMessageDialog);
 Alpine.data("plainFile", plainFile);
+Alpine.data("sideRegion", sideRegion);
 Alpine.start();
 
 /* Messages close button (partials/_messages.html) */

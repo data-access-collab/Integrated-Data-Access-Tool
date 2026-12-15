@@ -23,15 +23,29 @@
   </c-top-bar>
 {% endblock header %}
 
-{% block main %}
-  {# section: the question section shown in Enter details (sidebar and questions form) #}
-  <div class="flex flex-1 flex-row" x-data="{ section: '' }">
-    {% include "dsa40_wizard/_sidebar.html" %}
+{% block body_class %}h-dvh{% endblock body_class %}
 
-    <div id="application-wizard" class="min-w-0 flex-1">
+{% block main %}
+  {% comment %}
+    section: the question section shown in Enter details (sidebar and questions form)
+    toTop(): back to the top of the questions
+  {% endcomment %}
+  <div
+    class="flex min-h-0 flex-1 flex-row"
+    x-data="{
+      section: '',
+      toTop() { document.getElementById('application-wizard').scrollTo({ top: 0 }) },
+    }"
+  >
+    <c-wizard.step-region>
+      <c-slot name="rail">{% include "dsa40_wizard/_rail.html" %}</c-slot>
+      {% include "dsa40_wizard/_sidebar.html" %}
+    </c-wizard.step-region>
+
+    <div id="application-wizard" class="flex min-w-0 flex-1 flex-col overflow-y-auto">
       <div
         id="application-wizard-body"
-        class="flex flex-col gap-lg px-2xl pt-xl pb-3xl"
+        class="flex flex-1 flex-col gap-lg px-2xl pt-xl pb-3xl"
         hx-history="false"
         {# never snapshot answers into htmx's localStorage history cache #}
         hx-post="{{ load_url }}"
@@ -39,8 +53,14 @@
         hx-target="this"
       >
       </div>
+
+      <footer id="footer" class="border-t">
+        {% include "partials/_footer.html" %}
+      </footer>
     </div>
 
     <c-help.region>{% include "dsa40_wizard/_help_panel.html" %}</c-help.region>
   </div>
 {% endblock main %}
+
+{% block footer_wrapper %}{% endblock footer_wrapper %}
