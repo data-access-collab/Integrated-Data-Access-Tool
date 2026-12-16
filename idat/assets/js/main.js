@@ -5,6 +5,7 @@ import countrySelect from "./components/country_select";
 import dateField from "./components/date_field";
 import helpRegion from "./components/help_region";
 import legalScrollSpy from "./components/legal_scroll_spy";
+import liveValidation from "./components/live_validation";
 import itemBlock, { itemEntry } from "./components/item_block";
 import logMessageDialog from "./components/log_message_dialog";
 import plainFile from "./components/plain_file";
@@ -21,6 +22,7 @@ Alpine.data("itemEntry", itemEntry);
 Alpine.data("logMessageDialog", logMessageDialog);
 Alpine.data("plainFile", plainFile);
 Alpine.data("sideRegion", sideRegion);
+Alpine.directive("live-validation", liveValidation);
 Alpine.start();
 
 /* Messages close button (partials/_messages.html) */

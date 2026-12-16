@@ -64,7 +64,7 @@
           {% if current|stringformat:"s" %}text-primary{% else %}text-tertiary{% endif %}
           focus:border-focus focus:ring-1 focus:ring-inset focus:ring-focus
           disabled:cursor-not-allowed disabled:bg-disabled disabled:text-disabled
-          {% if field.errors %}border-danger ring-1 ring-inset ring-danger{% else %}border-strong{% endif %}
+          border-strong aria-invalid:border-danger aria-invalid:ring-1 aria-invalid:ring-inset aria-invalid:ring-danger
         "
         {{ attrs }}
       >

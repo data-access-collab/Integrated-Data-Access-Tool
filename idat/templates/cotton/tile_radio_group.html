@@ -26,7 +26,11 @@
 {% endif %}
 
 {% with group_id=field.auto_id %}
-  <fieldset class="flex flex-col gap-xs {{ class }}">
+  <fieldset
+    class="flex flex-col gap-xs {{ class }}"
+    data-field
+    {% for key, message in field.client_messages.items %}data-msg-{{ key }}="{{ message }}" {% endfor %}
+  >
     <legend class="flex items-center gap-1.5 pb-xs">
       <span class="type-label-lg text-primary">{{ field.label }}</span>
       {% if required or field.field.required %}
@@ -39,7 +43,7 @@
         {% with tile=radio.data %}
           <label
             for="{{ radio.id_for_label }}"
-            class="flex cursor-pointer flex-col gap-2xs rounded-md border p-md has-checked:border-accent has-checked:bg-accent-subtle has-checked:ring-1 has-checked:ring-inset has-checked:ring-accent has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus {% if field.errors %}border-danger{% else %}border-strong{% endif %}"
+            class="flex cursor-pointer flex-col gap-2xs rounded-md border p-md has-checked:border-accent has-checked:bg-accent-subtle has-checked:ring-1 has-checked:ring-inset has-checked:ring-accent has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus border-strong has-aria-invalid:border-danger"
           >
             <input
               type="radio"
@@ -66,8 +70,8 @@
     {% if field.help_text %}
       <p id="{{ group_id }}-help" class="type-body-sm text-tertiary">{{ field.help_text }}</p>
     {% endif %}
-    {% if field.errors %}
-      <c-field-message id="{{ group_id }}-error">{{ field.errors|join:" " }}</c-field-message>
-    {% endif %}
+    <div id="{{ group_id }}-error" data-field-error {% if not field.errors %}hidden{% endif %}>
+      <c-field-message>{{ field.errors|join:" " }}</c-field-message>
+    </div>
   </fieldset>
 {% endwith %}

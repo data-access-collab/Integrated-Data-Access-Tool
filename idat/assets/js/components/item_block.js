@@ -102,6 +102,8 @@ export default function itemBlock({ open = "", max = null, under = "", at = "" }
     },
 
     require(el, on) {
+      // a hidden question drops its errors (x-live-validation)
+      if (!on) el.dispatchEvent(new CustomEvent("live-validation-reset", { bubbles: true }));
       el.querySelectorAll("select, textarea, input:not([type=checkbox]):not([type=hidden]):not([type=file])").forEach(
         (c) => {
           c.required = on && el.hasAttribute("data-required");

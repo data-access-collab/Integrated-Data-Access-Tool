@@ -83,9 +83,9 @@
         class="
           relative flex items-center gap-sm rounded-md border-2 border-dashed bg-surface-muted p-md
           has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus
-          {% if field.errors %}border-danger{% else %}border-strong{% endif %}
+          border-strong has-aria-invalid:border-danger
         "
-        {% if not field.errors %}x-bind:class="{ 'border-danger': error, 'border-strong': !error }"{% endif %}
+        x-bind:class="{ 'border-danger': error, 'border-strong': !error }"
       >
         <input
           type="file"

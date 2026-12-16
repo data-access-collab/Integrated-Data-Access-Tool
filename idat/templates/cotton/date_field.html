@@ -61,14 +61,12 @@
           {% if required or field.field.required %}required{% endif %}
           {% if field.field.disabled %}disabled{% endif %}
           {% include "forms/_field_aria.html" with id=input_id helper=help error=field.errors only %}
-          {% if not field.errors %}
-            x-bind:class="{ 'border-strong': !open, 'border-focus ring-1 ring-inset ring-focus': open }"
-          {% endif %}
+          x-bind:class="{ 'border-strong': !open, 'border-focus ring-1 ring-inset ring-focus': open }"
           class="
             h-11 w-full rounded-sm border bg-surface py-xs pl-sm pr-10 type-body-md text-primary
             focus:border-focus focus:ring-1 focus:ring-inset focus:ring-focus
             disabled:cursor-not-allowed disabled:bg-disabled disabled:text-disabled
-            {% if field.errors %}border-danger ring-1 ring-inset ring-danger{% else %}border-strong{% endif %}
+            border-strong aria-invalid:border-danger aria-invalid:ring-1 aria-invalid:ring-inset aria-invalid:ring-danger
           "
           {{ attrs }}
         />
