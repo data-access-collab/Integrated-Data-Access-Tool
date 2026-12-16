@@ -12,6 +12,9 @@
     whole step.
   - question: the tips of the active question, instead of the general ones, with a link
     back to them. Its accordions start open.
+  Bodies are help markup (|help_markup); a tip's source line is linked to its URL, and a
+  card about one platform shows its logo. Platform-scoped tips of unselected platforms
+  and the card order (by kind) are handled in help.py.
 {% endcomment %}
 
 {% load i18n %}
@@ -70,17 +73,27 @@
               {% if form.initial_section not in tip.sections %}x-cloak{% endif %}
             {% endif %}
           >
-            <c-help.insight-card tone="{{ tip.info.tone }}" eyebrow="{{ tip.info.title }}">
-              {{ tip.info.body|linebreaksbr }}
-            </c-help.insight-card>
+            <c-help.insight-card
+              tone="{{ tip.info.tone }}"
+              eyebrow="{{ tip.info.title }}"
+              :source="tip.info.source"
+              :url="tip.info.url"
+              :logo="tip.logo"
+              markup
+            >{{ tip.info.body|help_markup }}</c-help.insight-card>
           </div>
         {% endfor %}
         {% for question in help_tips.questions %}
           {% for tip in question.tips.cards %}
             <div x-show="question === '{{ question.key|escapejs }}'" x-cloak>
-              <c-help.insight-card tone="{{ tip.info.tone }}" eyebrow="{{ tip.info.title }}">
-                {{ tip.info.body|linebreaksbr }}
-              </c-help.insight-card>
+              <c-help.insight-card
+                tone="{{ tip.info.tone }}"
+                eyebrow="{{ tip.info.title }}"
+                :source="tip.info.source"
+                :url="tip.info.url"
+                :logo="tip.logo"
+                markup
+              >{{ tip.info.body|help_markup }}</c-help.insight-card>
             </div>
           {% endfor %}
         {% endfor %}
@@ -96,16 +109,16 @@
           {% if form.initial_section not in tip.sections %}x-cloak{% endif %}
         {% endif %}
       >
-        <c-help.accordion title="{{ tip.info.title }}">
-          {{ tip.info.body|linebreaksbr }}
+        <c-help.accordion title="{{ tip.info.title }}" :source="tip.info.source" :url="tip.info.url">
+          {{ tip.info.body|help_markup }}
         </c-help.accordion>
       </div>
     {% endfor %}
     {% for question in help_tips.questions %}
       {% for tip in question.tips.accordions %}
         <div x-show="question === '{{ question.key|escapejs }}'" x-cloak>
-          <c-help.accordion title="{{ tip.info.title }}" expanded>
-            {{ tip.info.body|linebreaksbr }}
+          <c-help.accordion title="{{ tip.info.title }}" :source="tip.info.source" :url="tip.info.url" expanded>
+            {{ tip.info.body|help_markup }}
           </c-help.accordion>
         </div>
       {% endfor %}

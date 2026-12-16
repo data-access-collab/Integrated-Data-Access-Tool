@@ -8,19 +8,28 @@
              Same names as WizardInfo.Tone.
     eyebrow  overline, e.g. "Community insight"
     body     text (or use the slot)
+    markup   boolean attribute: the text is |help_markup HTML (paragraphs, lists), laid
+             out with the help-text utility; without it, one paragraph
     icon     icon name; defaults per tone: target · info · alert-triangle · alert-circle ·
              info
+    source   source line under the text, linked with url (<c-help.source>); not in Figma
+    url      the source's URL
+    logo     icon name of a platform logo (Vlopse.logo, logo-<slug>) at the top right, for
+             a card about one platform; decorative, so name the platform in the text; left
+             out if the icon is gone from the allowlist (|has_icon); not in Figma
     actions  named slot under the text, for controls (e.g. a checkbox); not in Figma
 
   Usage:
     <c-help.insight-card eyebrow="Community insight"
       body="8 of 11 researchers who named a concrete Art. 34 risk category here were granted access." />
     <c-help.insight-card tone="info" eyebrow="TikTok" body="Expects at least 1,500 characters." />
+    <c-help.insight-card tone="neutral" eyebrow="What's required" source="Source: Art. 40(12) DSA"
+      url="https://eur-lex.europa.eu/eli/reg/2022/2065/oj" markup>{{ info.body|help_markup }}</c-help.insight-card>
 
   Figma drift: Figma's Tone=Platform is "info" here (blue, not only for platform facts).
 {% endcomment %}
 
-<c-vars tone="insight" eyebrow="" body="" icon="" class="" />
+<c-vars tone="insight" eyebrow="" body="" :markup="False" icon="" source="" url="" logo="" class="" />
 {% if tone == "info" %}
   {% define "bg-info-subtle" as card_class %}
   {% define "text-info" as accent_class %}
@@ -51,7 +60,13 @@
   <c-icon name="{{ icon|default:default_icon }}" class="size-5 {{ icon_class }}" />
   <div class="flex min-w-0 flex-1 flex-col gap-1">
     {% if eyebrow %}<p class="type-overline {{ accent_class }}">{{ eyebrow }}</p>{% endif %}
-    <p class="type-body-md text-primary">{% if body %}{{ body }}{% else %}{{ slot }}{% endif %}</p>
+    {% if markup %}
+      <div class="help-text type-body-md text-primary">{% if body %}{{ body }}{% else %}{{ slot }}{% endif %}</div>
+    {% else %}
+      <p class="type-body-md text-primary">{% if body %}{{ body }}{% else %}{{ slot }}{% endif %}</p>
+    {% endif %}
+    <c-help.source :source="source" :url="url" />
     {% if actions %}<div class="pt-xs">{{ actions }}</div>{% endif %}
   </div>
+  {% if logo|has_icon %}<c-icon :name="logo" class="size-4.5 shrink-0 text-icon-default" />{% endif %}
 </div>

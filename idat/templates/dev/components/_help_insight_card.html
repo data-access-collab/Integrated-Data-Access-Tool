@@ -40,6 +40,19 @@
     />
   </div>
   <div class="flex flex-col gap-xs">
+    <span class="type-overline text-tertiary">Help markup, source and platform logo (not in Figma)</span>
+    <c-help.insight-card
+      tone="info"
+      eyebrow="Tip"
+      source="Source: TikTok application form"
+      url="https://developers.tiktok.com/products/research-api/"
+      logo="logo-tiktok"
+      markup
+    >
+      {{ "TikTok accepts **at most 1,000 characters** here, *including* spaces."|help_markup }}
+    </c-help.insight-card>
+  </div>
+  <div class="flex flex-col gap-xs">
     <span class="type-overline text-tertiary">Neutral (Figma: Not enough data colours)</span>
     <c-help.insight-card
       tone="neutral"

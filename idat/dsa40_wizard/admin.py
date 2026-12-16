@@ -33,13 +33,18 @@ class WizardInfoForm(forms.ModelForm):
         fields = [
             "title",
             "body",
+            "source",
+            "url",
             "presentation",
+            "kind",
             "tone",
             "order",
             "steps",
             "sections",
             "dsa_questions",
             "vlopse_questions",
+            "vlopses",
+            "key",
         ]
 
 
@@ -100,18 +105,33 @@ class SectionFilter(ArrayChoiceFilter):
 @admin.register(WizardInfo)
 class WizardInfoAdmin(admin.ModelAdmin):
     form = WizardInfoForm
-    list_display = ["title", "presentation", "tone", "order", "targets"]
-    list_filter = ["tone", StepFilter, SectionFilter, TargetsFilter]
-    search_fields = ["title", "body"]
-    filter_horizontal = ["dsa_questions", "vlopse_questions"]
+    list_display = ["title", "presentation", "kind", "tone", "order", "targets", "key"]
+    list_filter = ["kind", "tone", StepFilter, SectionFilter, TargetsFilter]
+    search_fields = ["title", "body", "source", "key"]
+    filter_horizontal = ["dsa_questions", "vlopse_questions", "vlopses"]
     fieldsets = [
-        (None, {"fields": ["title", "body"]}),
-        ("Presentation", {"fields": ["presentation", "tone", "order"]}),
+        (None, {"fields": ["title", "body", "source", "url"]}),
+        ("Presentation", {"fields": ["presentation", "kind", "tone", "order"]}),
         (
             "Targets",
             {
                 "description": "Shown wherever one of these is shown.",
                 "fields": ["steps", "sections", "dsa_questions", "vlopse_questions"],
+            },
+        ),
+        (
+            "Platforms",
+            {
+                "description": "Limit the tip to platforms; none: every platform.",
+                "fields": ["vlopses"],
+            },
+        ),
+        (
+            "Import",
+            {
+                "description": "Tips with a key come from load_wizard_infos; the next "
+                "import overwrites changes made here.",
+                "fields": ["key"],
             },
         ),
     ]

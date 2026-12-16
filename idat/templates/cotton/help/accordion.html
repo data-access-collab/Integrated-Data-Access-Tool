@@ -6,6 +6,8 @@
     title     question
     slot      answer; for help.json text: {{ tip.body|help_markup }} (bold, italic, links, lists)
     expanded  boolean attribute: open on page load
+    source    source line under the answer, linked with url (<c-help.source>)
+    url       the source's URL
     tip       help-tip id; the accordion opens and scrolls into view when a field's help
               icon dispatches "help-tip" with this id (see <c-field-layout> help-tip)
 
@@ -21,7 +23,7 @@
     </div>
 {% endcomment %}
 
-<c-vars title="" :expanded="False" tip="" class="" />
+<c-vars title="" :expanded="False" tip="" source="" url="" class="" />
 <div
   {% if tip %}id="help-{{ tip }}"{% endif %}
   x-data="{ open: {% if expanded %}true{% else %}false{% endif %} }"
@@ -56,5 +58,6 @@
     class="help-text px-lg pb-md type-body-md text-secondary"
   >
     {{ slot }}
+    <c-help.source :source="source" :url="url" />
   </div>
 </div>
