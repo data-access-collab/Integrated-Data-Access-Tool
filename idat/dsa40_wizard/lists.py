@@ -209,33 +209,9 @@ class EntryForm(QuestionsForm):
     def is_blank(self) -> bool:
         return all(not self.answer_values(key) for key in self.fields)
 
-    def _required_now(self, key: str) -> bool:
-        return self.is_shown(key) and self.required_when_shown.get(
-            key, self.fields[key].required
-        )
-
-    @property
-    def required_total(self) -> int:
-        return sum(self._required_now(k) for k in self.fields)
-
-    @property
-    def required_answered(self) -> int:
-        return sum(
-            self._required_now(k) and bool(self.answer_values(k)) for k in self.fields
-        )
-
     @property
     def error_count(self) -> int:
         return sum(1 for f in self if f.errors) if self.is_bound else 0
-
-    @property
-    def status(self) -> str:
-        """error (answers to fix, wins), complete or incomplete."""
-        if self.error_count:
-            return "error"
-        if self.required_answered < self.required_total:
-            return "incomplete"
-        return "complete"
 
 
 class ListWidget(forms.Widget):
@@ -256,7 +232,9 @@ class ListWidget(forms.Widget):
         numbers = sorted({int(m[1]) for key in data if (m := pattern.match(key))})
         entries = []
         for n in numbers:
-            entry = self.list_field.entry_form(prefix=f"{name}-{n}", data=data, files=files)
+            entry = self.list_field.entry_form(
+                prefix=f"{name}-{n}", data=data, files=files
+            )
             entries.append({key: entry[key].data for key in entry.fields})
         return entries
 
@@ -399,10 +377,5 @@ def make_list_field(
 
 def entry_questions_for(questions: Iterable[DSAQuestion]) -> dict[str, DSAQuestion]:
     """The entry questions of the list questions among `questions`, by key."""
-    keys = {
-        key
-        for q in questions
-        if (config := list_config(q))
-        for key in config.keys
-    }
+    keys = {key for q in questions if (config := list_config(q)) for key in config.keys}
     return {q.key: q for q in DSAQuestion.objects.filter(key__in=keys)} if keys else {}

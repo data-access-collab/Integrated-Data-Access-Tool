@@ -128,15 +128,13 @@ class ListFieldTests(SimpleTestCase):
         with self.assertRaisesMessage(Exception, "At most 1 entries are possible."):
             field.clean([ADA, ADA])
 
-    def test_entries_show_name_status_and_layout(self):
+    def test_entries_show_name_and_layout(self):
         form = self.form(initial={"team": [ADA, {"c-first": "Bo"}]})
         first, second = form["team"].entry_forms
 
         self.assertEqual(first.prefix, "team-0")
         self.assertEqual(first.title, "Ada L")
-        self.assertEqual(first.status, "complete")
-        self.assertEqual(second.status, "incomplete")
-        self.assertEqual((second.required_answered, second.required_total), (1, 2))
+        self.assertEqual(second.title, "Bo")
         # first + last name share a row; the Google e-mail follows up its trigger
         rows = [([f.name for f, _ in r.fields], r.follow_up) for r in first.rows]
         self.assertIn((["c-first", "c-last"], False), rows)
@@ -150,7 +148,7 @@ class ListFieldTests(SimpleTestCase):
         entries = form["team"].entry_forms
         self.assertEqual([e.prefix for e in entries], ["team-0", "team-1"])
         self.assertTrue(entries[0].open)
-        self.assertEqual(entries[0].status, "error")
+        self.assertTrue(entries[0].error_count)
 
     def test_renders_the_item_block(self):
         form = self.form(initial={"team": [ADA]})

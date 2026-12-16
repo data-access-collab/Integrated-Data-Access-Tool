@@ -17,6 +17,9 @@
   - An item with answers to fix gets a danger border and status; a collapsed one shows
     "n to fix" in its row. It opens first; so does the item of an invalid answer when
     the browser checks the section (Next).
+  - The list's "n entries have answers to fix" (error code "entries") hides once no
+    item has a field with an error left (x-live-validation); it doesn't come back
+    before the next submit. The list's other errors stay until then.
   - The item's name comes from its name_from answers, "New researcher" until given.
     Collaborators start with the institutional e-mail (list config link_by), other lists
     with their name.
@@ -52,6 +55,7 @@
       x-data="itemBlock({ open: '{% for entry in entries %}{% if entry.open %}{{ entry.number }}{% endif %}{% endfor %}', max: {{ max|default:'null' }}, under: '{{ under_max|escapejs }}', at: '{{ at_max|escapejs }}' })"
       x-on:change="tick++"
       x-on:invalid.capture="reveal($event.target)"
+      x-on:live-validation-change="recountEntriesToFix()"
       {{ attrs }}
     >
       <div class="flex flex-col gap-2xs">
@@ -70,12 +74,19 @@
           {% endif %}
         </div>
         {% if field.help_text %}<p class="type-body-sm text-secondary">{{ field.help_text }}</p>{% endif %}
-        {% for error in field.errors %}
-          <p id="{{ field.id_for_label }}-error" class="flex items-center gap-xs type-body-sm text-danger">
-            <c-icon name="alert-circle" class="size-4" />
-            {{ error }}
-          </p>
-        {% endfor %}
+        {% if field.errors %}
+          <div id="{{ field.id_for_label }}-error" class="flex flex-col gap-2xs">
+            {% for error in field.errors.as_data %}
+              <p
+                class="flex items-center gap-xs type-body-sm text-danger"
+                {% if error.code == "entries" %}x-show="entriesToFix"{% endif %}
+              >
+                <c-icon name="alert-circle" class="size-4" />
+                {% for message in error %}{{ message }}{% endfor %}
+              </p>
+            {% endfor %}
+          </div>
+        {% endif %}
       </div>
 
       <div class="flex flex-col gap-xs" x-ref="items">

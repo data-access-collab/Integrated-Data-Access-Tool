@@ -10,8 +10,7 @@
     because the block always shows at least one.
   - The open item has a strong border, danger while it has answers to fix).
     The count follows the fields' errors as x-live-validation clears and shows
-    them (itemEntry.recount, also on its live-validation-change event); data-errors
-    reflects it on the root.
+    them (itemEntry.recount, also on its live-validation-change event).
   - A hidden input "<list>-<n>" marks the item, so it is submitted even unanswered.
 
   Props:
@@ -34,7 +33,6 @@
   class="flex flex-col overflow-hidden rounded-md border"
   x-bind:class="open === id ? (errors ? 'bg-surface border-danger' : 'bg-surface border-strong') : 'bg-canvas border-default'"
   data-entry="{{ entry.number }}"
-  x-bind:data-errors="errors"
   data-name-from="{{ entry.config.name_from|join:' ' }}"
   x-data="itemEntry({ id: '{{ entry.number }}', prefix: '{{ entry.prefix }}', placeholder: '{{ placeholder|escapejs }}', progress: '{{ progress_text|escapejs }}', fix: '{{ error_text|escapejs }}' })"
   x-on:input="recount()"
@@ -46,7 +44,6 @@
     live
     number="{{ entry.number|add:1 }}"
     name="{{ entry.title|default:placeholder }}"
-    status="{{ entry.status }}"
     :expanded="open"
     controls="{{ entry.prefix }}-questions"
     x-on:click="toggle(id)"

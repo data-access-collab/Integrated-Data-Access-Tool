@@ -4,8 +4,9 @@
  *
  * itemBlock: which item is open (one at a time), adding (a copy of the blank entry
  * in <template x-ref="blank">, "__prefix__" replaced by a new number) and removing
- * items, the limit hint, and show_when within an item (shown / require, as in the
- * wizard's questions form, with the block's own `tick`).
+ * items, the limit hint, show_when within an item (shown / require, as in the
+ * wizard's questions form, with the block's own `tick`), and whether the list's
+ * "entries to fix" message still shows (entriesToFix).
  *
  * itemEntry: the state of one item (<c-forms.item>): its name from its name_from
  * answers, how many required answers it has ("n of m answered"), and how many of its
@@ -21,9 +22,11 @@ export default function itemBlock({ open = "", max = null, under = "", at = "" }
     max,
     ids: [],
     tick: 0,
+    entriesToFix: true,
 
     init() {
       this.ids = this.items().map((el) => el.dataset.entry);
+      this.recountEntriesToFix();
     },
 
     items() {
@@ -78,8 +81,15 @@ export default function itemBlock({ open = "", max = null, under = "", at = "" }
       }
       item.remove();
       this.ids = this.ids.filter((other) => other !== id);
+      this.recountEntriesToFix();
       if (this.open === id) this.open = "";
       this.$dispatch("wizard-save");
+    },
+
+    /* once no item's field shows an error, the "entries to fix" message goes, and it
+       stays gone until the next submit (its text and count are the server's) */
+    recountEntriesToFix() {
+      if (!this.$refs.items.querySelector("[data-field-error]:not([hidden])")) this.entriesToFix = false;
     },
 
     /* the browser found an invalid answer (Next): open its item */
