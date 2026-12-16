@@ -70,6 +70,29 @@ class IdatBoundField(forms.BoundField):
         return getattr(self.field, "help_tip", "")
 
     @property
+    def client_messages(self) -> dict[str, str]:
+        """The field's error messages for checks in the browser (liveValidation):
+        "required", and "invalid" from the field or else from its validator.
+        Missing keys are left out, so <c-field-layout> can write them as
+        data-msg-* attributes."""
+        invalid = self.field.error_messages.get("invalid")
+        if invalid is None:
+            invalid = next(
+                (
+                    v.message
+                    for v in self.field.validators
+                    if getattr(v, "code", None) == "invalid"
+                ),
+                None,
+            )
+
+        messages = {
+            "required": self.field.error_messages.get("required"),
+            "invalid": invalid,
+        }
+        return {key: str(text) for key, text in messages.items() if text}
+
+    @property
     def display_value(self) -> object:
         """The answer as a person reads it, for read-only views: choice labels
         instead of values, Yes / No for booleans, localized dates and numbers.

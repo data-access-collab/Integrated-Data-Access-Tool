@@ -126,6 +126,37 @@ class FormRenderingTests(SimpleTestCase):
         self.assertNotIn("type-label-lg", html)
 
 
+class ClientMessagesTests(SimpleTestCase):
+    """The browser shows the same messages the server would."""
+
+    class _Form(forms.Form):
+        name = forms.CharField()
+        email = forms.EmailField()
+        start = forms.DateField()
+        topics = forms.MultipleChoiceField(
+            choices=[("a", "A")], error_messages={"required": "Pick a topic."}
+        )
+
+    def test_required_matches_the_server_error(self):
+        form = self._Form(data={})
+        for name in form.fields:
+            with self.subTest(name):
+                self.assertEqual(
+                    form[name].client_messages["required"], form.errors[name][0]
+                )
+
+    def test_invalid_matches_the_server_error_also_from_a_validator(self):
+        form = self._Form(data={"email": "nope", "start": "31.02.2027"})
+        for name in ("email", "start"):
+            with self.subTest(name):
+                self.assertEqual(
+                    form[name].client_messages["invalid"], form.errors[name][0]
+                )
+
+    def test_fields_without_an_invalid_message_leave_it_out(self):
+        self.assertNotIn("invalid", self._Form()["name"].client_messages)
+
+
 class DisplayValueTests(SimpleTestCase):
     class _Form(forms.Form):
         name = forms.CharField(required=False)
