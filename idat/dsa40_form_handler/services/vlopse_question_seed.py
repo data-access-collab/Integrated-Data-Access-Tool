@@ -4,7 +4,7 @@ fixtures/vlopse_questions/<platform>.json is written by
 `mappings/tools/export_idat.py --install` (seed/0003_initial_data_vlopse_questions/):
 one file per platform idat has (file name: the Vlopse slug, like fixtures/vlopses/),
 one entry per question in the format of data migration 0003
-({id, Question, Type, Required, Options, Details, category, …}).
+({id, Question, Type, Required, Options, Details, category, Constraints?, …}).
 
 A platform's questions are replaced by its file, matched by key: existing ones are
 updated, new ones created, and those no longer in the file deleted. The mapper
@@ -62,6 +62,16 @@ def is_country_list(options: str) -> bool:
     )
 
 
+def text_config(entry: dict[str, Any]) -> dict[str, Any]:
+    """The Text config of a text question: the most characters the platform accepts
+    (Constraints {max_chars}), which the wizard shows for the MAIN question it
+    takes; {} without one."""
+    max_chars = (entry.get("Constraints") or {}).get("max_chars")
+    if not isinstance(max_chars, int) or max_chars < 1:
+        return {}
+    return {"type": "text", "max_length": max_chars}
+
+
 def input_fields(entry: dict[str, Any]) -> dict[str, Any]:
     """input_type and config of one seed entry.
 
@@ -73,6 +83,8 @@ def input_fields(entry: dict[str, Any]) -> dict[str, Any]:
         msg = f"{entry['id']}: unknown type {kind!r}"
         raise ValueError(msg)
     input_type = TYPES[kind]
+    if input_type == "text":
+        return {"input_type": input_type, "config": text_config(entry)}
     if input_type not in {"selection", "multi_select"}:
         return {"input_type": input_type, "config": {}}
 

@@ -1,6 +1,8 @@
-{# One answer (`field`, a BoundField), read-only: a file as "name (size)". #}
+{# One answer (`field`, a BoundField), read-only: a file as "name (size)", prose (a textarea) with its line breaks. #}
 {% if field.widget_type == "clientfile" and field.value %}
   {{ field.value.name }} ({{ field.value.size|filesizeformat }})
+{% elif field.component == "textarea" and field.display_value %}
+  <span class="whitespace-pre-line">{{ field.display_value }}</span>
 {% else %}
   {{ field.display_value|default:"—" }}
 {% endif %}

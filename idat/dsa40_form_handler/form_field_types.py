@@ -79,12 +79,24 @@ class Boolean(BaseModel):
 
 
 class Text(BaseModel):
-    type: Literal["text"]
-    max_length: int | None = None
+    """A text answer: one line ("text") or prose in a textarea ("long_text").
+
+    - min_length / max_length: characters; the wizard shows max_length as an
+      "n / max" counter on a textarea (a platform may lower it, see
+      dsa40_wizard.text_limits)
+    - placeholder: an example answer shown in the empty field, for orientation
+    """
+
+    type: Literal["text", "long_text"]
+    min_length: int | None = Field(default=None, ge=1)
+    max_length: int | None = Field(default=None, ge=1)
+    placeholder: str = ""
 
     def validate_answer(self, value: str) -> str | None:
         if self.max_length and len(value) > self.max_length:
             return f"Must not exceed {self.max_length} characters"
+        if self.min_length and len(value) < self.min_length:
+            return f"Must have at least {self.min_length} characters"
         return None
 
 

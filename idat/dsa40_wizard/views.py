@@ -49,6 +49,7 @@ from idat.dsa40_wizard.state import (
     load_wizard_state,
 )
 from idat.dsa40_wizard.steps import WizardStep, get_step_url
+from idat.dsa40_wizard.text_limits import text_limits
 from idat.vlopse.models import Vlopse
 
 if typing.TYPE_CHECKING:
@@ -391,6 +392,7 @@ class QuestionsStep(WizardFormStep):
         return {
             "form_questions": form_questions,
             "list_options": list_options(self.state["vlopses"], form_questions),
+            "text_limits": text_limits(self.state["vlopses"], form_questions),
             "initial": self.state["answers"],
         }
 

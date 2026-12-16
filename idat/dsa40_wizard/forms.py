@@ -16,7 +16,7 @@ from django.utils.translation import gettext_lazy as _
 from pydantic import ValidationError as PydanticValidationError
 
 from idat.core.forms.fields import AmountField, YesNoField, country_field
-from idat.dsa40_form_handler.form_field_types import ShowWhen
+from idat.dsa40_form_handler.form_field_types import ShowWhen, Text
 from idat.dsa40_form_handler.models import (
     DSAQuestion,
     InputType,
@@ -25,6 +25,7 @@ from idat.dsa40_form_handler.models import (
 )
 from idat.dsa40_form_handler.services.config_store import ConfigService
 from idat.dsa40_wizard.sections import SECTION_META, section_label
+from idat.dsa40_wizard.text_limits import apply_text_limits
 from idat.vlopse.models import Vlopse
 
 if TYPE_CHECKING:
@@ -230,6 +231,35 @@ def get_question_choices(
     return [(option, option) for option in question.config.get("options", [])]
 
 
+def get_text_config(question: DSAQuestion | VLOPSEQuestion) -> Text | None:
+    """The question's text config (limits, placeholder), or None when it has none
+    or an invalid one."""
+    if not isinstance(question.config, dict) or not question.config:
+        return None
+    try:
+        return Text.model_validate(
+            {**question.config, "type": question.config.get("type", "text")}
+        )
+    except PydanticValidationError:
+        return None
+
+
+def text_field(question: DSAQuestion | VLOPSEQuestion, *, long: bool) -> forms.Field:
+    """A text answer, one line or prose (a textarea, <c-textarea>), with the
+    question's character limits and placeholder (form_field_types.Text).
+
+    CharField puts maxlength / minlength on the widget; <c-textarea> shows the
+    maximum as an "n / max" counter."""
+    config = get_text_config(question)
+    attrs = {"placeholder": config.placeholder} if config and config.placeholder else {}
+    widget = forms.Textarea(attrs) if long else forms.TextInput(attrs)
+    return forms.CharField(
+        widget=widget,
+        max_length=config.max_length if config else None,
+        min_length=config.min_length if config else None,
+    )
+
+
 def get_show_when(question: DSAQuestion | VLOPSEQuestion) -> ShowWhen | None:
     """The question's show_when rule (only DSAQuestions have one), if it is valid."""
     rule = getattr(question, "show_when", None)
@@ -243,7 +273,7 @@ def get_show_when(question: DSAQuestion | VLOPSEQuestion) -> ShowWhen | None:
     return None if question.key in parsed.questions else parsed
 
 
-def get_question_field(question: DSAQuestion | VLOPSEQuestion) -> forms.Field:  # noqa: PLR0911
+def get_question_field(question: DSAQuestion | VLOPSEQuestion) -> forms.Field:  # noqa: C901, PLR0911
     """Get the correct form field for a question's input_type.
 
     A selection without options could never be answered: it falls back to a text
@@ -260,7 +290,9 @@ def get_question_field(question: DSAQuestion | VLOPSEQuestion) -> forms.Field:  
 
     match question.input_type:
         case InputType.TEXT:
-            return forms.CharField()
+            return text_field(question, long=False)
+        case InputType.LONG_TEXT:
+            return text_field(question, long=True)
         case InputType.ISO_3166_1:
             return country_field()
         case InputType.FILE_UPLOAD:
@@ -480,6 +512,7 @@ class QuestionsForm(forms.Form):
         *args,
         form_questions: list[FormQuestion],
         list_options: dict | None = None,
+        text_limits: dict | None = None,
         **kwargs,
     ) -> None:
         """One field per form question; a platform-specific question gets one per
@@ -487,13 +520,16 @@ class QuestionsForm(forms.Form):
         `initial` ({question key: value}); a bound form shows its data instead.
 
         `list_options` ({list question key: lists.ListOptions}): what the selected
-        platforms need from each list question (required entry questions, maximum)."""
+        platforms need from each list question (required entry questions, maximum).
+        `text_limits` ({text question key: text_limits.TextLimit}): the most
+        characters the selected platforms accept."""
         super().__init__(*args, **kwargs)
         # the question behind each field, by field name (= question key)
         self.questions: dict[str, DSAQuestion | VLOPSEQuestion] = {}
         # field name -> the platform-specific question it answers for one platform
         self.platform_sources: dict[str, DSAQuestion] = {}
         self.list_options = list_options or {}
+        self.text_limits = text_limits or {}
         self._entry_questions: dict | None = None
         self._form_questions = form_questions
         for fq in form_questions:
@@ -533,6 +569,7 @@ class QuestionsForm(forms.Form):
         field.required = required
         if isinstance(question, DSAQuestion):
             field.help_text = question.help_text
+            apply_text_limits(field, self.text_limits.get(question.key))
         self.fields[question.key] = field
         self.questions[question.key] = question
 
