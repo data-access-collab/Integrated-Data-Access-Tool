@@ -13,7 +13,6 @@ from django.http import (
     HttpResponseBase,
     HttpResponseForbidden,
     HttpResponseNotAllowed,
-    HttpResponseRedirect,
 )
 from django.shortcuts import render
 from django.urls import reverse
@@ -22,7 +21,7 @@ from django.views import View
 from django.views.decorators.cache import never_cache
 from django.views.decorators.vary import vary_on_headers
 from django.views.generic import TemplateView
-from django_htmx.http import push_url, replace_url
+from django_htmx.http import HttpResponseClientRedirect, push_url, replace_url
 
 from idat.dsa40_applications.service import create_research_project
 from idat.dsa40_form_handler.services.form_engine import FormService
@@ -487,7 +486,6 @@ class GenerateStep(ReviewStep):
 
     def get_step_context(self) -> dict[str, list[VlopseApplicationPreview]]:
         form_questions = self.form_questions()
-        input_types = {fq.question.key: fq.question.input_type for fq in form_questions}
         # the questions show_when hid, with what platforms receive for them
         not_asked = QuestionsForm(
             initial=self.state["answers"], form_questions=form_questions
@@ -507,8 +505,6 @@ class SubmitStep(GenerateStep):
 
     def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
         if not request.user.is_authenticated:
-            # TODO: Validate, that its impossible to reach this anyhow "normally"
-            # as the buttons is greyed out. Wait, we already have auth restriction in a step before right?
             return HttpResponseForbidden()
 
         # TODO: Validate uploaded files against their content (type, size, SHA-256)
@@ -516,9 +512,7 @@ class SubmitStep(GenerateStep):
         application = create_research_project(request.user, self.state)
         # TODO: Clear out the wizard state now!
         url = reverse("dsa40_applications:project_overview", args=[application.pk])
-        return HttpResponseRedirect(
-            f"{url}"
-        )  # FIXME: is this prone to attacks, if not remove f string
+        return HttpResponseClientRedirect(url)
 
 
 class WizardDraftUnavailableView(TemplateView):

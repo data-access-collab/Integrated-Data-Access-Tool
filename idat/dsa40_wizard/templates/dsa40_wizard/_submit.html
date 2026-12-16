@@ -19,6 +19,9 @@
   class="flex flex-col gap-sm"
 >
   {% csrf_token %}
+  {% if not user.is_authenticated %}
+    <p class="type-body-md text-secondary text-right">{% translate "To save progress, create an account." %}</p>
+  {% endif %}
   <div class="flex flex-wrap justify-between gap-sm">
     <c-button
       variant="secondary"
@@ -27,6 +30,10 @@
       hx-post="{% url 'dsa40_wizard:wizard_step' WizardStep.GENERATE %}"
       hx-target="#application-wizard-body"
     />
-    <c-button type="submit" icon="arrow-right" label="{% translate "Go to Case Tracking" %}" />
+    {% if user.is_authenticated %}
+      <c-button type="submit" icon="arrow-right" label="{% translate "Go to Case Tracking" %}" />
+    {% else %}
+      <c-button type="submit" icon="arrow-right" label="{% translate "Go to Case Tracking" %}" disabled />
+    {% endif %}
   </div>
 </form>
