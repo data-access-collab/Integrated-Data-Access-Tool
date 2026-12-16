@@ -9,7 +9,11 @@ from django.test import SimpleTestCase
 from django.utils.html import escape
 
 from idat.core.forms.fields import YesNoField
-from idat.dsa40_form_handler.models import InputType, QuestionCategory
+from idat.dsa40_form_handler.models import (
+    InputType,
+    QuestionCategory,
+    VLOPSEMappingConfiguration,
+)
 from idat.dsa40_form_handler.tests.factories import DsaQuestionFactory
 from idat.dsa40_wizard.forms import (
     ClientFileField,
@@ -312,12 +316,29 @@ class QuestionFieldComponentTests(SimpleTestCase):
         )
 
 
+def mapped_vlopse(**fields: object) -> Vlopse:
+    """A VLOPSE the picker offers: one with a question mapping."""
+    vlopse = VlopseFactory.create(**fields)
+    VLOPSEMappingConfiguration.objects.create(vlopse=vlopse)
+    return vlopse
+
+
+@pytest.mark.django_db
+def test_picker_offers_only_active_vlopses_with_a_mapping():
+    Vlopse.objects.all().delete()
+    offered = mapped_vlopse(name="TikTok")
+    mapped_vlopse(name="Meta", active=False)
+    VlopseFactory.create(name="Temu")
+
+    assert list(VlopseSelectionForm().fields["vlopses"].queryset) == [offered]
+
+
 @pytest.mark.django_db
 def test_platform_groups_follow_type_order_and_skip_empty_types():
     Vlopse.objects.all().delete()
-    VlopseFactory.create(name="Zalando", platform_type=Vlopse.PlatformType.MARKETPLACE)
-    VlopseFactory.create(name="TikTok", platform_type=Vlopse.PlatformType.SOCIAL_MEDIA)
-    VlopseFactory.create(name="Amazon", platform_type=Vlopse.PlatformType.MARKETPLACE)
+    mapped_vlopse(name="Zalando", platform_type=Vlopse.PlatformType.MARKETPLACE)
+    mapped_vlopse(name="TikTok", platform_type=Vlopse.PlatformType.SOCIAL_MEDIA)
+    mapped_vlopse(name="Amazon", platform_type=Vlopse.PlatformType.MARKETPLACE)
 
     groups = VlopseSelectionForm().platform_groups
 
@@ -332,12 +353,12 @@ def test_platform_groups_follow_type_order_and_skip_empty_types():
 @pytest.mark.django_db
 def test_platform_groups_open_with_selection_or_default_type():
     Vlopse.objects.all().delete()
-    VlopseFactory.create(name="TikTok", platform_type=Vlopse.PlatformType.SOCIAL_MEDIA)
-    VlopseFactory.create(name="Bing", platform_type=Vlopse.PlatformType.SEARCH_ENGINE)
-    zalando = VlopseFactory.create(
+    mapped_vlopse(name="TikTok", platform_type=Vlopse.PlatformType.SOCIAL_MEDIA)
+    mapped_vlopse(name="Bing", platform_type=Vlopse.PlatformType.SEARCH_ENGINE)
+    zalando = mapped_vlopse(
         name="Zalando", platform_type=Vlopse.PlatformType.MARKETPLACE
     )
-    VlopseFactory.create(name="Wikipedia", platform_type=Vlopse.PlatformType.KNOWLEDGE)
+    mapped_vlopse(name="Wikipedia", platform_type=Vlopse.PlatformType.KNOWLEDGE)
 
     groups = VlopseSelectionForm(data={"vlopses": [zalando.pk]}).platform_groups
 
@@ -352,8 +373,8 @@ def test_platform_groups_open_with_selection_or_default_type():
 @pytest.mark.django_db
 def test_platform_groups_open_the_only_group():
     Vlopse.objects.all().delete()
-    VlopseFactory.create(name="Wikipedia", platform_type=Vlopse.PlatformType.KNOWLEDGE)
-    VlopseFactory.create(name="Other", platform_type=Vlopse.PlatformType.OTHER)
+    mapped_vlopse(name="Wikipedia", platform_type=Vlopse.PlatformType.KNOWLEDGE)
+    mapped_vlopse(name="Other", platform_type=Vlopse.PlatformType.OTHER)
     assert [g.open for g in VlopseSelectionForm().platform_groups] == [False, False]
 
     Vlopse.objects.filter(name="Wikipedia").delete()

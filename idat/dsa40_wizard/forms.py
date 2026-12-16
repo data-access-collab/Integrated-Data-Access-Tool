@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING, NamedTuple
 
 from django import forms
 from django.core.exceptions import ValidationError
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _
 from pydantic import ValidationError as PydanticValidationError
 
 from idat.core.forms.fields import AmountField, YesNoField, country_field
@@ -27,7 +27,6 @@ from idat.dsa40_wizard.sections import SECTION_META, section_label
 from idat.vlopse.models import Vlopse
 
 if TYPE_CHECKING:
-    from django.db.models import QuerySet
     from django.forms.boundfield import BoundWidget
 
     from idat.dsa40_wizard.help import HelpTips
@@ -58,14 +57,6 @@ SHA256_RE = re.compile(r"[0-9a-f]{64}")
 config_service = ConfigService()
 
 
-def has_mapping(vlopse: Vlopse) -> bool:
-    """Whether the VLOPSE's questions can be mapped, i.e. it has a mapping
-    configuration in the database. Configurations are loaded from the JSON files
-    with `manage.py load_mappings` (in dev also `load_mappings mastodon`, which
-    is skipped by default)."""
-    return hasattr(vlopse, "configuration")
-
-
 class PlatformGroup(NamedTuple):
     """One group of the platform picker: a Vlopse.PlatformType and its choices."""
 
@@ -84,27 +75,23 @@ OPEN_PLATFORM_TYPES = {
 
 
 class VlopseSelectionForm(forms.Form):
+    # Only active VLOPSEs with a question mapping: without one, their questions and
+    # applications can't be built.
     vlopses = forms.ModelMultipleChoiceField(
-        queryset=Vlopse.objects.filter(active=True).order_by("name"),
+        queryset=Vlopse.objects.filter(
+            active=True, configuration__isnull=False
+        ).order_by("name"),
         widget=forms.CheckboxSelectMultiple,
         required=True,
-        error_messages={"required": "Please select at least one VLOPSE"},
+        error_messages={
+            "required": "Please select at least one VLOPSE",
+            # a draft chose a VLOPSE that was deactivated or lost its mapping since
+            "invalid_choice": _(
+                "Some of the platforms you chose are no longer available. "
+                "Please choose again."
+            ),
+        },
     )
-
-    def clean_vlopses(self) -> QuerySet[Vlopse]:
-        """Reject VLOPSEs without a question mapping: their questions and
-        applications can't be built."""
-        vlopses = self.cleaned_data["vlopses"]
-        if unavailable := sorted(v.name for v in vlopses if not has_mapping(v)):
-            raise ValidationError(
-                _(
-                    "Applications for %(names)s can't be created due to missing "
-                    "question configs. Please deselect them."
-                ),
-                code="unavailable",
-                params={"names": ", ".join(unavailable)},
-            )
-        return vlopses
 
     @cached_property
     def platform_groups(self) -> list[PlatformGroup]:
