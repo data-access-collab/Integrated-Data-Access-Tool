@@ -155,25 +155,23 @@ class GalleryDemoForm(forms.Form):
 
     # Platform Answer Group: one answer per platform (PlatformScopedGroup).
     data_request_tiktok = forms.CharField(
-        label="TikTok: which data do you request?",
+        label="Which data do you request?",
         widget=forms.Textarea,
         max_length=1500,
-        required=False,
         help_text="TikTok asks for API endpoints and fields.",
     )
+    data_request_tiktok.help_tip = "data-request-tiktok"  # a platform-specific tip
     data_request_instagram = forms.CharField(
-        label="Instagram: which data do you request?",
+        label="Which data do you request?",
         widget=forms.Textarea,
         max_length=1500,
-        required=False,
         initial="Public posts and Reels from EU accounts with political-ad labels.",
         help_text="Meta asks for Content Library product names.",
     )
     data_request_youtube = forms.CharField(
-        label="YouTube: which data do you request?",
+        label="Which data do you request?",
         widget=forms.Textarea,
         max_length=1500,
-        required=False,
         help_text="YouTube asks for Researcher Program data types.",
     )
 
@@ -202,9 +200,21 @@ class GalleryDemoForm(forms.Form):
     @property
     def data_request_platforms(self) -> list[dict[str, Any]]:
         return [
-            {"name": "TikTok", "field": self["data_request_tiktok"]},
-            {"name": "Instagram", "field": self["data_request_instagram"]},
-            {"name": "YouTube", "field": self["data_request_youtube"]},
+            {
+                "name": "TikTok",
+                "logo": "logo-tiktok",
+                "field": self["data_request_tiktok"],
+            },
+            {
+                "name": "Instagram",
+                "logo": "logo-instagram",
+                "field": self["data_request_instagram"],
+            },
+            {
+                "name": "YouTube",
+                "logo": "logo-youtube",
+                "field": self["data_request_youtube"],
+            },
         ]
 
     def clean_has_ethics_approval(self) -> bool:
