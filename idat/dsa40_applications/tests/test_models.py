@@ -4,6 +4,7 @@ from datetime import timedelta
 
 import pytest
 from django.db import IntegrityError
+from django.test import TestCase
 from django.utils import timezone
 
 from idat.dsa40_applications.models import (
@@ -11,8 +12,24 @@ from idat.dsa40_applications.models import (
     AccessCase,
     CaseEvent,
     Communication,
+    DSAAnswer,
+    VersionedUploadedFile,
+    VLOPSEAnswer,
 )
-from idat.dsa40_applications.tests.factories import AccessCaseFactory
+from idat.dsa40_applications.tests.factories import (
+    AccessApplicationFactory,
+    AccessCaseFactory,
+    DSAAnswerFactory,
+    ResearchProjectFactory,
+    VLOPSEAnswerFactory,
+)
+from idat.dsa40_form_handler.models import InputType
+from idat.dsa40_form_handler.tests.factories import (
+    DsaQuestionFactory,
+    VlopseQuestionFactory,
+)
+from idat.users.tests.factories import UserFactory
+from idat.vlopse.tests.factories import VlopseFactory
 
 pytestmark = pytest.mark.django_db
 
@@ -237,3 +254,206 @@ class TestAccessApplication:
 
         assert first.is_superseded
         assert not second.is_superseded
+
+
+class AnswersTest(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.user = UserFactory.create()
+        cls.project = ResearchProjectFactory.create(owner=cls.user)
+        cls.case = AccessCaseFactory.create(project=cls.project)
+        cls.application = AccessApplicationFactory.create(access_case=cls.case)
+        cls.dsa_question = DsaQuestionFactory.create(key="test-email")
+        cls.dsa_file_question = DsaQuestionFactory.create(
+            key="test-cv", input_type=InputType.FILE_UPLOAD
+        )
+        cls.vlopse = VlopseFactory.create()
+
+        cls.vlopse_question = VlopseQuestionFactory.create(
+            key="mastodon-email", vlopse=cls.vlopse
+        )
+        cls.vlopse_file_quesiton = VlopseQuestionFactory.create(
+            key="mastodon-cv", input_type=InputType.FILE_UPLOAD, vlopse=cls.vlopse
+        )
+
+
+class AnswerCreationTests(AnswersTest):
+    def test_create_dsa_answer_for_project(self):
+        DSAAnswer.objects.create(project=self.project, question=self.dsa_question)
+
+    def test_create_vlopse_answer_for_project_fails(self):
+        with self.assertRaises(TypeError):
+            VLOPSEAnswer.objects.create(
+                project=self.project,
+                question=self.vlopse_question,
+            )
+
+    def test_create_dsa_answer_for_application_fails(self):
+        with self.assertRaises(ValueError):
+            VLOPSEAnswer.objects.create(
+                application=self.application,
+                question=self.dsa_question,
+            )
+
+    def test_unique_project_answer_key_per_project(self):
+        DSAAnswerFactory.create(project=self.project, question=self.dsa_question)
+        with self.assertRaises(IntegrityError):
+            DSAAnswerFactory.create(project=self.project, question=self.dsa_question)
+
+    def test_multiple_vlopse_answers_per_project(self):
+        answer = VLOPSEAnswerFactory.create(
+            application=self.application, question=self.vlopse_question
+        )
+
+        case_b = AccessCaseFactory.create()
+        application_b = AccessApplicationFactory.create(access_case=case_b)
+        VLOPSEAnswerFactory.create(application=application_b, question=answer.question)
+
+    def test_list_documents_for_project_lists_most_recent_only(self):
+        pass
+
+
+class AccessCaseTest(TestCase):
+    def test_platform_only_once_per_case_in_project(self):
+        case = AccessCaseFactory.create()
+
+        with self.assertRaises(IntegrityError):
+            AccessCaseFactory.create(vlopse=case.vlopse, project=case.project)
+
+
+class AccessingValueFromAnswersLooksNiceTest(AnswersTest):
+    def test_dsa_question_with_file_answer(self):
+        dsa_question = DsaQuestionFactory.create(
+            key="uploaded file", input_type=InputType.FILE_UPLOAD
+        )
+        first = VersionedUploadedFile.objects.create(
+            creator=self.user,
+            project=self.project,
+            version=1,
+        )
+        file_answer = DSAAnswer.objects.create(
+            question=dsa_question, project=self.project, file=first
+        )
+        assert file_answer.value == first
+
+    def test_dsa_question_with_normal_answer(self):
+        dsa_question = DsaQuestionFactory.create(
+            key="Whats up", input_type=InputType.TEXT
+        )
+        answer = DSAAnswer.objects.create(
+            question=dsa_question,
+            project=self.project,
+            _value="That's fun!",
+        )
+        assert answer.value == "That's fun!"
+
+    def test_answer_for_file_is_optional(self):
+        VersionedUploadedFile.objects.create(
+            creator=self.user,
+            project=self.project,
+            version=1,
+        )
+
+    def test_file_version_is_optional(self):
+        VersionedUploadedFile.objects.create(creator=self.user, project=self.project)
+
+    def test_file_requires_project(self):
+        with self.assertRaises(IntegrityError):
+            VersionedUploadedFile.objects.create(
+                creator=self.user,
+                version=1,
+            )
+
+    def test_multiple_answer_can_share_a_file(self):
+        file = VersionedUploadedFile.objects.create(
+            creator=self.user,
+            project=self.project,
+            version=1,
+        )
+        dsa_answer = DSAAnswer.objects.create(
+            question=self.dsa_file_question, project=self.project, file=file
+        )
+        vlopse_answer = VLOPSEAnswer.objects.create(
+            question=self.vlopse_file_quesiton,
+            application=self.application,
+            file=file,
+        )
+        assert vlopse_answer.file.id == dsa_answer.file.id
+        assert VersionedUploadedFile.objects.count() == 1
+
+    def test_get_versions(self):
+        first = VersionedUploadedFile.objects.create(
+            creator=self.user,
+            project=self.project,
+            version=1,
+        )
+        file_answer = DSAAnswer.objects.create(
+            question=self.dsa_file_question, project=self.project, file=first
+        )
+        assert file_answer.file.version == 1
+        second = VersionedUploadedFile.objects.create(
+            creator=self.user,
+            project=self.project,
+            version=2,
+        )
+        file_answer.file = second
+        file_answer.save()
+        assert file_answer.file.version == 2
+
+    def test_updating_file_version_does_not_influence_source(self):
+        v1 = VersionedUploadedFile.objects.create(
+            name="a.pdf", creator=self.user, project=self.project
+        )
+        dsa = DSAAnswer.objects.create(
+            question=self.dsa_file_question, project=self.project, file=v1
+        )
+        vlopse = VLOPSEAnswer.objects.create(
+            question=self.vlopse_file_quesiton, application=self.application, file=v1
+        )
+        v2 = VersionedUploadedFile.objects.create(
+            name="a.pdf", creator=self.user, project=self.project
+        )
+        vlopse.file = v2
+        vlopse.save()
+        dsa.refresh_from_db()
+        assert vlopse.value == v2
+        assert dsa.value == v1
+
+    def test_reanswering_file_question_appends_version(self):
+        first = VersionedUploadedFile.objects.create(
+            creator=self.user,
+            project=self.project,
+        )
+        answer = DSAAnswer.objects.create(
+            question=self.dsa_file_question, project=self.project, file=first
+        )
+        second = VersionedUploadedFile.objects.create(
+            name=first.name, creator=self.user, project=self.project
+        )
+        answer.file = second
+        assert answer.value == second
+        assert answer.value.version == 2
+
+    def test_get_latest_document_version(self):
+        first = VersionedUploadedFile.objects.create(
+            name="Curriculum_Vitae",
+            creator=self.user,
+            project=self.project,
+        )
+        answer = DSAAnswer.objects.create(
+            question=self.dsa_file_question, project=self.project, file=first
+        )
+        second = VersionedUploadedFile.objects.create(
+            name="Curriculum_Vitae",
+            creator=self.user,
+            project=self.project,
+        )
+        answer.file = second
+        versioned_file = answer.value
+        assert isinstance(versioned_file, VersionedUploadedFile)
+        assert versioned_file.name == "Curriculum_Vitae"
+        assert versioned_file.version == 2
+        assert versioned_file.versions.count() == 2
+        oldest = versioned_file.versions.last()
+        assert oldest.version == 1
+        assert oldest.latest.version == 2
