@@ -140,7 +140,3 @@ class Questionnaire:
                 if error:
                     result[question_id] = error
         return result
-
-
-# TODO(beta): fix call sites
-Questionaire = Questionnaire
