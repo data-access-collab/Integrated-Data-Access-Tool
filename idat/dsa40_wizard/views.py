@@ -360,7 +360,9 @@ class VlopseSelectionStep(WizardFormStep):
         vlopse_ids = [v.id for v in form.cleaned_data["vlopses"]]
 
         active_qs = {
-            str(fq.question.key) for fq in get_mapped_vlopse_questions(vlopse_ids)
+            key
+            for fq in get_mapped_vlopse_questions(vlopse_ids)
+            for key in fq.field_names
         }
         self.state["vlopses"] = vlopse_ids
         self.state["answers"] = {
@@ -472,7 +474,11 @@ class ReviewStep(WizardFormStep):
         if not has_vlopse_configs(self.state):
             return self.go_to(VlopseSelectionStep)
         answers = self.state["answers"]
-        if any(fq.question.key not in answers for fq in self.form_questions()):
+        if any(
+            name not in answers
+            for fq in self.form_questions()
+            for name in fq.field_names
+        ):
             return self.go_to(QuestionsStep)
         return None
 
