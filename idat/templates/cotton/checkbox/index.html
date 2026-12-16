@@ -21,7 +21,11 @@
 <c-vars field="" label="" name="" value="on" :checked="False" id="" class="" />
 {# field.x on the left of |default: fails silently without a field; as a filter argument it would raise. #}
 {% with input_id=field.id_for_label|default:id input_name=field.html_name|default:name label_text=field.label|default:label %}
-  <div class="flex flex-col gap-2xs {{ class }}">
+  <div
+    class="flex flex-col gap-2xs {{ class }}"
+    data-field
+    {% for key, message in field.client_messages.items %}data-msg-{{ key }}="{{ message }}" {% endfor %}
+  >
     <label
       {% if input_id %}for="{{ input_id }}"{% endif %}
       class="flex cursor-pointer items-start gap-2.5 type-body-md text-primary"
@@ -42,9 +46,8 @@
     {% if field.help_text %}<p id="{{ input_id }}-help" class="pl-7.5 type-body-sm text-tertiary">
         {{ field.help_text }}
       </p>{% endif %}
-    {% if field.errors %}<c-field-message
-        id="{{ input_id }}-error"
-        class="pl-7.5"
-      >{{ field.errors|join:" " }}</c-field-message>{% endif %}
+    <div id="{{ input_id }}-error" data-field-error {% if not field.errors %}hidden{% endif %}>
+      <c-field-message class="pl-7.5">{{ field.errors|join:" " }}</c-field-message>
+    </div>
   </div>
 {% endwith %}

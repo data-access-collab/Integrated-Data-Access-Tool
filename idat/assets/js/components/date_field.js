@@ -7,6 +7,8 @@
  * real date (e.g., day 32) is refused. A pasted date in another format (2027-03-14) is converted.
  * The hidden input submits ISO "YYYY-MM-DD", which Django's DateField always accepts; an
  * incomplete date is submitted as typed, so Django's "Enter a valid date." applies.
+ * The visible input reports the same in the browser (custom validity with the field's
+ * data-msg-invalid), so x-live-validation shows it when a touched field is left.
  */
 const pad = (n) => String(n).padStart(2, "0");
 const toIso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -251,6 +253,9 @@ export default function dateField(initial = "", mask = "DD / MM / YYYY") {
       const el = this.$refs.input;
       this.text = text;
       el.value = text;
+      // an incomplete or impossible date: the server's "invalid" message (x-live-validation)
+      const invalid = text.trim() !== "" && !parse(text);
+      el.setCustomValidity(invalid ? el.closest("[data-field]")?.dataset.msgInvalid || "Enter a valid date." : "");
       if (document.activeElement === el) {
         const at = caretAfter(text, caretDigits);
         el.setSelectionRange(at, at);

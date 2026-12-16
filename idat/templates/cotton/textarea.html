@@ -73,10 +73,8 @@
           block min-h-32 w-full resize-y rounded-sm border bg-surface px-sm py-sm type-body-md text-primary placeholder:text-tertiary
           focus:border-focus focus:ring-1 focus:ring-inset focus:ring-focus
           disabled:cursor-not-allowed disabled:bg-disabled disabled:text-disabled
-          {% if field.errors %}border-danger ring-1 ring-inset ring-danger
-          {% elif warning %}border-warning ring-1 ring-inset ring-warning
-          {% else %}border-strong
-          {% endif %}
+          {% if warning %}border-warning ring-1 ring-inset ring-warning{% else %}border-strong{% endif %}
+          aria-invalid:border-danger aria-invalid:ring-1 aria-invalid:ring-inset aria-invalid:ring-danger
         "
         {{ attrs }}
       >{{ current_value }}</textarea>

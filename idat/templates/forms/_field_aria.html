@@ -11,8 +11,11 @@
   Usage:
     <input … {% include "forms/_field_aria.html" with id=input_id helper=help error=field.errors only %}>
   `only` keeps the field's own variables (e.g. a warning) from leaking in.
-  djangofmt:ignore keeps the formatter from wrapping a line break into the value.
+
+  data-field-aria marks the control for liveValidation, which toggles aria-invalid and
+  the error id in aria-describedby the same way.
 {% endcomment %}
+data-field-aria
 {% if error %}aria-invalid="true"{% endif %}
 {# djangofmt:ignore #}
 {% if helper or error or warning %}aria-describedby="{% if helper %}{{ id }}-help {% endif %}{% if error %}{{ id }}-error{% elif warning %}{{ id }}-warning{% endif %}"{% endif %}

@@ -25,7 +25,13 @@
 <c-vars field="" label="" name="" value="" :hide-errors="False" class="" />
 {# field.x on the left of |default: fails silently without a field; as a filter argument it would raise. #}
 {% with input_id=field.id_for_label|default:name input_name=field.html_name|default:name group_label=field.label|default:label current=field.value|stringformat:"s"|lower %}
-  <div class="flex flex-col items-start gap-xs {{ class }}">
+  <div
+    class="flex flex-col items-start gap-xs {{ class }}"
+    {% if not hide_errors %}
+      data-field
+      {% for key, message in field.client_messages.items %}data-msg-{{ key }}="{{ message }}" {% endfor %}
+    {% endif %}
+  >
     <div
       role="radiogroup"
       {% if group_label %}aria-label="{{ group_label }}"{% endif %}
@@ -36,11 +42,11 @@
       {% else %}
         {% include "forms/_field_aria.html" with id=input_id error=field.errors only %}
       {% endif %}
-      class="inline-flex gap-0.5 rounded-full border border-strong bg-surface p-0.75"
+      class="inline-flex gap-0.5 rounded-full border border-strong bg-surface p-0.75 aria-invalid:border-danger"
       {{ attrs }}
     >
       <label
-        class="group flex h-9 w-19 cursor-pointer items-center justify-center gap-1.5 rounded-full type-label-lg text-secondary has-checked:bg-brand has-checked:text-on-brand has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus"
+        class="group relative flex h-9 w-19 cursor-pointer items-center justify-center gap-1.5 rounded-full type-label-lg text-secondary has-checked:bg-brand has-checked:text-on-brand has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus"
       >
         <input
           type="radio"
@@ -55,7 +61,7 @@
         {% translate "Yes" %}
       </label>
       <label
-        class="group flex h-9 w-19 cursor-pointer items-center justify-center gap-1.5 rounded-full type-label-lg text-secondary has-checked:bg-brand has-checked:text-on-brand has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus"
+        class="group relative flex h-9 w-19 cursor-pointer items-center justify-center gap-1.5 rounded-full type-label-lg text-secondary has-checked:bg-brand has-checked:text-on-brand has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus"
       >
         <input
           type="radio"
@@ -68,8 +74,10 @@
         {% translate "No" %}
       </label>
     </div>
-    {% if field.errors and not hide_errors %}<c-field-message
-        id="{{ input_id }}-error"
-      >{{ field.errors|join:" " }}</c-field-message>{% endif %}
+    {% if not hide_errors %}
+      <div id="{{ input_id }}-error" data-field-error {% if not field.errors %}hidden{% endif %}>
+        <c-field-message>{{ field.errors|join:" " }}</c-field-message>
+      </div>
+    {% endif %}
   </div>
 {% endwith %}

@@ -27,6 +27,12 @@
                (no <label for>, which would pick the first radio): give the control its own
                accessible name.
 
+  Live validation (x-live-validation, assets/js/components/live_validation.js): the root
+  is marked data-field (and data-field-required) and carries the field's own messages as
+  data-msg-required / data-msg-invalid (IdatBoundField.client_messages). The error row
+  is always rendered, hidden while empty, so the browser can show and clear an error
+  without a submit; the warning row hides while an error shows.
+
   Usage (inside a field component):
     <c-field-layout :field="field" :input-id="input_id" :label="label" :required="required" :help-text="help_text" :help-tip="help_tip">
       <input id="{{ input_id }}" …>
@@ -39,6 +45,9 @@
   <div
     class="group flex w-full {% if inline %}items-center gap-lg{% else %}flex-col gap-xs{% endif %} {{ class }}"
     {% if tip %}data-help-tip="{{ tip }}"{% endif %}
+    data-field
+    {% if required or field.field.required %}data-field-required{% endif %}
+    {% for key, message in field.client_messages.items %}data-msg-{{ key }}="{{ message }}" {% endfor %}
     {{ attrs }}
   >
     {# the label column of inline; display: contents (no box) otherwise #}
@@ -96,10 +105,14 @@
         </div>
       {% endif %}
 
-      {% if field.errors %}
-        <c-field-message id="{{ input_id }}-error">{{ field.errors|join:" " }}</c-field-message>
-      {% elif warning %}
-        <c-field-message tone="warning" id="{{ input_id }}-warning">{{ warning }}</c-field-message>
+      {# the ids sit on the wrappers, which hide; aria-describedby reads the message inside #}
+      <div id="{{ input_id }}-error" data-field-error {% if not field.errors %}hidden{% endif %}>
+        <c-field-message>{{ field.errors|join:" " }}</c-field-message>
+      </div>
+      {% if warning %}
+        <div id="{{ input_id }}-warning" data-field-warning {% if field.errors %}hidden{% endif %}>
+          <c-field-message tone="warning">{{ warning }}</c-field-message>
+        </div>
       {% endif %}
     </div>
     {% if inline %}{{ slot }}{% endif %}

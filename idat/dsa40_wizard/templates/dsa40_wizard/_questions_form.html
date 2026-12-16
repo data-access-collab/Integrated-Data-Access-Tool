@@ -24,6 +24,7 @@
   hx-swap="innerHTML"
   hx-sync="this:queue last"
   novalidate
+  x-live-validation
   data-wizard-save-url="{% url 'dsa40_wizard:wizard_save' current_step %}"
   x-data="{
     tick: 0,
@@ -42,6 +43,8 @@
       return rule.match === 'any' ? rule.conditions.some(holds) : rule.conditions.every(holds)
     },
     require(el, on) {
+      // a hidden question drops its errors (x-live-validation)
+      if (!on) el.dispatchEvent(new CustomEvent('live-validation-reset', { bubbles: true }))
       el.querySelectorAll('select, textarea, input:not([type=checkbox]):not([type=hidden]):not([type=file])')
         .forEach((c) => {
           // the fields of a list's items keep their own `required`, unset while the list is hidden

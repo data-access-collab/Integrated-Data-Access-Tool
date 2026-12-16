@@ -4,10 +4,14 @@
  *
  * itemBlock: which item is open (one at a time), adding (a copy of the blank entry
  * in <template x-ref="blank">, "__prefix__" replaced by a new number) and removing
- * items, the limit hint, and show_when within an item (shown / require, as in the
- * wizard's questions form, with the block's own `tick`).
- * itemEntry: one item's live header: name from its name_from answers, and how many
- * required answers it has ("n of m answered"); answers to fix come from the server.
+ * items, the limit hint, show_when within an item (shown / require, as in the
+ * wizard's questions form, with the block's own `tick`), and whether the list's
+ * "entries to fix" message still shows (entriesToFix).
+ *
+ * itemEntry: the state of one item (<c-forms.item>): its name from its name_from
+ * answers, how many required answers it has ("n of m answered"), and how many of its
+ * fields show an error ("n to fix": the error rows that x-live-validation shows and
+ * clears). The header row shows them; the error count also colours the item's border.
  */
 const BLANK = "__prefix__";
 const YES_NO = { true: "Yes", false: "No" };
@@ -18,9 +22,11 @@ export default function itemBlock({ open = "", max = null, under = "", at = "" }
     max,
     ids: [],
     tick: 0,
+    entriesToFix: true,
 
     init() {
       this.ids = this.items().map((el) => el.dataset.entry);
+      this.recountEntriesToFix();
     },
 
     items() {
@@ -70,13 +76,22 @@ export default function itemBlock({ open = "", max = null, under = "", at = "" }
           if (c.type === "checkbox" || c.type === "radio") c.checked = false;
           else c.value = "";
         });
+        // its fields start over: no errors, untouched (x-live-validation)
+        item.dispatchEvent(new CustomEvent("live-validation-reset", { bubbles: true }));
         item.dispatchEvent(new Event("change", { bubbles: true }));
         return;
       }
       item.remove();
       this.ids = this.ids.filter((other) => other !== id);
+      this.recountEntriesToFix();
       if (this.open === id) this.open = "";
       this.$dispatch("wizard-save");
+    },
+
+    /* once no item's field shows an error, the "entries to fix" message goes, and it
+       stays gone until the next submit (its text and count are the server's) */
+    recountEntriesToFix() {
+      if (!this.$refs.items.querySelector("[data-field-error]:not([hidden])")) this.entriesToFix = false;
     },
 
     /* the browser found an invalid answer (Next): open its item */
@@ -102,6 +117,8 @@ export default function itemBlock({ open = "", max = null, under = "", at = "" }
     },
 
     require(el, on) {
+      // a hidden question drops its errors (x-live-validation)
+      if (!on) el.dispatchEvent(new CustomEvent("live-validation-reset", { bubbles: true }));
       el.querySelectorAll("select, textarea, input:not([type=checkbox]):not([type=hidden]):not([type=file])").forEach(
         (c) => {
           c.required = on && el.hasAttribute("data-required");
@@ -111,16 +128,18 @@ export default function itemBlock({ open = "", max = null, under = "", at = "" }
   };
 }
 
-export function itemEntry({ id, prefix, errors = 0, placeholder = "", progress = "", fix = "" }) {
+export function itemEntry({ id, prefix, placeholder = "", progress = "", fix = "" }) {
   return {
     id,
-    errors,
+    errors: 0,
     placeholder,
     name: "",
     done: 0,
     total: 0,
 
     init() {
+      // the server renders the error rows: counted now, so the first paint has them
+      this.errors = this.fieldsWithErrors();
       this.$nextTick(() => this.recount());
     },
 
@@ -155,7 +174,16 @@ export function itemEntry({ id, prefix, errors = 0, placeholder = "", progress =
         const required = Object.values(groups).filter((controls) => controls.some((c) => c.required));
         this.total = required.length;
         this.done = required.filter((controls) => this.answered(controls)).length;
+        this.errors = this.fieldsWithErrors();
       });
+    },
+
+    // the item's own fields (not a nested item's) whose error row is shown
+    fieldsWithErrors() {
+      const fields = [...this.$el.querySelectorAll("[data-field-error]:not([hidden])")]
+        .filter((row) => row.closest("[data-entry]") === this.$el)
+        .map((row) => row.closest("[data-field]"));
+      return new Set(fields).size;
     },
   };
 }

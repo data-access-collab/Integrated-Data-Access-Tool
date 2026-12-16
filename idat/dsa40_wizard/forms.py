@@ -296,7 +296,8 @@ def get_question_field(question: DSAQuestion | VLOPSEQuestion) -> forms.Field:  
 @dataclass(eq=False)
 class DependentField:
     """A field asked only while its conditions hold (DSAQuestion.show_when). It
-    stays at its own place in its section and shows or hides there."""
+    sits right under the question of its first condition when that question is in
+    its section (else at its own place) and shows or hides there."""
 
     field: forms.BoundField
     rule: ShowWhen  # its conditions on fields of the form
@@ -561,6 +562,39 @@ class QuestionsForm(forms.Form):
             for key, rule in self.rules.items()
         }
 
+    def _with_dependents_under_their_questions(
+        self, section_fields: list[forms.BoundField]
+    ) -> list[forms.BoundField]:
+        """The fields of one section, each dependent field (one with a show_when
+        rule) right under the question it depends on (its rule's first condition),
+        after that question's earlier dependents. Dependents of dependents move
+        along with them; a dependent whose question is in another section stays
+        where it is.
+        """
+        names = {f.name for f in section_fields}
+
+        def controlling_question(f: forms.BoundField) -> str | None:
+            rule = self.rules.get(f.name)
+            question = rule.conditions[0].question if rule else None
+            return question if question in names else None
+
+        dependents: dict[str, list[forms.BoundField]] = defaultdict(list)
+        for f in section_fields:
+            if question := controlling_question(f):
+                dependents[question].append(f)
+
+        ordered: list[forms.BoundField] = []
+
+        def add(f: forms.BoundField) -> None:
+            ordered.append(f)
+            for dependent in dependents[f.name]:
+                add(dependent)
+
+        for f in section_fields:
+            if not controlling_question(f):
+                add(f)
+        return ordered
+
     def _with_field_names(self, rule: ShowWhen) -> ShowWhen:
         """The rule naming its questions by their field names (with the form's
         prefix, e.g. an entry of a list), as the browser looks them up."""
@@ -589,7 +623,8 @@ class QuestionsForm(forms.Form):
         """The fields grouped by question category, in SECTION_META order.
 
         Categories without questions are left out. Within a section, fields keep
-        the order of form_questions.
+        the order of form_questions, except that a dependent field moves right under
+        the question it depends on (_with_dependents_under_their_questions).
 
         Applies to DSAQuestions (Enter Details & Review).
         """
@@ -606,6 +641,10 @@ class QuestionsForm(forms.Form):
             fields[category].append(bound_field)
 
         dependents = self._dependents()
+        for category, section_fields in fields.items():
+            fields[category] = self._with_dependents_under_their_questions(
+                section_fields
+            )
 
         sections = []
         for category in SECTION_META:

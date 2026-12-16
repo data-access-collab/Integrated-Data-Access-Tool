@@ -43,6 +43,7 @@
 {# field.x on the left of |default: fails silently without a field; as a filter argument it would raise. #}
 {% with input_id=field.id_for_label|default:id|default:name input_name=field.html_name|default:name label_text=field.label|default:label help=field.help_text|default:help_text %}
   {# The checked options fill selected on init (x-model.fill in multi_select/option.html). #}
+  {# data-field-check: `required` on checkboxes would require each one; x-live-validation checks "at least one" #}
   <c-field-layout
     :field="field"
     :input-id="input_id"
@@ -51,20 +52,19 @@
     :help-text="help_text"
     :help-tip="help_tip"
     class="{{ class }}"
+    data-field-check="filled"
     x-data="{ open: false, selected: [] }"
     x-on:keydown.escape="if (open) { open = false; $refs.toggle.focus() }"
     x-on:click.outside="open = false"
   >
     <div class="relative">
       <div
-        {% if not field.errors %}
-          x-bind:class="{ 'border-strong': !open, 'border-focus ring-1 ring-inset ring-focus': open }"
-        {% endif %}
+        x-bind:class="{ 'border-strong': !open, 'border-focus ring-1 ring-inset ring-focus': open }"
         class="
           relative flex min-h-11 items-center gap-xs rounded-sm border bg-surface px-sm py-xs
           has-focus-visible:border-focus has-focus-visible:ring-1 has-focus-visible:ring-inset has-focus-visible:ring-focus
           group-has-disabled:bg-disabled
-          {% if field.errors %}border-danger ring-1 ring-inset ring-danger{% else %}border-strong{% endif %}
+          border-strong has-aria-invalid:border-danger has-aria-invalid:ring-1 has-aria-invalid:ring-inset has-aria-invalid:ring-danger
         "
       >
         {# Covers the whole box so a click anywhere opens the list; chips sit above it. #}
