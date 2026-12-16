@@ -2,8 +2,8 @@
 
 fixtures/vlopse_questions/<platform>.json is written by
 `mappings/tools/export_idat.py --install` (seed/0003_initial_data_vlopse_questions/):
-one file per platform idat has (file name: the Vlopse name, any case, like
-fixtures/vlopses/), one entry per question in the format of data migration 0003
+one file per platform idat has (file name: the Vlopse slug, like fixtures/vlopses/),
+one entry per question in the format of data migration 0003
 ({id, Question, Type, Required, Options, Details, category, …}).
 
 A platform's questions are replaced by its file, matched by key: existing ones are
@@ -74,11 +74,11 @@ def input_fields(entry: dict[str, Any]) -> dict[str, Any]:
         raise ValueError(msg)
     input_type = TYPES[kind]
     if input_type not in {"selection", "multi_select"}:
-        return {"input_type": input_type, "config": None}
+        return {"input_type": input_type, "config": {}}
 
     options = (entry.get("Options") or "").strip()
     if options == "[Date]":
-        return {"input_type": "date_select", "config": None}
+        return {"input_type": "date_select", "config": {}}
     if is_country_list(options):
         return {"input_type": "iso-3166-1", "config": {"type": "iso-3166-1"}}
     choices = split_options(options)
@@ -86,7 +86,7 @@ def input_fields(entry: dict[str, Any]) -> dict[str, Any]:
         choices = ["Yes", "No"]
     if len(choices) < 2:  # noqa: PLR2004
         logger.info("%s: selection without options, asked as text", entry["id"])
-        return {"input_type": "text", "config": None}
+        return {"input_type": "text", "config": {}}
     config = {
         "type": "selection",
         "options": choices,
@@ -141,17 +141,17 @@ def reseed_vlopse_questions(
     answer_model,  # noqa: ANN001
     files: dict[str, list[dict]],
 ) -> ReseedResult:
-    """Replace each platform's questions by its file's (see module docstring).
-    Models may be a migration's historical models. Checks every platform before
-    changing any; raises SeedConflictError, ValueError (unknown type) or a pydantic
-    ValidationError (invalid options)."""
+    """Replace each platform's questions by its file's (see module docstring), the
+    file matched to a Vlopse by its slug. Checks every platform before changing any;
+    raises SeedConflictError, ValueError (unknown type) or a pydantic ValidationError
+    (invalid options)."""
     result = ReseedResult()
     plan = []
     conflicts = []
-    for name, entries in files.items():
-        vlopse = vlopse_model.objects.filter(name__iexact=name).first()
+    for vlopse_slug, entries in files.items():
+        vlopse = vlopse_model.objects.filter(slug=vlopse_slug).first()
         if vlopse is None:
-            result.skipped.append(name)
+            result.skipped.append(vlopse_slug)
             continue
         wanted = {e["id"]: question_fields(e) for e in entries}
         existing = {q.key: q for q in question_model.objects.filter(vlopse=vlopse)}

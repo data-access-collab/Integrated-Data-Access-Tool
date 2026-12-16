@@ -2,6 +2,7 @@
   pk: 2
   fields:
     name: myspace
+    slug: myspace
     platform_information: https://whatever.org/
     account_required: False
     modality: email

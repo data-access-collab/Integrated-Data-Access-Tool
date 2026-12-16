@@ -10,8 +10,9 @@ def test_fixture_configs_load():
     config_source = FileConfigSource()
     raws = config_source.ls()
     assert len(raws), "configs should be found"
-    for vlopse in Vlopse.objects.all():
-        raw = config_source.load(vlopse.name)
+    for vlopse_slug in raws:
+        vlopse = Vlopse.objects.get(slug=vlopse_slug)
+        raw = config_source.load(vlopse_slug)
         raw["vlopse"] = vlopse
         f = ConfigForm(raw)
         assert f.is_valid(), f"{vlopse}: {f.errors.as_text()}"

@@ -1,0 +1,426 @@
+{
+  "providers": [
+    {
+      "slug": "alibaba",
+      "name": "Alibaba"
+    },
+    {
+      "slug": "amazon",
+      "name": "Amazon"
+    },
+    {
+      "slug": "apple",
+      "name": "Apple"
+    },
+    {
+      "slug": "aylo",
+      "name": "Aylo"
+    },
+    {
+      "slug": "booking-holdings",
+      "name": "Booking Holdings"
+    },
+    {
+      "slug": "google",
+      "name": "Google (Alphabet)"
+    },
+    {
+      "slug": "meta",
+      "name": "Meta"
+    },
+    {
+      "slug": "microsoft",
+      "name": "Microsoft"
+    },
+    {
+      "slug": "nkl-associates",
+      "name": "NKL Associates"
+    },
+    {
+      "slug": "openai",
+      "name": "OpenAI"
+    },
+    {
+      "slug": "pdd-holdings",
+      "name": "PDD Holdings"
+    },
+    {
+      "slug": "pinterest",
+      "name": "Pinterest"
+    },
+    {
+      "slug": "reddit",
+      "name": "Reddit"
+    },
+    {
+      "slug": "roblox",
+      "name": "Roblox"
+    },
+    {
+      "slug": "shein",
+      "name": "Shein"
+    },
+    {
+      "slug": "snap",
+      "name": "Snap"
+    },
+    {
+      "slug": "tiktok",
+      "name": "TikTok (ByteDance)"
+    },
+    {
+      "slug": "webgroup",
+      "name": "WebGroup"
+    },
+    {
+      "slug": "wikimedia",
+      "name": "Wikimedia Foundation"
+    },
+    {
+      "slug": "x-corp",
+      "name": "X Corp"
+    },
+    {
+      "slug": "zalando",
+      "name": "Zalando"
+    }
+  ],
+  "vlopses": [
+    {
+      "slug": "aliexpress",
+      "name": "AliExpress",
+      "provider": "alibaba",
+      "eu_entity": "AliExpress International (Netherlands) B.V.",
+      "platform_type": "marketplace",
+      "logo": "logo-aliexpress",
+      "platform_information": "https://www.aliexpress.com/p/transparencycenter/openResearch.html",
+      "account_required": true,
+      "application_link": "https://www.aliexpress.com/p/transparencycenter/registerUser.html",
+      "modality": "form"
+    },
+    {
+      "slug": "amazon-store",
+      "name": "Amazon Store",
+      "provider": "amazon",
+      "eu_entity": "Amazon EU S.à.r.l.",
+      "platform_type": "marketplace",
+      "logo": "logo-amazon",
+      "platform_information": "https://trustworthyshopping.aboutamazon.com/digital-services-act-dsa-amazon-eu-store-data-access-for-researchers",
+      "account_required": false,
+      "application_link": "dsa-data-access@amazon.com",
+      "modality": "email"
+    },
+    {
+      "slug": "app-store",
+      "name": "App Store",
+      "provider": "apple",
+      "eu_entity": "Apple Distribution International Limited",
+      "platform_type": "app_store",
+      "logo": "logo-app-store",
+      "platform_information": "https://www.apple.com/legal/dsa/dsa-researchers/",
+      "account_required": false,
+      "application_link": "dsacompliance@apple.com",
+      "modality": "email"
+    },
+    {
+      "slug": "bing",
+      "name": "Bing",
+      "provider": "microsoft",
+      "eu_entity": "Microsoft Ireland Operations Limited",
+      "platform_type": "search_engine",
+      "logo": "logo-bing",
+      "platform_information": "https://support.microsoft.com/en-us/topic/bing-qualified-researcher-program-b1c5a4b6-3ad6-4c8c-963d-a395c7766c85",
+      "account_required": false,
+      "application_link": "https://forms.office.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR_LeIU5Rc-pEi8af8aM27jhUNUwzMUhaSVVNOVBXVjdVSkhaQVhDR1NHMS4u",
+      "modality": "form"
+    },
+    {
+      "slug": "booking",
+      "name": "Booking.com",
+      "provider": "booking-holdings",
+      "eu_entity": "Booking.com B.V.",
+      "platform_type": "maps_travel",
+      "logo": "logo-booking",
+      "platform_information": "https://www.booking.com/content-moderation-policy/dsa-data-requests.en-gb.html?lang=en-gb&soz=1&lang_changed=1",
+      "account_required": false,
+      "application_link": "https://booking.service-now.com/mod?id=bc_public_catalog&sys_id=1e5a93c087d143500d34964cbbbb351a",
+      "modality": "form"
+    },
+    {
+      "slug": "chatgpt-search",
+      "name": "ChatGPT (search)",
+      "provider": "openai",
+      "eu_entity": "OpenAI Ireland Limited",
+      "platform_type": "search_engine",
+      "logo": "logo-chatgpt",
+      "platform_information": "https://help.openai.com/en/articles/8959649-eu-digital-services-act-dsa",
+      "account_required": false,
+      "application_link": "",
+      "modality": "unknown"
+    },
+    {
+      "slug": "facebook",
+      "name": "Facebook",
+      "provider": "meta",
+      "eu_entity": "Meta Platforms Ireland Limited",
+      "platform_type": "social_media",
+      "logo": "logo-facebook",
+      "platform_information": "https://developers.facebook.com/docs/content-library-and-api/get-access/mcl-application-guide",
+      "account_required": true,
+      "application_link": "https://www.facebook.com/research-tools-manager",
+      "modality": "form"
+    },
+    {
+      "slug": "google-maps",
+      "name": "Google Maps",
+      "provider": "google",
+      "eu_entity": "Google Ireland Ltd.",
+      "platform_type": "maps_travel",
+      "logo": "logo-google-maps",
+      "platform_information": "",
+      "account_required": false,
+      "application_link": "https://requestrecords.google.com/researcher/form",
+      "modality": "form"
+    },
+    {
+      "slug": "google-play",
+      "name": "Google Play",
+      "provider": "google",
+      "eu_entity": "Google Ireland Ltd.",
+      "platform_type": "app_store",
+      "logo": "logo-google-play",
+      "platform_information": "",
+      "account_required": false,
+      "application_link": "https://requestrecords.google.com/researcher/form",
+      "modality": "form"
+    },
+    {
+      "slug": "google-search",
+      "name": "Google Search",
+      "provider": "google",
+      "eu_entity": "Google Ireland Ltd.",
+      "platform_type": "search_engine",
+      "logo": "logo-google",
+      "platform_information": "",
+      "account_required": false,
+      "application_link": "https://requestrecords.google.com/researcher/form",
+      "modality": "form"
+    },
+    {
+      "slug": "google-shopping",
+      "name": "Google Shopping",
+      "provider": "google",
+      "eu_entity": "Google Ireland Ltd.",
+      "platform_type": "marketplace",
+      "logo": "logo-google",
+      "platform_information": "",
+      "account_required": false,
+      "application_link": "https://requestrecords.google.com/researcher/form",
+      "modality": "form"
+    },
+    {
+      "slug": "instagram",
+      "name": "Instagram",
+      "provider": "meta",
+      "eu_entity": "Meta Platforms Ireland Limited",
+      "platform_type": "social_media",
+      "logo": "logo-instagram",
+      "platform_information": "https://developers.facebook.com/docs/content-library-and-api/get-access/mcl-application-guide",
+      "account_required": true,
+      "application_link": "https://www.facebook.com/research-tools-manager",
+      "modality": "form"
+    },
+    {
+      "slug": "linkedin",
+      "name": "LinkedIn",
+      "provider": "microsoft",
+      "eu_entity": "LinkedIn Ireland Unlimited Company",
+      "platform_type": "social_media",
+      "logo": "logo-linkedin",
+      "platform_information": "https://www.linkedin.com/help/linkedin/answer/a1645616",
+      "account_required": false,
+      "application_link": "https://www.linkedin.com/help/linkedin/ask/DSA",
+      "modality": "form"
+    },
+    {
+      "slug": "pinterest",
+      "name": "Pinterest",
+      "provider": "pinterest",
+      "eu_entity": "Pinterest Europe Ltd.",
+      "platform_type": "social_media",
+      "logo": "logo-pinterest",
+      "platform_information": "",
+      "account_required": false,
+      "application_link": "https://help.pinterest.com/en/landing/researchers-intake-form",
+      "modality": "form"
+    },
+    {
+      "slug": "pornhub",
+      "name": "Pornhub",
+      "provider": "aylo",
+      "eu_entity": "Aylo Freesites Ltd.",
+      "platform_type": "adult",
+      "logo": "",
+      "platform_information": "https://ei.phncdn.com/static/misc/legal/Information_on_data_access_for_researchers_1761749815.pdf",
+      "account_required": false,
+      "application_link": "dsa@pornhub.com",
+      "modality": "email"
+    },
+    {
+      "slug": "reddit",
+      "name": "Reddit",
+      "provider": "reddit",
+      "eu_entity": "Reddit Netherlands B.V.",
+      "platform_type": "social_media",
+      "logo": "logo-reddit",
+      "platform_information": "https://support.reddithelp.com/hc/en-us/articles/49381918834964-Reddit-for-Researchers-Program",
+      "account_required": true,
+      "application_link": "",
+      "modality": "unknown"
+    },
+    {
+      "slug": "roblox",
+      "name": "Roblox",
+      "provider": "roblox",
+      "eu_entity": "DP-Dock Netherlands B.V. (legal representative)",
+      "platform_type": "other",
+      "logo": "logo-roblox",
+      "platform_information": "https://about.roblox.com/transparency",
+      "account_required": false,
+      "application_link": "",
+      "modality": "unknown"
+    },
+    {
+      "slug": "shein",
+      "name": "Shein",
+      "provider": "shein",
+      "eu_entity": "Infinite Styles Services Co, Ltd",
+      "platform_type": "marketplace",
+      "logo": "",
+      "platform_information": "https://de.shein.com/digital-service-act-a-1994.html?ref=eur&rep=dir&ret=de",
+      "account_required": false,
+      "application_link": "https://forms.cloud.microsoft/pages/responsepage.aspx?id=O4axv1cAi0uhaKPLezYlSOg6oYNfO8tPuGRIOcOQgnNUREFEMzBVTktHMjdUQ0JVUUhTTTU3NE45MC4u&route=shorturl",
+      "modality": "form"
+    },
+    {
+      "slug": "snapchat",
+      "name": "Snapchat",
+      "provider": "snap",
+      "eu_entity": "Snap B.V. (legal representative)",
+      "platform_type": "social_media",
+      "logo": "logo-snapchat",
+      "platform_information": "https://values.snap.com/privacy/transparency/researcher-access",
+      "account_required": false,
+      "application_link": "DSA-Researcher-Access@snapchat.com",
+      "modality": "email"
+    },
+    {
+      "slug": "temu",
+      "name": "Temu",
+      "provider": "pdd-holdings",
+      "eu_entity": "Whaleco Technology Limited",
+      "platform_type": "marketplace",
+      "logo": "",
+      "platform_information": "https://partner-eu.temu.com/researcher-instruction",
+      "account_required": false,
+      "application_link": "https://partner-eu.temu.com/researcher-apply",
+      "modality": "form"
+    },
+    {
+      "slug": "tiktok",
+      "name": "TikTok",
+      "provider": "tiktok",
+      "eu_entity": "TikTok Technology Limited",
+      "platform_type": "social_media",
+      "logo": "logo-tiktok",
+      "platform_information": "https://developers.tiktok.com/products/research-api/",
+      "account_required": true,
+      "application_link": "https://developers.tiktok.com/application/research-api",
+      "modality": "form"
+    },
+    {
+      "slug": "whatsapp-channels",
+      "name": "WhatsApp (Channels)",
+      "provider": "meta",
+      "eu_entity": "WhatsApp Ireland Ltd.",
+      "platform_type": "social_media",
+      "logo": "logo-whatsapp",
+      "platform_information": "https://www.whatsapp.com/legal/",
+      "account_required": false,
+      "application_link": "",
+      "modality": "unknown"
+    },
+    {
+      "slug": "wikipedia",
+      "name": "Wikipedia",
+      "provider": "wikimedia",
+      "eu_entity": "Verasafe Netherlands B.V. (legal representative)",
+      "platform_type": "knowledge",
+      "logo": "logo-wikipedia",
+      "platform_information": "https://meta.wikimedia.org/wiki/Research:Data",
+      "account_required": false,
+      "application_link": "",
+      "modality": "unknown"
+    },
+    {
+      "slug": "x",
+      "name": "X",
+      "provider": "x-corp",
+      "eu_entity": "X Internet Unlimited Company",
+      "platform_type": "social_media",
+      "logo": "logo-x",
+      "platform_information": "",
+      "account_required": false,
+      "application_link": "https://docs.google.com/forms/d/e/1FAIpQLSdo0O-D6Kxa3cV4g1JLz2T_0Sk3hdEnTdv8dJmibagCnzJ7kg/viewform",
+      "modality": "form"
+    },
+    {
+      "slug": "xnxx",
+      "name": "XNXX",
+      "provider": "nkl-associates",
+      "eu_entity": "NKL Associates s.r.o",
+      "platform_type": "adult",
+      "logo": "",
+      "platform_information": "https://info.xnxx.com/dsa-data-access",
+      "account_required": false,
+      "application_link": "regulatory@xnxx.com",
+      "modality": "email"
+    },
+    {
+      "slug": "xvideos",
+      "name": "XVideos",
+      "provider": "webgroup",
+      "eu_entity": "WebGroup Czech Republic",
+      "platform_type": "adult",
+      "logo": "",
+      "platform_information": "https://info.xnxx.com/dsa-data-access",
+      "account_required": false,
+      "application_link": "https://info.xvideos.net/research-and-transparency/register",
+      "modality": "form"
+    },
+    {
+      "slug": "youtube",
+      "name": "YouTube",
+      "provider": "google",
+      "eu_entity": "Google Ireland Ltd.",
+      "platform_type": "social_media",
+      "logo": "logo-youtube",
+      "platform_information": "",
+      "account_required": false,
+      "application_link": "https://support.google.com/youtube/contact/yt_researcher_certification",
+      "modality": "form"
+    },
+    {
+      "slug": "zalando",
+      "name": "Zalando",
+      "provider": "zalando",
+      "eu_entity": "Zalando SE",
+      "platform_type": "marketplace",
+      "logo": "logo-zalando",
+      "platform_information": "https://www.zalando.de/legal-notice/",
+      "account_required": false,
+      "application_link": "authorities-dsa@zalando.de",
+      "modality": "email"
+    }
+  ]
+}

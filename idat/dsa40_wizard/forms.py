@@ -85,7 +85,7 @@ OPEN_PLATFORM_TYPES = {
 
 class VlopseSelectionForm(forms.Form):
     vlopses = forms.ModelMultipleChoiceField(
-        queryset=Vlopse.objects.order_by("name"),
+        queryset=Vlopse.objects.filter(active=True).order_by("name"),
         widget=forms.CheckboxSelectMultiple,
         required=True,
         error_messages={"required": "Please select at least one VLOPSE"},

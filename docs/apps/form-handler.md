@@ -26,7 +26,9 @@ abstracted questions provided by the admin team.
   - `category`: Used to group different VLOPSEQuestions, e.g. all questions related to
   one's affiliation.
 
-Both are seeded by migrations `0002` and `0003` from `migrations/data/`.
+Migrations `0002` and `0003` seeded a first version from `migrations/data/`. The
+current questions come from `fixtures/dsa_questions.json` and
+`fixtures/vlopse_questions/<slug>.json`: load them with `manage.py load_questions`.
 
 ## Input types
 
@@ -35,7 +37,7 @@ country, selection, boolean, text, file upload, date range and date select.
 
 ## VLOPSE mappings
 
-Each platform has a mapping file, `fixtures/vlopses/<vlopse>.json`, loaded by
+Each platform has a mapping file, `fixtures/vlopses/<slug>.json` (the Vlopse's slug), loaded by
 `validation/config.py`:
 
 ```json

@@ -54,8 +54,8 @@ def load_entries(path: Path = DSA_QUESTIONS_FIXTURE) -> list[dict[str, Any]]:
 
 
 def upsert_dsa_questions(model, entries: list[dict[str, Any]]) -> tuple[int, int]:  # noqa: ANN001
-    """Create or update a DSAQuestion (`model`, also a migration's historical model)
-    per entry. Returns (created, updated)."""
+    """Create or update a DSAQuestion (`model`) per entry.
+    Returns (created, updated)."""
     created = updated = 0
     for entry in entries:
         _, was_created = model.objects.update_or_create(

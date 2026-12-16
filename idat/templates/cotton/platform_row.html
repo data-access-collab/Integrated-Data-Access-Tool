@@ -25,7 +25,7 @@
   Usage:
     <div class="overflow-hidden rounded-lg border border-default bg-surface *:last:border-b-0">
       {% for vlopse in vlopses %}
-        <c-platform-row :name="vlopse.name" :logo="vlopse.logo" :operator="vlopse.operator"
+        <c-platform-row :name="vlopse.name" :logo="vlopse.logo" :operator="vlopse.eu_entity"
           :channel="vlopse.get_modality_display" input-name="vlopses" :value="vlopse.pk" />
       {% endfor %}
     </div>

@@ -1,6 +1,6 @@
 from __future__ import annotations
-import pytest
 
+import pytest
 from django.test import SimpleTestCase, TestCase
 
 from idat.dsa40_applications.models import AccessApplication, VLOPSEAnswer
@@ -71,17 +71,17 @@ class InputFieldsTests(SimpleTestCase):
             with self.subTest(options=options):
                 self.assertEqual(
                     input_fields(entry(kind="selection", options=options)),
-                    {"input_type": "text", "config": None},
+                    {"input_type": "text", "config": {}},
                 )
 
     def test_other_types_ignore_options(self):
         self.assertEqual(
             input_fields(entry(kind="file upload", options="Yes; No")),
-            {"input_type": "file_upload", "config": None},
+            {"input_type": "file_upload", "config": {}},
         )
         self.assertEqual(
             input_fields(entry(kind="selection", options="[Date]")),
-            {"input_type": "date_select", "config": None},
+            {"input_type": "date_select", "config": {}},
         )
 
     def test_unknown_type_raises(self):
@@ -180,22 +180,3 @@ class ReseedTests(TestCase):
             SeedConflictError, "SB1 belongs to another platform"
         ):
             self.reseed([entry("SB1")])
-
-
-class MigratedQuestionsTests(TestCase):
-    """Migration 0011 reseeded the platforms from fixtures/vlopse_questions/."""
-
-    def test_google_asks_the_split_funding_questions(self):
-        keys = set(
-            VLOPSEQuestion.objects.filter(vlopse__name="Google").values_list(
-                "key", flat=True
-            )
-        )
-        self.assertLessEqual({"G24a", "G24b", "G24c", "G25a", "G31a", "G46a"}, keys)
-        self.assertNotIn("G24", keys)
-
-    def test_meta_follows_the_forms_numbering(self):
-        meta = VLOPSEQuestion.objects.filter(vlopse__name="Meta")
-        # in idat's old numbering M13 was the organisation type
-        self.assertEqual(meta.get(key="M13").text, "Organization country")
-        self.assertFalse(meta.filter(key="M31").exists())

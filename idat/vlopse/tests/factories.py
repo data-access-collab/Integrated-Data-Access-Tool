@@ -1,14 +1,26 @@
 from __future__ import annotations
 
-from factory import Faker, fuzzy
+from django.utils.text import slugify
+from factory import Faker, LazyAttribute, Sequence, SubFactory, fuzzy
 from factory.django import DjangoModelFactory
 
-from idat.vlopse.models import Vlopse
+from idat.vlopse.models import Provider, Vlopse
+
+
+class ProviderFactory(DjangoModelFactory[Provider]):
+    slug = Sequence(lambda n: f"provider-{n}")
+    name = Sequence(lambda n: f"Provider {n}")
+
+    class Meta:
+        model = Provider
+        skip_postgeneration_save = True
 
 
 class VlopseFactory(DjangoModelFactory[Vlopse]):
     name = Faker("name")
-    operator = Faker("company")
+    slug = LazyAttribute(lambda o: slugify(o.name))
+    provider = SubFactory(ProviderFactory)
+    eu_entity = Faker("company")
     platform_type = fuzzy.FuzzyChoice(Vlopse.PlatformType.values)
     platform_information = Faker("paragraph")
     account_required = Faker("pybool")
