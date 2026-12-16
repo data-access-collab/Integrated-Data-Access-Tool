@@ -10,7 +10,8 @@
     because the block always shows at least one.
   - The open item has a strong border, danger while it has answers to fix).
     The count follows the fields' errors as x-live-validation clears and shows
-    them (itemEntry.recount); data-errors reflects it on the root.
+    them (itemEntry.recount, also on its live-validation-change event); data-errors
+    reflects it on the root.
   - A hidden input "<list>-<n>" marks the item, so it is submitted even unanswered.
 
   Props:
@@ -38,6 +39,7 @@
   x-data="itemEntry({ id: '{{ entry.number }}', prefix: '{{ entry.prefix }}', placeholder: '{{ placeholder|escapejs }}', progress: '{{ progress_text|escapejs }}', fix: '{{ error_text|escapejs }}' })"
   x-on:input="recount()"
   x-on:change="recount()"
+  x-on:live-validation-change="recount()"
 >
   <input type="hidden" name="{{ entry.prefix }}" value="" />
   <c-forms.item-row

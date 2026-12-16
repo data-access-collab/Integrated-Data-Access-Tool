@@ -21,6 +21,8 @@
  *     (country select, multi-select): required and no named input has a value.
  *   - "live-validation-reset" (bubbling) clears the errors of the fields inside its
  *     target: show_when dispatches it when a question hides.
+ *   - "live-validation-change" (bubbling, from the field's root) tells that a field's
+ *     error row was shown or hidden, e.g. for a list item's "n to fix" (itemEntry).
  *
  * Usage:
  *   <form x-data="…" x-live-validation novalidate>…</form>
@@ -58,10 +60,15 @@ function setDescribedBy(el, add, remove) {
   }
 }
 
+function changed(root) {
+  root.dispatchEvent(new CustomEvent("live-validation-change", { bubbles: true }));
+}
+
 function show(root, message) {
   const row = errorRow(root);
   if (!row) return;
   row.querySelector("p").textContent = message;
+  const wasHidden = row.hidden;
   row.hidden = false;
   const warning = ownElements(root, "[data-field-warning]")[0];
   if (warning) warning.hidden = true;
@@ -70,6 +77,8 @@ function show(root, message) {
     // like <c-field-layout>: the error, else the warning
     setDescribedBy(el, row.id, warning?.id);
   }
+
+  if (wasHidden) changed(root);
 }
 
 function clear(root) {
@@ -85,6 +94,7 @@ function clear(root) {
     el.removeAttribute("aria-invalid");
     setDescribedBy(el, warning?.id, row.id);
   }
+  changed(root);
 }
 
 function filled(root) {
