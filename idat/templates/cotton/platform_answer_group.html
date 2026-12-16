@@ -1,7 +1,9 @@
 {% comment %}
-  Platform-specific question (PlatformScopedGroup). Used when platforms ask a question
-  differently (e.g. data request, platform-technical sections). Tabs show which platform
-  entry is being edited and which are answered; shared answers never show platform context.
+  Platform-specific question (PlatformScopedGroup). Use ONLY when platforms ask a question
+  differently (e.g. data request, platform-technical sections). Tabs (platform logo + name,
+  answered check) show which platform entry is being edited and which are answered, so the
+  field itself carries no platform name. Each platform field may show its own help icon (a
+  platform-specific tip). Shared answers never show platform context.
 
   Props:
     platforms    list of {"name", "field", optional "logo", "initial", "required"}: one entry
@@ -10,10 +12,10 @@
                  show_when: whether the platform requires the answer while it is shown
     title        the question, e.g. "Which data do you need from each platform?"
     description  optional explanation under the title
-    required     badge text, e.g. "Required by all 3"; omitted when empty
     active       index of the tab that starts open, e.g. the first one with errors
     help-tip     help-panel tip id; shows the help icon, and sets data-help-tip on the root
-                 (the wizard shows the tips while an answer has focus)
+                 (the wizard shows the tips while an answer has focus). A platform's own
+                 tip comes from its field's help_tip (IdatBoundField)
 
   Each answer renders with the component of its field, so platforms can ask for different
   types and options. All answers are submitted; only the active tab's panel is visible. A
@@ -22,14 +24,14 @@
 
   Usage:
     <c-platform-answer-group :platforms="form.data_request_platforms"
-      title="Which data do you need from each platform?" required="Required by all 3"
+      title="Which data do you need from each platform?"
       description="Platforms ask this differently, so you answer once per platform." />
 {% endcomment %}
 
 {% load i18n %}
-<c-vars platforms="" title="" description="" required="" help-tip="" :active="0" class="" />
+<c-vars platforms="" title="" description="" help-tip="" :active="0" class="" />
 {% with total=platforms|length %}
-  {% blocktranslate asvar answered_template %}{count} of {{ total }} platforms answered{% endblocktranslate %}
+  {% blocktranslate asvar answered_template %}{count} of {{ total }} platforms answered.{% endblocktranslate %}
   <div
     role="group"
     {% if help_tip %}data-help-tip="{{ help_tip }}"{% endif %}
@@ -48,7 +50,6 @@
   >
     <div class="flex flex-wrap items-center gap-xs">
       <h3 x-bind:id="$id('answer-group', 'title')" class="type-title-md text-primary">{{ title }}</h3>
-      {% if required %}<c-badge tone="danger" :label="required" :dot="False" />{% endif %}
       {% if help_tip %}
         <button
           type="button"
@@ -117,9 +118,6 @@
         x-on:invalid.capture="active = {{ forloop.counter0 }}; $el.hidden = false"
         class="flex flex-col gap-xs border-l-3 border-accent pl-md"
       >
-        <p class="type-overline text-accent">
-          {% blocktranslate with name=p.name %}Answering for {{ name }} · only used in {{ name }}’s application{% endblocktranslate %}
-        </p>
         {% if p.field.component == "textarea" %}
           <c-textarea :field="p.field">
             <c-slot name="helper">

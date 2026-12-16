@@ -45,12 +45,11 @@
 {% elif field.component == "list" %}
   <c-forms.item-block :field="field" />
 {% elif field.component == "platform-specific" %}
-  {% translate "Platforms ask this differently, so you answer once per platform." as default_description %}
+  {% translate "Platforms ask this differently, so you answer once per platform. Each answer goes only into that platform’s application." as default_description %}
   <c-platform-answer-group
     :platforms="field.platforms"
     :title="field.label"
     :description="field.help_text|default:default_description"
-    :required="field.required_label"
     :active="field.active"
     :help-tip="field.help_tip"
   />

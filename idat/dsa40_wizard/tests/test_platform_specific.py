@@ -86,7 +86,6 @@ class FormTests(PlatformSpecificTestCase):
             ("mastodon", "test8", True),
             ("myspace", "Z5", False),
         ]
-        assert group.required_label == "Required by 1 of 2"
         assert KEY not in form.fields
 
     def test_is_one_row_in_the_section_of_the_dsa_question(self):
@@ -112,3 +111,21 @@ class FormTests(PlatformSpecificTestCase):
         for name, option in [("test8", "Streaming API"), ("Z5", "Profile archive")]:
             assert f'name="{name}"' in html
             assert option in html
+
+    def test_only_the_fields_of_platforms_that_require_an_answer_are_marked(self):
+        form = self.form()
+        mastodon, myspace = (
+            p.field.as_field_group() for p in form.platform_questions[0].platforms
+        )
+
+        assert ">*</span>" in mastodon
+        assert ">*</span>" not in myspace
+
+    def test_shows_the_help_icon_of_a_platforms_own_tip(self):
+        form = self.form()
+        form.fields["test8"].help_tip = "test8"
+
+        html = form.platform_questions[0].as_field_group()
+
+        assert html.count('data-help-tip="test8"') == 1
+        assert 'data-help-tip="Z5"' not in html

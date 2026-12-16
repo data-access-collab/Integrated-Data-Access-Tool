@@ -357,22 +357,6 @@ class PlatformQuestion(RenderableMixin):
         return self.renderer.field_template_name
 
     @property
-    def required_label(self) -> str:
-        """Which platforms require an answer: "Required by 2 of 3"; "" for none."""
-        total = len(self.platforms)
-        required = sum(p.required for p in self.platforms)
-        if not required:
-            return ""
-        if total == 1:
-            return _("Required")
-        if required == total:
-            return _("Required by all %(total)d") % {"total": total}
-        return _("Required by %(required)d of %(total)d") % {
-            "required": required,
-            "total": total,
-        }
-
-    @property
     def active(self) -> int:
         """The index of the tab to open: the first one with errors, else the first."""
         return next((i for i, p in enumerate(self.platforms) if p.field.errors), 0)
