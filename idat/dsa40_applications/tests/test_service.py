@@ -190,7 +190,6 @@ class CreateAccessApplicationTests(TestCase):
             "owner": self.user,
         }
 
-    @pytest.mark.skip(reason="Not implemented yet")
     def test_project_creates_an_application_draft_for_each_vlopse(self):
         project = create_research_project(**self.state_and_user())
         assert project.owner == self.user
@@ -199,7 +198,6 @@ class CreateAccessApplicationTests(TestCase):
             for p in project.access_cases.order_by("vlopse__name")
         ] == [("mastodon", CaseState.DRAFT), ("myspace", CaseState.DRAFT)]
 
-    @pytest.mark.skip(reason="Not implemented yet")
     def test_store_shared_answers(self):
         project = create_research_project(**self.state_and_user())
 
@@ -208,7 +206,6 @@ class CreateAccessApplicationTests(TestCase):
         assert shared["first-name"] == "Pirmin"
         assert shared["last-name"] == "Passugg"
 
-    @pytest.mark.skip(reason="Not implemented yet")
     def test_store_transformed_answers_for_each(self):
 
         project = create_research_project(**self.state_and_user())
@@ -222,6 +219,9 @@ class CreateAccessApplicationTests(TestCase):
         assert mastodon_answers == {
             "test1": "Pirmin Passugg",
             "test2": "a@x.org",
+            "test3": "CHE",
+            "test4": "1999-01-01",
+            "test5": "2022-01-01",
             "test7": "",
         }
         myspace_answers = {
