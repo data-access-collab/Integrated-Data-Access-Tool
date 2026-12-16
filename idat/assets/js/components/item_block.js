@@ -6,8 +6,11 @@
  * in <template x-ref="blank">, "__prefix__" replaced by a new number) and removing
  * items, the limit hint, and show_when within an item (shown / require, as in the
  * wizard's questions form, with the block's own `tick`).
- * itemEntry: one item's live header: name from its name_from answers, and how many
- * required answers it has ("n of m answered"); answers to fix come from the server.
+ *
+ * itemEntry: the state of one item (<c-forms.item>): its name from its name_from
+ * answers, how many required answers it has ("n of m answered"), and how many of its
+ * fields show an error ("n to fix": the error rows that x-live-validation shows and
+ * clears). The header row shows them; the error count also colours the item's border.
  */
 const BLANK = "__prefix__";
 const YES_NO = { true: "Yes", false: "No" };
@@ -113,16 +116,18 @@ export default function itemBlock({ open = "", max = null, under = "", at = "" }
   };
 }
 
-export function itemEntry({ id, prefix, errors = 0, placeholder = "", progress = "", fix = "" }) {
+export function itemEntry({ id, prefix, placeholder = "", progress = "", fix = "" }) {
   return {
     id,
-    errors,
+    errors: 0,
     placeholder,
     name: "",
     done: 0,
     total: 0,
 
     init() {
+      // the server renders the error rows: counted now, so the first paint has them
+      this.errors = this.fieldsWithErrors();
       this.$nextTick(() => this.recount());
     },
 
@@ -157,7 +162,16 @@ export function itemEntry({ id, prefix, errors = 0, placeholder = "", progress =
         const required = Object.values(groups).filter((controls) => controls.some((c) => c.required));
         this.total = required.length;
         this.done = required.filter((controls) => this.answered(controls)).length;
+        this.errors = this.fieldsWithErrors();
       });
+    },
+
+    // the item's own fields (not a nested item's) whose error row is shown
+    fieldsWithErrors() {
+      const fields = [...this.$el.querySelectorAll("[data-field-error]:not([hidden])")]
+        .filter((row) => row.closest("[data-entry]") === this.$el)
+        .map((row) => row.closest("[data-field]"));
+      return new Set(fields).size;
     },
   };
 }
