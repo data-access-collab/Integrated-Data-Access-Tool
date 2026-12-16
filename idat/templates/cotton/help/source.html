@@ -1,0 +1,30 @@
+{% comment %}
+  Help / Source: the source line under a help card's or accordion's text, linked when
+  there is a URL (opens in a new tab). Renders nothing without source and url.
+  Not a Figma component: the mapping editor's card footer and tip source
+  (mappings/editor/app.js cardHtml, helpPreviewHtml).
+
+  Props:
+    source  e.g. "Source: Art. 40(12) DSA"; the link text, else the URL is
+    url     https://…
+
+  Usage:
+    <c-help.source source="Source: Art. 40(12) DSA" url="https://eur-lex.europa.eu/…" />
+{% endcomment %}
+
+{% load i18n %}
+<c-vars source="" url="" class="" />
+{% if source or url %}
+  <p class="type-body-sm break-words text-tertiary {{ class }}" {{ attrs }}>
+    {% if url %}
+      <a
+        href="{{ url }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-sm text-link underline underline-offset-2 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      >{{ source|default:url }}<span class="sr-only"> {% translate "(opens in a new tab)" %}</span></a>
+    {% else %}
+      {{ source }}
+    {% endif %}
+  </p>
+{% endif %}

@@ -288,7 +288,7 @@ class WizardFormStep(View):
 
     def get_help_tips(self, form: forms.Form) -> HelpTips:
         """The help panel's tips: those of the step."""
-        return find_help_tips(self.step)
+        return find_help_tips(self.step, vlopse_ids=self.state["vlopses"])
 
     def go_to(self, step_cls: type[WizardFormStep] | None) -> HttpResponse:
         """Render another step with the current state, without its dispatch;
@@ -400,7 +400,7 @@ class QuestionsStep(WizardFormStep):
     def get_help_tips(self, form: QuestionsForm) -> HelpTips:
         """The tips of the step and of the form's sections and questions; fields
         with an accordion tip get a help icon."""
-        tips = find_help_tips(self.step, form)
+        tips = find_help_tips(self.step, form, vlopse_ids=self.state["vlopses"])
         form.set_help_tips(tips)
         return tips
 

@@ -8,6 +8,7 @@ from idat.dsa40_wizard.forms import FormQuestion, QuestionsForm
 from idat.dsa40_wizard.help import clear_help_index, find_help_tips, get_help_index
 from idat.dsa40_wizard.models import WizardInfo
 from idat.dsa40_wizard.steps import WizardStep
+from idat.vlopse.tests.factories import VlopseFactory
 
 pytestmark = pytest.mark.django_db
 
@@ -36,9 +37,11 @@ def form() -> QuestionsForm:
     return QuestionsForm(form_questions=[FormQuestion(q, True) for q in questions])
 
 
-def make_info(title, *, accordion=False, questions=(), **fields) -> WizardInfo:
-    """A card (an accordion with accordion=True) linked to `questions`; fields:
-    steps, sections, order …"""
+def make_info(
+    title, *, accordion=False, questions=(), vlopses=(), **fields
+) -> WizardInfo:
+    """A card (an accordion with accordion=True) linked to `questions`, limited to
+    `vlopses`; fields: steps, sections, order, kind …"""
     info = WizardInfo.objects.create(
         title=title,
         body="…",
@@ -47,6 +50,7 @@ def make_info(title, *, accordion=False, questions=(), **fields) -> WizardInfo:
         **fields,
     )
     info.dsa_questions.set(questions)
+    info.vlopses.set(vlopses)
     return info
 
 
@@ -141,3 +145,67 @@ def test_get_help_index_is_cleared_when_infos_change(
     with django_capture_on_commit_callbacks(execute=True):
         info.delete()
     assert email_tips() == []
+
+
+def test_find_help_tips_leaves_out_tips_of_unselected_platforms(form):
+    tiktok, youtube = VlopseFactory(), VlopseFactory()
+    email = form.questions["t-email"]
+    make_info("every platform", steps=[DETAILS], questions=[email])
+    make_info("tiktok", steps=[DETAILS], questions=[email], vlopses=[tiktok])
+    make_info("youtube", sections=[CONTACT], vlopses=[youtube])
+    make_info(
+        "tiktok or youtube",
+        accordion=True,
+        questions=[email],
+        vlopses=[tiktok, youtube],
+    )
+
+    tips = find_help_tips(DETAILS, form, vlopse_ids=[tiktok.pk])
+
+    assert titles(tips.general) == ["every platform", "tiktok"]
+    assert by_question(tips) == {
+        "t-email": ["every platform", "tiktok", "tiktok or youtube"]
+    }
+
+
+def test_find_help_tips_without_selection_has_unscoped_tips_only(form):
+    make_info("every platform", steps=[DETAILS])
+    make_info("tiktok", steps=[DETAILS], vlopses=[VlopseFactory()])
+
+    assert titles(find_help_tips(DETAILS, form).general) == ["every platform"]
+
+
+def test_find_help_tips_orders_cards_by_kind(form):
+    email = form.questions["t-email"]
+    kinds = WizardInfo.Kind
+    make_info("community", questions=[email], kind=kinds.COMMUNITY, order=1)
+    make_info("no kind", questions=[email], order=2)
+    make_info("tip 2", questions=[email], kind=kinds.TIP, order=4)
+    make_info("requirement", questions=[email], kind=kinds.REQUIREMENT, order=5)
+    make_info("tip 1", questions=[email], kind=kinds.TIP, order=3)
+    make_info("pitfall", questions=[email], kind=kinds.PITFALL, order=6)
+
+    tips = find_help_tips(DETAILS, form)
+
+    assert by_question(tips)["t-email"] == [
+        "requirement",
+        "pitfall",
+        "tip 1",
+        "tip 2",
+        "community",
+        "no kind",
+    ]
+
+
+def test_find_help_tips_gives_scoped_cards_the_selected_platforms_logo(form):
+    youtube = VlopseFactory(logo="logo-youtube")
+    maps = VlopseFactory(logo="logo-google-maps")
+    make_info("google", steps=[DETAILS], vlopses=[youtube, maps])
+    make_info("every platform", steps=[DETAILS])
+
+    tips = find_help_tips(DETAILS, form, vlopse_ids=[maps.pk])
+
+    assert [(t.info.title, t.logo) for t in tips.general.cards] == [
+        ("google", "logo-google-maps"),
+        ("every platform", ""),
+    ]

@@ -15,5 +15,6 @@ from idat.dsa40_wizard.models import WizardInfo
 @receiver(post_delete, sender=WizardInfo)
 @receiver(m2m_changed, sender=WizardInfo.dsa_questions.through)
 @receiver(m2m_changed, sender=WizardInfo.vlopse_questions.through)
+@receiver(m2m_changed, sender=WizardInfo.vlopses.through)
 def wizard_info_changed(**kwargs: object) -> None:
     transaction.on_commit(clear_help_index)

@@ -37,3 +37,12 @@ def test_clean_rejects_card_without_tone_and_accordion_with_tone(
         WizardInfo(presentation=presentation, tone=tone).clean()
 
     assert list(excinfo.value.error_dict) == ["tone"]
+
+
+def test_clean_rejects_accordion_with_kind() -> None:
+    info = WizardInfo(presentation=ACCORDION, kind=WizardInfo.Kind.TIP)
+
+    with pytest.raises(ValidationError) as excinfo:
+        info.clean()
+
+    assert list(excinfo.value.error_dict) == ["kind"]
