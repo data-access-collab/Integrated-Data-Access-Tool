@@ -458,7 +458,7 @@ class ShowWhenTests(SimpleTestCase):
 
         self.assertIn("org-role-other", form.errors)
 
-    def test_dependents_stay_where_they_are_defined(self):
+    def test_dependents_move_under_their_question(self):
         form = QuestionsForm(
             initial={"collab-binary": "Yes"}, form_questions=self.collab()
         )
@@ -468,13 +468,33 @@ class ShowWhenTests(SimpleTestCase):
         self.assertEqual(
             rows,
             [
-                ("collab-list", True),
                 ("org-name", None),
                 ("collab-binary", None),
+                ("collab-list", True),
                 ("collab-lead", True),
             ],
         )
         self.assertEqual(section.total, 4)
+
+    def test_chains_move_together(self):
+        ask = self.question("prev-application", InputType.SELECTION, ["Yes", "No"])
+        affil = self.question(
+            "org-affil-binary",
+            InputType.SELECTION,
+            ["Yes", "No"],
+            show_when={"question": "prev-application", "values": ["Yes"]},
+        )
+        org = self.question(
+            "org-type", show_when={"question": "org-affil-binary", "values": ["Yes"]}
+        )
+        name = self.question("org-name")
+        questions = [FormQuestion(q, True) for q in (org, affil, name, ask)]
+        form = QuestionsForm(form_questions=questions)
+
+        self.assertEqual(
+            [f.name for f in form.sections[0].fields],
+            ["org-name", "prev-application", "org-affil-binary", "org-type"],
+        )
 
     def test_not_asked_lists_hidden_questions_with_their_default(self):
         questions = self.collab()
