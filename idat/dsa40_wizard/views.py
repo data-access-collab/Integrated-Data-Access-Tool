@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 import typing
 from http import HTTPStatus
 from typing import Any, NamedTuple
@@ -23,7 +24,10 @@ from django.views.decorators.vary import vary_on_headers
 from django.views.generic import TemplateView
 from django_htmx.http import HttpResponseClientRedirect, push_url, replace_url
 
-from idat.dsa40_applications.service import create_research_project
+from idat.dsa40_applications.service import (
+    ApplicationFilesError,
+    create_research_project,
+)
 from idat.dsa40_form_handler.services.form_engine import FormService
 from idat.dsa40_wizard.forms import (
     FormQuestion,
@@ -37,6 +41,7 @@ from idat.dsa40_wizard.services.preview import build_application_previews
 from idat.dsa40_wizard.state import (
     DRAFT_UNAVAILABLE_HEADER,
     FILE_KEY_HEADER,
+    FILE_POST_FIELD_PREFIX,
     MAX_STATE_AGE,
     MAX_STATE_AGE_HEADER,
     STATE_POST_FIELD,
@@ -60,6 +65,8 @@ if typing.TYPE_CHECKING:
 
     from idat.dsa40_form_handler.validation.questionnaire import Questionnaire
     from idat.dsa40_wizard.services.preview import VlopseApplicationPreview
+
+logger = logging.getLogger(__name__)
 
 
 def is_submit(request: HttpRequest) -> bool:
@@ -356,7 +363,8 @@ class VlopseSelectionStep(WizardFormStep):
         return super().get_form(data)
 
     def update_state(self, form: forms.Form) -> None:
-        """Update state in place and drop answers for deselected Vlopses."""
+        """Update state in place and drop answers and overrides no selected VLOPSE
+        needs anymore."""
         vlopse_ids = [v.id for v in form.cleaned_data["vlopses"]]
 
         active_qs = {
@@ -510,13 +518,27 @@ class SubmitStep(GenerateStep):
     template_name = "dsa40_wizard/_submit.html"
 
     def post(self, request: HttpRequest, *args, **kwargs) -> HttpResponse:
+        """Save the draft as an AccessApplication of the logged-in user, with the
+        files the browser uploads (file-<question key>), and tell wizard.js to
+        discard the draft and show the submit step (WIZARD_DONE_HEADER)."""
         if not request.user.is_authenticated:
+            # the page offers sign-in instead: files only go to the server then
             return HttpResponseForbidden()
-
-        # TODO: Validate uploaded files against their content (type, size, SHA-256)
-        #  before storing;
-        application = create_research_project(request.user, self.state)
-        # TODO: Clear out the wizard state now!
+        form = self.get_answers_form()
+        if form.errors:
+            return self.go_to(QuestionsStep)
+        files = {
+            name.removeprefix(FILE_POST_FIELD_PREFIX): upload
+            for name, upload in request.FILES.items()
+            if name.startswith(FILE_POST_FIELD_PREFIX)
+        }
+        try:
+            application = create_research_project(request.user, self.state, files)
+        except ApplicationFilesError:
+            msg = "Unable to create application."
+            logger.exception(msg)
+            return self.render_step(form)
+        # TODO: Fix forwarding on errors
         url = reverse("dsa40_applications:project_overview", args=[application.pk])
         return HttpResponseClientRedirect(url)
 

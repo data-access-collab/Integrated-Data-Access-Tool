@@ -16,6 +16,8 @@
   hx-post="{% url 'dsa40_wizard:wizard_submit' current_step %}"
   hx-target="#application-wizard-body"
   hx-swap="innerHTML"
+  hx-encoding="multipart/form-data"
+  data-wizard-send-files
   class="flex flex-col gap-sm"
 >
   {% csrf_token %}

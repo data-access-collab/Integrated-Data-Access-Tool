@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import datetime
+import hashlib
 
 import pytest
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.management import call_command
 from django.test import TestCase
 from django.utils import timezone
@@ -10,11 +12,21 @@ from django.utils import timezone
 from idat.dsa40_applications.models import (
     AccessApplication,
     AccessCase,
+    Answer,
     Communication,
+    ResearchProject,
 )
-from idat.dsa40_applications.service import create_research_project, log_communication
+from idat.dsa40_applications.service import (
+    ApplicationFilesError,
+    FileValidationError,
+    create_research_project,
+    log_communication,
+    validate_uploaded_file,
+)
 from idat.dsa40_applications.states import CaseState
-from idat.dsa40_applications.tests.factories import AccessCaseFactory
+from idat.dsa40_applications.tests.factories import (
+    AccessCaseFactory,
+)
 from idat.dsa40_form_handler.models import DSAQuestion
 from idat.dsa40_form_handler.services.form_engine import FormService
 from idat.dsa40_wizard.state import WizardState
@@ -156,6 +168,32 @@ class TestLogCommunication:
         assert not case.events.exists()
 
 
+PLATFORM_CONFIGS = {
+    "mastodon": {"mastodon-email": "email", "mastodon-title": "title"},
+    "tiktok": {"tiktok-email": "email", "tiktok-title": "title", "tiktok-cv": "cv"},
+}
+
+
+PDF_BYTES = b"%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%EOF\n"
+
+
+def file_metadata(name: str = "cv.pdf", data: bytes = PDF_BYTES) -> dict:
+    """Wizard metadata of a file as ClientFileField stores it"""
+    return {
+        "name": name,
+        "size": len(data),
+        "type": "application/pdf",
+        "sha256": hashlib.sha256(data).hexdigest(),
+    }
+
+
+PDF_TYPES = (".pdf",)
+
+
+def upload(name: str = "upload", data: bytes = PDF_BYTES) -> SimpleUploadedFile:
+    return SimpleUploadedFile(name, data, content_type="application/octet-stream")
+
+
 ANSWERS = {
     "email-inst": "a@x.org",
     "first-name": "Pirmin",
@@ -164,7 +202,7 @@ ANSWERS = {
     "org-addr-country": "CH",
     "data-acc-start": "1999-01-01",
     "data-acc-end": "2022-01-01",
-    "cv": None,
+    "cv": file_metadata(),
 }
 
 
@@ -183,18 +221,29 @@ class CreateAccessApplicationTests(TestCase):
     def _default_answers(cls):
         return ANSWERS
 
-    def state_and_user(self, **kwargs) -> dict:
+    def state_user_and_files(self, **kwargs) -> dict:
         return {
             "state": WizardState(
                 wizard_id="draft-1",
                 vlopses=[self.mastodon.pk, self.myspace.pk],
                 answers=kwargs.get("answers", self._default_answers()),
             ),
+            "files": kwargs.get("files", {"cv": upload()}),
             "owner": self.user,
         }
 
+    def _vlopse_answers(self, project: ResearchProject, vlopse: Vlopse) -> dict:
+        return {
+            answer.question.key: "FIXMEFILE"  # FIXME
+            if answer.should_have_file_answer()
+            else answer.value
+            for answer in project.access_cases.get(vlopse=vlopse)
+            .applications.get()
+            .answers.all()
+        }
+
     def test_project_creates_an_application_draft_for_each_vlopse(self):
-        project = create_research_project(**self.state_and_user())
+        project = create_research_project(**self.state_user_and_files())
         assert project.owner == self.user
         assert [
             (p.vlopse.name, p.case_state)
@@ -202,7 +251,7 @@ class CreateAccessApplicationTests(TestCase):
         ] == [("mastodon", CaseState.DRAFT), ("myspace", CaseState.DRAFT)]
 
     def test_store_shared_answers(self):
-        project = create_research_project(**self.state_and_user())
+        project = create_research_project(**self.state_user_and_files())
 
         shared = {a.question.key: a.value for a in project.dsa_answers.all()}
         assert shared["email-inst"] == "a@x.org"
@@ -210,8 +259,59 @@ class CreateAccessApplicationTests(TestCase):
         assert shared["last-name"] == "Passugg"
 
     def test_store_transformed_answers_for_each(self):
+        project = create_research_project(**self.state_user_and_files())
+        mastodon_answers = self._vlopse_answers(project, self.mastodon)
 
-        project = create_research_project(**self.state_and_user())
+        assert mastodon_answers == {
+            "test1": "Pirmin Passugg",
+            "test2": "a@x.org",
+            "test3": "CHE",
+            "test4": "1999-01-01",
+            "test5": "2022-01-01",
+            "test6": "FIXMEFILE",
+            "test7": "",
+        }
+
+        myspace_answers = self._vlopse_answers(project, self.myspace)
+        assert myspace_answers == {
+            "Z1": "Pirmin Passugg",
+            "Z2": "a@x.org",
+            "Z3": "",
+            "Z4": "FIXMEFILE",
+        }
+
+    def test_research_project_name_is_taken_from_dsa_question(self):
+        answer = "Answer to the Ultimate Question of Life, the Universe, and Everything"
+        answers = self._default_answers()
+        answers["research-title"] = answer
+
+        project = create_research_project(**self.state_user_and_files(answers=answers))
+        assert project.title == answer
+
+    def test_research_project_default_title_when_research_title_is_none(self):
+        answers = self._default_answers()
+        answers["research-title"] = None
+
+        project = create_research_project(**self.state_user_and_files(answers=answers))
+        assert project.title.startswith("Untitled project -")
+
+    @pytest.mark.skip(reason="Needs clarification")
+    def test_stores_platforms_answered_questions_overrides(self):
+        project = create_research_project(
+            **self.state_user_and_files(
+                answers={
+                    "email": "a@x.org",
+                    "title": "wizard",
+                    "mastodon-email": "mastodon@x.org",
+                    "cv": file_metadata(),
+                }
+            )
+        )
+
+        shared = {a.question.key: a.value for a in project.answers.all()}
+        assert shared["email"] == "a@x.org"
+        assert shared["title"] == "wizard"
+        assert shared["cv"].name == "cv.pdf"
 
         mastodon_answers = {
             answer.question.key: answer.value
@@ -220,12 +320,8 @@ class CreateAccessApplicationTests(TestCase):
             .answers.all()
         }
         assert mastodon_answers == {
-            "test1": "Pirmin Passugg",
-            "test2": "a@x.org",
-            "test3": "CHE",
-            "test4": "1999-01-01",
-            "test5": "2022-01-01",
-            "test7": "",
+            "mastodon-email": "mastodon@x.org",
+            "mastodon-title": "wizard",
         }
         myspace_answers = {
             answer.question.key: answer.value
@@ -233,22 +329,73 @@ class CreateAccessApplicationTests(TestCase):
             .applications.get()
             .answers.all()
         }
-        assert myspace_answers == {"Z1": "Pirmin Passugg", "Z2": "a@x.org", "Z3": ""}
+        assert myspace_answers == {
+            "tiktok-email": "a@x.org",
+            "tiktok-title": "wizard",
+        }
 
-    def test_research_project_name_is_taken_from_dsa_question(self):
-        answer = "Answer to the Ultimate Question of Life, the Universe, and Everything"
-        answers = self._default_answers()
-        answers["research-title"] = answer
+    def test_missing_or_rejected_file_stores_nothing(self):
+        for files in ({}, {"cv": upload(data=b"not a pdf")}):
+            with self.subTest(files=list(files)):
+                with self.assertRaises(ApplicationFilesError) as raised:
+                    create_research_project(**self.state_user_and_files(files=files))
 
-        project = create_research_project(**self.state_and_user(answers=answers))
-        assert project.title == answer
+                self.assertEqual(list(raised.exception.errors), ["cv"])
+                self.assertFalse(AccessApplication.objects.exists())
+                self.assertFalse(Answer.objects.exists())
 
-    def test_research_project_default_title_when_research_title_is_none(self):
-        answers = self._default_answers()
-        answers["research-title"] = None
+    def test_transformed_file_points_to_the_same_object(self):
+        project = create_research_project(**self.state_user_and_files())
+        myspace_application = project.access_cases.get(
+            vlopse=self.myspace
+        ).applications.get()
+        assert project.files.count() == 1
+        cv_upload = project.answers.get(question__key="cv").value
+        myspace_cv = myspace_application.answers.get(question__key="Z4").value
+        assert cv_upload == myspace_cv
 
-        project = create_research_project(**self.state_and_user(answers=answers))
-        assert project.title.startswith("Untitled project -")
+
+class ValidateUploadedFileTests(TestCase):
+    def test_accepts_a_file_matching_its_metadata(self):
+        content = validate_uploaded_file(
+            upload(),
+            allowed_types=PDF_TYPES,
+            max_size=1024,
+            expected=file_metadata(),
+        )
+
+        self.assertEqual(content.metadata, file_metadata())
+        self.assertEqual(content.data, PDF_BYTES)
+
+    def test_rejects_invalid_files(self):
+        cases = {
+            "type not allowed": (upload("cv.docx"), {}, None),
+            "empty": (upload("cv.pdf", b""), {}, None),
+            "too large": (upload("cv.pdf"), {"max_size": 10}, None),
+            "content isn't a PDF": (upload("cv.pdf", b"<html>"), {}, None),
+            "other file than selected": (
+                upload(),
+                {},
+                file_metadata(data=PDF_BYTES + b"changed"),
+            ),
+        }
+        for case, (uploaded, kwargs, expected) in cases.items():
+            with self.subTest(case), self.assertRaises(FileValidationError):
+                validate_uploaded_file(
+                    uploaded,
+                    allowed_types=PDF_TYPES,
+                    max_size=kwargs.get("max_size", 1024),
+                    expected=expected,
+                )
+
+    def test_plain_text_is_accepted_unless_it_is_a_known_binary(self):
+        validate_uploaded_file(
+            upload("notes.txt", b"plain notes"), allowed_types=(".txt",), max_size=1024
+        )
+        with self.assertRaises(FileValidationError):
+            validate_uploaded_file(
+                upload("notes.txt"), allowed_types=(".txt",), max_size=1024
+            )
 
 
 # FIXME: copy paste form tests in wizard, share the setup somehow
@@ -275,47 +422,51 @@ class ServiceTests(TestCase):
         shared.update({"test8": "REST API", "Z5": "Music archive"})
         return shared
 
-    def state_and_user(self, **kwargs) -> dict:
+    def _vlopse_answers(self, project: ResearchProject, vlopse: Vlopse) -> dict:
+        return {
+            answer.question.key: "FIXMEFILE"  # FIXME
+            if answer.should_have_file_answer()
+            else answer.value
+            for answer in project.access_cases.get(vlopse=vlopse)
+            .applications.get()
+            .answers.all()
+        }
+
+    def state_user_and_files(self, **kwargs) -> dict:
         return {
             "state": WizardState(
                 wizard_id="draft-1",
                 vlopses=[self.mastodon.pk, self.myspace.pk],
                 answers=kwargs.get("answers", self._default_answers()),
             ),
+            "files": kwargs.get("files", {"cv": upload()}),
             "owner": self.user,
         }
 
     def test_specific_answer_is_set_on_case(self):
-        project = create_research_project(**self.state_and_user())
+        project = create_research_project(**self.state_user_and_files())
         # TODO: add util func for th betlow
-        mastodon_answers = {
-            answer.question.key: answer.value
-            for answer in project.access_cases.get(vlopse=self.mastodon)
-            .applications.get()
-            .answers.all()
-        }
+        mastodon_answers = self._vlopse_answers(project, self.mastodon)
+
         assert mastodon_answers == {
             "test1": "Pirmin Passugg",
             "test2": "a@x.org",
             "test3": "CHE",
             "test4": "1999-01-01",
             "test5": "2022-01-01",
+            "test6": "FIXMEFILE",
             "test7": "",
             "test8": "REST API",
         }
-        myspace_answers = {
-            answer.question.key: answer.value
-            for answer in project.access_cases.get(vlopse=self.myspace)
-            .applications.get()
-            .answers.all()
-        }
+        myspace_answers = self._vlopse_answers(project, self.myspace)
         assert myspace_answers == {
             "Z1": "Pirmin Passugg",
             "Z2": "a@x.org",
             "Z3": "",
+            "Z4": "FIXMEFILE",
             "Z5": "Music archive",
         }
 
     def test_dsa_answer_is_not_stored_as_its_virtual(self):
-        project = create_research_project(**self.state_and_user())
+        project = create_research_project(**self.state_user_and_files())
         assert project.dsa_answers.filter(question__key="test-access-mode").count() == 0
