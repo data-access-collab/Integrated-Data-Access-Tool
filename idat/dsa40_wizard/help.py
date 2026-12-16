@@ -123,7 +123,7 @@ class TipList:
 class QuestionTips:
     """The tips of one question of the form."""
 
-    key: str  # field name
+    key: str  # field name, or the key of a platform-specific question
     label: str  # question text
     tips: TipList
 
@@ -176,13 +176,15 @@ def find_help_tips(
     for info in step_infos:
         general.add(HelpTip(info))
 
+    asked = dict(form.questions) if form else {}
+    if form:
+        # no field of their own: their tips show with the group of platform fields
+        asked |= {g.question.key: g.question for g in form.platform_questions}
     questions = []
-    for key, question in (form.questions if form else {}).items():
+    for key, question in asked.items():
         tips = TipList()
         for info in index.by_question.get(question_ref(question), []):
             tips.add(HelpTip(info))
         if tips:
-            questions.append(
-                QuestionTips(key=key, label=str(form.fields[key].label), tips=tips)
-            )
+            questions.append(QuestionTips(key=key, label=question.text, tips=tips))
     return HelpTips(general=general, questions=questions)
