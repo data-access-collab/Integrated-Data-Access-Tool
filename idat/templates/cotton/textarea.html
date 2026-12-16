@@ -66,14 +66,8 @@
         {% if max and not field %}maxlength="{{ max }}"{% endif %}
         {% if required or field.field.required %}required{% endif %}
         {% if field.field.disabled %}disabled{% endif %}
-        {% if field.errors %}
-          aria-invalid="true"
-          aria-describedby="{{ input_id }}-error"
-        {% elif warning %}
-          aria-describedby="{{ input_id }}-warning"
-        {% elif help or helper %}
-          aria-describedby="{{ input_id }}-help"
-        {% endif %}
+        {# helper (a slot, often unset) on the left of |default: as a filter argument it would raise - help is passed in with #}
+        {% include "forms/_field_aria.html" with id=input_id helper=helper|default:help error=field.errors warning=warning only %}
         x-on:input="count = $el.value.length"
         class="
           block min-h-32 w-full resize-y rounded-sm border bg-surface px-sm py-sm type-body-md text-primary placeholder:text-tertiary

@@ -7,8 +7,8 @@
     id, name     input id / name; omitted when empty
     value        submitted value, default "on"
     required     boolean attribute
-    invalid      boolean attribute: sets aria-invalid
-    describedby  ids for aria-describedby; omitted when empty
+    helper       boolean: a help row ({id}-help) describes the control
+    error        boolean: an error row ({id}-error) describes it; sets aria-invalid
 
   {{ attrs }} (x-model, disabled, aria-*) go on the native <input>; class goes on the wrapper.
 
@@ -19,7 +19,7 @@
     </label>
 {% endcomment %}
 
-<c-vars checked="" id="" name="" value="on" required="" invalid="" describedby="" class="" />
+<c-vars checked="" id="" name="" value="on" required="" helper="" error="" class="" />
 <span class="relative flex size-5 shrink-0 items-center justify-center {{ class }}">
   <input
     type="checkbox"
@@ -29,8 +29,7 @@
     value="{{ value }}"
     {% if checked %}checked{% endif %}
     {% if required %}required{% endif %}
-    {% if invalid %}aria-invalid="true"{% endif %}
-    {% if describedby %}aria-describedby="{{ describedby }}"{% endif %}
+    {% include "forms/_field_aria.html" with id=id helper=helper error=error only %}
     {{ attrs }}
   />
   <span

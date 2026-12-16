@@ -58,12 +58,7 @@
       {% for attr, attr_value in field.field.widget.attrs.items %}{{ attr }}="{{ attr_value }}" {% endfor %}
       {% if required or field.field.required %}required{% endif %}
       {% if field.field.disabled %}disabled{% endif %}
-      {% if field.errors %}
-        aria-invalid="true"
-        aria-describedby="{{ input_id }}-error"
-      {% elif help %}
-        aria-describedby="{{ input_id }}-help"
-      {% endif %}
+      {% include "forms/_field_aria.html" with id=input_id helper=help error=field.errors only %}
       class="
         h-11 w-full rounded-sm border bg-surface px-sm py-xs type-body-md text-primary placeholder:text-tertiary
         focus:border-focus focus:ring-1 focus:ring-inset focus:ring-focus

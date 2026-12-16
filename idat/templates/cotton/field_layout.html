@@ -1,6 +1,7 @@
 {% comment %}
   Shared frame of all form fields (Text Field, Textarea, Select, Date Field …):
-  label row above the control, helper below; errors and warnings replace the helper.
+  label row above the control, the helper row below it, then the message row: the error,
+  else the warning.
   - Label above input.
   - Required = small red asterisk, no shouting "OPTIONAL".
   - Help icon opens the matching tip in the help panel.
@@ -17,7 +18,8 @@
                data-help-tip on the root (the wizard shows a field's tips while it has
                focus). Defaults to the field's help_tip (IdatBoundField)
     warning    recommendation message (never blocks); ignored while there are errors
-    slot       the control; give it aria-describedby="{input-id}-error|-warning|-help"
+    slot       the control; include forms/_field_aria.html in its tag to describe it
+               with both rows
     helper     named slot replacing the help text, for live helpers, e.g. "2 selected"
     counter    named slot at the right end of the helper row, e.g. "312 / 1,500"
     inline     boolean: label row and helper on the left, the control on the right (a
@@ -77,21 +79,27 @@
 
       {% if not inline %}{{ slot }}{% endif %}
 
-      {% if field.errors or warning or helper or help or counter %}
-        <div class="flex items-start gap-1.5 type-body-sm {% if field.errors %}text-danger{% elif warning %}text-warning{% else %}text-tertiary{% endif %}">
+      {% if helper or help or counter %}
+        <div class="flex items-start gap-1.5 type-body-sm text-tertiary">
           <div class="min-w-0 flex-1">
-            {% if field.errors %}
-              <c-field-message id="{{ input_id }}-error">{{ field.errors|join:" " }}</c-field-message>
-            {% elif warning %}
-              <c-field-message tone="warning" id="{{ input_id }}-warning">{{ warning }}</c-field-message>
-            {% elif helper %}
+            {% if helper %}
               <div id="{{ input_id }}-help">{{ helper }}</div>
             {% elif help %}
               <p id="{{ input_id }}-help">{{ help }}</p>
             {% endif %}
           </div>
-          {% if counter %}<span class="shrink-0 whitespace-nowrap">{{ counter }}</span>{% endif %}
+          {% if counter %}
+            <span
+              class="shrink-0 whitespace-nowrap {% if field.errors %}text-danger{% elif warning %}text-warning{% endif %}"
+            >{{ counter }}</span>
+          {% endif %}
         </div>
+      {% endif %}
+
+      {% if field.errors %}
+        <c-field-message id="{{ input_id }}-error">{{ field.errors|join:" " }}</c-field-message>
+      {% elif warning %}
+        <c-field-message tone="warning" id="{{ input_id }}-warning">{{ warning }}</c-field-message>
       {% endif %}
     </div>
     {% if inline %}{{ slot }}{% endif %}

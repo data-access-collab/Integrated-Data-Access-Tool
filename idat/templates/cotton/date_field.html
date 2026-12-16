@@ -60,12 +60,7 @@
           x-on:keydown.alt.down.prevent="toggle()"
           {% if required or field.field.required %}required{% endif %}
           {% if field.field.disabled %}disabled{% endif %}
-          {% if field.errors %}
-            aria-invalid="true"
-            aria-describedby="{{ input_id }}-error"
-          {% elif help %}
-            aria-describedby="{{ input_id }}-help"
-          {% endif %}
+          {% include "forms/_field_aria.html" with id=input_id helper=help error=field.errors only %}
           {% if not field.errors %}
             x-bind:class="{ 'border-strong': !open, 'border-focus ring-1 ring-inset ring-focus': open }"
           {% endif %}

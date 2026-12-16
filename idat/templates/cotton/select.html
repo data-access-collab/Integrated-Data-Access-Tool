@@ -55,12 +55,7 @@
         {% if input_name %}name="{{ input_name }}"{% endif %}
         {% if required or field.field.required %}required{% endif %}
         {% if field.field.disabled %}disabled{% endif %}
-        {% if field.errors %}
-          aria-invalid="true"
-          aria-describedby="{{ input_id }}-error"
-        {% elif help %}
-          aria-describedby="{{ input_id }}-help"
-        {% endif %}
+        {% include "forms/_field_aria.html" with id=input_id helper=help error=field.errors only %}
         x-data="{ empty: {% if current|stringformat:"s" %}false{% else %}true{% endif %} }"
         x-on:change="empty = $el.value === ''"
         x-bind:class="{ 'text-tertiary': empty, 'text-primary': !empty }"

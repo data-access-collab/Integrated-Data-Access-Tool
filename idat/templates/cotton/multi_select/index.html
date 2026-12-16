@@ -75,12 +75,7 @@
           aria-expanded="false"
           x-bind:aria-expanded="open"
           aria-controls="{{ input_id }}-options"
-          {% if field.errors %}
-            aria-invalid="true"
-            aria-describedby="{{ input_id }}-error"
-          {% else %}
-            aria-describedby="{{ input_id }}-help"
-          {% endif %}
+          {% include "forms/_field_aria.html" with id=input_id helper=True error=field.errors only %}
           x-on:click="open = !open"
           class="absolute inset-0 cursor-pointer rounded-sm focus-visible:outline-none disabled:cursor-not-allowed"
           {{ attrs }}
