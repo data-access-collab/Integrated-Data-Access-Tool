@@ -23,6 +23,7 @@ def vlopse():
 def _info(name: str) -> dict:
     return {
         "name": name,
+        "slug": name,
         "account_required": False,
         "application_link": "https://example.invalid/apply",
         "modality": "form",
@@ -55,13 +56,16 @@ def test_get_vlopse_by_name(client: Client, unique_id: str):
     assert response.status_code == 200
     assert response.json() == {
         "name": vlopse.name,
-        "operator": vlopse.operator,
+        "slug": vlopse.slug,
+        "provider": vlopse.provider_id,
+        "eu_entity": vlopse.eu_entity,
         "platform_type": vlopse.platform_type,
         "logo": vlopse.logo,
         "platform_information": vlopse.platform_information,
         "account_required": vlopse.account_required,
         "application_link": vlopse.application_link,
         "modality": vlopse.modality,
+        "active": vlopse.active,
     }
 
 

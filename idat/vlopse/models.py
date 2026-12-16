@@ -1,8 +1,8 @@
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, ClassVar
 
 from django.core.exceptions import ValidationError
+from django.core.validators import URLValidator, validate_email
 from django.db import models
-from django.db.models import BooleanField, CharField, TextField, URLField
 from django.utils.translation import gettext_lazy as _
 
 from idat.core.icons import icons
@@ -20,6 +20,33 @@ def validate_icon_name(name: str) -> None:
             code="unknown_icon",
             params={"name": name},
         )
+
+
+def validate_application_link(value: str) -> None:
+    """A web form's URL, or the address to write to for modality "email"."""
+    try:
+        URLValidator()(value)
+    except ValidationError:
+        try:
+            validate_email(value)
+        except ValidationError:
+            msg = "Enter a URL or an email address."
+            raise ValidationError(msg, code="invalid_link") from None
+
+
+class Provider(models.Model):
+    """The company behind one or more VLOPSEs (e.g., Google: YouTube, Google Search)."""
+
+    slug = models.SlugField(unique=True)
+    name = models.CharField(
+        "Name", max_length=255, unique=True, help_text='e.g. "TikTok (ByteDance)"'
+    )
+
+    class Meta:
+        ordering: ClassVar = ["name"]
+
+    def __str__(self) -> str:
+        return self.name
 
 
 class Vlopse(models.Model):
@@ -49,27 +76,44 @@ class Vlopse(models.Model):
         ADULT = "adult", _("Adult content")
         OTHER = "other", _("Other")
 
-    name = CharField(
+    name = models.CharField(
         _("Name of the VLOPSE"),
         blank=False,
         max_length=255,
         unique=True,
         db_index=True,
     )
-    operator = CharField(
-        _("Operator"),
+    # The VLOPSE's key: load_vlopses matches by it, and its mapping and question
+    # files are named after it (fixtures/vlopses/<slug>.json). Keep it when renaming.
+    slug = models.SlugField(unique=True)
+
+    # Kept nullable for VLOPSEs outside the seed (the mastodon/myspace test fixtures).
+    provider = models.ForeignKey(
+        Provider,
+        verbose_name="Provider",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="vlopses",
+    )
+    eu_entity = models.CharField(
+        "EU entity",
         max_length=255,
         blank=True,
-        help_text=_('Legal entity running the service, e.g. "TikTok Technology Ltd."'),
+        help_text=(
+            'Legal entity running the service in the EU, e.g. "Google Ireland Ltd.". '
+            "Shown in the platform picker."
+        ),
     )
-    platform_type = CharField(
+
+    platform_type = models.CharField(
         _("Type"),
         max_length=20,
         choices=PlatformType,
         default=PlatformType.OTHER,
         help_text=_("Group in the platform picker."),
     )
-    logo = CharField(
+    logo = models.CharField(
         _("Logo"),
         max_length=50,
         blank=True,
@@ -80,13 +124,27 @@ class Vlopse(models.Model):
             "Empty shows the first letter."
         ),
     )
-    platform_information = TextField(blank=True)
-    account_required = BooleanField(default=False)
-    application_link = URLField(blank=True)
-    modality = CharField(
+    platform_information = models.TextField(blank=True)
+    account_required = models.BooleanField(default=False)
+    application_link = models.CharField(
+        max_length=500,
+        blank=True,
+        validators=[validate_application_link],
+        help_text="The application form's URL, or the email address to apply to.",
+    )
+    modality = models.CharField(
         max_length=10,
         choices=ApplicationModality,
         default=ApplicationModality.UNKNOWN,
+    )
+
+    active = models.BooleanField(
+        "Active",
+        default=True,
+        help_text=(
+            "Only active VLOPSEs can be chosen in the wizard. load_vlopses "
+            "deactivates those no longer in its fixture."
+        ),
     )
 
     class Meta:
@@ -95,3 +153,12 @@ class Vlopse(models.Model):
 
     def __str__(self) -> str:
         return self.name
+
+    @property
+    def application_url(self) -> str:
+        """application_link as a link target: email addresses as mailto:."""
+        link = self.application_link
+        # validate_application_link: a URL always has "://", else it's an address
+        if link and "://" not in link:
+            return f"mailto:{link}"
+        return link

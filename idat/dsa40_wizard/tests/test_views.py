@@ -338,6 +338,7 @@ class WizardViewTests(TestCase):
         self.assertTemplateUsed(response, VlopseSelectionStep.template_name)
 
     def test_vlopse_step_rejects_vlopse_without_question_mapping(self):
+        # not offered in the picker, but a stale page or draft can still post it
         unmapped = VlopseFactory.create(name="Bluesky")
 
         response = self.client.post(
@@ -350,9 +351,9 @@ class WizardViewTests(TestCase):
             response["HX-Replace-Url"], get_step_url(WizardStep.CHOOSE_VLOPSES)
         )
         self.assertTrue(
-            response.context["form"].has_error("vlopses", code="unavailable")
+            response.context["form"].has_error("vlopses", code="invalid_choice")
         )
-        self.assertContains(response, "Applications for Bluesky")
+        self.assertContains(response, "no longer available")
         self.assertEqual(response_state(response)["vlopses"], [])
 
     def test_deleted_vlopses_are_dropped_from_the_selection(self):
@@ -402,7 +403,7 @@ class WizardViewTests(TestCase):
                 self.assertEqual(
                     response["HX-Replace-Url"], get_step_url(WizardStep.CHOOSE_VLOPSES)
                 )
-                self.assertContains(response, "Applications for Bluesky")
+                self.assertContains(response, "no longer available")
                 self.assertEqual(
                     response.context["form"]["vlopses"].value(),
                     [self.mastodon.pk, unmapped.pk],

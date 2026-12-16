@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('dsa40_form_handler', '0012_reseed_vlopse_questions'),
+        ('dsa40_form_handler', '0010_list_input_type'),
     ]
 
     operations = [

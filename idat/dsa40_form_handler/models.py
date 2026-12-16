@@ -104,7 +104,7 @@ class DSAQuestion(models.Model):
 
     @property
     def parsed_config(self) -> ConstraintConfig | None:
-        if self.config is None:
+        if not self.config:  # {}: a question without constraints
             return None
         try:
             return config_adapter.validate_python(self.config)

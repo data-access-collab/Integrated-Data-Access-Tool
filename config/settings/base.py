@@ -369,6 +369,7 @@ AUDITLOG_INCLUDE_TRACKING_MODELS = (
     # 2FA added or removed; data holds the TOTP secret and recovery-code seed
     {"model": "mfa.Authenticator", "exclude_fields": ["data", "last_used_at"]},
     # Content managed in the admin
+    "vlopse.Provider",
     "vlopse.Vlopse",
     "dsa40_form_handler.DSAQuestion",
     "dsa40_form_handler.VLOPSEQuestion",

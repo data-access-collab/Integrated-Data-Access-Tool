@@ -56,6 +56,18 @@ Migrations also load the seed data: VLOPSEs and the DSA and VLOPSE questions (se
         docker compose -f docker-compose.local.yml run --rm django python manage.py createsuperuser
         ```
 
+## Platform data
+
+Migrations only seed an early version of the platforms (VLOPSEs) and their questions,
+and no mappings. Load the current ones after `migrate` on a new database, and again
+after a fixture changes, in this order:
+
+```bash
+just manage load_vlopses
+just manage load_questions
+just manage load_mappings
+```
+
 ## Test Configurations
 
 We currently provide two _fake VLOPSE_ (Mastodon and MySpace) that you may use during development.
