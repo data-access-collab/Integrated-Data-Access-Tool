@@ -10,6 +10,8 @@
   Plain file upload: accept from widget attrs["accept"] (file types).
   List (dsa40_wizard.lists.ListField): <c-forms.item-block>, its entries' fields render
   through this template again.
+  Platform-specific question (dsa40_wizard.forms.PlatformQuestion, no BoundField itself):
+  <c-platform-answer-group>, each platform's field renders through this template again.
 {% endcomment %}
 
 {% load i18n %}
@@ -42,6 +44,15 @@
   <c-file-upload :field="field" />
 {% elif field.component == "list" %}
   <c-forms.item-block :field="field" />
+{% elif field.component == "platform-specific" %}
+  {% translate "Platforms ask this differently, so you answer once per platform. Each answer goes only into that platform’s application." as default_description %}
+  <c-platform-answer-group
+    :platforms="field.platforms"
+    :title="field.label"
+    :description="field.help_text|default:default_description"
+    :active="field.active"
+    :help-tip="field.help_tip"
+  />
 {% elif field.component == "file-plain" %}
   <c-file-upload :field="field" plain accept="{{ field.field.widget.attrs.accept|default:"" }}" />
 {% else %}

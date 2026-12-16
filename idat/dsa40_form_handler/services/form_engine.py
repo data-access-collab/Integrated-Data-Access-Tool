@@ -18,9 +18,7 @@ from idat.dsa40_form_handler.schema import (
 from idat.dsa40_form_handler.services.config_store import ConfigService
 from idat.dsa40_form_handler.validation.mapping import QuestionMapper
 from idat.dsa40_form_handler.validation.questionnaire import Questionnaire
-from idat.dsa40_form_handler.validation.transform import (
-    AnswerTransformer,
-)
+from idat.dsa40_form_handler.validation.transform import AnswerTransformer
 from idat.dsa40_wizard.forms import FormQuestion
 
 if TYPE_CHECKING:
@@ -105,7 +103,6 @@ class TransformResult:
           unanswered question -> ""
           error in transformation -> None
           answered question with successful transformation -> $value
-        #TODO: Its still unclear on what level "platform specific questions" are solved.
         """
         return {t: self._state(t) for key, t in self.targets.items()}
 
@@ -139,7 +136,9 @@ class FormService:
     def build_questionnaire(self, vlopse_qs: QuerySet[Vlopse]) -> Questionnaire:
         targets = {
             question.key: question
-            for question in VLOPSEQuestion.objects.filter(vlopse__in=vlopse_qs)
+            for question in VLOPSEQuestion.objects.filter(
+                vlopse__in=vlopse_qs
+            ).select_related("vlopse")
         }
         mapper = QuestionMapper(
             self.config_service.load_mapping(vlopse_qs),
@@ -152,11 +151,25 @@ class FormService:
             targets,
         )
 
+    def platform_answers(
+        self, questionnaire: Questionnaire, vlopse: Vlopse, answers: dict[str, Answer]
+    ) -> dict[str, MappedAnswer]:
+        """The answers given directly to VLOPSE questions in platform-specific groups"""
+        result = {}
+        for key in questionnaire.platform_sources(vlopse):
+            if key not in answers:
+                continue
+            result[key] = MappedAnswer(question_id=key, value=answers[key].value)
+        return result
+
     def transform_answers(
         self, questionnaire: Questionnaire, answers: dict[str, Answer]
     ) -> dict[Vlopse, TransformResult]:
         """Transforms the questionnaire _greedily_ by applying all transformations
-        defined for this VLOPSE."""
+        defined for this VLOPSE. Answers to its platform-specific questions are
+        passed through"""
+        # Unsure if this should completely pass form engine or if its fine to define
+        # the "passing through" here.
         # FIXME: To allow partially required answered question we only skip "completely"
         #  unanswered
         # questions. Partially answered questions are passed through so transformer can
@@ -173,6 +186,9 @@ class FormService:
             transformed = [
                 MappingResult.model_validate(t) for t in transformer.map(answered)
             ]
+            pass_through = self.platform_answers(questionnaire, vlopse, answered)
+            transformed = [t for t in transformed if t.question_id not in pass_through]
+            transformed.extend(pass_through.values())
             result[vlopse] = TransformResult(
                 vlopse,
                 questionnaire,

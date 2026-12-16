@@ -1,0 +1,11 @@
+- model: dsa40_form_handler.DSAQuestion
+  fields:
+    key: test-access-mode
+    text: "How do you want to access the data?"
+    input_type: vlopse_specific
+    category: technical
+    config:
+      type: vlopse_specific
+      questions:
+        "1": test8
+        "2": Z5

@@ -1,6 +1,7 @@
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import BooleanField, CharField, JSONField, QuerySet, TextField
+from pydantic import ValidationError as PydanticValidationError
 
 from idat.dsa40_form_handler.form_field_types import (
     ConstraintConfig,
@@ -20,6 +21,8 @@ class InputType(models.TextChoices):
     ISO_3166_1 = "iso-3166-1"
     AMOUNT = "amount"  # a money amount, optionally with a currency (amounts.py)
     LIST = "list"  # answered in entries (config: form_field_types.ListConfig)
+    # FIXME: Somehow handle that this shouldnt be set on VLOPSES
+    PLATFORM_SPECIFIC = "vlopse_specific"
 
 
 class QuestionCategory(models.TextChoices):
@@ -103,8 +106,11 @@ class DSAQuestion(models.Model):
     def parsed_config(self) -> ConstraintConfig | None:
         if not self.config:  # {}: a question without constraints
             return None
-        c = self.config
-        return config_adapter.validate_python(c)
+        try:
+            return config_adapter.validate_python(self.config)
+        except PydanticValidationError:
+            # TODO: even though its default dict the type discriminator may be missing
+            return None
 
 
 class VLOPSEMappingConfiguration(models.Model):

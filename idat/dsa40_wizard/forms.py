@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING, NamedTuple
 
 from django import forms
 from django.core.exceptions import ValidationError
+from django.forms.utils import RenderableMixin
 from django.utils.translation import gettext_lazy as _
 from pydantic import ValidationError as PydanticValidationError
 
@@ -298,6 +299,63 @@ class DependentField:
 
 
 @dataclass(eq=False)
+class PlatformField:
+    """One platform's answer to a platform-specific question."""
+
+    vlopse: Vlopse
+    field: forms.BoundField
+    required: bool  # required while the question is shown
+
+    @property
+    def name(self) -> str:
+        return self.vlopse.name
+
+    @property
+    def logo(self) -> str:
+        return self.vlopse.logo
+
+
+@dataclass(eq=False)
+class PlatformQuestion(RenderableMixin):
+    """A question each platform asks in its own way (InputType.PLATFORM_SPECIFIC):
+    one field per selected platform that asks it, shown in tabs.
+
+    It stands in for a BoundField in the templates: `component` and as_field_group()
+    render it through templates/forms/field.html.
+    """
+
+    question: DSAQuestion
+    platforms: list[PlatformField]
+    renderer: object  # the form's
+    help_tip: str = ""  # help-panel tip id, like IdatBoundField.help_tip
+
+    component = "platform-specific"
+
+    @property
+    def label(self) -> str:
+        return self.question.text
+
+    @property
+    def help_text(self) -> str:
+        return self.question.help_text
+
+    @property
+    def template_name(self) -> str:
+        return self.renderer.field_template_name
+
+    @property
+    def active(self) -> int:
+        """The index of the tab to open: the first one with errors, else the first."""
+        return next((i for i, p in enumerate(self.platforms) if p.field.errors), 0)
+
+    def get_context(self) -> dict:
+        return {"field": self}
+
+    def as_field_group(self) -> str:
+        return self.render()
+
+
+@dataclass(eq=False)
 class FormSection:
     """The fields of one question category, as one section of the form."""
 
@@ -308,14 +366,27 @@ class FormSection:
     fields: list[forms.BoundField]
     # field name -> how a field asked only while its conditions hold shows
     dependents: dict[str, DependentField] = field(default_factory=dict)
+    # field name -> the platform-specific question it answers for one platform
+    platform_questions: dict[str, PlatformQuestion] = field(default_factory=dict)
     # neighbouring sections, for Back / Next
     previous: FormSection | None = field(default=None, repr=False)
     next: FormSection | None = field(default=None, repr=False)
 
     @property
-    def rows(self) -> list[tuple[forms.BoundField, DependentField | None]]:
-        """Each field, with its show_when state if it has one."""
-        return [(f, self.dependents.get(f.name)) for f in self.fields]
+    def rows(
+        self,
+    ) -> list[tuple[forms.BoundField | PlatformQuestion, DependentField | None]]:
+        """Each question, with its show_when state if it has one. The fields of a
+        platform-specific question are one row, at the place of the first."""
+        rows = []
+        for f in self.fields:
+            group = self.platform_questions.get(f.name)
+            if group is None:
+                rows.append((f, self.dependents.get(f.name)))
+            elif f.name == group.platforms[0].field.name:
+                # its fields share the question's show_when rule
+                rows.append((group, self.dependents.get(f.name)))
+        return rows
 
     @property
     def asked(self) -> list[forms.BoundField]:
@@ -363,6 +434,14 @@ class FormQuestion(NamedTuple):
 
     question: DSAQuestion | VLOPSEQuestion
     required: bool
+    platform_questions: list[VLOPSEQuestion] = []
+
+    @property
+    def field_names(self) -> list[str]:
+        """The form fields (= keys in the wizard state's answers) it is asked with."""
+        if self.platform_questions:
+            return [q.key for q in self.platform_questions]
+        return [self.question.key]
 
 
 def add_controlling_questions(form_questions: list[FormQuestion]) -> list[FormQuestion]:
@@ -403,19 +482,26 @@ class QuestionsForm(forms.Form):
         list_options: dict | None = None,
         **kwargs,
     ) -> None:
-        """One field per form question. Prefill answers with Django's `initial`
-        ({question key: value}); a bound form shows its data instead.
+        """One field per form question; a platform-specific question gets one per
+        platform, named after the platform's question. Prefill answers with Django's
+        `initial` ({question key: value}); a bound form shows its data instead.
 
         `list_options` ({list question key: lists.ListOptions}): what the selected
         platforms need from each list question (required entry questions, maximum)."""
         super().__init__(*args, **kwargs)
         # the question behind each field, by field name (= question key)
         self.questions: dict[str, DSAQuestion | VLOPSEQuestion] = {}
+        # field name -> the platform-specific question it answers for one platform
+        self.platform_sources: dict[str, DSAQuestion] = {}
         self.list_options = list_options or {}
         self._entry_questions: dict | None = None
         self._form_questions = form_questions
-        for question, required in form_questions:
-            self.add_question_field(question, required)
+        for fq in form_questions:
+            if not fq.platform_questions:
+                self.add_question_field(fq.question, fq.required)
+            for question in fq.platform_questions:
+                self.add_question_field(question, question.required)
+                self.platform_sources[question.key] = fq.question
         self._init_show_when()
 
     def entry_questions(self) -> dict:
@@ -450,11 +536,33 @@ class QuestionsForm(forms.Form):
         self.fields[question.key] = field
         self.questions[question.key] = question
 
+    def source_question(self, name: str) -> DSAQuestion | VLOPSEQuestion:
+        return self.platform_sources.get(name, self.questions[name])
+
+    @cached_property
+    def platform_questions(self) -> list[PlatformQuestion]:
+        """The platform-specific questions, each with one field per platform."""
+        grouped: dict[str, PlatformQuestion] = {}
+        for name, source in self.platform_sources.items():
+            group = grouped.setdefault(
+                source.key, PlatformQuestion(source, [], self.renderer)
+            )
+            group.platforms.append(
+                PlatformField(
+                    vlopse=self.questions[name].vlopse,
+                    field=self[name],
+                    required=self.questions[name].required,
+                )
+            )
+        return list(grouped.values())
+
     def set_help_tips(self, tips: HelpTips) -> None:
         """Mark the fields of questions with tips (help_tip = field name): they get a
         help icon, and the help panel shows their tips while they are active."""
+        groups = {g.question.key: g for g in self.platform_questions}
         for question in tips.questions:
-            self.fields[question.key].help_tip = question.key
+            target = groups.get(question.key) or self.fields[question.key]
+            target.help_tip = question.key
 
     def _init_show_when(self) -> None:
         """Collect the show_when rules, with their conditions on questions in the
@@ -462,8 +570,9 @@ class QuestionsForm(forms.Form):
         any, the field always shows)."""
         # field name -> its rule
         self.rules: dict[str, ShowWhen] = {}
-        for key, question in self.questions.items():
-            rule = get_show_when(question)
+        for key in self.questions:
+            # Uncertain, if this show when applies to platform specific
+            rule = get_show_when(self.source_question(key))
             kept = (
                 [c for c in rule.conditions if c.question in self.fields]
                 if rule
@@ -544,7 +653,7 @@ class QuestionsForm(forms.Form):
                 rule=self._with_field_names(rule),
                 shown=self.is_shown(key),
                 required=self.required_when_shown[key],
-                when_hidden=getattr(self.questions[key], "when_hidden", ""),
+                when_hidden=getattr(self.source_question(key), "when_hidden", ""),
             )
             for key, rule in self.rules.items()
         }
@@ -600,7 +709,7 @@ class QuestionsForm(forms.Form):
         """The fields their show_when rule hides now, each with what platforms
         receive for it instead (DSAQuestion.when_hidden; "" for nothing)."""
         return {
-            key: getattr(self.questions[key], "when_hidden", "") or ""
+            key: getattr(self.source_question(key), "when_hidden", "") or ""
             for key in self.rules
             if not self.is_shown(key)
         }
@@ -621,7 +730,7 @@ class QuestionsForm(forms.Form):
         #  (and VlopseQuestion).
         fields: dict[str, list[forms.BoundField]] = defaultdict(list)
         for bound_field in self:
-            category = self.questions[bound_field.name].category
+            category = self.source_question(bound_field.name).category
             if category not in SECTION_META:
                 # unknown category: still shown, under "Other"
                 category = QuestionCategory.GENERAL
@@ -632,6 +741,11 @@ class QuestionsForm(forms.Form):
             fields[category] = self._with_dependents_under_their_questions(
                 section_fields
             )
+        platform_questions = {
+            p.field.name: group
+            for group in self.platform_questions
+            for p in group.platforms
+        }
 
         sections = []
         for category in SECTION_META:
@@ -649,6 +763,11 @@ class QuestionsForm(forms.Form):
                         f.name: dependents[f.name]
                         for f in fields[category]
                         if f.name in dependents
+                    },
+                    platform_questions={
+                        f.name: platform_questions[f.name]
+                        for f in fields[category]
+                        if f.name in platform_questions
                     },
                 )
             )

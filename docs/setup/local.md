@@ -72,8 +72,9 @@ just manage load_mappings
 
 We currently provide two _fake VLOPSE_ (Mastodon and MySpace) that you may use during development.
 They're separate from migrated data.
-Loading the mappings is done via `manage.py load_mappings mastodon|myspace`.
-Loading the relevant VLOPSEQuestions via `manage.py loaddata mastodon|myspace`
+Loading the mappings is done via `manage.py load_mappings Mastodon|MySpace`.
+Load the relevant VLOPSEQuestions via `manage.py loaddata mastodon|myspace`
+Load a platform-specific question via `manage.py loaddata platform_specific_question`
 
 ## Useful URLs (DEBUG only)
 

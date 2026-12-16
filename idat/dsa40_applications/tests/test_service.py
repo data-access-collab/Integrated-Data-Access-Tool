@@ -15,6 +15,8 @@ from idat.dsa40_applications.models import (
 from idat.dsa40_applications.service import create_research_project, log_communication
 from idat.dsa40_applications.states import CaseState
 from idat.dsa40_applications.tests.factories import AccessCaseFactory
+from idat.dsa40_form_handler.models import DSAQuestion
+from idat.dsa40_form_handler.services.form_engine import FormService
 from idat.dsa40_wizard.state import WizardState
 from idat.users.tests.factories import UserFactory
 from idat.vlopse.models import Vlopse
@@ -154,6 +156,18 @@ class TestLogCommunication:
         assert not case.events.exists()
 
 
+ANSWERS = {
+    "email-inst": "a@x.org",
+    "first-name": "Pirmin",
+    "last-name": "Passugg",
+    "prev-experience": "",
+    "org-addr-country": "CH",
+    "data-acc-start": "1999-01-01",
+    "data-acc-end": "2022-01-01",
+    "cv": None,
+}
+
+
 class CreateAccessApplicationTests(TestCase):
     fixtures = ["mastodon", "myspace"]
 
@@ -167,16 +181,7 @@ class CreateAccessApplicationTests(TestCase):
 
     @classmethod
     def _default_answers(cls):
-        return {
-            "email-inst": "a@x.org",
-            "first-name": "Pirmin",
-            "last-name": "Passugg",
-            "prev-experience": "",
-            "org-addr-country": "CH",
-            "data-acc-start": "1999-01-01",
-            "data-acc-end": "2022-01-01",
-            "cv": None,
-        }
+        return ANSWERS
 
     def state_and_user(self, **kwargs) -> dict:
         return {
@@ -244,3 +249,73 @@ class CreateAccessApplicationTests(TestCase):
 
         project = create_research_project(**self.state_and_user(answers=answers))
         assert project.title.startswith("Untitled project -")
+
+
+# FIXME: copy paste form tests in wizard, share the setup somehow
+class ServiceTests(TestCase):
+    fixtures = ["mastodon", "myspace", "platform_specific_question"]
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command("load_mappings", "mastodon")
+        call_command("load_mappings", "myspace")
+        cls.mastodon = Vlopse.objects.get(name="mastodon")
+        cls.myspace = Vlopse.objects.get(name="myspace")
+        cls.user = UserFactory.create()
+        cls.platform_specific = DSAQuestion.objects.get(key="test-access-mode")
+
+    def questionnaire(self, *vlopses):
+        pks = [v.pk for v in vlopses or (self.mastodon, self.myspace)]
+        return FormService().build_questionnaire(Vlopse.objects.filter(pk__in=pks))
+
+    @classmethod
+    def _default_answers(cls):
+        # FIXME: share between classes
+        shared = ANSWERS
+        shared.update({"test8": "REST API", "Z5": "Music archive"})
+        return shared
+
+    def state_and_user(self, **kwargs) -> dict:
+        return {
+            "state": WizardState(
+                wizard_id="draft-1",
+                vlopses=[self.mastodon.pk, self.myspace.pk],
+                answers=kwargs.get("answers", self._default_answers()),
+            ),
+            "owner": self.user,
+        }
+
+    def test_specific_answer_is_set_on_case(self):
+        project = create_research_project(**self.state_and_user())
+        # TODO: add util func for th betlow
+        mastodon_answers = {
+            answer.question.key: answer.value
+            for answer in project.access_cases.get(vlopse=self.mastodon)
+            .applications.get()
+            .answers.all()
+        }
+        assert mastodon_answers == {
+            "test1": "Pirmin Passugg",
+            "test2": "a@x.org",
+            "test3": "CHE",
+            "test4": "1999-01-01",
+            "test5": "2022-01-01",
+            "test7": "",
+            "test8": "REST API",
+        }
+        myspace_answers = {
+            answer.question.key: answer.value
+            for answer in project.access_cases.get(vlopse=self.myspace)
+            .applications.get()
+            .answers.all()
+        }
+        assert myspace_answers == {
+            "Z1": "Pirmin Passugg",
+            "Z2": "a@x.org",
+            "Z3": "",
+            "Z5": "Music archive",
+        }
+
+    def test_dsa_answer_is_not_stored_as_its_virtual(self):
+        project = create_research_project(**self.state_and_user())
+        assert project.dsa_answers.filter(question__key="test-access-mode").count() == 0

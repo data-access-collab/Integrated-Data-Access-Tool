@@ -162,8 +162,23 @@ class ListConfig(BaseModel):
         return None
 
 
+class PlatformSpecific(BaseModel):
+    """A question that is specific for each VLOPSE.
+    Instead of "really" asking the DSA question, it just refers to each
+    VLOPSEQuestion that asks for the same answer, conceptually.
+    """
+
+    type: Literal["vlopse_specific"]
+    questions: dict[int, str] = Field(min_length=1)
+
+    def validate_answer(self, value: object) -> str | None:
+        # TODO: validate something
+        return None
+
+
 ConstraintConfig = Annotated[
-    Selection | Text | ISO_3166_1 | ListConfig, Field(discriminator="type")
+    Selection | Text | ISO_3166_1 | ListConfig | PlatformSpecific,
+    Field(discriminator="type"),
 ]
 
 

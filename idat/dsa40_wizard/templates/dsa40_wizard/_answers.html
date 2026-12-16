@@ -19,15 +19,23 @@
           {# a question its show_when rule hid: left out, or listed with what platforms receive #}
           {% if field.component == "list" and not dependent or field.component == "list" and dependent.shown %}
             <c-review.item-list :field="field" />
+          {% elif field.component == "platform-specific" and not dependent or field.component == "platform-specific" and dependent.shown %}
+            <div class="flex flex-col gap-xs">
+              <dt class="type-body-md text-secondary">{{ field.label }}</dt>
+              {% for platform in field.platforms %}
+                <dd class="flex flex-wrap items-center gap-sm rounded-sm bg-surface-muted p-xs type-body-md text-primary">
+                  <c-platform-chip :name="platform.name" :logo="platform.logo" />
+                  <span
+                    class="min-w-0 flex-1"
+                  >{% include "dsa40_wizard/_answer_value.html" with field=platform.field %}</span>
+                </dd>
+              {% endfor %}
+            </div>
           {% elif not dependent or dependent.shown %}
             <div class="flex flex-col gap-xs">
               <dt class="type-body-md text-secondary">{{ field.label }}</dt>
               <dd class="rounded-sm bg-surface-muted p-xs type-body-md text-primary">
-                {% if field.widget_type == "clientfile" and field.value %}
-                  {{ field.value.name }} ({{ field.value.size|filesizeformat }})
-                {% else %}
-                  {{ field.display_value|default:"—" }}
-                {% endif %}
+                {% include "dsa40_wizard/_answer_value.html" %}
               </dd>
             </div>
           {% elif dependent.when_hidden %}
