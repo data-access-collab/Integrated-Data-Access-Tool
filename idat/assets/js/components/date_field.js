@@ -83,9 +83,17 @@ export default function dateField(initial = "") {
 
     toggle() {
       if (this.open) return this.close();
+      this.show(true);
+    },
+
+    // focusDay: move focus to the selected day (or day 1), so the calendar is keyboard-usable
+    // straight away (button, Alt + ↓). Without it focus stays put: a click in the input opens
+    // the calendar and the date can still be typed.
+    show(focusDay = false) {
+      if (this.open) return;
       this.month = this.firstOfMonth(this.selected || new Date());
       this.open = true;
-      // Focus the selected day (or day 1) so the calendar is keyboard-usable straight away.
+      if (!focusDay) return;
       // The bound `hidden` updates at $nextTick; the animation frame lets it render first.
       this.$nextTick(() =>
         requestAnimationFrame(() => {
@@ -112,8 +120,9 @@ export default function dateField(initial = "") {
 
     close(refocus = false) {
       if (!this.open) return;
+      const inCalendar = this.$refs.calendar.contains(document.activeElement);
       this.open = false;
-      if (refocus) this.$refs.toggle.focus();
+      if (refocus && inCalendar) this.$refs.toggle.focus();
     },
   };
 }

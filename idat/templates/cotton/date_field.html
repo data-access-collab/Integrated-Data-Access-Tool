@@ -1,6 +1,6 @@
 {% comment %}
   Maps InputType.DATE_SELECT (forms.DateField).
-  Typed entry DD / MM / YYYY plus a calendar popover (calendar button or Alt + ↓).
+  Typed entry DD / MM / YYYY plus a calendar popover.
   The popover follows the field's width between 18rem and 20rem.
 
   Props:
@@ -50,6 +50,7 @@
           {% if input_id %}id="{{ input_id }}"{% endif %}
           value="{{ display }}"
           x-model="text"
+          x-on:click="show()"
           x-on:input="typed()"
           x-on:keydown.alt.down.prevent="toggle()"
           {% if required or field.field.required %}required{% endif %}
