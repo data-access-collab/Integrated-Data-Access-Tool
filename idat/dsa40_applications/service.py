@@ -24,9 +24,8 @@ from idat.vlopse.models import Vlopse
 if TYPE_CHECKING:
     import datetime
 
-    from django.contrib.auth.models import AbstractBaseUser
-
     from idat.dsa40_wizard.state import WizardState
+    from idat.users.models import User
 
 logger = logging.getLogger(__name__)
 
@@ -122,7 +121,7 @@ def log_communication(  # noqa: PLR0913 — keyword-only fields of the message
 
 @transaction.atomic
 def create_research_project(
-    owner: AbstractBaseUser,
+    owner: User,
     state: WizardState,
 ) -> ResearchProject:
     """Persist a draft: one AccessApplication per selected VLOPSE with answered
@@ -140,7 +139,7 @@ def create_research_project(
 
     vlopses = Vlopse.objects.filter(pk__in=state["vlopses"])
     # TODO(refactor): build questionaire in wizard view, then send it with it
-    questionaire = form_service.build_questionaire(vlopses)
+    questionaire = form_service.build_questionnaire(vlopses)
     keys = set(state["answers"])
     dsa_questions = DSAQuestion.objects.in_bulk(keys, field_name="key")
     logger.info("%s relevant dsa questions..", len(dsa_questions))
@@ -158,8 +157,7 @@ def create_research_project(
         DSAAnswer.objects.create(**dsa_answer)
 
     # Then, we transform the question to the targets and start storing them
-    results = form_service.transform(questionaire, answers)
-
+    results = form_service.transform_answers(questionaire, answers)
     for vlopse, result in results.items():
         if len(result.errors) > 0:
             logger.error(
@@ -169,7 +167,7 @@ def create_research_project(
         case = AccessCase.objects.create(project=project, vlopse=vlopse)
 
         application = AccessApplication.objects.create(access_case=case)
-        result_answers = result.form
+        result_answers = result.form_initials
         vlopse_questions = VLOPSEQuestion.objects.in_bulk(
             result_answers.keys(), field_name="key"
         )

@@ -152,11 +152,6 @@ class FormService:
             targets,
         )
 
-    @deprecated("use build_questionnaire")
-    def build_questionaire(self, vlopse_qs: QuerySet[Vlopse]) -> Questionnaire:
-        # TODO(beta): fix call sites
-        return self.build_questionnaire(vlopse_qs)
-
     def transform_answers(
         self, questionnaire: Questionnaire, answers: dict[str, Answer]
     ) -> dict[Vlopse, TransformResult]:
