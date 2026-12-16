@@ -14,6 +14,7 @@ from idat.vlopse.models import Vlopse
 
 class InputType(models.TextChoices):
     TEXT = "text"
+    LONG_TEXT = "long_text"  # answered in prose: a resizable textarea (config: Text)
     FILE_UPLOAD = "file_upload"
     DATE_SELECT = "date_select"
     SELECTION = "selection"

@@ -5,7 +5,10 @@ from idat.dsa40_form_handler.services.question_seed import upsert_dsa_questions
 
 LIST_CONFIG = {
     "type": "list",
-    "entries": [{"key": "c-first", "width": "half"}, {"key": "c-last", "width": "half"}],
+    "entries": [
+        {"key": "c-first", "width": "half"},
+        {"key": "c-last", "width": "half"},
+    ],
     "noun": "researcher",
     "add_label": "Add researcher",
     "name_from": ["c-first", "c-last"],
@@ -33,3 +36,37 @@ class QuestionSeedTests(TestCase):
         self.assertEqual(seeded.input_type, InputType.LIST)
         self.assertEqual(seeded.config["noun"], "researcher")
         self.assertEqual(seeded.when_hidden, "None")
+
+
+class TextConfigSeedTests(TestCase):
+    def test_long_text_keeps_limits_and_placeholder(self):
+        entries = [
+            {
+                "id": "seed-summary",
+                "text_en": "Summary",
+                "category": "research_project",
+                "type": "long_text",
+                "validation": {"min_chars": 100, "max_chars": 1500, "format": "x"},
+                "placeholder": "  What do you want to find out?  ",
+            },
+            {
+                "id": "seed-plain",
+                "text_en": "Plain",
+                "category": "general",
+                "type": "text",
+            },
+        ]
+        upsert_dsa_questions(DSAQuestion, entries)
+
+        summary = DSAQuestion.objects.get(key="seed-summary")
+        self.assertEqual(summary.input_type, InputType.LONG_TEXT)
+        self.assertEqual(
+            summary.config,
+            {
+                "type": "long_text",
+                "min_length": 100,
+                "max_length": 1500,
+                "placeholder": "What do you want to find out?",
+            },
+        )
+        self.assertEqual(DSAQuestion.objects.get(key="seed-plain").config, {})

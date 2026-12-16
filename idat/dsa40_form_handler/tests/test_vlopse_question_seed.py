@@ -180,3 +180,20 @@ class ReseedTests(TestCase):
             SeedConflictError, "SB1 belongs to another platform"
         ):
             self.reseed([entry("SB1")])
+
+
+class TextConstraintsTests(SimpleTestCase):
+    def test_a_text_keeps_the_platforms_maximum(self):
+        limited = {**entry(), "Constraints": {"max_chars": 1500, "note": "max 1500"}}
+        self.assertEqual(
+            input_fields(limited),
+            {"input_type": "text", "config": {"type": "text", "max_length": 1500}},
+        )
+
+    def test_a_text_without_maximum_has_no_config(self):
+        for constraints in (None, {}, {"format": "url"}, {"max_chars": 0}):
+            with self.subTest(constraints=constraints):
+                self.assertEqual(
+                    input_fields({**entry(), "Constraints": constraints}),
+                    {"input_type": "text", "config": {}},
+                )
