@@ -1,0 +1,6 @@
+{# One answer (`field`, a BoundField), read-only: a file as "name (size)". #}
+{% if field.widget_type == "clientfile" and field.value %}
+  {{ field.value.name }} ({{ field.value.size|filesizeformat }})
+{% else %}
+  {{ field.display_value|default:"—" }}
+{% endif %}

@@ -16,10 +16,10 @@ from idat.dsa40_form_handler.schema import PlatformMapping
 from idat.dsa40_form_handler.services.form_engine import FormService, TransformResult
 from idat.dsa40_wizard.forms import is_unanswered
 from idat.dsa40_wizard.sections import section_label
-from idat.vlopse.models import Vlopse
 
 if TYPE_CHECKING:
     from idat.dsa40_form_handler.validation.questionnaire import Questionnaire
+    from idat.vlopse.models import Vlopse
 
 form_service = FormService()
 
@@ -146,10 +146,13 @@ def get_source_keys(
     questionaire: Questionnaire, vlopse: Vlopse
 ) -> dict[str, list[str]]:
     """The DSA question keys each VLOPSE question's answer is built from."""
-    return {
+    mapped = {
         m.vlopse_id: m.dsa_ids
-        for m in questionaire.mapping.mapping._vlopse2mappings[vlopse.name]
+        for m in questionaire.mapping.mapping._vlopse2mappings[vlopse.name]  # noqa: SLF001
     }
+    direct = questionaire.platform_sources(vlopse)
+    mapped.update({key: [source] for key, source in direct.items()})
+    return mapped
 
 
 def get_mapped_questions(
@@ -184,7 +187,7 @@ def build_application_preview(
         is_file = question.input_type == InputType.FILE_UPLOAD
         if value is None:
             continue
-        value = value and value.value
+        value = value and value.value  # noqa: PLW2901
         fields.append(
             GeneratedField(
                 key=question.key,
