@@ -4,6 +4,7 @@ import logging
 from typing import TYPE_CHECKING
 
 from django.db import transaction
+from django.utils import timezone
 
 from idat.dsa40_applications.models import (
     AccessApplication,
@@ -119,6 +120,16 @@ def log_communication(  # noqa: PLR0913 — keyword-only fields of the message
     return event
 
 
+def _get_project_title(state: WizardState) -> str:
+    # TODO: Could increment (Untitled, Untilted (1), ...),
+    # but lets keep code written in a rush to a minimum ;)
+    research_title = state["answers"].get("research-title", "")
+    if is_unanswered(research_title):
+        title = timezone.localdate()
+        return f"Untitled project - {title}"
+    return research_title
+
+
 @transaction.atomic
 def create_research_project(
     owner: User,
@@ -145,7 +156,9 @@ def create_research_project(
     logger.info("%s relevant dsa questions..", len(dsa_questions))
 
     # First we create the project + dsa answers
-    project = ResearchProject.objects.create(owner=owner)
+    project = ResearchProject.objects.create(
+        owner=owner, title=_get_project_title(state)
+    )
     logger.info("Created %s project", project.title)
     for key, value in state["answers"].items():
         if key not in dsa_questions or is_unanswered(value):
