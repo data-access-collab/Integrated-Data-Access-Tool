@@ -12,10 +12,7 @@ from idat.dsa40_applications.models import (
     AccessCase,
     Communication,
 )
-from idat.dsa40_applications.service import (
-    create_research_project,
-    log_communication,
-)
+from idat.dsa40_applications.service import create_research_project, log_communication
 from idat.dsa40_applications.states import CaseState
 from idat.dsa40_applications.tests.factories import AccessCaseFactory
 from idat.dsa40_wizard.state import WizardState
@@ -168,29 +165,29 @@ class CreateAccessApplicationTests(TestCase):
         cls.mastodon = Vlopse.objects.get(name="mastodon")
         cls.myspace = Vlopse.objects.get(name="myspace")
 
+    @classmethod
+    def _default_answers(cls):
+        return {
+            "email-inst": "a@x.org",
+            "first-name": "Pirmin",
+            "last-name": "Passugg",
+            "prev-experience": "",
+            "org-addr-country": "CH",
+            "data-acc-start": "1999-01-01",
+            "data-acc-end": "2022-01-01",
+            "cv": None,
+        }
+
     def state_and_user(self, **kwargs) -> dict:
         return {
             "state": WizardState(
                 wizard_id="draft-1",
                 vlopses=[self.mastodon.pk, self.myspace.pk],
-                answers=kwargs.get(
-                    "answers",
-                    {
-                        "email-inst": "a@x.org",
-                        "first-name": "Pirmin",
-                        "last-name": "Passugg",
-                        "prev-experience": "",
-                        "org-addr-country": "CH",
-                        "data-acc-start": "1999-01-01",
-                        "data-acc-end": "2022-01-01",
-                        "cv": None,
-                    },
-                ),
+                answers=kwargs.get("answers", self._default_answers()),
             ),
             "owner": self.user,
         }
 
-    @pytest.mark.skip(reason="Not implemented yet")
     def test_project_creates_an_application_draft_for_each_vlopse(self):
         project = create_research_project(**self.state_and_user())
         assert project.owner == self.user
@@ -199,7 +196,6 @@ class CreateAccessApplicationTests(TestCase):
             for p in project.access_cases.order_by("vlopse__name")
         ] == [("mastodon", CaseState.DRAFT), ("myspace", CaseState.DRAFT)]
 
-    @pytest.mark.skip(reason="Not implemented yet")
     def test_store_shared_answers(self):
         project = create_research_project(**self.state_and_user())
 
@@ -208,7 +204,6 @@ class CreateAccessApplicationTests(TestCase):
         assert shared["first-name"] == "Pirmin"
         assert shared["last-name"] == "Passugg"
 
-    @pytest.mark.skip(reason="Not implemented yet")
     def test_store_transformed_answers_for_each(self):
 
         project = create_research_project(**self.state_and_user())
@@ -222,6 +217,9 @@ class CreateAccessApplicationTests(TestCase):
         assert mastodon_answers == {
             "test1": "Pirmin Passugg",
             "test2": "a@x.org",
+            "test3": "CHE",
+            "test4": "1999-01-01",
+            "test5": "2022-01-01",
             "test7": "",
         }
         myspace_answers = {
@@ -230,4 +228,19 @@ class CreateAccessApplicationTests(TestCase):
             .applications.get()
             .answers.all()
         }
-        assert myspace_answers == {"Z1": "Pirmin Passugg", "Z2": "a@x.org", "test7": ""}
+        assert myspace_answers == {"Z1": "Pirmin Passugg", "Z2": "a@x.org", "Z3": ""}
+
+    def test_research_project_name_is_taken_from_dsa_question(self):
+        answer = "Answer to the Ultimate Question of Life, the Universe, and Everything"
+        answers = self._default_answers()
+        answers["research-title"] = answer
+
+        project = create_research_project(**self.state_and_user(answers=answers))
+        assert project.title == answer
+
+    def test_research_project_default_title_when_research_title_is_none(self):
+        answers = self._default_answers()
+        answers["research-title"] = None
+
+        project = create_research_project(**self.state_and_user(answers=answers))
+        assert project.title.startswith("Untitled project -")
