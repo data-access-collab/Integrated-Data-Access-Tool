@@ -30,7 +30,12 @@
       role="radiogroup"
       {% if group_label %}aria-label="{{ group_label }}"{% endif %}
       {% if field.field.required %}aria-required="true"{% endif %}
-      {% if field.errors %}aria-invalid="true" aria-describedby="{{ input_id }}-error"{% endif %}
+      {# Inside <c-field-layout inline> (hide-errors), the layout shows the help row too #}
+      {% if hide_errors %}
+        {% include "forms/_field_aria.html" with id=input_id helper=field.help_text error=field.errors only %}
+      {% else %}
+        {% include "forms/_field_aria.html" with id=input_id error=field.errors only %}
+      {% endif %}
       class="inline-flex gap-0.5 rounded-full border border-strong bg-surface p-0.75"
       {{ attrs }}
     >

@@ -1,6 +1,13 @@
 {% comment %}
   Maps InputType.DATE_SELECT (forms.DateField).
-  Typed entry DD / MM / YYYY plus a calendar popover (calendar button or Alt + ↓).
+  Typed entry DD / MM / YYYY plus a calendar popover.
+  The popover follows the field's width between 18rem and 20rem.
+  Typing is masked: digits only (8), separators added, the rest of the mask as a ghost
+  after the text, and a digit that can't make a real date (month 13, 31 / 04) is refused.
+  No leading zeros needed: a separator key or an unambiguous digit completes day and month
+  ("1.2.2023", "4" → 04 / ).
+  The mask is the translated "DD / MM / YYYY": a translation keeps its layout (2, 2 and
+  4 letters with " / " between).
 
   Props:
     field        Django BoundField (:field="form.x", DateField): id, name, value, label,
@@ -36,7 +43,7 @@
       :help-text="help"
       :help-tip="help_tip"
       class="{{ class }}"
-      x-data="dateField('{{ iso|escapejs }}')"
+      x-data="dateField('{{ iso|escapejs }}', '{{ format_hint|escapejs }}')"
       x-on:keydown.escape="close(true)"
       x-on:click.outside="close()"
     >
@@ -48,17 +55,12 @@
           x-ref="input"
           {% if input_id %}id="{{ input_id }}"{% endif %}
           value="{{ display }}"
-          x-model="text"
-          x-on:input="typed()"
+          x-on:click="show()"
+          x-on:input="typed($event)"
           x-on:keydown.alt.down.prevent="toggle()"
           {% if required or field.field.required %}required{% endif %}
           {% if field.field.disabled %}disabled{% endif %}
-          {% if field.errors %}
-            aria-invalid="true"
-            aria-describedby="{{ input_id }}-error"
-          {% elif help %}
-            aria-describedby="{{ input_id }}-help"
-          {% endif %}
+          {% include "forms/_field_aria.html" with id=input_id helper=help error=field.errors only %}
           {% if not field.errors %}
             x-bind:class="{ 'border-strong': !open, 'border-focus ring-1 ring-inset ring-focus': open }"
           {% endif %}
@@ -70,6 +72,14 @@
           "
           {{ attrs }}
         />
+        {# Ghost of the mask: the typed text invisible (it lines the rest up), then what's left of "DD / MM / YYYY" #}
+        <span
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-y-0 left-0 flex items-center border border-transparent pl-sm type-body-md whitespace-pre"
+        ><span class="invisible" x-text="text"></span><span
+            class="text-tertiary group-has-disabled:text-disabled"
+            x-text="ghost"
+          ></span></span>
         <input
           type="hidden"
           {% if input_name %}name="{{ input_name }}"{% endif %}
@@ -91,14 +101,15 @@
           <c-icon name="calendar" class="size-5" />
         </button>
 
+        {# A bound hidden, not x-show: htmx settling restores the id'd element's server style over x-show's display (it shows after a swap) and a style attribute breaks under a strict CSP #}
         <div
           id="{{ input_id }}-calendar"
           role="dialog"
           aria-label="{% translate "Choose date" %}"
           x-ref="calendar"
-          x-show="open"
-          x-cloak
-          class="absolute inset-x-0 top-full z-10 mt-xs flex flex-col gap-2xs rounded-md border border-default bg-surface p-xs shadow-2"
+          hidden
+          x-bind:hidden="!open"
+          class="absolute top-full left-0 z-10 mt-xs flex w-full min-w-72 max-w-80 flex-col gap-2xs rounded-md border border-default bg-surface p-xs shadow-2"
         >
           <div class="flex items-center p-2xs">
             <button

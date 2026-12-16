@@ -1,0 +1,18 @@
+{% comment %}
+  A field control's validation ARIA: aria-invalid while it has errors, and
+  aria-describedby matching the rows <c-field-layout> renders: the help row, then the
+  message row (the error, else the warning). Include it inside the control's tag.
+
+    id       the control's id (input_id; group_id for a fieldset)
+    helper   truthy when the help row is shown
+    error    the field's errors
+    warning  the warning message (named only without an error, like the layout)
+
+  Usage:
+    <input … {% include "forms/_field_aria.html" with id=input_id helper=help error=field.errors only %}>
+  `only` keeps the field's own variables (e.g. a warning) from leaking in.
+  djangofmt:ignore keeps the formatter from wrapping a line break into the value.
+{% endcomment %}
+{% if error %}aria-invalid="true"{% endif %}
+{# djangofmt:ignore #}
+{% if helper or error or warning %}aria-describedby="{% if helper %}{{ id }}-help {% endif %}{% if error %}{{ id }}-error{% elif warning %}{{ id }}-warning{% endif %}"{% endif %}

@@ -32,8 +32,8 @@
         :value="value"
         checked="{% if checked or field.value %}1{% endif %}"
         required="{% if field.field.required %}1{% endif %}"
-        invalid="{% if field.errors %}1{% endif %}"
-        describedby="{% if field.help_text %}{{ input_id }}-help{% endif %}{% if field.help_text and field.errors %} {% endif %}{% if field.errors %}{{ input_id }}-error{% endif %}"
+        helper="{% if field.help_text %}1{% endif %}"
+        error="{% if field.errors %}1{% endif %}"
         :attrs="attrs"
       />
       {# a slot (rich label with links) wins over the field's plain label #}

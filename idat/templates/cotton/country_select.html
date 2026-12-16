@@ -78,12 +78,7 @@
           x-on:keydown.down.prevent="openList()"
           aria-haspopup="listbox"
           aria-expanded="false"
-          {% if field.errors %}
-            aria-invalid="true"
-            aria-describedby="{{ input_id }}-error"
-          {% elif help %}
-            aria-describedby="{{ input_id }}-help"
-          {% endif %}
+          {% include "forms/_field_aria.html" with id=input_id helper=help error=field.errors only %}
           class="
             flex h-11 w-full cursor-pointer items-center gap-xs rounded-sm border bg-surface px-sm py-xs text-left
             focus-visible:border-focus focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-focus focus-visible:outline-none
@@ -144,12 +139,13 @@
           </button>
         </div>
 
+        {# A bound hidden, not x-show: htmx settling restores the id'd element's server style over x-show's display (it shows after a swap) #}
         <ul
           id="{{ data_id }}-listbox"
           role="listbox"
           aria-label="{{ label_text }}"
-          x-show="open"
-          x-cloak
+          hidden
+          x-bind:hidden="!open"
           class="absolute inset-x-0 top-full z-10 mt-xs flex max-h-80 flex-col gap-2xs overflow-y-auto rounded-md border border-default bg-surface p-xs shadow-2"
         >
           <template x-for="(option, index) in filtered" x-bind:key="option.value">
