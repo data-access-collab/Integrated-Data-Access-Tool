@@ -34,6 +34,11 @@
     input_type: iso-3166-1
     required: True
     vlopse: 1
+    config:
+      allowed_countries:
+        - CH
+        - DK
+      type: iso-3166-1
 - model: dsa40_form_handler.VLOPSEQuestion
   fields:
     key: test4
@@ -54,6 +59,11 @@
     text: "Please upload your most recent cv"
     input_type: file_upload
     required: False
+    config:
+      allowed_types:
+        - "pdf"
+        - "docx"
+      type: file_upload
     vlopse: 1
 - model: dsa40_form_handler.VLOPSEQuestion
   fields:

@@ -7,10 +7,11 @@ from pydantic import BaseModel, Field, TypeAdapter
 
 class ISO_3166_1(BaseModel):  # noqa: N801
     type: Literal["iso-3166-1"]
+    allowed_countries: list[str]
 
     def validate_answer(self, value: str) -> str | None:
         country = countries.get(name=value)
-        if country is None:
+        if country is None or country not in self.allowed_countries:
             return f"Invalid selection: {value}"
         return None
 
@@ -90,6 +91,7 @@ class Text(BaseModel):
 
 class FileUpload(BaseModel):
     type: Literal["file_upload"]
+    allowed_types: list[str]
 
     def validate_answer(self, value: str) -> str | None:
         try:
@@ -99,6 +101,8 @@ class FileUpload(BaseModel):
 
         except ValueError:
             return f"{value} does not look like a file name."
+        if p.suffix not in self.allowed_types:
+            return f"file type {p.suffix} not allowed."
         return None
 
 
@@ -177,7 +181,13 @@ class PlatformSpecific(BaseModel):
 
 
 ConstraintConfig = Annotated[
-    Selection | Text | ISO_3166_1 | ListConfig | PlatformSpecific,
+    Selection
+    | Text
+    | ISO_3166_1
+    | FileUpload
+    | DateSelect
+    | ListConfig
+    | PlatformSpecific,
     Field(discriminator="type"),
 ]
 

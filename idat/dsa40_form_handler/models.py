@@ -69,6 +69,13 @@ class VLOPSEQuestion(models.Model):
         )
         return f"{self.vlopse.name} [{self.key}] - {truncated_text}"
 
+    @property
+    def parsed_config(self) -> ConstraintConfig | None:
+        if self.config is None:
+            return None
+        c = self.config
+        return config_adapter.validate_python(c)
+
 
 class DSAQuestion(models.Model):
     key = CharField(max_length=256, unique=True, db_index=True)

@@ -15,7 +15,7 @@
       {% with versions=document.versions.all %}
         {% blocktranslate with date=document.uploaded_at|date:"j M Y" count counter=versions|length asvar meta %}Uploaded {{ date }} · {{ counter }} version{% plural %}Uploaded {{ date }} · {{ counter }} versions{% endblocktranslate %}
         {# TODO: missing — what the document is attached to, e.g. "Attached to all three applications" / "Current: v1 · sent to YouTube on 2 Oct" #}
-        {% blocktranslate with version=document.most_recent.version asvar summary %}Current: v{{ version }}{% endblocktranslate %}
+        {% blocktranslate with version=document.latest.version asvar summary %}Current: v{{ version }}{% endblocktranslate %}
         <c-document-card :title="document.name" :meta="meta" :summary="summary">
           {% for version in versions %}
             {% blocktranslate with name=version.creator.display_name date=version.uploaded_at|date:"j M Y" asvar version_meta %}Uploaded by {{ name }} · {{ date }}{% endblocktranslate %}
@@ -25,6 +25,7 @@
               version="v{{ version.version }}"
               :title="version.name"
               :meta="version_meta"
+              download-href="{% url 'dsa40_applications:document_download' version.pk %}"
             />
           {% endfor %}
           {# TODO: missing — URL of the version comparison: #}
