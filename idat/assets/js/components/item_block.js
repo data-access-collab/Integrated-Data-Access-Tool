@@ -76,6 +76,8 @@ export default function itemBlock({ open = "", max = null, under = "", at = "" }
           if (c.type === "checkbox" || c.type === "radio") c.checked = false;
           else c.value = "";
         });
+        // its fields start over: no errors, untouched (x-live-validation)
+        item.dispatchEvent(new CustomEvent("live-validation-reset", { bubbles: true }));
         item.dispatchEvent(new Event("change", { bubbles: true }));
         return;
       }
