@@ -1,0 +1,35 @@
+{% comment %}
+
+  Context: form (ProfileForm)
+
+  Usage: {% include "users/partials/_profile_tab.html" %}
+{% endcomment %}
+
+{% load i18n %}
+<section
+  class="flex flex-col gap-md rounded-lg border border-default bg-surface p-md sm:p-lg"
+  aria-labelledby="profile-heading"
+>
+  <h2 id="profile-heading" class="type-title-lg text-primary">{% translate "Personal details" %}</h2>
+
+  <form
+    class="flex flex-col gap-md"
+    method="post"
+    action="{% url 'users:detail' %}"
+  >
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="grid gap-md sm:grid-cols-2">
+      <c-text-field :field="form.first_name" autocomplete="given-name" />
+      <c-text-field :field="form.last_name" autocomplete="family-name" />
+    </div>
+    <c-text-field :field="form.orcid" />
+    <c-text-field :field="form.personal_email" autocomplete="email" />
+    <c-text-field :field="form.location" />
+
+    <div class="flex flex-wrap justify-end gap-sm">
+      <c-button variant="secondary" label="{% translate 'Cancel' %}" href="{% url 'users:detail' %}" />
+      <c-button type="submit" label="{% translate 'Save changes' %}" />
+    </div>
+  </form>
+</section>

@@ -1,0 +1,49 @@
+{% extends "account/base_manage.html" %}
+
+{% comment %}
+  Add or edit an affiliation (AffiliationCreateView, AffiliationUpdateView). Not designed
+  in Figma.
+
+  Context: form (AffiliationForm), affiliation (only when editing)
+{% endcomment %}
+
+{% load i18n %}
+
+{% block head_title %}
+  {% if affiliation %}
+    {% translate "Edit affiliation" %}
+  {% else %}
+    {% translate "Add affiliation" %}
+  {% endif %}
+{% endblock head_title %}
+
+{% block back_href %}{% url 'users:affiliations' %}{% endblock back_href %}
+
+{% block back_label %}{% translate "Affiliations" %}{% endblock back_label %}
+
+{% block content %}
+  <div class="flex flex-col gap-xs">
+    <h1 class="type-headline-sm text-primary">
+      {% if affiliation %}
+        {% translate "Edit affiliation" %}
+      {% else %}
+        {% translate "Add affiliation" %}
+      {% endif %}
+    </h1>
+    <p class="type-body-md text-secondary">
+      {% translate "The research organisation you work for or with." %}
+    </p>
+  </div>
+
+  <form
+    class="flex flex-col gap-md rounded-lg border border-default bg-surface p-md sm:p-lg"
+    method="post"
+  >
+    {% csrf_token %}
+    {{ form }}
+    <div class="flex flex-wrap justify-end gap-sm">
+      <c-button variant="secondary" label="{% translate 'Cancel' %}" href="{% url 'users:affiliations' %}" />
+      <c-button type="submit" label="{% translate 'Save affiliation' %}" />
+    </div>
+  </form>
+{% endblock content %}

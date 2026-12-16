@@ -5,15 +5,20 @@ from typing import TYPE_CHECKING
 from allauth.account.decorators import reauthentication_required
 from allauth.account.views import ConfirmEmailView, EmailVerificationSentView
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.views import redirect_to_login
 from django.contrib.messages.views import SuccessMessageMixin
 from django.http import Http404
+from django.shortcuts import get_object_or_404, redirect
+from django.urls import reverse_lazy
 from django.utils.translation import gettext_lazy as _
-from django.views.generic import DetailView, UpdateView
+from django.views.decorators.http import require_POST
+from django.views.generic import CreateView, DetailView, UpdateView
 
 from idat.users.adapters import VERIFICATION_EMAIL_KEY, is_email_change
-from idat.users.models import User
+from idat.users.forms import AffiliationForm, ProfileForm
+from idat.users.models import Affiliation, User
 
 if TYPE_CHECKING:
     from django.db.models import QuerySet
@@ -21,9 +26,9 @@ if TYPE_CHECKING:
 
 
 class UserDetailView(LoginRequiredMixin, DetailView):
-    """My account: one URL per tab (profile, affiliations, account)."""
+    """The Affiliations and Account tabs of My account."""
 
-    tab = "profile"
+    tab = "account"
 
     def get_object(self, queryset: QuerySet | None = None) -> User:
         assert self.request.user.is_authenticated  # type guard
@@ -39,14 +44,13 @@ user_account_view = UserDetailView.as_view(tab="account")
 
 
 class UserUpdateView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
-    """Edit name and ORCID iD.
-
-    TODO: Not routed yet: the Profile tab isn't designed yet, and
-     users/user_form.html is unstyled.
-    """
+    """The Profile tab of My account."""
 
     model = User
-    fields = ["first_name", "last_name", "orcid"]  # e-mail changes go through allauth
+    form_class = ProfileForm
+    template_name = "users/user_detail.html"
+    context_object_name = "profile"  # the default "user" would hide the signed-in user
+    extra_context = {"tab": "profile"}
     success_message = _("Information successfully updated")
 
     def get_success_url(self) -> str:
@@ -55,10 +59,54 @@ class UserUpdateView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
 
     def get_object(self, queryset: QuerySet | None = None) -> User:
         assert self.request.user.is_authenticated  # type guard
-        return self.request.user
+        # a copy: an invalid form must not change the name shown in the header
+        return User.objects.get(pk=self.request.user.pk)
 
 
-user_update_view = UserUpdateView.as_view()
+user_detail_view = UserUpdateView.as_view()
+
+
+class AffiliationMixin(LoginRequiredMixin):
+    """The signed-in user's own affiliations; 404 for anyone else's."""
+
+    model = Affiliation
+    form_class = AffiliationForm
+    success_url = reverse_lazy("users:affiliations")
+
+    def get_queryset(self) -> QuerySet[Affiliation]:
+        return self.request.user.affiliations.all()
+
+
+class AffiliationCreateView(AffiliationMixin, CreateView):
+    def form_valid(self, form: AffiliationForm) -> HttpResponse:
+        form.instance.user = self.request.user
+        return super().form_valid(form)
+
+
+affiliation_create_view = AffiliationCreateView.as_view()
+
+
+class AffiliationUpdateView(AffiliationMixin, UpdateView):
+    pass
+
+
+affiliation_update_view = AffiliationUpdateView.as_view()
+
+
+@login_required
+@require_POST
+def affiliation_make_primary_view(request: HttpRequest, pk: int) -> HttpResponse:
+    get_object_or_404(request.user.affiliations, pk=pk).make_primary()
+    return redirect("users:affiliations")
+
+
+@login_required
+@require_POST
+def affiliation_remove_view(request: HttpRequest, pk: int) -> HttpResponse:
+    affiliation = get_object_or_404(request.user.affiliations, pk=pk)
+    if affiliation.can_be_removed:
+        affiliation.delete()
+    return redirect("users:affiliations")
 
 
 class VerificationSentView(EmailVerificationSentView):
