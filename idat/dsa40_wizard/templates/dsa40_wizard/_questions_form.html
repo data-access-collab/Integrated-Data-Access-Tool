@@ -53,7 +53,9 @@
             else if ('wasRequired' in c.dataset) { c.required = c.dataset.wasRequired === 'true'; delete c.dataset.wasRequired }
             return
           }
-          c.required = on && el.hasAttribute('data-required')
+          // each platform of a platform-specific question requires its answer or not
+          const asked = c.closest('[data-platform-answer]') ?? el
+          c.required = on && asked.hasAttribute('data-required')
         })
     },
   }"
