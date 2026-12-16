@@ -1,0 +1,103 @@
+{% comment %}
+  Every card has Edit; the others also Make primary and Remove. The primary one can only
+  be removed while it is the only one (Affiliation.can_be_removed). Remove asks first.
+
+  Context: user
+
+  Usage: {% include "users/partials/_affiliations_tab.html" %}
+{% endcomment %}
+
+{% load i18n %}
+{% url "users:affiliation_add" as add_url %}
+{% define "cursor-pointer rounded-sm type-label-lg text-link hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus" as link_class %}
+{% define "cursor-pointer rounded-sm type-label-lg text-danger hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus" as remove_class %}
+
+{% with affiliations=user.affiliations.all %}
+  {% if affiliations %}
+    <section
+      class="flex flex-col gap-md rounded-lg border border-default bg-surface p-md sm:p-lg"
+      aria-labelledby="affiliations-heading"
+      x-data
+    >
+      <div class="flex flex-col gap-2xs">
+        <h2 id="affiliations-heading" class="type-title-lg text-primary">{% translate "Affiliations" %}</h2>
+        <p class="type-body-md text-secondary">
+          {% translate "Add every organisation you research for; remove the ones you have left." %}
+        </p>
+      </div>
+
+      {% for affiliation in affiliations %}
+        <c-affiliation-card
+          kind="{% if affiliation.is_primary %}primary{% endif %}"
+          :name="affiliation.organisation"
+          :affiliation-role="affiliation.role"
+          :contact="affiliation.location"
+        >
+          <c-slot name="actions">
+            <a
+              class="{{ link_class }}"
+              href="{% url 'users:affiliation_edit' affiliation.pk %}"
+              aria-label="{% blocktranslate with name=affiliation.organisation %}Edit {{ name }}{% endblocktranslate %}"
+            >{% translate "Edit" %}</a>
+            {% if not affiliation.is_primary %}
+              <form class="flex" method="post" action="{% url 'users:affiliation_make_primary' affiliation.pk %}">
+                {% csrf_token %}
+                <button
+                  type="submit"
+                  class="{{ link_class }}"
+                  aria-label="{% blocktranslate with name=affiliation.organisation %}Make primary: {{ name }}{% endblocktranslate %}"
+                >
+                  {% translate "Make primary" %}
+                </button>
+              </form>
+            {% endif %}
+            {% if affiliation.can_be_removed %}
+              <button
+                type="button"
+                class="{{ remove_class }}"
+                aria-label="{% blocktranslate with name=affiliation.organisation %}Remove {{ name }}{% endblocktranslate %}"
+                x-on:click="$dispatch('open-dialog', { id: 'remove-affiliation-{{ affiliation.pk }}' })"
+              >
+                {% translate "Remove" %}
+              </button>
+            {% endif %}
+          </c-slot>
+        </c-affiliation-card>
+
+        {% if affiliation.can_be_removed %}
+          <c-dialog
+            id="remove-affiliation-{{ affiliation.pk }}"
+            action="{% url 'users:affiliation_remove' affiliation.pk %}"
+            title="{% translate 'Remove this affiliation?' %}"
+            description="{% blocktranslate with name=affiliation.organisation %}{{ name }} is removed from your profile. Applications you already created don’t change.{% endblocktranslate %}"
+          >
+            <c-slot name="footer">
+              <c-button
+                variant="secondary"
+                label="{% translate 'Cancel' %}"
+                x-on:click="$el.closest('dialog').close()"
+              />
+              <c-button variant="danger" label="{% translate 'Remove' %}" type="submit" />
+            </c-slot>
+          </c-dialog>
+        {% endif %}
+      {% endfor %}
+
+      <c-button
+        variant="secondary"
+        label="{% translate 'Add affiliation' %}"
+        leading-icon="plus"
+        :href="add_url"
+        class="self-start"
+      />
+    </section>
+  {% else %}
+    <c-empty-state
+      icon="building"
+      title="{% translate 'No affiliations yet' %}"
+      body="{% translate 'Add the research organisation you work for.' %}"
+      action="{% translate 'Add affiliation' %}"
+      :action-href="add_url"
+    />
+  {% endif %}
+{% endwith %}

@@ -20,7 +20,7 @@ from django.utils.translation import ngettext
 
 from idat.legal.models import LegalDocumentVersion
 from idat.legal.services import current_terms
-from idat.users.models import User
+from idat.users.models import Affiliation, User
 from idat.users.validators import validate_orcid
 
 
@@ -228,3 +228,32 @@ class UserMFAAuthenticateForm(MFACodeFieldMixin, AuthenticateForm):
 
 class UserMFAReauthenticateForm(MFACodeFieldMixin, MFAReauthenticateForm):
     pass
+
+
+class ProfileForm(forms.ModelForm):
+    """The Profile tab of My account. The sign-in e-mail isn't here: allauth changes it
+    (Account tab)."""
+
+    class Meta:
+        model = User
+        fields = ["first_name", "last_name", "orcid", "personal_email", "location"]
+        labels = {
+            "first_name": _("First name"),
+            "last_name": _("Last name"),
+            "personal_email": _("Personal e-mail"),
+            "location": _("Location"),
+        }
+        help_texts = {
+            "orcid": _("Optional · speeds up verification with most platforms."),
+        }
+
+
+class AffiliationForm(forms.ModelForm):
+    class Meta:
+        model = Affiliation
+        fields = ["organisation", "role", "location"]
+        labels = {
+            "organisation": _("Organisation"),
+            "role": _("Role in the organisation"),
+            "location": _("Location"),
+        }

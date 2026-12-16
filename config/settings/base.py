@@ -365,6 +365,8 @@ AUDITLOG_INCLUDE_TRACKING_MODELS = (
         "mask_callable": "idat.core.audit.redact",
         "m2m_fields": ["groups", "user_permissions"],
     },
+    # Should we redact some of them?
+    "users.Affiliation",
     "account.EmailAddress",
     # 2FA added or removed; data holds the TOTP secret and recovery-code seed
     {"model": "mfa.Authenticator", "exclude_fields": ["data", "last_used_at"]},
