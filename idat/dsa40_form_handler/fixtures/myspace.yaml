@@ -42,3 +42,15 @@
     input_type: file_upload
     required: False
     vlopse: 2
+- model: dsa40_form_handler.VLOPSEQuestion
+  fields:
+    key: Z5
+    text: "Which MySpace archive do you need?"
+    input_type: selection
+    required: False
+    vlopse: 2
+    config:
+      type: selection
+      options:
+        - "Music archive"
+        - "Profile archive"
