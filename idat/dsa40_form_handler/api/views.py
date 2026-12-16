@@ -133,7 +133,7 @@ def applicable_questions(
     questionnaire = form_service.build_questionnaire(vlopse_qs)
 
     response: list[ApplicationFieldOut] = []
-    for q, req in questionnaire.form_questions():
+    for q, req, _ in questionnaire.form_questions():
         opts = form_service.compute_options(q)
         out = ApplicationFieldOut(
             key=q.key,
