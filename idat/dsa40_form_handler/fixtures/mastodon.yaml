@@ -67,3 +67,16 @@
         - "Yes"
         - "No"
       type: "selection"
+- model: dsa40_form_handler.VLOPSEQuestion
+  fields:
+    key: test8
+    text: "How do you want to access Mastodon's data?"
+    input_type: selection
+    required: True
+    vlopse: 1
+    config:
+      type: selection
+      options:
+        - "REST API"
+        - "Streaming API"
+        - "Server export"
